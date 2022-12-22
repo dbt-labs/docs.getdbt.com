@@ -1,9 +1,9 @@
 ---
 
-title: "Extra features in new IDE, and classic IDE deprecation"
+title: "New IDE features and classic IDE deprecation"
 id: "ide-features-ide-deprecation"
 description: "Enhancement and Deprecation: Extra features in new IDE, and classic IDE deprecation"
-sidebar_label: "Enhancement and deprecation: Extra features in the new IDE and classic IDE deprecation"
+sidebar_label: "Enhancement and deprecation: New IDE features and classic IDE deprecation"
 tags: [Nov-29-2022, v1.1.67.0]
 
 ---
@@ -30,3 +30,5 @@ Read more about all the [Cloud IDE features](/docs/get-started/dbt-cloud-feature
 In December 2022, dbt Labs will deprecate the classic IDE. The [new and refreshed IDE](/docs/get-started/develop-in-the-cloud) will be available for _all_ dbt Cloud users. You will no longer be able to access the classic IDE and dbt Labs might introduce changes that break the classic IDE.
 
 With deprecation, dbt Labs will only support the refreshed version of the dbt Cloud IDE.
+
+Virtual Private Cloud (VPC) customers with questions about when this change will affect your account can contact your account team or support contact for assistance.
