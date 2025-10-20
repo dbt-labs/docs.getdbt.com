@@ -5,13 +5,19 @@ description: "Configure BigQuery connection."
 sidebar_label: "Connect BigQuery"
 ---
 
+## Required permissions
+
+import BigQueryPerms from '/snippets/_bigquery-permissions.md';
+
+<BigQueryPerms />
+
 ## Authentication
 
 <Constant name="cloud" /> supports different authentication methods depending on your environment and plan type:
 
 - Development environments support:
     - Service JSON
-    - BigQuery Oauth <Lifecycle status="managed" />
+    - BigQuery OAuth <Lifecycle status="managed" />
 - Deployment environments support: 
     - Service JSON
     - BigQuery Workload Identity Federation (WIF) <Lifecycle status="managed" />
@@ -64,8 +70,7 @@ In addition to these fields, two other optional fields can be configured in a Bi
 ### BigQuery OAuth
 **Available in:** Development environments, Enterprise-tier plans only
 
-The OAuth auth method permits <Constant name="cloud" /> to run development queries on behalf of
-a BigQuery user without configuring the BigQuery service account keyfile in <Constant name="cloud" />. For more information on the initial configuration of a BigQuery OAuth connection in <Constant name="cloud" />, please see [the docs on setting up BigQuery OAuth](/docs/cloud/manage-access/set-up-bigquery-oauth).
+The OAuth auth method permits <Constant name="cloud" /> to run queries on behalf of a BigQuery user or workload without storing the BigQuery service account keyfile in <Constant name="cloud" />. However, the JSON must still be provided, or fields must be manually filled out to complete the configuration in dbt Cloud. Those values do not have to be real for this bypass to work (for example, they can be `N/A`). For more information on the initial configuration of a BigQuery OAuth connection in <Constant name="cloud" />>, please see [the docs on setting up BigQuery OAuth](/docs/cloud/manage-access/set-up-bigquery-oauth).
 
 As an end user, if your organization has set up BigQuery OAuth, you can link a project with your personal BigQuery account in your Profile in <Constant name="cloud" />.
 
@@ -92,11 +97,10 @@ In BigQuery, optional configurations let you tailor settings for tasks such as q
 
 To customize your optional configurations in <Constant name="cloud" />:
 
-1. Click your name at the bottom left-hand side bar menu in <Constant name="cloud" />
-2. Select **Your profile** from the menu
-3. From there, click **Projects** and select your BigQuery project
-5. Go to **development Connection** and select BigQuery
-6. Click **Edit** and then scroll down to **Optional settings**
+1. Click your account name at the bottom left-hand menu and go to **Account settings** > **Projects**.
+2. Select your BigQuery project.
+3. Go to **Development connection** and select **BigQuery**.
+4. Click **Edit** and then scroll down to **Optional settings**.
 
 <Lightbox src="/img/bigquery/bigquery-optional-config.png" width="70%" title="BigQuery optional configuration"/>
 
