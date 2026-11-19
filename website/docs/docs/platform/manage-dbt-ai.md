@@ -6,7 +6,6 @@ availability: platform_login
 ---
 
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
-import WizardConfigureAiProvider from '/snippets/_wizard-configure-ai-provider.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 
 <IntroText>
@@ -21,7 +20,7 @@ The details on this page are generally for admin tasks. If you're looking for wh
 
 - A [<Constant name="dbt_platform" /> account](https://www.getdbt.com/pricing) on Developer, Starter, Enterprise, or Enterprise+ plans
   - [Legacy team plans](/docs/platform/billing/plans-and-billing#legacy-plans) don't have access to <Constant name="wizard" /> and we recommend moving to a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing) to use it and other features.
-- <Constant name="dbt" /> admin permissions to change account settings and configure providers.
+- The right access for the setting you want to change. Refer to [Who can manage AI settings](#who-can-manage-ai-settings).
 - A development environment on a supported [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing updates.
 
 ## Manage account access to AI features {#manage-ai-features}
@@ -40,11 +39,46 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 <WizardSupportedProviders />
 
-## Configure AI provider
+## Control AI providers {#configure-ai-provider}
 
-<WizardConfigureAiProvider />
+Choose which AI providers your account can use on the **AI providers** page in **Account settings**. This is handy if your security or procurement team needs to approve a provider before anyone uses it.
 
-To bring your own key instead of using dbt Labs' managed infrastructure, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform). BYOK is available on Starter, Enterprise, and Enterprise+ plans.
+The page has two cards:
+
+| Card | What it's for |
+|---|---|
+| **Managed by dbt Labs** | Providers dbt Labs runs for you. There's no key to manage, and usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing). Available on any plan. |
+| **Managed by you** | Providers you connect with your own key (BYOK). Your provider bills you directly. Available on Starter, Enterprise, and Enterprise+ plans. Refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform). |
+
+### Turn dbt managed providers on or off {#manage-dbt-managed-providers}
+
+<!-- TODO: confirm exact UI labels (card button, drawer title) against the shipped UI and add a screenshot of the AI providers page and the dbt managed drawer. -->
+
+1. Click your account name and select **Account settings** in the side menu.
+2. Click **AI providers**.
+3. On the **Managed by dbt Labs** card, open the provider settings.
+4. Turn each provider on or off. Each provider lists the models it includes.
+5. Set **New provider availability** to choose what happens when dbt Labs adds a new provider: turn it on automatically, or keep it off until you turn it on yourself.
+6. Click **Save**.
+
+A few things to know:
+
+- Your changes apply to the whole account. In the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model), users only see models from the providers you turned on.
+- At least one provider needs to stay on, otherwise <Constant name="wizard" /> has nothing to run on. <!-- TODO: confirm with PM whether the UI blocks turning off the last provider or allows it and shows a "no providers" message in Wizard. -->
+- If you connect a BYOK key, <Constant name="wizard" /> uses your key and ignores the dbt <Term id="managed" /> providers, whatever their toggles say.
+- dbt Labs adds and retires <Term id="managed" /> providers over time. For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
+
+### Who can manage AI settings {#who-can-manage-ai-settings}
+
+AI settings live in three places, and each needs different access:
+
+<!-- TODO: confirm with PM. Open questions: can Starter Members edit the AI on/off setting, and does the Enterprise Billing Admin get access to AI providers? -->
+
+| Setting | Where to find it | Enterprise and Enterprise+ | Starter |
+|---|---|---|---|
+| Turn AI features on or off | **Account settings** | Account Admin | Owner |
+| Control AI providers and BYOK keys | **Account settings** → **AI providers** | Account Admin | Owner or Member |
+| Manage <Constant name="wizard" /> trial, spend limit, and usage | **Billing** | Account Admin or Billing Admin | Owner |
 
 ## Manage spend
 
