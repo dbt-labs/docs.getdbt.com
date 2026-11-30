@@ -53,7 +53,7 @@ dbt defines `catalogs` in a single top-level file, `catalogs.yml`, that lives in
 
 </VersionBlock>
 
-### New spec (recommended) <VersionBlock lastVersion="1.99"><Lifecycle status="beta" /></VersionBlock>
+### New spec (recommended) <VersionBlock lastVersion="1.99"><Lifecycle status="preview" /></VersionBlock>
 
 _Available in <Constant name="dbt" /> v1.12+ (including v2). See GitHub discussion [dbt-labs/dbt#12723](https://github.com/dbt-labs/dbt/discussions/12723) for an explanation of the motivations behind the new spec, and an overview of what's changed._
 
