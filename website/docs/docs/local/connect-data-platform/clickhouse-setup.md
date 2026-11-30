@@ -41,7 +41,7 @@ import FusionClickHouseWarehousePerms from '/snippets/_v2-warehouse-permissions-
 
 ## Limitations
 
-The ClickHouse adapter for <Constant name="fusion" /> is in beta. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for <Constant name="core" />, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
+The ClickHouse adapter for <Constant name="fusion" /> is in public preview. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for <Constant name="core" />, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
 
 - The new SQL comprehension features (static analysis and the rest of dbt's SQL intelligence) aren't available yet.
 - Some <Constant name="dbt_platform" /> functionality, like the <Constant name="semantic_layer" />, isn't supported yet.
