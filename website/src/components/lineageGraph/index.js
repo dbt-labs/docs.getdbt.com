@@ -22,6 +22,8 @@ import { GRAPHS } from "./graphs";
  * - focus: id of the node to outline in purple and center on first load
  * - height: pixel height of the canvas (default 360)
  * - title: accessible label for the graph
+ * - embedded: drop the card border, header, and footer so the graph can sit
+ *   inside another component (for example CatalogPreview)
  *
  * The visual graph is dropped from the generated .md. Agents get a plain list
  * of each node and what it depends on (data-md-only).
@@ -126,6 +128,7 @@ export default function LineageGraph({
   focus,
   height = 360,
   title = "Lineage graph",
+  embedded = false,
 }) {
   const data = GRAPHS[graph];
   const [showTests, setShowTests] = useState(false);
@@ -249,7 +252,11 @@ export default function LineageGraph({
 
   return (
     <>
-      <div className={styles.card} data-md-hide="true">
+      <div
+        className={`${styles.card} ${embedded ? styles.embedded : ""}`}
+        data-md-hide="true"
+      >
+        {!embedded && (
         <div className={styles.header}>
           <span className={styles.title}>Lineage</span>
           <label className={styles.toggle}>
@@ -261,6 +268,7 @@ export default function LineageGraph({
             Show tests
           </label>
         </div>
+        )}
         <div
           ref={canvasRef}
           className={styles.canvas}
@@ -353,9 +361,11 @@ export default function LineageGraph({
             </button>
           </div>
         </div>
+        {!embedded && (
         <div className={styles.footer}>
           Drag to pan. Hold ⌘ or Ctrl and scroll to zoom. Select a model to trace its lineage.
         </div>
+        )}
       </div>
 
       <div hidden data-md-only="true">

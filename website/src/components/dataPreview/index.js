@@ -34,17 +34,22 @@ export default function DataPreview({ table, name, where = "the app" }) {
   const [view, setView] = useState("table");
   const [sort, setSort] = useState({ col: 0, dir: 1 });
   const [all, setAll] = useState(false);
+  const [query, setQuery] = useState("");
 
   const sorted = useMemo(() => {
     if (!data) {
       return [];
     }
-    return [...data.rows].sort((a, b) => {
+    const q = query.trim().toLowerCase();
+    const rows = q
+      ? data.rows.filter((r) => r.some((v) => String(v).toLowerCase().includes(q)))
+      : data.rows;
+    return [...rows].sort((a, b) => {
       const x = a[sort.col];
       const y = b[sort.col];
       return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
     });
-  }, [data, sort]);
+  }, [data, sort, query]);
 
   if (!data) {
     return null;
@@ -80,6 +85,14 @@ export default function DataPreview({ table, name, where = "the app" }) {
 
         {view === "table" ? (
           <div className={styles.tableWrap}>
+            <input
+              type="search"
+              className={styles.search}
+              placeholder="Search table..."
+              aria-label="Search table"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -115,9 +128,9 @@ export default function DataPreview({ table, name, where = "the app" }) {
                 ))}
               </tbody>
             </table>
-            {data.rows.length > PREVIEW_ROWS && (
+            {sorted.length > PREVIEW_ROWS && (
               <button type="button" className={styles.more} onClick={() => setAll(!all)}>
-                {all ? "Show fewer rows" : `Show all ${data.rows.length} rows`}
+                {all ? "Show fewer rows" : `Show all ${sorted.length} rows`}
               </button>
             )}
           </div>

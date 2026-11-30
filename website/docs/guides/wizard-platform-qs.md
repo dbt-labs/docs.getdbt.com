@@ -141,6 +141,18 @@ Here's what the model looks like in the project's lineage. Select a model to tra
 
 When you're happy, use the wayfinder bar to commit the change. It shows your project and branch, and walks you through creating a branch or committing files.
 
+## See it in Catalog
+
+**Goal:** find your model where the whole team can.
+
+Once your change is merged and deployed, <Constant name="catalog" /> gives `daily_revenue` its own page with its description, latest run, test results, code, columns, and lineage. Here's what yours will look like. Switch tabs and expand the test results:
+
+<CatalogPreview />
+
+{/* TODO(verify): add the deploy steps (merge the branch, run a deploy job in production) and the exact path to open the model in Catalog. Link to /docs/deploy/deploy-jobs and /docs/explore/explore-projects once the steps are confirmed. */}
+
+To see your own, merge your change, then [run a deploy job](/docs/deploy/deploy-jobs) so the model builds in production. Open <Constant name="catalog" /> and search for `daily_revenue`. Learn more in [Explore your projects](/docs/explore/explore-projects).
+
 ## What just happened
 
 | Step | What you did | What <Constant name="wizard" /> used |

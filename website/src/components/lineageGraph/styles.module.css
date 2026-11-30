@@ -131,3 +131,10 @@
   color: var(--ifm-color-emphasis-700);
   font-size: 0.8125rem;
 }
+
+.embedded {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}

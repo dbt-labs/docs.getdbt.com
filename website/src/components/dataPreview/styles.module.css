@@ -119,3 +119,16 @@
   color: var(--ifm-color-emphasis-700);
   font-size: 0.8125rem;
 }
+
+.search {
+  display: block;
+  width: 14rem;
+  max-width: 100%;
+  margin: 0.5rem 1rem 0.5rem auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-size: 0.8125rem;
+}
