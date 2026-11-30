@@ -19,6 +19,4 @@ Choose a platform for configs such as:
 - How tables are stored, partitioned, clustered, or indexed
 - How grants, seeds, and snapshots are created
 
-[Snowflake functions](/reference/resource-configs/snowflake-function-support) and [BigQuery functions](/reference/resource-configs/bigquery-function-support) are not platform configs. They show every built-in SQL function and whether <Constant name="fusion" /> can typecheck it during [static analysis](/docs/build/about-static-analysis).
-
 <DocCardList />
