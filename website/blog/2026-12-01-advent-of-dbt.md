@@ -28,7 +28,7 @@ Inspired by [Advent of Code](https://adventofcode.com/), Advent of dbt starts to
 
 ## How does it work?
 
-Every weekday, at about 8am CET (2am ET), we release the new puzzle of the day on [the Advent of dbt website](https://dbt-labs.github.io/advent-of-dbt/). Each day has 2 parts. Each part ends with a crumb, a number or a word you find by running dbt. There are 24 in all.
+Every weekday, at about 8am CET (7am GMT, 2am ET, 6pm AEDT), we release the new puzzle of the day on [the Advent of dbt website](https://dbt-labs.github.io/advent-of-dbt/). Each day has 2 parts. Each part ends with a crumb, a number or a word you find by running dbt. There are 24 in all.
 
 You solve the puzzles by running a dbt project on your laptop with DuckDB: no cloud account and no warehouse needed. Each puzzle uses specific features of dbt.
 
@@ -70,4 +70,4 @@ Join #advent-of-dbt in the [dbt Community Slack](https://www.getdbt.com/communit
 
 ## Ready?
 
-[Day 1 is open](https://dbt-labs.github.io/advent-of-dbt/day-01.html), and a new day opens every weekday at 8am CET (2am ET) until December 16. Find the project on [GitHub](https://github.com/dbt-labs/advent-of-dbt). See you at the Jaffle Shop!
+[Day 1 is open](https://dbt-labs.github.io/advent-of-dbt/day-01.html), and a new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT) until December 16. Find the project on [GitHub](https://github.com/dbt-labs/advent-of-dbt). See you at the Jaffle Shop!
