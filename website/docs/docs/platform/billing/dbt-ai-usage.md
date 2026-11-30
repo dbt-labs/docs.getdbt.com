@@ -56,20 +56,10 @@ Pools don't roll over. For eligibility, how to start a trial, and how to set up 
 
 Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard" /> usage your account can consume in a billing period. You only pay for actual usage, up to the limit you choose.
 
-- If you use up your consumption pool on a Developer, Starter, or self-hosted plan, usage pauses until you add paid usage or the next billing cycle starts.
+- If you use up your consumption pool on a Developer, Starter, or self-hosted plan, usage pauses until you add paid usage or the next billing cycle starts. Refer to the [Billing FAQS](/docs/dbt-ai/wizard-billing-faqs#how-do-i-make-sure-i-only-use-my-included-credits) for more info on how to stay within your usage credits.
 - Enterprise and Enterprise+ accounts should add a committed spend amount to their contract to keep using <Constant name="wizard" />. You may lose access to <Constant name="wizard" /> without this commit in place. If you've set an optional monthly <Constant name="wizard" /> spend limit, that still applies and pauses usage once reached.
 - Limits are set separately for <Constant name="wizard" /> and [dbt State](/docs/deploy/dbt-state-about), but both draw from your account's overall usage-based spend.
 
-### Stay within your included credits
-
-To only use your included usage credits, set your monthly <Constant name="wizard" /> spend limit to `$0`. <Constant name="wizard" /> stops processing requests when you’ve used all your included credits. 
-
-You need to be an account admin or billing admin to change spend limits. Refer to the following steps:
-
-1. Navigate to [**Account settings**](/docs/platform/account-settings).
-2. Select **Billing & Usage** under the Settings header.
-3. Open **Usage-based features > Wizard**.
-4. Set the monthly spend limit to `$0` and click **Save spend limit**.
 
 ### View Wizard usage
 
