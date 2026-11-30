@@ -24,6 +24,6 @@
     - MFA
   </Expandable>
 
-  <Expandable alt_header="ClickHouse" lifecycle="beta">
+  <Expandable alt_header="ClickHouse" lifecycle="public_preview">
     - Username / Password
   </Expandable>
