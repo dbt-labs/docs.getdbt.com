@@ -61,6 +61,8 @@ You'll see two kinds of models across these pages:
 
 Refer to the [Model Provider Rate Table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Supported AI providers](#supported-ai-providers) for the full list of what's available where.
 
+To learn more about <Term id="managed" /> usage, billing, and how to manage spend &mdash; refer to the [Billing FAQs](/docs/dbt-ai/wizard-billing-faqs).
+
 ### Automatic backup during outages
 
 If an AI model provider (Anthropic, OpenAI, or Fireworks) has an outage, <Constant name="wizard" /> in <Constant name="dbt_platform"/> automatically reroutes your requests to Amazon Web Services (AWS) Bedrock so you can keep working.
