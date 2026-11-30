@@ -151,7 +151,7 @@ The full list lives in website/release-note-areas.json.
 
 #### Cost Insights {#cost-insights-november-2026}
 
-- **Public beta:** [Custom relation overrides](/docs/explore/set-up-cost-insights#custom-relation-overrides) for Cost Insights are now in public beta for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead. You no longer need to contact your account representative for access.
+- **Public beta:** [Custom relation overrides](/docs/explore/set-up-cost-insights#custom-relation-overrides) for Cost Insights are now in public beta for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead. 
 - **Fix:** Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### Integrations {#integrations-november-2026}
