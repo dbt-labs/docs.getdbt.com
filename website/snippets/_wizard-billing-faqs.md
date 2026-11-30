@@ -175,7 +175,14 @@ You'll be able to set a monthly spend limit for <Constant name="wizard" /> in <C
 
 Set your monthly <Constant name="wizard" /> spend limit to `$0` in the Wizard billing page. Your account keeps using its included usage credits and the spend limit stops any usage beyond them.
 
-An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**. Refer to [Stay within your included credits](/docs/platform/billing/dbt-ai-usage#stay-within-your-included-credits) for the steps.
+An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**. 
+
+Refer to the following steps to set the limit:
+
+1. Navigate to [**Account settings**](/docs/platform/account-settings).
+2. Select **Billing & Usage** under the Settings header.
+3. Open **Usage-based features > Wizard**.
+4. Set the monthly spend limit to `$0` and click **Save spend limit**.
 
 </Expandable>
 
