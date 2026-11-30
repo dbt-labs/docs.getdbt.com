@@ -69,7 +69,7 @@ You need to be an account admin or billing admin to change spend limits. Refer t
 1. Navigate to [**Account settings**](/docs/platform/account-settings).
 2. Select **Billing & Usage** under the Settings header.
 3. Open **Usage-based features > Wizard**.
-4. Set the monthly spend limit to `$0` and save.
+4. Set the monthly spend limit to `$0` and click **Save spend limit**.
 
 ### View Wizard usage
 
