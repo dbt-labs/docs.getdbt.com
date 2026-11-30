@@ -62,14 +62,14 @@ Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard"
 
 ### Stay within your included credits
 
-To only use your included usage credits, set your monthly <Constant name="wizard" /> spend limit to `$0`. <Constant name="wizard" /> stops processing requests when you’ve used all your included credits.
+To only use your included usage credits, set your monthly <Constant name="wizard" /> spend limit to `$0`. <Constant name="wizard" /> stops processing requests when you’ve used all your included credits. 
+
+You need to be an account admin or billing admin to change spend limits. Refer to the following steps:
 
 1. Navigate to [**Account settings**](/docs/platform/account-settings).
 2. Select **Billing & Usage** under the Settings header.
 3. Open **Usage-based features > Wizard**.
 4. Set the monthly spend limit to `$0` and save.
-
-You need to be an account admin or billing admin to change spend limits.
 
 ### View Wizard usage
 
