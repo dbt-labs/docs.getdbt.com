@@ -9,7 +9,7 @@ availability: all_users
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-dbt Labs manages lifecycles for two things: features of the dbt platform, and the dbt engine (v1 and v2) that runs in it. Each is assigned a lifecycle status that describes its stability, support level, and availability. Use the tabs below to find the stages that apply.
+dbt Labs manages lifecycles for two things: features of the dbt platform, and releases of the dbt engine (v1 and v2). Each is assigned a lifecycle status that describes its stability, support level, and availability. Use the tabs below to find the stages that apply to the one you're using.
 
 Service level objective (SLO) support varies between lifecycles.
 
@@ -79,7 +79,7 @@ Features of the cloud-hosted dbt platform move through the following lifecycle:
 </TabItem>
 <TabItem value="engine" label="dbt engine (v1 and v2)">
 
-This tab covers the dbt engine (v1 and v2) that runs in the dbt platform. These stages don't apply to the platform features in the first tab. Engine releases follow semantic versioning. Read more in [About dbt versions](/docs/dbt-versions). Both v1 and v2 releases adhere to the following lifecycle path:
+dbt engine releases follow semantic versioning and use their own lifecycle stages, which differ from the platform feature stages. Read more in [About dbt versions](/docs/dbt-versions). Both v1 and v2 releases adhere to the following lifecycle path:
  
 <div className="grid--3-col" style={{gap: '1.5rem', marginTop: '1rem'}}>
 
