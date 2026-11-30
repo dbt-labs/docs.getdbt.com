@@ -61,7 +61,7 @@ You'll see two kinds of models across these pages:
 
 Refer to the [Model Provider Rate Table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Supported AI providers](#supported-ai-providers) for the full list of what's available where.
 
-Want to keep dbt <Term id="managed" /> usage within your included credits? Set your spend limit to `$0`. Refer to [Stay within your included credits](/docs/platform/billing/dbt-ai-usage#stay-within-your-included-credits).
+To learn more about <Term id="managed" /> usage, billing, and how to manage spend &mdash; refer to [Billing ](/docs/platform/billing/dbt-ai-usage).
 
 ### Automatic backup during outages
 

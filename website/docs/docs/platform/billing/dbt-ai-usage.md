@@ -62,7 +62,7 @@ Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard"
 
 ### Stay within your included credits
 
-Want to use your included usage credits and nothing more? Set your monthly <Constant name="wizard" /> spend limit to `$0`. Your account keeps using its included credits, and usage beyond them is capped.
+To only use your included usage credits, set your monthly <Constant name="wizard" /> spend limit to `$0` so your account keeps using only its included credits. Usage beyond the included credits is capped.
 
 1. Navigate to [**Account settings**](/docs/platform/account-settings).
 2. Select **Billing & Usage** under the Settings header.
