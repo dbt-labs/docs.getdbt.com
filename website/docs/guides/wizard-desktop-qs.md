@@ -128,32 +128,21 @@ Pick one:
 
 {/* TODO(verify): confirm how Desktop shows the dbt build output (chat vs. Commands pane), that Medium builds the upstream models (a build of only +daily_revenue fails the orders-to-customers relationship test until customers exists), and that the build lands in the chat's schema-suffixed DuckDB schema. */}
 
-**You should see** a successful build. The output looks like this:
+**You should see** a successful build. Press the button to watch a recording of a real run:
 
-```text
- Succeeded [  0.02s] seed  main.raw_payments
- Succeeded [  0.02s] seed  main.raw_customers
- Succeeded [  0.02s] seed  main.raw_orders
- Succeeded [  0.01s] model main.stg_customers (view)
- Succeeded [  0.01s] model main.stg_payments (view)
- Succeeded [  0.01s] model main.stg_orders (view)
- Succeeded [  0.01s] model main.customers (table)
- Succeeded [  0.01s] model main.orders (table)
- Succeeded [  0.01s] model main.daily_revenue (table)
-    Passed [  0.00s] test  not_null_daily_revenue_order_date
-    Passed [  0.00s] test  unique_daily_revenue_order_date
-...
-Processed: 6 models | 22 tests | 3 seeds
-Summary: 31 total | 31 success
-```
+<BuildReplay log="jaffleShop" where="Wizard Desktop" />
 
-Want to see the data itself? Ask:
+Now look at what you built. Ask:
 
 ```text
 Show me the first 10 rows of daily_revenue
 ```
 
-{/* TODO(verify): confirm the table renders inline for the DuckDB sample, then add the real output. */}
+{/* TODO(verify): confirm the table renders inline for the DuckDB sample, and that charts can be requested the same way. Then replace the preview below with a real screenshot. */}
+
+You should see a table of dates, revenue, and order counts. Here's real output from the sample project. Sort the columns, or switch to the chart:
+
+<DataPreview table="dailyRevenue" name="daily_revenue" where="Wizard Desktop" />
 
 Here's your new model in the project's lineage. Select `daily_revenue` or `orders` to trace them, and turn on **Show tests** to see the tests <Constant name="wizard" /> wrote.
 

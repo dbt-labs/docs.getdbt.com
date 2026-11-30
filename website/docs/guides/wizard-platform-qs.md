@@ -111,6 +111,14 @@ Don't have an account yet?
 
 {/* TODO(verify): confirm how lineage is shown in the home tab vs. the Studio IDE, and the exact steps to see dbt run output in each. The docs say the preview links out to Catalog for lineage (wizard-home.md). Capture the three screenshots above from a real run. */}
 
+Watch a recording of a real build, so you know what success looks like:
+
+<BuildReplay log="jaffleShop" where="the dbt platform" />
+
+Then look at what you built. Here's real output from the sample project. Sort the columns, or switch to the chart:
+
+<DataPreview table="dailyRevenue" name="daily_revenue" where="the dbt platform" />
+
 Here's what the model looks like in the project's lineage. Select a model to trace it, and turn on **Show tests** to see the tests <Constant name="wizard" /> wrote.
 
 <LineageGraph graph="jaffleShopWithRevenue" focus="daily_revenue" />
