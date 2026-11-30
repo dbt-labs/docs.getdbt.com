@@ -1,26 +1,47 @@
-## Supported AI providers
+<Constant name="wizard" /> supports [<Term id="managed" /> models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](/docs/dbt-ai/wizard-byok) models (billed directly by your provider).
 
-#### dbt Wizard
+Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models. 
 
-<Constant name="wizard" /> supports different AI providers depending on where you use it.
+<Tabs defaultValue={props.defaultSurface || "platform"}>
+
+<TabItem value="platform" label="dbt platform">
 
 <SimpleTable>
 
-| Provider | <Constant name="wizard" /> in <Constant name="dbt_platform" /> | <Constant name="wizard" /> CLI |
-|---|---|---|
-| [OpenAI](https://openai.com/policies/row-terms-of-use/) | ✓ (managed* or BYOK) | ✓ (OpenAI subscription or BYOK) |
-| [Anthropic](https://www.anthropic.com/legal/consumer-terms)<sup>†</sup> | ✓ (BYOK) | ✓ (BYOK) |
-| [Azure AI Foundry](https://www.microsoft.com/licensing/terms) / Azure OpenAI | ✓ (BYOK) | ✓ (BYOK) |
-| [AWS Bedrock](https://aws.amazon.com/service-terms/) |- | ✓ (BYOK) |
-| [Google Gemini](https://ai.google.dev/gemini-api/terms) | - | ✓ (BYOK) |
-| [Snowflake Cortex](https://www.snowflake.com/en/legal/terms-of-service/) | - | ✓ (BYOK) |
+| Provider | Access |
+|---|---|
+| [OpenAI](https://openai.com/policies/row-terms-of-use/) (default) | dbt <Term id="managed" /> or BYOK |
+| [Anthropic](https://www.anthropic.com/legal/consumer-terms)† | dbt <Term id="managed" /> or BYOK |
+| Open weight models (like DeepSeek, Kimi, and so on). | dbt <Term id="managed" /> |
+| [Azure AI Foundry](https://www.microsoft.com/licensing/terms) / Azure OpenAI | BYOK |
+
 </SimpleTable>
 
-\* *Managed: <Constant name="dbt" /> Labs manages the AI provider connection; no user provider key is required. Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-1) for more info.*
+</TabItem>
 
-<sup>†</sup> *Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's [terms of service](https://www.anthropic.com/legal/consumer-terms). BYOK requires an Anthropic API key.*
+<TabItem value="local" label="Locally (Desktop and CLI)">
 
-<br />
+Wizard Desktop and the Wizard CLI share the same providers and config.
 
-- [Configure <Constant name="dbt_platform" />](/docs/platform/enable-dbt-ai#enable-ai-features) integrations in account settings. BYOK is available for Enterprise and Enterprise+ plans.
-- [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok). For OpenAI subscription support in the CLI, run `wizard providers configure openai_subscription` and follow the prompts.
+<SimpleTable>
+
+| Provider | Access |
+|---|---|
+| [OpenAI](https://openai.com/policies/row-terms-of-use/) | dbt <Term id="managed" /> or BYOK |
+| [Anthropic](https://www.anthropic.com/legal/consumer-terms)† | dbt <Term id="managed" /> or BYOK |
+| Open weight models (like DeepSeek, Kimi, and so on).  | dbt <Term id="managed" /> |
+| [Azure AI Foundry](https://www.microsoft.com/licensing/terms) / Azure OpenAI | BYOK |
+| [AWS Bedrock](https://aws.amazon.com/service-terms/) | BYOK |
+| [Google Gemini](https://ai.google.dev/gemini-api/terms) | BYOK |
+| [Snowflake Cortex](https://www.snowflake.com/en/legal/terms-of-service/) | BYOK |
+| [Databricks Unity AI Gateway](https://www.databricks.com/legal/mcsa) | BYOK |
+
+</SimpleTable>
+
+You can also connect a personal OpenAI ChatGPT subscription instead of a key.
+
+</TabItem>
+
+</Tabs>
+
+†Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's [terms of service](https://www.anthropic.com/legal/consumer-terms).

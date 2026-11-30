@@ -5,7 +5,13 @@ level: 'Beginner'
 icon: 'snowflake'
 tags: ['dbt platform','Quickstart','Snowflake']
 hide_table_of_contents: true
-product_badge: "Fusion compatible"
+product_badge: "dbt v2 compatible"
+agent_guidance:
+  pacing: In the first reply, confirm the reader's prerequisites and connection path before listing steps. Then default to one guide section per reply (combine two or three short sections), with all its steps, labeled Step 1, Step 2, and so on, and confirm the success check before continuing. If the reader asks for a different pace, follow it.
+  stay_on_path: This guide uses dbt platform. Don't switch the reader to a local setup. If the reader wants to set up dbt locally, use the https://docs.getdbt.com/guides/dbt guide instead 
+  safety: Never ask for passwords or keys in chat.
+  signup_link: When the reader needs a dbt account, share https://www.getdbt.com/signup?utm_source=ai_assistant&utm_medium=docs_md&utm_campaign=snowflake-qs
+  ask_when_unclear: Ask rather than guess when something is unclear.
 ---
 
 <div style={{maxWidth: '900px'}}>
@@ -14,7 +20,7 @@ product_badge: "Fusion compatible"
 
 In this quickstart guide, you'll learn how to use <Constant name="dbt" /> with Snowflake. It will show you how to: 
 
-- Create a new Snowflake worksheet.
+- Create a new Snowflake SQL file.
 - Load sample data into your Snowflake account.
 - Connect <Constant name="dbt" /> to Snowflake.
 - Take a sample query and turn it into a model in your dbt project. A model in dbt is a select statement.
@@ -23,13 +29,9 @@ In this quickstart guide, you'll learn how to use <Constant name="dbt" /> with S
 - Document your models.
 - Schedule a job to run.
 
+<AgentPrompt />
+
 Snowflake also provides a quickstart for you to learn how to use <Constant name="dbt" />. It makes use of a different public dataset (Knoema Economy Data Atlas) than what's shown in this guide. For more information, refer to [Accelerating Data Teams with <Constant name="dbt" /> & Snowflake](https://quickstarts.snowflake.com/guide/accelerating_data_teams_with_snowflake_and_dbt_cloud_hands_on_lab/) in the Snowflake docs.
-
-:::tip Videos for you
-You can check out [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) for free if you're interested in course learning with videos.
-
-You can also watch the [YouTube video on dbt and Snowflake](https://www.youtube.com/watch?v=kbCkwhySV_I&list=PL0QYlrC86xQm7CoOH6RS7hcgLnd3OQioG).
-:::
  
 ### Prerequisites​
 
@@ -45,15 +47,25 @@ You can also watch the [YouTube video on dbt and Snowflake](https://www.youtube.
 - [Job notifications](/docs/deploy/job-notifications)
 - [Source freshness](/docs/deploy/source-freshness)
 
-## Create a new Snowflake worksheet 
-1. Log in to your trial Snowflake account. 
-2. In the Snowflake UI, click **+ Create** in the left-hand corner, underneath the Snowflake logo, which opens a dropdown. Select the first option, **SQL Worksheet**. 
+:::tip Videos for you
+You can check out [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) for free if you're interested in course learning with videos.
+
+You can also watch the [YouTube video on dbt and Snowflake](https://www.youtube.com/watch?v=kbCkwhySV_I&list=PL0QYlrC86xQm7CoOH6RS7hcgLnd3OQioG).
+:::
+
+## Create a new Snowflake SQL file
+
+import CreateSnowflakeSqlFile from '/snippets/_create-snowflake-sql-file.md';
+
+<CreateSnowflakeSqlFile />
 
 ## Load data 
 
 import LoadData from '/snippets/_load-data.md';
 
 <LoadData/>
+
+You should see rows returned for all three queries. If a `create` or `copy into` statement fails with an insufficient privileges error, check that your Snowflake trial uses the **Enterprise** edition and that you're using the `ACCOUNTADMIN` role. Continue when all three tables return data.
 
 ## Connect dbt to Snowflake
 
@@ -74,15 +86,23 @@ Using Partner Connect allows you to create a complete dbt account with your [Sno
 
 2. In the **Connect to dbt** popup, find the **Optional Grant** option and select the **RAW** and **ANALYTICS** databases. This will grant access for your new dbt user role to each database. Then, click **Connect**.
 
+    <DocCarousel slidesPerView={1}>
+
     <Lightbox src="/img/snowflake_tutorial/snowflake_classic_ui_connection_box.png" title="Snowflake Classic UI - Connection Box" />
 
     <Lightbox src="/img/snowflake_tutorial/snowflake_new_ui_connection_box.png" title="Snowflake New UI - Connection Box" />
 
+    </DocCarousel>
+
 3. Click **Activate** when a popup appears: 
+
+<DocCarousel slidesPerView={1}>
 
 <Lightbox src="/img/snowflake_tutorial/snowflake_classic_ui_activation_window.png" title="Snowflake Classic UI - Actviation Window" />
 
 <Lightbox src="/img/snowflake_tutorial/snowflake_new_ui_activation_window.png" title="Snowflake New UI - Activation Window" />
+
+</DocCarousel>
 
 4. After the new tab loads, you will see a form. If you already created a <Constant name="dbt" /> account, you will be asked to provide an account name. If you haven't created account, you will be asked to provide an account name and password.
 
@@ -91,9 +111,15 @@ Using Partner Connect allows you to create a complete dbt account with your [Sno
 
 6. Go to the left side menu and click your account name, then select **Account settings**, choose the "Partner Connect Trial" project, and select **snowflake** in the overview table. Select edit and update the fields **Database** and **Warehouse** to be `analytics` and `transforming`, respectively.
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/snowflake_tutorial/dbt_cloud_snowflake_project_overview.png" title="dbt - Snowflake Project Overview" />
 
 <Lightbox src="/img/snowflake_tutorial/dbt_cloud_update_database_and_warehouse.png" title="dbt - Update Database and Warehouse" />
+
+</DocCarousel>
+
+You should now be logged into <Constant name="dbt" /> with a project that has a Snowflake connection using the `analytics` database and `transforming` warehouse. Partner Connect also created a managed repository for you, so skip to [Initialize your dbt project and start developing](#initialize-your-dbt-project-and-start-developing).
 
 </TabItem>
 <TabItem value="manual-connect" label="Connect manually">
@@ -118,20 +144,20 @@ Using Partner Connect allows you to create a complete dbt account with your [Sno
     <Lightbox src="/img/snowflake_tutorial/dbt_cloud_snowflake_account_settings.png" title="dbt - Snowflake Account Settings" />
 
 6. Click **Save**.
-7. Set up your personal development credentials by going to **Your profile** > **Credentials**.
+7. Set up your personal user credentials by going to **Your profile** > **Credentials**.
 8. Select your project that uses the Snowflake connection. 
-9. Click the **configure your development environment and add a connection** link. This directs you to a page where you can enter your personal development credentials.
-10. Enter your **Development credentials** for Snowflake with: 
+9. Click the **configure your development environment and add a connection** link. This directs you to a page where you can enter your personal user credentials.
+10. Enter your **User credentials** for Snowflake with: 
     * **Username** &mdash; The username you created for Snowflake. The username is not your email address and is usually your first and last name together in one word. 
     * **Password** &mdash; The password you set when creating your Snowflake account.
     * **Schema** &mdash; You’ll notice that the schema name has been auto created for you. By convention, this is `dbt_<first-initial><last-name>`. This is the schema connected directly to your development environment, and it's where your models will be built when running dbt within the <Constant name="studio_ide" />.
     * **Target name** &mdash; Leave as the default.
     * **Threads** &mdash; Leave as 4. This is the number of simultaneous connects that <Constant name="dbt" /> will make to build models concurrently.
 
-    <Lightbox src="/img/snowflake_tutorial/dbt_cloud_snowflake_development_credentials.png" title="dbt - Snowflake Development Credentials" />
+    <Lightbox src="/img/snowflake_tutorial/dbt_cloud_snowflake_development_credentials.png" title="dbt - Snowflake User credentials" />
 
 11. Click **Test connection**. This verifies that <Constant name="dbt" /> can access your Snowflake account.
-12. If the test succeeded, click **Save** to complete the configuration. If it failed, you may need to check your Snowflake settings and credentials.
+12. If the test succeeded, click **Save** to complete the configuration. If it failed, check your Snowflake settings and credentials. The most common cause is an **Account** value that still includes `snowflakecomputing.com`.
 
 </TabItem>
 </Tabs>
@@ -152,7 +178,7 @@ Now that you have a repository configured, you can initialize your project and s
         ```sql
         select * from raw.jaffle_shop.customers
         ```
-    - In the command line bar at the bottom, enter `dbt run` and click **Enter**. You should see a `dbt run succeeded` message.
+    - In the command line bar at the bottom, enter `dbt run` and click **Enter**. You should see a `dbt run succeeded` message. If you get an insufficient privileges error, follow the steps in the next note before continuing.
 
 :::info
 If you receive an insufficient privileges error on Snowflake at this point, it may be because your Snowflake role doesn't have permission to access the raw source data, to build target tables and views, or both. 
@@ -175,6 +201,8 @@ grant all on future tables in database raw to role snowflake_role_name;
 :::
 
 ## Build your first model
+
+If you'd like to use AI to build your first model, check out the <a id="qs-jump-to-build-with-ai" href="#build-it-with-ai-using-dbt-wizard">build it with dbt Wizard</a> in the next section.
 
 You have two options for working with files in the <Constant name="studio_ide" />:
 
@@ -247,7 +275,9 @@ select * from final
 
 4. Enter `dbt run` in the command prompt at the bottom of the screen. You should get a successful run and see the three models.
 
-Later, you can connect your business intelligence (BI) tools to these views and tables so they only read cleaned-up data rather than raw data.
+Later, you can connect your business intelligence (BI) tools (like [dbt Charts](https://dbtcharts.com/)) to these views and tables so they only read cleaned-up data rather than raw data.
+
+<Snippet path="quickstarts/build-first-model-with-wizard" />
 
 ## Change the way your model is materialized
 
@@ -414,7 +444,7 @@ Sources make it possible to name and describe the data loaded into your warehous
 
     </File>
 
-5. Execute `dbt run`. 
+5. Execute `dbt run`. You should see a successful run that includes `stg_customers`, `stg_orders`, and `customers`.
 
     The results of your `dbt run` will be exactly the same as the previous step. Your `stg_customers` and `stg_orders`
     models will still query from the same raw data source in Snowflake. By using `source`, you can
@@ -426,3 +456,5 @@ Sources make it possible to name and describe the data loaded into your warehous
 
 <Snippet path="quickstarts/schedule-a-job" />
 
+
+<Snippet path="quickstarts/connect-your-ai" />

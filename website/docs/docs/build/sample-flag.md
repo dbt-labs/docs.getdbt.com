@@ -4,6 +4,7 @@ description: "Use the sample flag to lower development time and reduce warehouse
 sidebar_label: "The sample flag"
 pagination_next: null
 pagination_prev: "docs/build/empty-flag"
+availability: all_users
 ---
 
 # About the `--sample` flag
@@ -107,4 +108,4 @@ left join {{ ref('stg_customers').render() }} as stg_customers using (customer_i
 ```
 
 When you run `dbt run --select path/to/fct_orders --sample="6 hours"`, dbt samples `stg_orders` using the `event_time` configured above. `stg_customers` is not sampled because `.render()` skips the time filter for that `ref()`.
- 
+

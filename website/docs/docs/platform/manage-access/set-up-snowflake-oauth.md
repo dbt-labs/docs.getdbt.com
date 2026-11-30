@@ -2,19 +2,23 @@
 title: "Set up Snowflake OAuth"
 description: "Learn how dbt administrators can use Snowflake OAuth to control access in a dbt account."
 id: "set-up-snowflake-oauth"
+availability:
+  surface: platform
+  access: paid_plan
+  minPlan: enterprise
 ---
 
-# Set up Snowflake OAuth <Lifecycle status="managed, managed_plus" />
+# Set up Snowflake OAuth
 
 :::info Subdomain migration
 
 We're migrating <Constant name="dbt_platform" /> [multi-tenant accounts worldwide](/docs/platform/about-platform/access-regions-ip-addresses) to static subdomains. After the migration, you’ll be automatically redirected from your original URL (for example, `cloud.getdbt.com`) to the new URL static subdomain (for example, `abc123.us1.dbt.com`), which you can find in your account settings. If your organization has network allow listing, add the `us1.dbt.com` domain to your allow list. 
 
-The migration may require additional actions in your Snowflake account. See [subdomain migration](#subdomain-migration) for more information.
+The migration may require additional actions in your Snowflake account. Refer to [subdomain migration](#subdomain-migration) for more information.
 
 :::
 
-<Constant name="dbt" /> Enterprise and Enterprise+ supports [OAuth authentication](https://docs.snowflake.net/manuals/user-guide/oauth-intro.html) with Snowflake. When Snowflake OAuth is enabled, users can authorize their Development credentials using Single Sign On (SSO) via Snowflake rather than submitting a username and password to <Constant name="dbt" />. If Snowflake is set up with SSO through a third-party identity provider, developers can use this method to log into Snowflake and authorize the dbt Development credentials without any additional setup.
+<Constant name="dbt" /> Enterprise and Enterprise+ supports [OAuth authentication](https://docs.snowflake.net/manuals/user-guide/oauth-intro.html) with Snowflake. When Snowflake OAuth is enabled, users can authorize their user credentials using Single Sign On (SSO) via Snowflake rather than submitting a username and password to <Constant name="dbt" />. If Snowflake is set up with SSO through a third-party identity provider, developers can use this method to log into Snowflake and authorize the dbt user credentials without any additional setup.
 
 import SnowflakeOauthWithPL from '/snippets/_snowflake-oauth-with-pl.md'; 
 
@@ -23,7 +27,7 @@ import SnowflakeOauthWithPL from '/snippets/_snowflake-oauth-with-pl.md';
 To set up Snowflake OAuth in <Constant name="dbt" />, admins from both are required for the following steps:
 1. [Locate the redirect URI value](#locate-the-redirect-uri-value) in <Constant name="dbt" />.
 2. [Create a security integration](#create-a-security-integration) in Snowflake.
-3. [Configure a connection](#configure-a-connection-in-dbt-cloud) in <Constant name="dbt" />.
+3. [Configure a connection](#configure-a-connection-in-dbt) in <Constant name="dbt" />.
 
 To use Snowflake in the <Constant name="studio_ide" />, all developers must [authenticate with Snowflake](#authorize-developer-credentials) in their profile credentials.
 
@@ -49,6 +53,12 @@ In the following `CREATE OR REPLACE SECURITY INTEGRATION` example query, replace
 
 Important: If you’re using secondary roles, you must include `OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT';` in the statement.
 
+:::caution Single-use refresh tokens
+Leave `OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED` set as `FALSE` (the Snowflake default). Setting it to `TRUE` causes authorization to succeed once, but subsequent commands will fail, because <Constant name="dbt" /> doesn't currently store the replacement token.
+:::
+
+Snowflake uses a refresh token to keep users signed in. With this setting on, each refresh token works only once and Snowflake issues a replacement. Some security baselines recommend enabling it. If that's already happening, refer to [Authentication has expired after authorizing](#authentication-has-expired-after-authorizing).
+
 ```sql
 CREATE OR REPLACE SECURITY INTEGRATION DBT_CLOUD
   TYPE = OAUTH
@@ -58,6 +68,7 @@ CREATE OR REPLACE SECURITY INTEGRATION DBT_CLOUD
   OAUTH_REDIRECT_URI = '<REDIRECT_URI>'
   OAUTH_ISSUE_REFRESH_TOKENS = TRUE
   OAUTH_REFRESH_TOKEN_VALIDITY = 7776000
+  OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED = FALSE
   OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT';  -- Required for secondary roles
 ```
 
@@ -76,12 +87,13 @@ CREATE OR REPLACE SECURITY INTEGRATION DBT_CLOUD
 | OAUTH_REDIRECT_URI  | Required. Use the value in the [<Constant name="dbt" /> account settings](#locate-the-redirect-uri-value). |
 | OAUTH_ISSUE_REFRESH_TOKENS  | Required |
 | OAUTH_REFRESH_TOKEN_VALIDITY  | Required. This configuration dictates the number of seconds that a refresh token is valid for. Use a smaller value to force users to re-authenticate with Snowflake more frequently. |
+| OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED | Leave at `FALSE` (the Snowflake default). <Constant name="dbt" /> doesn't currently store the replacement token Snowflake issues when this is `TRUE`. |
 
 Additional configuration options may be specified for the security integration as needed.
 
-### Configure a Connection in dbt
+### Configure a connection in dbt
 
-The Database Admin is responsible for creating a Snowflake Connection in <Constant name="dbt" />. This Connection is configured using a Snowflake Client ID and Client Secret. These values can be determined by running the following query in Snowflake:
+The Database Admin is responsible for creating a Snowflake connection in <Constant name="dbt" />. This Connection is configured using a Snowflake Client ID and Client Secret. These values can be determined by running the following query in Snowflake:
 
 ```sql
 with
@@ -106,7 +118,7 @@ To complete the creation of your connection in <Constant name="dbt" />:
 
 ### Authorize developer credentials
 
-Once Snowflake SSO is enabled, users on the project will be able to configure their credentials in their Profiles. By clicking the "Connect to Snowflake Account" button, users will be redirected to Snowflake to authorize with the configured SSO provider, then back to <Constant name="dbt" /> to complete the setup process. At this point, users should now be able to use the <Constant name="studio_ide" /> with their development credentials.
+Once Snowflake SSO is enabled, users on the project will be able to configure their credentials in their Profiles. By clicking the "Connect to Snowflake Account" button, users will be redirected to Snowflake to authorize with the configured SSO provider, then back to <Constant name="dbt" /> to complete the setup process. At this point, users should now be able to access the <Constant name="studio_ide" /> with their user credentials.
 
 ### SSO OAuth flow diagram
 
@@ -132,12 +144,14 @@ SET OAUTH_ALTERNATE_REDIRECT_URIS = ('<ACCESS_URL>/complete/snowflake')
 
 Values for `OAUTH_REDIRECT_URI` and `OAUTH_ALTERNATE_REDIRECT_URIS` are interchangeable.
 
+After you add the new redirect URI, make sure to update the existing connection in <Constant name="dbt_platform" /> to use it. Refer to [Update redirect URIs in dbt platform](/docs/platform/about-platform/account-url-migration#update-redirect-uris-in-dbt-platform), for more infromation.
+
 ### Troubleshooting
 
 <Expandable alt_header="Invalid consent request">
 
 When clicking on the `Connect Snowflake Account` successfully redirects you to the Snowflake login page, but you receive an `Invalid consent request` error. This could mean:
-* Your user might not have access to the Snowflake role defined on the development credentials in <Constant name="dbt" />. Double-check that you have access to that role and if the role name has been correctly entered in as Snowflake is case sensitive.
+* Your user might not have access to the Snowflake role defined on the user credentials in the <Constant name="dbt" /> **Account settings**. Double-check that you have access to that role and if the role name has been correctly entered in as Snowflake is case sensitive.
 * You're trying to use a role that is in the [BLOCKED_ROLES_LIST](https://docs.snowflake.com/en/user-guide/oauth-partner.html#blocking-specific-roles-from-using-the-integration), such as `ACCOUNTADMIN`.
 </Expandable>
 
@@ -172,6 +186,24 @@ OAUTH_USE_SECONDARY_ROLES = 'IMPLICIT';
 ```
 
 For the full query example, see [Create a security integration](#create-a-security-integration).
+</Expandable>
+
+<Expandable alt_header="Authentication has expired after authorizing">
+
+If you can authorize Snowflake in <Constant name="dbt" /> but subsequent commands fail with `This error occurs when authentication has expired` or `http status: 400` on `/oauth/token-request`, check the security integration in Snowflake:
+
+```sql
+DESCRIBE SECURITY INTEGRATION <INTEGRATION_NAME>;
+```
+
+If `OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED` is `true`, set it to `FALSE` (the Snowflake default) and have users re-authorize:
+
+```sql
+ALTER SECURITY INTEGRATION <INTEGRATION_NAME>
+  SET OAUTH_SINGLE_USE_REFRESH_TOKENS_REQUIRED = FALSE;
+```
+
+<Constant name="dbt" /> doesn't currently store the replacement token Snowflake issues, so this setting breaks development in the <Constant name="studio_ide" />.
 </Expandable>
 
 ## Learn more
