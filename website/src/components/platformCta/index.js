@@ -81,16 +81,29 @@ export default function PlatformCta({ label, href, step, campaign }) {
   return (
     <div className={styles.wrapper} data-md-hide="true">
       <a
-        className="button button--primary"
+        className={styles.cta}
         href={finalHref}
         target="_blank"
         rel="noopener"
       >
-        {label}
-        <span className={styles.arrow} aria-hidden="true">
-          {" "}
-          ↗
-        </span>
+        <span>{label}</span>
+        <svg
+          className={styles.arrow}
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M5 11L11 5M6 5h5v5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         <span className={styles.srOnly}> (opens in a new tab)</span>
       </a>
     </div>

@@ -2,8 +2,66 @@
   margin: 1rem 0 1.5rem;
 }
 
+/* A deeper orange than the brand primary so white text stays readable.
+   Link underlines are switched off in every state; the arrow carries the
+   "this leaves the docs" hint instead. */
+.wrapper .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.625rem;
+  background: #d94f00;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(217, 79, 0, 0.25);
+  transition: background-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.wrapper .cta:hover,
+.wrapper .cta:focus-visible {
+  background: #bf4500;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 8px 18px rgba(217, 79, 0, 0.3);
+}
+
+.wrapper .cta:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.wrapper .cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #d94f00;
+}
+
 .arrow {
-  font-size: 0.9em;
+  flex: 0 0 auto;
+  transition: transform 0.15s ease;
+}
+
+.wrapper .cta:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper .cta,
+  .arrow {
+    transition: none;
+  }
+
+  .wrapper .cta:hover,
+  .wrapper .cta:focus-visible,
+  .wrapper .cta:hover .arrow {
+    transform: none;
+  }
 }
 
 .srOnly {
