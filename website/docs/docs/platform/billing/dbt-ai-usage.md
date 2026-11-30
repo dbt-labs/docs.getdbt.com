@@ -60,6 +60,17 @@ Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard"
 - Enterprise and Enterprise+ accounts should add a committed spend amount to their contract to keep using <Constant name="wizard" />. You may lose access to <Constant name="wizard" /> without this commit in place. If you've set an optional monthly <Constant name="wizard" /> spend limit, that still applies and pauses usage once reached.
 - Limits are set separately for <Constant name="wizard" /> and [dbt State](/docs/deploy/dbt-state-about), but both draw from your account's overall usage-based spend.
 
+### Stay within your included credits
+
+Want to use your included usage credits and nothing more? Set your monthly <Constant name="wizard" /> spend limit to `$0`. Your account keeps using its included credits, and usage beyond them is capped.
+
+1. Navigate to [**Account settings**](/docs/platform/account-settings).
+2. Select **Billing & Usage** under the Settings header.
+3. Open **Usage-based features > Wizard**.
+4. Set the monthly spend limit to `$0` and save.
+
+You need to be an account admin or billing admin to change spend limits.
+
 ### View Wizard usage
 
 1. Navigate to [**Account settings**](/docs/platform/account-settings).
