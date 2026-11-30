@@ -108,7 +108,7 @@ Enterprise and Enterprise+ accounts should add a committed spend amount to their
 
 Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard" /> usage your account can consume in a billing period, across both the <Constant name="dbt_platform" /> and local development.
 
-- You only pay for actual usage, up to the limit you choose. The limit is a cap, not a prepaid charge. To stay within your included usage, refer to [Stay within your included credits](/docs/platform/billing/dbt-ai-usage#stay-within-your-included-credits).
+- You only pay for actual usage, up to the limit you choose. The limit is a cap, not a prepaid charge. To stay within your included usage, refer to the [Billing FAQS](/docs/dbt-ai/wizard-billing-faqs#how-do-i-make-sure-i-only-use-my-included-credits) for more info.
 - If you reach your limit, <Constant name="wizard" /> usage pauses until you raise it or the next billing cycle starts. This applies on every plan, including Enterprise-tiered plans that set the optional limit. Enterprise-tiered accounts that don't have a committed spend amount will be prompted to connect with their account rep about adding a spend amount.
 - Limits are set separately for <Constant name="wizard" /> and [dbt State](/docs/deploy/dbt-state-about), but both draw from your account's overall usage-based spend.
 
