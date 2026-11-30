@@ -14,7 +14,7 @@ availability:
 The <Constant name="fusion_engine" /> in <Constant name="dbt_platform" /> supports connecting to [ClickHouse Cloud](https://clickhouse.com/cloud). Use a <Constant name="fusion" /> release track for the environment that uses this connection.
 
 :::caution ClickHouse public preview
-ClickHouse connections on v2 are in public preview. Make sure you read the [Limitations](#limitations) section before you connect.
+These docs use the [Fivetran release phases](https://fivetran.com/docs/core-concepts#releasephases). ClickHouse connections on v2 are in public preview. Make sure you read the [Limitations](#limitations) section before you connect.
 :::
 
 ## Warehouse permissions for <Constant name="fusion" />
