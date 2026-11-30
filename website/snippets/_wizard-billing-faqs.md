@@ -171,6 +171,14 @@ You'll be able to set a monthly spend limit for <Constant name="wizard" /> in <C
 
 </Expandable>
 
+<Expandable alt_header="How do I make sure I never pay for more than my included credits?">
+
+Set your monthly <Constant name="wizard" /> spend limit to `$0`. Your account keeps using its included usage credits, and the spend limit stops any usage beyond them.
+
+An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**. Refer to [Stay within your included credits](/docs/platform/billing/dbt-ai-usage#stay-within-your-included-credits) for the steps.
+
+</Expandable>
+
 
 ### Bring Your Own Key (BYOK)
 
