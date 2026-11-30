@@ -81,7 +81,7 @@ const statusDisplayNames = {
   beta: 'Beta',
   private_beta: 'Private beta',
   ga: 'Generally available (GA)',
-  preview: 'Preview',
+  preview: 'Public preview',
   public_preview: 'Public preview',
   private_preview: 'Private preview',
   eol: 'No longer sold',
