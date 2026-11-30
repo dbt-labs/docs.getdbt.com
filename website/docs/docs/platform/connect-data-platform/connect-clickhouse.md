@@ -9,12 +9,12 @@ availability:
   engine: v2
 ---
 
-# Connect ClickHouse <Lifecycle status="beta" /> <ProductCard text="dbt v2 compatible" />
+# Connect ClickHouse <Lifecycle status="public_preview" /> <ProductCard text="dbt v2 compatible" />
 
 The <Constant name="fusion_engine" /> in <Constant name="dbt_platform" /> supports connecting to [ClickHouse Cloud](https://clickhouse.com/cloud). Use a <Constant name="fusion" /> release track for the environment that uses this connection.
 
-:::caution ClickHouse beta
-ClickHouse connections on v2 are in beta. Make sure you read the [Limitations](#limitations) section before you connect.
+:::caution ClickHouse public preview
+These docs use the [Fivetran release phases](https://fivetran.com/docs/core-concepts#releasephases). ClickHouse connections on v2 are in public preview. Make sure you read the [Limitations](#limitations) section before you connect.
 :::
 
 ## Warehouse permissions for <Constant name="fusion" />
@@ -76,7 +76,7 @@ For a description of the ClickHouse profile fields that the connection maps to, 
 
 ## Limitations
 
-The ClickHouse connection is in beta. On the <Constant name="dbt_platform" /> specifically:
+The ClickHouse connection is in public preview. On the <Constant name="dbt_platform" /> specifically:
 
 - The dbt <Constant name="semantic_layer" /> isn't supported for ClickHouse connections yet.
 - Only username and password authentication is available. OAuth, key pair authentication, SSH tunneling, and private connectivity aren't supported for ClickHouse yet.
