@@ -8,12 +8,11 @@ id: failed-tests
 
 To debug a failing test, find the SQL that dbt ran, run it in a query editor, and inspect the rows that failed.
 
-These tabs cover local <Constant name="core" /> runs, scheduled or deployed jobs on <Constant name="fusion_engine" />, and the <Constant name="studio_ide" />. They do not cover local <Constant name="fusion" /> runs.
-
 <Tabs
   defaultValue="core"
   values={[
     { label: 'dbt v1', value: 'core' },
+    { label: 'Local dbt v2', value: 'local-fusion' },
     { label: 'Job runs (dbt v2)', value: 'fusion' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
@@ -34,6 +33,30 @@ Failure in test unique_my_model_id (models/schema.yml)
   Got 1 result, configured to fail if != 0
 
   compiled code at target/compiled/dbt_test_debug/models/schema.yml/unique_my_model_id.sql
+```
+
+</TabItem>
+
+<TabItem value="local-fusion">
+
+If you ran `dbt test` or `dbt build` locally with <Constant name="fusion" />:
+
+1. In your terminal, locate the failed test in the command output. <Constant name="fusion" /> reports failures like `Failed test unique_my_model_id (models/schema.yml:8:13)` and lists them under **Test Failures**.
+2. To preview the failing rows in the terminal, run `dbt show -s` with the test name:
+
+```text
+dbt show -s unique_my_model_id
+```
+
+3. To inspect or reuse the compiled SQL file, look under `target/compiled/`. Generic tests often land at a path such as `target/compiled/<project>/target/generic_tests/unique_my_model_id.sql`.
+4. Open that file, or print it with `cat` and the file path. That file is the inner test query (the rows that failed), not the outer count wrapper.
+5. If you prefer a warehouse editor, paste that SQL there and run it.
+
+```text
+Failed test  unique_my_model_id (models/schema.yml:8:13)
+
+================================ Test Failures =================================
+Test failed (1 failed row(s)): unique_my_model_id
 ```
 
 </TabItem>
