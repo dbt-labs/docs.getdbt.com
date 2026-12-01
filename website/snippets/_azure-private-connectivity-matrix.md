@@ -20,7 +20,7 @@ Your services can connect to <Constant name="dbt" /> over private connectivity u
 
 | Connectivity type | MT | ST | Setup guide |
 |-------------------|-----|-----|-------------|
-| Private <Constant name="dbt" /> access | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress) |
+| Private <Constant name="dbt" /> access | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress#private-only-instances) |
 | Dual access (public + private) | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress) |
 
 ---
