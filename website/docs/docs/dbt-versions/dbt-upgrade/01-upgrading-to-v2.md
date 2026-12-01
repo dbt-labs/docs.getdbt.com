@@ -86,7 +86,7 @@ Similar to a database's `INFORMATION_SCHEMA`, the [dbt Information Schema](/docs
 
 When you use the `--generate-info-schema` flag or set `DBT_ENGINE_GENERATE_INFO_SCHEMA=true`, dbt writes the Information Schema to `target/info_schema/` in a versioned subdirectory (for example, `target/info_schema/v1/`) as standard Parquet files. The metadata available in the schema grows with each step: parsing produces basic metadata, compiling adds model column types and column-level lineage (with `--static-analysis strict`), and running or building populates runtime results.
 
-For more information, refer to [dbt Information Schema](/docs/build/dbt-information-schema).
+For the full schema, refer to [`v1`](https://schemas.getdbt.com/dbt/info-schema/v1/index.html) and the [entity relationship diagram (ERD)](https://schemas.getdbt.com/dbt/info-schema/erd/index.html).
 
 ### Checks
 
