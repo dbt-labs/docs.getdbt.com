@@ -8,12 +8,11 @@ id: checking-logs
 
 To review the SQL that dbt runs, find the compiled SQL for the model, test, or other resource you want to inspect.
 
-These tabs cover local <Constant name="core" /> runs, scheduled or deployed jobs on <Constant name="fusion_engine" />, and the <Constant name="studio_ide" />. They do not cover local <Constant name="fusion" /> runs.
-
 <Tabs
   defaultValue="core"
   values={[
     { label: 'dbt v1', value: 'core' },
+    { label: 'Local dbt v2', value: 'local-fusion' },
     { label: 'Job runs (dbt v2)', value: 'fusion' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
@@ -33,6 +32,17 @@ If you ran a dbt command locally with <Constant name="core" />:
 ```text
 compiled code at target/compiled/<project>/models/<model_name>.sql
 ```
+
+</TabItem>
+
+<TabItem value="local-fusion">
+
+If you ran a dbt command locally with <Constant name="fusion" />:
+
+1. Look under `target/compiled/` in your project folder for compiled `select` statements (models, tests, and more). Generic tests often land under a path such as `target/compiled/<project>/target/generic_tests/`.
+2. Look under `target/run/` for the SQL dbt executed to build models and similar resources.
+3. When a data test fails and you want to preview the failing rows in the terminal, run `dbt show -s` with the test name (for example, `dbt show -s unique_my_model_id`).
+4. If a data test failed and you want the full debug steps, refer to [Debug failed tests](/faqs/Runs/failed-tests).
 
 </TabItem>
 
