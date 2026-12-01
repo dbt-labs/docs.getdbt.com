@@ -11,8 +11,8 @@ To review the SQL that dbt runs, find the compiled SQL for the model, test, or o
 <Tabs
   defaultValue="core"
   values={[
-    { label: 'dbt Core', value: 'core' },
-    { label: 'Job runs (Fusion)', value: 'fusion' },
+    { label: 'dbt v1', value: 'core' },
+    { label: 'Job runs (dbt v2)', value: 'fusion' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
 >
@@ -48,6 +48,10 @@ If the command ran during a scheduled or deployed job on the <Constant name="fus
 8. Find the compiled SQL in the log output.
 
 For more on job run logs, refer to [Run visibility](/docs/deploy/run-visibility).
+
+:::note Jobs on <Constant name="core" />
+If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the resource name or `select`. Those runs do not use the **Success** / **Failure** resource filters described in this tab.
+:::
 
 If a data test failed and you want to inspect the failing records, refer to [Debug failed tests](/faqs/Runs/failed-tests).
 

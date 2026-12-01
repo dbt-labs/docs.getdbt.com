@@ -11,8 +11,8 @@ To debug a failing test, find the SQL that dbt ran, run it in a query editor, an
 <Tabs
   defaultValue="core"
   values={[
-    { label: 'dbt Core', value: 'core' },
-    { label: 'Job runs (Fusion)', value: 'fusion' },
+    { label: 'dbt v1', value: 'core' },
+    { label: 'Job runs (dbt v2)', value: 'fusion' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
 >
@@ -48,11 +48,15 @@ If the test failed during a scheduled or deployed job on the <Constant name="fus
 7. Turn on the **Debug logs** toggle.
 8. If the log output is truncated, click **Download** → **Download all debug logs**, then search the file for the test name or `select`.
 9. Copy the compiled `select` statement from the log output.
-10. Paste the SQL into a query editor (in <Constant name="dbt" />, you can use a **Statement**) and run it to see the records that failed.
+10. Paste the SQL into a query editor and run it to see the records that failed. In the <Constant name="studio_ide" />, create a SQL file, paste the SQL, and click **Preview**.
 
-<Lightbox src="/img/docs/dbt-platform/deployment/debug-failed-test-fusion.png" width="90%" title="Find a failed test in Fusion job run logs." />
+<Lightbox src="/img/docs/dbt-platform/deployment/debug-failed-test-fusion.png" width="90%" title="Find a failed test in dbt v2 job run logs." />
 
 For more on job run logs, refer to [Run visibility](/docs/deploy/run-visibility).
+
+:::note Jobs on <Constant name="core" />
+If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the test name or `select`. Those runs do not use the **Failure** resource filter described in this tab.
+:::
 
 </TabItem>
 
@@ -67,7 +71,7 @@ If you ran `dbt test` in the <Constant name="studio_ide" />:
 5. Turn on the **Debug logs** toggle.
 6. Find the compiled `select` statement in the log output.
 7. Copy the SQL from the log output.
-8. Paste the SQL into a new **Statement** and run it to see the records that failed.
+8. Create a SQL file in the <Constant name="studio_ide" />, paste the SQL, and click **Preview** to see the records that failed.
 
 <Lightbox src="/img/docs/dbt-platform/platform-ide/debug-failed-test-ide.png" width="90%" title="Find compiled test SQL in the Studio IDE invocation history with Debug logs enabled." />
 
