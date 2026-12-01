@@ -31,7 +31,7 @@ The `--sample` flag is available for the [`run`](/reference/commands/run) and [`
 dbt does not warn when it reads a full table because `event_time` is missing. Configure `event_time` on every upstream model, source, or seed you expect to be sampled, or you may unintentionally query large datasets at full scale.
 :::
 
-By default, every `ref()` and `source()` in your model SQL is filtered during a `--sample` run. To leave a relation unfiltered, append `.render()` in the model's `.sql` file. Refer to [Opt out of sampling](#opt-out-of-sampling) for an example.
+By default, every `ref()` and `source()` that has `event_time` configured is filtered during a `--sample` run. To leave a relation unfiltered, append `.render()` in the model's `.sql` file. Refer to [Opt out of sampling](#opt-out-of-sampling) for an example.
 
 There are two time-based sample specifications supported for sample mode:
 - **Relative time specs:** Filters sampled data from the time the command is run back to a specified integer and granularity. Supported granularities are:
@@ -41,9 +41,9 @@ There are two time-based sample specifications supported for sample mode:
     - Years
 - **Static time specs:** Filters your data between a defined start and end period using date and/or timestamp.
 
-dbt applies the filter as a subquery with a `WHERE` clause, limited to the time window you pass to `--sample`. Relative time specs are calculated from the time the command runs (UTC).
+dbt applies the filter as a subquery with a `WHERE` clause on the time window you pass to `--sample`. The window is start-inclusive and end-exclusive (`>=` start, `<` end). Relative time specs are calculated from the time the command runs (UTC).
 
-When you use `--sample`, dbt executes your model SQL against the warehouse and builds tables containing only data from the specified time window.
+When you use `--sample`, dbt runs your model SQL against the warehouse using those sampled inputs and builds each model in your development schema.
 
 ### Examples
 
@@ -51,7 +51,7 @@ The following examples use a `jaffle_shop` project with `stg_customers` and `stg
 
 #### Configure `event_time`
 
-Before sample mode can filter a resource, set [`event_time`](/reference/resource-configs/event-time) on the source or model to the column dbt should use for time filtering:
+Before sample mode can filter a resource, set [`event_time`](/reference/resource-configs/event-time) on the source, model, or seed to the column dbt should use for time filtering:
 
 ```yml
 sources:
