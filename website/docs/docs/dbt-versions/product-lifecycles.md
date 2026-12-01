@@ -58,16 +58,25 @@ Features of the cloud-hosted dbt platform move through the following lifecycle:
 
 <div style={{border: '1px solid var(--border-neutral-tertiary)', borderRadius: '16px', overflow: 'hidden'}}>
   <div style={{background: 'var(--color-yellow-50)', padding: '0.75rem 1.5rem', borderBottom: '1px solid var(--border-neutral-tertiary)'}}>
-    <strong style={{color: 'var(--color-yellow-800)', fontSize: '1rem'}}>Deprecated</strong>
+    <strong style={{color: 'var(--color-yellow-800)', fontSize: '1rem'}}>No longer sold</strong>
   </div>
   <div style={{padding: '1.25rem 1.5rem', background: 'var(--ifm-background-color)'}}>
-    No longer being actively developed or enhanced. Features continue to function as-is until the removal date. Technical support no longer applies.
+    These features are no longer available to new or existing accounts that haven't already enabled them. Accounts already using them can continue to do so until the retirement date.
   </div>
 </div>
 
 <div style={{border: '1px solid var(--border-neutral-tertiary)', borderRadius: '16px', overflow: 'hidden'}}>
   <div style={{background: 'var(--color-pink-50)', padding: '0.75rem 1.5rem', borderBottom: '1px solid var(--border-neutral-tertiary)'}}>
-    <strong style={{color: 'var(--color-pink-800)', fontSize: '1rem'}}>Removed</strong>
+    <strong style={{color: 'var(--color-pink-800)', fontSize: '1rem'}}>Deprecated</strong>
+  </div>
+  <div style={{padding: '1.25rem 1.5rem', background: 'var(--ifm-background-color)'}}>
+    No longer being actively developed or enhanced. Features continue to function as-is until the retirement date. Technical support no longer applies.
+  </div>
+</div>
+
+<div style={{border: '1px solid var(--border-neutral-tertiary)', borderRadius: '16px', overflow: 'hidden'}}>
+  <div style={{background: 'var(--color-pink-700)', padding: '0.75rem 1.5rem', borderBottom: '1px solid var(--border-neutral-tertiary)'}}>
+    <strong style={{color: 'var(--color-pink-950)', fontSize: '1rem'}}>Retired</strong>
   </div>
   <div style={{padding: '1.25rem 1.5rem', background: 'var(--ifm-background-color)'}}>
     No longer available on the platform in any capacity.
