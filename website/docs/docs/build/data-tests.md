@@ -198,8 +198,9 @@ Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
 3. To review the SQL dbt ran for each test:
 
-   * **<Constant name="dbt_platform" />:** After `dbt test` completes, open **Invocation history** using the `^` control next to the command bar at the bottom of the screen. In the run list, select your `dbt test` command. In the resource list, select the test by name (for example, `unique_order_order_id`). Enable **Debug logs** to load the full log text. The compiled SQL appears in the log output below the test name. If a test failed, refer to [Debug failed tests](/faqs/Runs/failed-tests).
-   * **<Constant name="core" />:** Open the `target/compiled` directory in your project folder. Each test has a compiled SQL file at a path such as `target/compiled/<project>/models/<yaml_file>/<test_name>.sql`. If dbt reported an error, the terminal output also includes a `compiled code at` line with the file path.
+   * **<Constant name="studio_ide" />:** After `dbt test` completes, open **Invocation history** using the `^` control next to the command bar at the bottom of the screen. In the run list, select your `dbt test` command. In the resource list, select the test by name (for example, `unique_order_order_id`). Enable **Debug logs** to load the full log text. The compiled SQL appears in the log output below the test name. For data tests, dbt often wraps that SQL in an outer `select` that returns a failure count; copy the inner query if you want to inspect the failing rows. If a test failed, refer to [Debug failed tests](/faqs/Runs/failed-tests).
+   * **Job runs:** From the main menu, go to **Orchestration** → **Runs**, open the run, select the **Invoke dbt** step, and use **Debug logs** (and the **Failure** filter on <Constant name="fusion_engine" /> jobs). Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs) and [Debug failed tests](/faqs/Runs/failed-tests).
+   * **<Constant name="core" />:** Open the `target/compiled` directory in your project folder. Generic tests defined in YAML often land at a path such as `target/compiled/<project>/models/<yaml_file>/<test_name>.sql`. Singular tests often land under `target/compiled/<project>/tests/`. If dbt reported an error, the terminal output also includes a `compiled code at` line with the file path.
 
 
 **Unique test**
