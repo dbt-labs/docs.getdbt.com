@@ -16,7 +16,7 @@ import EndpointSteps from '/snippets/_azure-ingress-endpoint-steps.md';
 
 <SetUpPages features={'/snippets/_available-tiers-enterprise-plus.md'}/>
 
-A private-only single-tenant <Constant name="dbt_platform" /> instance has no public endpoint. Your services reach it only over Azure Private Link, using an access URL that doesn't resolve on the public internet. You create a private endpoint in your Azure subscription that connects to the Private Link service <Constant name="dbt" /> publishes in front of your instance, then point your access URL at that endpoint with a private DNS zone.
+A private-only single-tenant <Constant name="dbt_platform" /> instance has no public endpoint. Your services reach it only over Azure Private Link, using an access URL that doesn't resolve on the public internet. Because nothing resolves publicly, every user, browser and integration that needs <Constant name="dbt" /> must run in, or have DNS and network access to, a virtual network linked to your private DNS zone. You create a private endpoint in your Azure subscription that connects to the Private Link service <Constant name="dbt" /> publishes in front of your instance, then point your access URL at that endpoint with a private DNS zone.
 
 :::info Is this the right guide?
 Your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`) if your instance is private-only. If your access URL is `<account_prefix>.<instance_label>.dbt.com`, your instance is dual-ingress: use [Azure Private Link for single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress) instead.
@@ -47,7 +47,7 @@ Product subdomains sit to the left of the routing label, so each account has thr
 | `<account_prefix>.metadata.<routing_label>.private.dbt.com` | The Discovery (metadata) API |
 | `<account_prefix>.semantic-layer.<routing_label>.private.dbt.com` | The <Constant name="semantic_layer" /> |
 
-The same names without the `private` label (for example, `<account_prefix>.<routing_label>.dbt.com`) aren't served on a private-only instance. Because nothing resolves publicly, every user, browser and integration that needs <Constant name="dbt" /> must run in, or have DNS and network access to, a virtual network linked to your private DNS zone.
+The same names without the `private` label (for example, `<account_prefix>.<routing_label>.dbt.com`) aren't served on a private-only instance.
 
 Unlike some Private Link services, Azure doesn't create DNS records for a custom domain automatically. You create a private DNS zone named `<routing_label>.private.dbt.com` and add a wildcard record that covers every hostname (see [Step 4](#step-4-create-the-private-dns-zone) and [Step 5](#step-5-add-a-wildcard-record)).
 
@@ -85,7 +85,7 @@ In the zone, go to **DNS Management → Recordsets** and add one **A** record th
 
 <Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-private-recordsets-wildcard.png" title="Recordsets page of the private DNS zone with a single wildcard A record pointing to the endpoint's private IP address"/>
 
-The wildcard covers every hostname under `<routing_label>.private.dbt.com`, so it resolves the application, the Discovery (metadata) API and the <Constant name="semantic_layer"/> for every account prefix. Private-only instances don't have an OAuth relay host.
+The wildcard covers every hostname under `<routing_label>.private.dbt.com`, so it resolves the application, the Discovery (metadata) API and the <Constant name="semantic_layer"/> for every account prefix.
 
 :::info Each routing label is unique
 This approach relies on `<routing_label>` being unique to each single-tenant instance. If you have more than one instance, create a separate private zone for each routing label.
