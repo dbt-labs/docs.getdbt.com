@@ -8,6 +8,8 @@ id: checking-logs
 
 To review the SQL that dbt runs, find the compiled SQL for the model, test, or other resource you want to inspect.
 
+These tabs cover local <Constant name="core" /> runs, scheduled or deployed jobs on <Constant name="fusion_engine" />, and the <Constant name="studio_ide" />. They do not cover local <Constant name="fusion" /> runs.
+
 <Tabs
   defaultValue="core"
   values={[
@@ -24,7 +26,7 @@ If you ran a dbt command locally with <Constant name="core" />:
 1. Check the terminal output. When a resource fails, dbt prints a `compiled code at` line with the file path to the compiled SQL.
 2. Open the file at that path from your project directory, or print its contents with `cat` and the file path.
 3. If you need to browse manually, look in these directories:
-    * `target/compiled/` for compiled `select` statements (for example, models and data tests)
+    * `target/compiled/` for compiled `select` statements (for example, models and data tests). Generic tests defined in YAML often land under `target/compiled/<project>/models/<yaml_file>/`. Singular tests often land under `target/compiled/<project>/tests/`.
     * `target/run/` for compiled `create` statements (for example, the SQL dbt executed to build a model)
 4. For verbose logging of all queries dbt runs, open `logs/dbt.log`.
 
@@ -38,19 +40,18 @@ compiled code at target/compiled/<project>/models/<model_name>.sql
 
 If the command ran during a scheduled or deployed job on the <Constant name="fusion_engine" />:
 
-1. Click **Orchestration** in the top navigation.
-2. Click **Runs**.
-3. Select the run from the list. The **Run summary** tab opens.
-4. In the run steps list, select the **Invoke dbt** step for the command you want to inspect (for example, `dbt run` or `dbt test`).
-5. Click the resource name (for example, a model or test) to expand its log output. Use the status filters (for example, **Success** or **Failure**) to narrow the list if needed.
-6. Turn on the **Debug logs** toggle.
-7. If the log output is truncated, click **Download** → **Download all debug logs**, then search the file for the resource name or `select`.
-8. Find the compiled SQL in the log output.
+1. From the main menu, go to **Orchestration** → **Runs**.
+2. Select the run from the list. The **Run summary** tab opens.
+3. In the run steps list, select the **Invoke dbt** step for the command you want to inspect (for example, `dbt run` or `dbt test`).
+4. Click the resource name (for example, a model or test) to expand its log output. Use the status filters (for example, **Success** or **Failure**) to narrow the list if needed.
+5. Turn on the **Debug logs** toggle.
+6. If the log output is truncated, click **Download** → **Download all debug logs**, then search the file for the resource name or `select`.
+7. Find the compiled SQL in the log output. For data tests, dbt often wraps the test SQL in an outer `select` that returns a failure count. To inspect the failing rows, copy the inner query (the SQL inside the wrapper).
 
 For more on job run logs, refer to [Run visibility](/docs/deploy/run-visibility).
 
 :::note Jobs on <Constant name="core" />
-If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the resource name or `select`. Those runs do not use the **Success** / **Failure** resource filters described in this tab.
+If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the resource name or `select`. Those runs do not use the **Success** / **Failure** resource filters described in this tab. If the log shows a count wrapper around test SQL, copy the inner query when you want to inspect the failing rows.
 :::
 
 If a data test failed and you want to inspect the failing records, refer to [Debug failed tests](/faqs/Runs/failed-tests).
@@ -65,7 +66,7 @@ If you ran a dbt command in the <Constant name="studio_ide" />:
 2. In the invocation list, select the dbt command you want to inspect (for example, `dbt run` or `dbt test`).
 3. Click the resource name (for example, a model or test) to expand its log output. Use the status tabs (for example, **Pass** or **Error**) to filter the list if needed.
 4. Turn on the **Debug logs** toggle.
-5. Find the compiled SQL in the log output.
+5. Find the compiled SQL in the log output. For data tests, dbt often wraps the test SQL in an outer `select` that returns a failure count. To inspect the failing rows, copy the inner query (the SQL inside the wrapper).
 
 If a data test failed and you want to inspect the failing records, refer to [Debug failed tests](/faqs/Runs/failed-tests).
 
