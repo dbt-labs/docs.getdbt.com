@@ -71,7 +71,7 @@ Unlike some Private Link services, Azure doesn't create DNS records for a custom
 3. After the zone is created, open it and go to **DNS Management → Virtual Network Links**.
 4. Select **Add**, choose the virtual network that contains your endpoint and workloads, and leave **Enable auto registration** cleared.
 
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-vnet-link.png" title="Virtual Network Links page showing a completed link to the virtual network"/>
+<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-vnet-link-private-only.png" title="Virtual Network Links page showing a completed link to the virtual network"/>
 
 Link every virtual network whose workloads need to reach <Constant name="dbt" /> privately.
 
@@ -83,7 +83,7 @@ In the zone, go to **DNS Management → Recordsets** and add one **A** record th
 |------|------|-------|
 | `*` | A | Endpoint private IP |
 
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-recordsets-wildcard.png" title="Recordsets page of the private DNS zone with a single wildcard A record pointing to the endpoint's private IP address"/>
+<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-recordsets-wildcard-private-only.png" title="Recordsets page of the private DNS zone with a single wildcard A record pointing to the endpoint's private IP address"/>
 
 The wildcard covers every hostname under `<routing_label>.private.dbt.com`, so it resolves the application, the Discovery (metadata) API and the <Constant name="semantic_layer"/> for every account prefix. Private-only instances don't have an OAuth relay host.
 
