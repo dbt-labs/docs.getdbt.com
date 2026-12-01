@@ -10,6 +10,7 @@ availability:
 ---
 
 import SetUpPages from '/snippets/_available-tiers-enterprise-plus.md';
+import EndpointSteps from '/snippets/_azure-ingress-endpoint-steps.md';
 
 # Configuring Azure Private Link for single-tenant ingress <Lifecycle status="beta"/>
 
@@ -22,7 +23,7 @@ Ingress Private Link is available only for single-tenant deployments. Multi-tena
 
 dbt Labs provisions it for your instance. To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 
-This guide covers both **dual-ingress** instances, where the same access URL works over the public internet and over Private Link, and **private-only** instances, which have no public endpoint. The two differ only in the access URL and the private DNS zone name; refer to [Private-only instances](#private-only-instances). Your account team confirms which one applies to you.
+This guide covers **dual-ingress** instances, where the same access URL works over the public internet and over Private Link. If your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`), your instance is private-only: use [Azure Private Link for private-only single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress-private-only) instead.
 :::
 
 ## Roles
@@ -34,7 +35,7 @@ This guide uses two roles, matching the Azure Private Link model:
 
 ## Access URL naming convention
 
-Single-tenant ingress uses an access URL of the form `<account_prefix>.<instance_label>.dbt.com`, where `<account_prefix>` identifies your account and `<instance_label>` identifies your single-tenant instance. <Constant name="dbt" /> gives you both values. On a dual-ingress instance, the same access URL works over the public internet and over Private Link: inside the virtual network that has your private DNS zone, it resolves to your private endpoint, and everywhere else it resolves publicly. Private-only instances use a different form, described in [Private-only instances](#private-only-instances).
+Single-tenant ingress uses an access URL of the form `<account_prefix>.<instance_label>.dbt.com`, where `<account_prefix>` identifies your account and `<instance_label>` identifies your single-tenant instance. <Constant name="dbt" /> gives you both values. The same access URL works over the public internet and over Private Link: inside the virtual network that has your private DNS zone, it resolves to your private endpoint, and everywhere else it resolves publicly.
 
 Product subdomains sit to the left of the instance label, so each account has three hostnames:
 
@@ -43,21 +44,6 @@ Product subdomains sit to the left of the instance label, so each account has th
 | `<account_prefix>.<instance_label>.dbt.com` | The <Constant name="dbt_platform" /> application and APIs |
 | `<account_prefix>.metadata.<instance_label>.dbt.com` | The Discovery (metadata) API |
 | `<account_prefix>.semantic-layer.<instance_label>.dbt.com` | The <Constant name="semantic_layer" /> |
-
-### Private-only instances
-
-A private-only instance has no public endpoint, so its access URL lives under a `private` label and doesn't resolve anywhere outside your private DNS zone. Wherever this guide says `<instance_label>`, use `<routing_label>.private`, where `<routing_label>` is the value <Constant name="dbt" /> gives you:
-
-| | Dual-ingress | Private-only |
-|---|---|---|
-| Access URL | `<account_prefix>.<instance_label>.dbt.com` | `<account_prefix>.<routing_label>.private.dbt.com` |
-| Metadata hostname | `<account_prefix>.metadata.<instance_label>.dbt.com` | `<account_prefix>.metadata.<routing_label>.private.dbt.com` |
-| <Constant name="semantic_layer" /> hostname | `<account_prefix>.semantic-layer.<instance_label>.dbt.com` | `<account_prefix>.semantic-layer.<routing_label>.private.dbt.com` |
-| Private DNS zone name | `<instance_label>.dbt.com` | `<routing_label>.private.dbt.com` |
-| Resolves outside your linked networks | Yes, to the public endpoint | No. Public DNS returns no answer. |
-| OAuth relay host (`oauth.<instance_label>.dbt.com`) | Available if enabled for your instance | Not available |
-
-Because nothing resolves publicly, every user, browser and integration that needs <Constant name="dbt" /> must run in, or have DNS and network access to, a virtual network linked to your private DNS zone.
 
 Unlike some Private Link services, Azure doesn't create DNS records for a custom domain automatically. You create a private DNS zone named `<instance_label>.dbt.com` and add a wildcard record that covers every hostname (see [Step 4](#step-4-create-the-private-dns-zone) and [Step 5](#step-5-add-a-wildcard-record)).
 
@@ -70,40 +56,7 @@ Unlike some Private Link services, Azure doesn't create DNS records for a custom
 - An Azure virtual network and subnet where workloads that call <Constant name="dbt" /> run (or that your on-premises network can reach).
 - Permissions in your subscription to create private endpoints, private DNS zones, virtual network links, and DNS records.
 
-## Create the private endpoint
-
-### Step 1: Create the endpoint
-
-1. In the Azure portal, go to **Private endpoints** and select **Create**.
-2. On the **Basics** tab, choose your **Subscription** and **Resource group**, enter a **Name** and **Network Interface Name**, and select a **Region**. The endpoint must be in the same region as your virtual network.
-
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/create-endpoint-basics.png" title="Create a private endpoint, Basics tab with name, network interface name and region"/>
-
-3. On the **Resource** tab, set **Connection method** to **Connect to an Azure resource by resource ID or alias**.
-4. In **Resource ID or alias**, paste the value <Constant name="dbt" /> provided.
-5. In **Request message**, enter a short message that helps <Constant name="dbt" /> identify your request, such as your company name.
-
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/create-endpoint-resource.png" title="Resource tab with connection method set to resource ID or alias and the service alias entered"/>
-
-6. On the **Virtual Network** tab, select the **Virtual network** and **Subnet** for the endpoint. Dynamic IP allocation is fine.
-
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/create-endpoint-vnet.png" title="Virtual Network tab with the virtual network and subnet selected"/>
-
-7. On the **DNS** tab, leave **Integrate with private DNS zone** set to **No**. The portal doesn't offer integration when you connect by resource ID or alias, so you create your own zone in [Step 4](#step-4-create-the-private-dns-zone).
-8. Select **Review + create**, then **Create**.
-
-### Step 2: Confirm the connection is approved
-
-Because <Constant name="dbt" /> allows your subscription in advance, the connection is approved automatically and the endpoint's **Connection status** shows **Approved**. If it stays **Pending**, tell your account team.
-
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/endpoint-approved.png" title="Private endpoint overview with connection status Approved"/>
-
-### Step 3: Find the endpoint's private IP address
-
-1. Open the endpoint and select the **Network interface** link.
-2. Note the **Private IPv4 address**. The record you add in [Step 5](#step-5-add-a-wildcard-record) points to this address.
-
-<Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/endpoint-private-ip.png" title="Network interface overview showing the private IPv4 address of the endpoint"/>
+<EndpointSteps />
 
 ## Configure private DNS
 
@@ -128,7 +81,7 @@ In the zone, go to **DNS Management → Recordsets** and add one **A** record th
 
 <Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-recordsets-wildcard.png" title="Recordsets page of the private DNS zone with a single wildcard A record pointing to the endpoint's private IP address"/>
 
-The wildcard covers every hostname under your instance label, so it resolves the application, the Discovery (metadata) API and the <Constant name="semantic_layer"/> for every account prefix, as well as, on dual-ingress instances where it's enabled, the OAuth relay host (`oauth.<instance_label>.dbt.com`).
+The wildcard covers every hostname under your instance label, so it resolves the application, the Discovery (metadata) API and the <Constant name="semantic_layer"/> for every account prefix, as well as the OAuth relay host (`oauth.<instance_label>.dbt.com`) if it's enabled for your instance.
 
 :::info Each instance label is unique
 This approach relies on `<instance_label>` being unique to each single-tenant instance. If you have more than one instance, create a separate private zone for each instance label.
@@ -148,7 +101,7 @@ If all your users access the instance from inside linked virtual networks, you c
 
 ## Validate connectivity
 
-From a machine inside a linked virtual network, confirm that the following checks pass. On a private-only instance, run them only from inside the linked network, because the access URL doesn't resolve anywhere else.
+From a machine inside a linked virtual network, confirm that:
 
 1. Your access URL resolves to the endpoint's _private_ IP address, not a public address.
 
