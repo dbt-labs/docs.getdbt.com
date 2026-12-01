@@ -61,7 +61,7 @@ Features of the cloud-hosted dbt platform move through the following lifecycle:
     <strong style={{color: 'var(--color-yellow-800)', fontSize: '1rem'}}>No longer sold</strong>
   </div>
   <div style={{padding: '1.25rem 1.5rem', background: 'var(--ifm-background-color)'}}>
-    These features are no longer available to new or existing accounts that haven't already enabled them. Accounts already using them can continue to do so until the retirement date.
+    These features are no longer available to new or existing customers or accounts that don't already have them enabled. Existing customers already using them can continue to do so until the retirement date.
   </div>
 </div>
 
