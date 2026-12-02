@@ -49,6 +49,19 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## December 2026
+
+#### Catalog {#catalog-december-2026}
+
+- **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
+
+- **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+- **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+- **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
@@ -154,12 +167,13 @@ The full list lives in website/release-note-areas.json.
 
 #### Cost Insights {#cost-insights-november-2026}
 
+- **Public preview:** [Custom relation overrides](/docs/explore/set-up-cost-insights#custom-relation-overrides) for Cost Insights are now in public preview for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead. 
 - **Fix:** Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### Integrations {#integrations-november-2026}
 
 - **Beta:** Bringing your own [custom GitHub application](/docs/platform/git/connect-github#custom-github-application) is now in beta and available to all Enterprise and Enterprise+ accounts. You no longer need to contact your account manager for access. Use it to natively connect GitHub Enterprise Server or GitHub with EU data residency, instead of a git URL and SSH.
-- **Public preview:** [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse?version=2.0) connections for dbt v2 on <Constant name="dbt_platform" /> are now in public preview. Select **ClickHouse** as a warehouse connection option when managing a project in <Constant name="dbt_platform" />.
+- **Beta:** [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse?version=2.0) connections for dbt v2 on <Constant name="dbt_platform" /> are now in beta. Select **ClickHouse** as a warehouse connection option when managing a project in <Constant name="dbt_platform" />.
 
 #### dbt v2 {#dbt-v2-november-2026}
 
