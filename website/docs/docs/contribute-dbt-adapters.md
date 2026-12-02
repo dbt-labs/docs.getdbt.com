@@ -14,7 +14,7 @@ This section explains how you can contribute to existing adapters or create a ne
 
 Community-supported plugins are works in progress, and you can contribute by testing and writing code. If you're interested in contributing:
 
-- Join both the dedicated channel, [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM), in [dbt Slack](https://community.getdbt.com/) and the channel for your adapter's data store. Find the Slack channel link in the adapter details on your adapter's v1 setup page from the [available adapters](/docs/community-adapters?version=1) list.
+- Join both the dedicated channel, [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM), in [dbt Slack](https://community.getdbt.com/) and the channel for your adapter's data store. Find the Slack channel link in the details on your adapter's v1 [setup page](/docs/community-adapters?version=1).
 - Review open issues in the plugin's source repository. Use the GitHub repo link in those same adapter details.
 
 <VersionBlock lastVersion="1.99">
