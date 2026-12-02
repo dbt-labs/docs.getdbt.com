@@ -7,6 +7,9 @@ tags: ['Snowflake', 'dbt v2', 'dbt v1']
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 import SnowflakePythonParams from '/snippets/_snowflake-python-config-params.md';
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Snowflake" connectionNote={<>The default warehouse is set in <code>profiles.yml</code>. Set <code>snowflake_warehouse</code> on a model to override it.</>} summary="dynamic and interactive tables, transient and temporary tables, query tags, clustering, incremental merge behavior, Python models, virtual warehouses, grants and access policies, semantic views, table tags, and secure views." />
 
 <SnowflakeColumn />
 
@@ -603,7 +606,7 @@ SnowflakeDynamicTableConfig.__init__() missing 6 required positional arguments: 
 Ensure that `QUOTED_IDENTIFIERS_IGNORE_CASE` on your account is set to `FALSE`. 
 
 
-## Interactive tables <Lifecycle status="beta" /> {#interactive-tables}
+## Interactive tables <Lifecycle status="preview" /> {#interactive-tables}
 
 Starting in `dbt-snowflake` v1.12, the Snowflake adapter supports [interactive tables](https://docs.snowflake.com/en/user-guide/interactive), which are optimized for low-latency queries. This materialization is specific to Snowflake, which means that any model configuration that dbt usually provides by default (for example, for a `view`) may not apply to interactive tables.
 

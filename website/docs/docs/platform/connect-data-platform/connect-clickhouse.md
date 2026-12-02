@@ -9,7 +9,7 @@ availability:
   engine: v2
 ---
 
-# Connect ClickHouse <Lifecycle status="public_preview" /> <ProductCard text="dbt v2 compatible" />
+# Connect ClickHouse <Lifecycle status="private_preview" /> <ProductCard text="dbt v2 compatible" />
 
 The <Constant name="fusion_engine" /> in <Constant name="dbt_platform" /> supports connecting to [ClickHouse Cloud](https://clickhouse.com/cloud). Use a <Constant name="fusion" /> release track for the environment that uses this connection.
 
