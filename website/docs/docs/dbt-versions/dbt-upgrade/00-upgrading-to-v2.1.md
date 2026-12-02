@@ -27,4 +27,6 @@ Fivetran is committed to providing backward compatibility for all versions 2.x. 
 
 ## New and changed features and functionality
 
-**Coming soon**
+### `dbt build` and `dbt run` generate the Information Schema by default
+
+`dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.

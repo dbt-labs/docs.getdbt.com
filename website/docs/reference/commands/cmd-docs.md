@@ -160,12 +160,27 @@ dbt docs generate --no-compile
 
 #### Column lineage and richer metadata
 
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
+
 To include model column types inferred from your SQL and column-level lineage, run `dbt build`, `dbt run`, or `dbt compile` with [`--generate-info-schema`](/docs/build/dbt-information-schema) and [`--static-analysis strict`](/docs/build/about-static-analysis), then export the site:
 
 ```shell
 dbt build --generate-info-schema --static-analysis strict
 dbt docs generate --no-compile
 ```
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+To include model column types inferred from your SQL and column-level lineage, run `dbt build` or `dbt run` with [`--static-analysis strict`](/docs/build/about-static-analysis), then export the site:
+
+```shell
+dbt build --static-analysis strict
+dbt docs generate --no-compile
+```
+
+</VersionBlock>
 
 `--no-compile` skips the default compile step in `dbt docs generate` and exports the existing index.
 
@@ -248,27 +263,77 @@ Each flag targets different metadata and addresses different use cases. Find the
 
 - To display inferred model column types and column-level lineage in [dbt Docs v2](#dbt-docs-v2):
 
+  <VersionBlock firstVersion="2.0" lastVersion="2.0">
+
   ```shell
   dbt build --generate-info-schema --static-analysis strict
   dbt docs generate --no-compile
   ```
 
+  </VersionBlock>
+
+  <VersionBlock firstVersion="2.1">
+
+  ```shell
+  dbt build --static-analysis strict
+  dbt docs generate --no-compile
+  ```
+
+  </VersionBlock>
+
 - To generate the [dbt Information Schema](/docs/build/dbt-information-schema) with inferred model column types and column-level lineage:
+
+  <VersionBlock firstVersion="2.0" lastVersion="2.0">
 
   ```shell
   dbt build --generate-info-schema --static-analysis strict
   ```
 
+  </VersionBlock>
+
+  <VersionBlock firstVersion="2.1">
+
+  ```shell
+  dbt build --static-analysis strict
+  ```
+
+  </VersionBlock>
+
 - To generate the dbt Information Schema with inferred model column types and column-level lineage, plus warehouse types and all columns from sources used by the selected nodes:
+
+  <VersionBlock firstVersion="2.0" lastVersion="2.0">
 
   ```shell
   dbt build --generate-info-schema --static-analysis strict --write-catalog
   ```
 
+  </VersionBlock>
+
+  <VersionBlock firstVersion="2.1">
+
+  ```shell
+  dbt build --static-analysis strict --write-catalog
+  ```
+
+  </VersionBlock>
+
 - To generate the dbt Information Schema with warehouse column types only:
+
+  <VersionBlock firstVersion="2.0" lastVersion="2.0">
+
   ```shell
   dbt build --generate-info-schema --write-catalog
   ```
+
+  </VersionBlock>
+
+  <VersionBlock firstVersion="2.1">
+
+  ```shell
+  dbt build --write-catalog
+  ```
+
+  </VersionBlock>
 
 - To generate [`catalog.json`](/reference/artifacts/catalog-json) with warehouse column types:
 
@@ -280,6 +345,8 @@ Each flag targets different metadata and addresses different use cases. Find the
 
 The following table explains what each flag generates and where the metadata is stored:
 
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
+
 <SimpleTable>
 | Flag | Description | Output location |
 |------|-------------|-----------------|
@@ -287,6 +354,20 @@ The following table explains what each flag generates and where the metadata is 
 | [`--static-analysis strict`](/docs/build/about-static-analysis) | Enables inferred column types and column-level lineage when used with `--generate-info-schema`. | Depends on the flag it's combined with |
 | [`--write-catalog`](#--write-catalog-flag) | Generates [`catalog.json`](/reference/artifacts/catalog-json) with warehouse column types. <br /><br /> When combined with `--generate-info-schema` on `dbt build` or `dbt run`, writes warehouse column types and all source columns for selected nodes to the dbt Information Schema. | `target/catalog.json` (and `target/info_schema/v1/` when used with `--generate-info-schema`) |
 </SimpleTable>
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+<SimpleTable>
+| Flag | Description | Output location |
+|------|-------------|-----------------|
+| [`--generate-info-schema`](/docs/build/dbt-information-schema) | Generates the [dbt Information Schema](/docs/build/dbt-information-schema). Applied by default on `dbt build` and `dbt run`; required for `dbt compile` and `dbt parse`. <br /><br /> Combine with `--static-analysis strict` to include inferred model column types and column-level lineage. | `target/info_schema/v1/` |
+| [`--static-analysis strict`](/docs/build/about-static-analysis) | Enables inferred column types and column-level lineage. | Depends on the flag it's combined with |
+| [`--write-catalog`](#--write-catalog-flag) | Generates [`catalog.json`](/reference/artifacts/catalog-json) with warehouse column types. <br /><br /> When used with `dbt build` or `dbt run`, also writes warehouse column types and all source columns for selected nodes to the dbt Information Schema. | `target/catalog.json` (and `target/info_schema/v1/`) |
+</SimpleTable>
+
+</VersionBlock>
 
 dbt Docs v2 reads metadata from the dbt Information Schema, not from `catalog.json`. The `catalog.json` file is a separate artifact for external tools.
 
