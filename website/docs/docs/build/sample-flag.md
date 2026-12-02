@@ -41,7 +41,7 @@ There are two time-based sample specifications supported for sample mode:
     - Years
 - **Static time specs:** Filters your data between a defined start and end period using date and/or timestamp.
 
-dbt applies the filter as a subquery with a `WHERE` clause on the time window you pass to `--sample`. The window is start-inclusive and end-exclusive (`>=` start, `<` end). Relative time specs are calculated from the time the command runs (UTC).
+dbt applies the window as a subquery with a `WHERE` clause. Both kinds of window include the start and exclude the end (`>=` start, `<` end), and dbt treats all times as UTC.
 
 When you use `--sample`, dbt runs your model SQL against the warehouse using those sampled inputs and builds each model in your development schema.
 
