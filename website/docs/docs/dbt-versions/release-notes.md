@@ -49,6 +49,12 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## December 2026
+
+#### Catalog {#catalog-december-2026}
+
+- **Preview:** After you run a keyword search in <Constant name="catalog" /> and open the full results page, a **Wizard summary** can appear above the results. It summarizes the top matches and offers **Continue asking about** topic buttons that open <Constant name="wizard" /> with that search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}

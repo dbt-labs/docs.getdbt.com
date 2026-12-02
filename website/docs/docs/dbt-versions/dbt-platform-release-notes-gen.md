@@ -27,6 +27,14 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 2, 2026
+
+### New
+
+#### Catalog
+
+- **Wizard summary on Catalog search results**: The **Wizard summary** on Catalog search results is now available in public preview. After you run a keyword search and open the full results page, it can appear above the results, summarize the top matches, and offer **Continue asking about** topic buttons that open dbt Wizard with that search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
+
 ## November 27, 2026
 
 ### New
