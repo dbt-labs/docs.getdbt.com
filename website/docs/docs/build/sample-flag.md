@@ -25,7 +25,7 @@ The `--sample` flag will become more robust over time, but it only supports time
 
 ## Using the `--sample` flag
 
-The `--sample` flag is available for the [`run`](/reference/commands/run) and [`build`](/reference/commands/build) commands. When used, sample mode wraps each `ref()` and `source()` in a subquery that keeps only the rows inside your sample window, based on that resource's configured [`event_time`](/reference/resource-configs/event-time) column. There is no automatic timestamp detection. If `event_time` is not configured on an upstream model, source, seed, or snapshot, dbt reads the full table instead.
+The `--sample` flag is available for the [`run`](/reference/commands/run) and [`build`](/reference/commands/build) commands. When used, sample mode wraps each `ref()` and `source()` in a subquery that returns only the rows inside your sample window, based on that resource's configured [`event_time`](/reference/resource-configs/event-time) column. If `event_time` is not configured on an upstream model, source, seed, or snapshot, dbt reads the full table instead.
 
 :::warning
 dbt does not warn you when it reads a full table because `event_time` is missing. Configure `event_time` on every upstream model, source, seed, or snapshot you expect to be sampled, or you may unintentionally query large datasets at full scale.
@@ -41,7 +41,7 @@ Sample mode supports two kinds of time specifications:
     - Years
 - **Static time specs:** A window between a start and an end that you set, as a date, a timestamp, or both.
 
-dbt applies the window as a subquery with a `WHERE` clause. Both kinds of window include the start and exclude the end (`>=` start, `<` end), and dbt treats all times as UTC.
+dbt applies the time window as a subquery with a `WHERE` clause. Both kinds of time specs include the start and exclude the end (`>=` start, `<` end), and dbt treats all times as UTC.
 
 When you use `--sample`, dbt runs your model SQL against the warehouse using those sampled inputs and builds each model in your target schema.
 
