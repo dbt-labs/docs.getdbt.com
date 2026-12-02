@@ -28,7 +28,7 @@ The `--sample` flag will become more robust over time, but it only supports time
 The `--sample` flag is available for the [`run`](/reference/commands/run) and [`build`](/reference/commands/build) commands. When used, sample mode wraps each `ref()` and `source()` in a time filter on that resource's configured [`event_time`](/reference/resource-configs/event-time) column. There is no automatic timestamp detection. If `event_time` is not configured on an upstream model, source, or seed, dbt reads the full table instead.
 
 :::warning
-dbt does not warn when it reads a full table because `event_time` is missing. Configure `event_time` on every upstream model, source, or seed you expect to be sampled, or you may unintentionally query large datasets at full scale.
+dbt does not warn you when it reads a full table because `event_time` is missing. Configure `event_time` on every upstream model, source, or seed you expect to be sampled, or you may unintentionally query large datasets at full scale.
 :::
 
 By default, every `ref()` and `source()` that has `event_time` configured is filtered during a `--sample` run. To leave a relation unfiltered, append `.render()` in the model's `.sql` file. Refer to [Opt out of sampling](#opt-out-of-sampling) for an example.
