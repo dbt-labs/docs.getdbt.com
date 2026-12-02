@@ -33,7 +33,7 @@ dbt does not warn you when it reads a full table because `event_time` is missing
 
 During a `--sample` run, each `ref()` and `source()` that has `event_time` configured returns only the rows inside the time window you pass to `--sample`. Append `.render()` to a `ref()` or `source()` call to read that relation in full. For more information, refer to [Opt out of sampling](#opt-out-of-sampling).
 
-There are two time-based sample specifications supported for sample mode:
+Sample mode supports two kinds of time specifications:
 - **Relative time specs:** A window that ends when the command runs and reaches back by the amount you set. Supported granularities are:
     - Hours
     - Days
