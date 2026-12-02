@@ -43,7 +43,7 @@ There are two time-based sample specifications supported for sample mode:
 
 dbt applies the window as a subquery with a `WHERE` clause. Both kinds of window include the start and exclude the end (`>=` start, `<` end), and dbt treats all times as UTC.
 
-When you use `--sample`, dbt runs your model SQL against the warehouse using those sampled inputs and builds each model in your development schema.
+When you use `--sample`, dbt runs your model SQL against the warehouse using those sampled inputs and builds each model in your target schema.
 
 ### Examples
 
