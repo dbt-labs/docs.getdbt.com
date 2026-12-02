@@ -85,7 +85,7 @@ Set `ignore_external_modifications: true` if you want dbt State to reuse a node 
 
 </VersionBlock>
 
-With `ignore_external_modifications: true`, dbt State clones the node even if the clone source was modified after the last run. With `false`, dbt State builds the node instead.
+With `ignore_external_modifications: true`, dbt State proceeds with cloning even if the clone source was modified since the last run. With `false`, dbt State builds the node instead of cloning it.
 
 In some cases, dbt may identify its own changes as external, which can trigger a rebuild if `ignore_external_modifications` is `false`. We recommend setting `ignore_external_modifications` to `true` unless you need dbt to rebuild models whenever it detects an external change.
 
