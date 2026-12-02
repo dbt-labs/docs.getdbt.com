@@ -21,8 +21,8 @@ dbt connects to your data platform to run SQL transformations against your data.
 - [Amazon Redshift](/docs/local/connect-data-platform/redshift-setup)
 - [Google BigQuery](/docs/local/connect-data-platform/bigquery-setup)
 - [DuckDB](/docs/local/connect-data-platform/duckdb-setup)
-- [Apache Spark](/docs/local/connect-data-platform/spark-setup) <Lifecycle status="beta" />
-- [ClickHouse](/docs/local/connect-data-platform/clickhouse-setup) <Lifecycle status="beta" />
+- [Apache Spark](/docs/local/connect-data-platform/spark-setup) <Lifecycle status="preview" />
+- [ClickHouse](/docs/local/connect-data-platform/clickhouse-setup) <Lifecycle status="private_preview" />
 
 <small> _Adapter lifecycle can differ between the <Constant name="dbt_platform" /> and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use._ </small> <br /><br />
 
@@ -52,7 +52,7 @@ For detailed configuration options, refer to [Connection profiles](/docs/local/p
 - [Microsoft Fabric](/docs/local/connect-data-platform/fabric-setup)
 - [Azure Synapse](/docs/local/connect-data-platform/azuresynapse-setup)
 
-When you install <Constant name="core" />, you also need to install the specific adapter for your data platform. Adapters are maintained by dbt Labs, partners, and community members. Refer to [community adapters](/docs/community-adapters).
+When you install <Constant name="core" />, you also need to install the specific adapter for your data platform. Adapters are maintained by dbt Labs, partners, and community members. Refer to [available adapters](/docs/community-adapters).
 
 For the full list of supported platforms, refer to [Supported data platforms](/docs/supported-data-platforms).
 

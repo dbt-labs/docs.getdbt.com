@@ -606,7 +606,7 @@ SnowflakeDynamicTableConfig.__init__() missing 6 required positional arguments: 
 Ensure that `QUOTED_IDENTIFIERS_IGNORE_CASE` on your account is set to `FALSE`. 
 
 
-## Interactive tables <Lifecycle status="beta" /> {#interactive-tables}
+## Interactive tables <Lifecycle status="preview" /> {#interactive-tables}
 
 Starting in `dbt-snowflake` v1.12, the Snowflake adapter supports [interactive tables](https://docs.snowflake.com/en/user-guide/interactive), which are optimized for low-latency queries. This materialization is specific to Snowflake, which means that any model configuration that dbt usually provides by default (for example, for a `view`) may not apply to interactive tables.
 
