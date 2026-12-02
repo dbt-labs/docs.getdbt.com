@@ -39,7 +39,7 @@ There are two time-based sample specifications supported for sample mode:
     - Days
     - Months
     - Years
-- **Static time specs:** Filters your data between a defined start and end period using date and/or timestamp.
+- **Static time specs:** A window between a start and an end that you set, as a date, a timestamp, or both.
 
 dbt applies the window as a subquery with a `WHERE` clause. Both kinds of window include the start and exclude the end (`>=` start, `<` end), and dbt treats all times as UTC.
 
