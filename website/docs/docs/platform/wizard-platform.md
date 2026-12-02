@@ -13,6 +13,7 @@ availability: platform_usage
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 import WizardVideoCourse from '/snippets/_wizard-video-course.md';
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
 
 # About dbt Wizard in dbt platform <Lifecycle status="beta" />
 
@@ -32,8 +33,15 @@ AI features are being enabled by default. They're already on for new accounts an
 - **[Studio IDE](/docs/dbt-ai/wizard-ide):** Work with <Constant name="wizard" /> alongside the code editor, console, and file explorer.
 - **[Terminal (CLI)](/docs/dbt-ai/wizard-cli):** Use the same agent from your terminal, with or without a <Constant name="dbt_platform" /> account.
 - **[Wizard Desktop](/docs/dbt-ai/wizard-desktop):** A native app for building and validating data, with rich data visualizations, data diffs, and lineage rendered alongside the chat.
+- **[Catalog search](/docs/explore/explore-projects#wizard-summary):** Open a full <Constant name="catalog" /> search results page to get a **Wizard summary**, then use **Continue asking about** to hand off into <Constant name="wizard" />.
 
 You can teach <Constant name="wizard" /> your team's conventions with [skills](/docs/dbt-ai/wizard-platform-skills), hand off bigger jobs to [subagents](/docs/dbt-ai/wizard-platform-subagents), or connect your project to other AI tools with the [<Constant name="dbt_platform" /> MCP server](/docs/dbt-ai/wizard-platform-mcp).
+
+## Wizard summary in Catalog <Lifecycle status="preview" /> {#wizard-summary-in-catalog}
+
+<WizardSummaryCatalogSearch />
+
+For search filters and other Catalog search features, refer to [Discover data with Catalog](/docs/explore/explore-projects#search-resources).
 
 
 ## What you can do
