@@ -113,6 +113,7 @@ Back on the **Integrations** page in <Constant name="dbt" />, fill out the field
 | **Client secret** | The secret **Value** you copied in the previous step. |
 | **Authorize URL** | The **OAuth 2.0 authorization endpoint (v2)** from the app's **Endpoints** tab. |
 | **Token URL** | The **OAuth 2.0 token endpoint (v2)** from the app's **Endpoints** tab. |
+| **Application ID URI** | The **Application ID URI** from the app's **Expose an API** page. |
 
 </SimpleTable>
 
