@@ -49,6 +49,19 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## December 2026
+
+#### Catalog {#catalog-december-2026}
+
+- **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
+
+- **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+- **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+- **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
@@ -119,6 +132,7 @@ The full list lives in website/release-note-areas.json.
 
 #### Catalog {#catalog-november-2026}
 
+- **New:** The [Discovery API](/docs/dbt-apis/discovery-api) now exposes a `columnCount` field on applied-state models, sources, seeds, and snapshots. It returns the number of catalog columns: `null` if the node has no catalog entry, and `0` if there are no columns. Refer to the [models object schema](/docs/dbt-apis/discovery-schema-environment-applied-models) for the full field list.
 - **Enhancement:** The [**Marts**](/docs/explore/explore-projects#catalog-overview) table on the Catalog project landing page now shows 20 rows per page by default, up from 5. The page size dropdown includes a **20 Rows** option, so you move through the list with fewer page turns.
 - **Fix:** <Constant name="catalog" /> no longer crashes when an [`accepted_values` data test](/reference/resource-properties/data-tests#accepted_values) uses a Jinja expression, such as `{{ var('x') }}`. The test [details page](/docs/explore/explore-projects#view-resource-details), lineage drawer, and **Columns** tab tooltip now display the raw Jinja text instead.
 - **Fix:** In the [Discovery API](/docs/dbt-apis/discovery-api), a model's parents used to leave out models that live in another project ([Mesh](/docs/mesh/about-mesh)). Those parent models are included now. Lineage already listed these parents.
@@ -131,6 +145,7 @@ The full list lives in website/release-note-areas.json.
 #### APIs, Identity, and Administration {#apis-identity-and-administration-november-2026}
 
 - **New:** Set an expiration date when you create a [personal access token](/docs/dbt-apis/user-tokens#set-a-token-expiration) or [service token](/docs/dbt-apis/service-tokens#set-a-token-expiration). Choose 7, 14, 30, 90, or 365 days, or keep the default of no expiry. Existing tokens that don't have an expiration set won't expire.
+- **Enhancement:** More [permission sets](/docs/platform/manage-access/enterprise-permissions#account-permissions) can now access [webhooks](/docs/deploy/webhooks). Notification Manager can create, edit, delete, and test webhooks, and view their deliveries. Account Viewer and Security Admin can view webhook subscriptions. Testing a webhook and viewing its deliveries require write access.
 - **Enhancement:** The [Assign User to Groups API](/dbt-cloud/api-v3?version=2#/operations/Assign%20User%20to%20Groups) (`POST /api/v3/accounts/{account_id}/assign-groups/`) now accepts `add_group_ids` and `remove_group_ids`. Use these fields to add a user to groups, or remove them from groups, without replacing every group they belong to. Sending `desired_group_ids` still replaces the full list.
 - **Fix:** Setting `default_license_type` to a license type that isn't on the account’s plan now returns HTTP 400 with a field error. SSO, SCIM (System for Cross-domain Identity Management), and JIT provisioning also return an error instead of failing silently.
 - **Fix:** SCIM (System for Cross-domain Identity Management) lets an identity provider, such as Okta, manage groups in dbt. Previously, when the provider removed a group’s last member, dbt returned a success response but left the member in the group. dbt now clears the group when it receives an empty member list.
@@ -140,6 +155,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** When an account had more than 1,000 groups, some of a user's assigned [groups](/docs/platform/manage-access/about-user-access#groups) were missing from the user details view. All assigned groups now appear checked. Saving with `POST /api/v3/accounts/{id}/assign-groups/` also keeps the full list of groups.
 - **Fix:** Creating or updating an [IP restriction](/docs/platform/secure/ip-restrictions) with a missing or invalid `type` now returns a 400 error (the request was invalid) and a message that describes the problem, instead of a 500 server error. A missing `name` is rejected with a 400 error too. Before this fix, dbt saved that missing name as the word None.
 - **Fix:** Accounts on the usage plan can now complete the upgrade to [Starter](/docs/platform/billing/plans-and-billing#starter-plan-billing) without the checkout spinning indefinitely. The purchase button stays available when a card is already on file.
+- **Fix:** [SCIM](/docs/platform/manage-access/scim) (System for Cross-domain Identity Management) now gives every user and group a unique UUID, with no overlap between the two. Previously, user and group IDs could overlap, which caused errors for some customers.
 - **Behavior change:** If an API request includes `?account_id=` and that value doesn't match the token or subdomain, the API now returns 403, 404, or 400. Invalid values (for example, it's not an integer, it's duplicated, or it conflicts with another value) return HTTP 400. Before, the parameter could be ignored.
 - **Behavior change:** API requests to a deleted account subdomain now return HTTP 404. Requests to a subdomain that matches two live accounts also return HTTP 404. Related auth checks return HTTP 403. Before, these cases could continue without a clear error.
 - **Behavior change:** `POST /api/v3/accounts/{account_id}/users/{user_id}/account-apikeys/` now returns HTTP 400 for `type` values of `SCIM`, `NATIVE_APP_USER_LINK`, or empty values. Accepted types are `CLOUD_CLI` and `GENERAL`. Validation errors now appear in the `data` field instead of `status.user_message`.
@@ -148,12 +164,13 @@ The full list lives in website/release-note-areas.json.
 
 #### Cost Insights {#cost-insights-november-2026}
 
+- **Public preview:** [Custom relation overrides](/docs/explore/set-up-cost-insights#custom-relation-overrides) for Cost Insights are now in public preview for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead. 
 - **Fix:** Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### Integrations {#integrations-november-2026}
 
 - **Beta:** Bringing your own [custom GitHub application](/docs/platform/git/connect-github#custom-github-application) is now in beta and available to all Enterprise and Enterprise+ accounts. You no longer need to contact your account manager for access. Use it to natively connect GitHub Enterprise Server or GitHub with EU data residency, instead of a git URL and SSH.
-- **Beta:** [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse?version=2.0) connections for dbt v2 on <Constant name="dbt_platform" /> are now in beta. Select **ClickHouse** as a warehouse connection option when managing a project in <Constant name="dbt_platform" />. 
+- **Beta:** [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse?version=2.0) connections for dbt v2 on <Constant name="dbt_platform" /> are now in beta. Select **ClickHouse** as a warehouse connection option when managing a project in <Constant name="dbt_platform" />.
 
 #### dbt v2 {#dbt-v2-november-2026}
 

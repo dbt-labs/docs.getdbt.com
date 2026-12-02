@@ -27,6 +27,46 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 2, 2026
+
+### New
+
+#### Catalog
+
+- **See public models across projects**: [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration
+
+- **Token expiry warning emails**: dbt platform emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+
+- **Audit logs show which service token was used**: The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+
+- **GitHub App endpoints in Administrative API v3**: Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+
+### Fixes
+
+#### APIs, Identity, and Administration
+
+- **Clearer error when a token expiry date is missing**: If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
+### Behavior change
+
+#### APIs, Identity, and Administration
+
+- **New accounts default to read-only licenses**: On new accounts, users added by invite, Single Sign-On (SSO), or SCIM get a [read-only license by default](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) instead of a developer license, so they get the least access when nothing else sets a license. The person who creates the account still gets a developer license. Existing accounts are unchanged.
+
+#### Webhooks
+
+- **More roles can open Webhooks settings**: Account Viewer and Security Admin can now view [Webhooks settings](/docs/deploy/webhooks). Notification Manager can view and edit them. Users on IT licenses still cannot access Webhooks settings.
+
+## November 27, 2026
+
+### New
+
+#### Catalog
+
+- **`columnCount` on applied-state nodes in the Discovery API**: The [Discovery API](/docs/dbt-apis/discovery-api) now exposes a `columnCount` field on applied-state models, sources, seeds, and snapshots. It returns the number of catalog columns: `null` if the node has no catalog entry, and `0` if there are no columns. Refer to the [models object schema](/docs/dbt-apis/discovery-schema-environment-applied-models) for the full field list.
+
 ## November 25, 2026
 
 ### New
@@ -58,6 +98,8 @@ Release notes are grouped by date for single-tenant environments.
 - **Scheduled Redshift Cost Insights runs no longer fail the connection test**: Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### APIs, Identity, and Administration
+
+- **Snowflake OAuth redirect URI migration banner restored**: Fixed an issue where the migration banner didn’t appear for some single-tenant Snowflake connections. If you see the banner, [follow these steps](/docs/platform/about-platform/account-url-migration#update-redirect-uris-in-dbt-platform) to update your redirect URL.
 
 - **Clearer API error when the default license type is not on your plan**: Setting `default_license_type` to a license type that isn't on the account’s plan now returns HTTP 400 with a field error. SSO, SCIM (System for Cross-domain Identity Management), and JIT provisioning also return an error instead of failing silently.
 
@@ -1409,7 +1451,6 @@ Release notes are grouped by date for single-tenant environments.
 - **Performance tab on test and snapshot detail pages**: Test and snapshot detail pages now include a Performance tab showing cost insights data — including cost, usage, build time, and build count charts — matching the existing model performance experience.
 
 #### Orchestration and run status
-
 
 ### Enhancements
 
