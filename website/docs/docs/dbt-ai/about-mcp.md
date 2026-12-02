@@ -24,9 +24,9 @@ The dbt MCP server gives MCP clients access to:
 - Governed metrics through the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl)
 - Jobs and runs through the [Administrative API](/docs/dbt-apis/admin-api)
 - SQL execution and `text_to_sql`
-- <Constant name="platform_cli"/> commands (self-hosted only)
+- <Constant name="platform_cli"/> commands 
 
-MCP clients like <Constant name="wizard" />, Claude, and Cursor connect to the server and call its tools. To add MCP servers to <Constant name="wizard" />, refer to [Use MCP servers with <Constant name="wizard" />](/docs/dbt-ai/wizard-mcp).
+MCP clients like [<Constant name="wizard" />](https://docs.getdbt.com/docs/platform/wizard-overview), Claude, and Cursor connect to the server and call its tools. To add MCP servers to <Constant name="wizard" />, refer to [Use MCP servers with <Constant name="wizard" />](/docs/dbt-ai/wizard-mcp).
 
 For more information on MCP, have a look at [Get started with the Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction).
 
