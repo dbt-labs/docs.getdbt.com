@@ -6,12 +6,6 @@ id: lake-compute-migration
 ---
 # Migrate models to Lake Compute <Lifecycle status="public_preview" />
 
-:::info Lake Compute uses Fivetran release phases
-
-These docs use the [Fivetran release phases](https://fivetran.com/docs/core-concepts#releasephases). Lake Compute is in Public Preview.
-
-:::
-
 dbt offers a native tool to help you move your dbt models to Lake Compute. Take advantage of the costs savings by moving as few or as many supported models as you want. It's currently supported only for Snowflake, but support for more data warehouses will be enabled soon. 
 
 ## Prerequisites

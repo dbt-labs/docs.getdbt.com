@@ -19,7 +19,7 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect ClickHouse to <Constant name="fusion" /> <Lifecycle status="public_preview" />
+# Connect ClickHouse to <Constant name="fusion" /> <Lifecycle status="private_preview" />
 
 The ClickHouse adapter for the <Constant name="fusion_engine" /> connects to [ClickHouse](https://clickhouse.com) over HTTP or HTTPS. It supports [ClickHouse Cloud](https://clickhouse.com/cloud) and self-managed ClickHouse.
 
