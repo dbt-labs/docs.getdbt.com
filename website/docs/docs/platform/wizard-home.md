@@ -13,7 +13,7 @@ import WizardAgentModes from '/snippets/_wizard-agent-modes.md';
 import WizardModelPicker from '/snippets/_wizard-model-picker.md';
 import WizardBackgroundChats from '/snippets/_wizard-background-chats.md';
 
-# dbt Wizard home tab <Lifecycle status="preview" />
+# dbt Wizard home tab <Lifecycle status="beta" />
 
 <IntroText>
 The <Constant name="wizard" /> home tab is an agent-native development experience in <Constant name="dbt_platform" />. 
