@@ -1,30 +1,36 @@
 ---
 title: Environment variables
 id: "environment-variables"
-description: "Use environment variables to customize the behavior of your dbt project."
+description: "Use environment variables to customize the behavior of your dbt project in the dbt platform and in local development."
+sidebar_label: "Environment variables"
+pagination_prev: "docs/environments-in-dbt"
 availability: all_users
 ---
 
-Environment variables can be used to customize the behavior of a dbt project depending on where the project is running. Refer to the docs on
-[env_var](/reference/dbt-jinja-functions/env_var) for more information on how to call the Jinja function `{{env_var('DBT_KEY','OPTIONAL_DEFAULT')}}` in your project code.
+Environment variables let you change how a dbt project behaves depending on where it runs, without changing the project code. Use them to keep credentials and other secrets out of your code, and to switch values like a database, schema, or warehouse between development, staging, and production.
 
-:::info Environment Variable Naming and Prefixing
+You set an environment variable outside of your project, and then read it in your project code with the [`env_var`](/reference/dbt-jinja-functions/env_var) Jinja function. For example, `{{ env_var('DBT_KEY', 'OPTIONAL_DEFAULT') }}` returns the value of `DBT_KEY`, or the optional default if the variable isn't set. If you don't supply a default and the variable isn't set, dbt returns a compilation error.
 
-Environment variables in <Constant name="dbt" /> must be prefixed with either `DBT_`, `DBT_ENV_SECRET_`, or `DBT_ENV_CUSTOM_ENV_`. Environment variable keys are uppercased and case sensitive. When referencing `{{env_var('DBT_KEY')}}` in your project's code, the key must match exactly the variable defined in <Constant name="dbt" />'s UI.
+You can use environment variables in both the <Constant name="dbt_platform" /> and local development:
 
+- <Constant name="dbt_platform" /> &mdash; Set values at the project, environment, or job level, or override them for yourself in the <Constant name="studio_ide" />.
+- Local development &mdash; Set values in your shell or a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension.
+
+Environment variable keys are uppercase and case sensitive, so the key in `env_var()` must exactly match the variable you defined.
+
+## Set and override environment variables {#setting-and-overriding-environment-variables}
+
+Select the tab for where you run dbt to see how to set and override environment variables there.
+
+<Tabs queryString="env-type">
+
+<TabItem value="platform" label="dbt platform">
+
+:::info Environment variable naming and prefixing
+Environment variables in the <Constant name="dbt_platform" /> must be prefixed with either `DBT_`, `DBT_ENV_SECRET_`, or `DBT_ENV_CUSTOM_ENV_`. When you reference `{{ env_var('DBT_KEY') }}` in your project code, the key must exactly match the variable defined in the <Constant name="dbt_platform" /> UI.
 :::
 
-### Setting and overriding environment variables
-This section explains how to set and override environment variables in <Constant name="dbt" />.
-
-<!-- no toc -->
-- [Order of precedence](#order-of-precedence)
-- [Setting environment variables](#setting-environment-variables)
-- [Overriding environment variables at the job level](#overriding-environment-variables-at-the-job-level)
-- [Overriding environment variables at the personal level](#overriding-environment-variables-at-the-personal-level)
-- [Local environment variables](#local-environment-variables)
-
-#### Order of precedence
+### Order of precedence
 
 Environment variable values can be set in multiple places within <Constant name="dbt" />. As a result, <Constant name="dbt" /> will interpret environment variables according to the following order of precedence (lowest to highest):
 
@@ -37,7 +43,7 @@ There are four levels of environment variables:
  3. The environment level, which can in turn be overridden again at
  4. The job level (job override) or in the <Constant name="studio_ide" /> for an individual dev (personal override). (_highest precedence_)
 
-#### Setting environment variables
+### Setting environment variables
 
 To set environment variables at the project and environment level, click **Orchestration** in the left-side menu, then select **Environments**. Click **Environment variables** to add and update your environment variables.
 
@@ -49,7 +55,7 @@ To the right of the **Project default** column, you can see all your environment
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/project-environment-view.png" title="Setting project level and environment level values"/>
 
-#### Overriding environment variables at the job level
+### Overriding environment variables at the job level
 
 You may have multiple jobs that run in the same environment, and you'd like the environment variable to be interpreted differently depending on the job.
 
@@ -61,7 +67,7 @@ Every job runs in a specific deployment environment, and by default, a job will 
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/job-override.png" title="Setting a job override value"/>
 
-#### Overriding environment variables at the personal level
+### Overriding environment variables at the personal level
 
 You can also set a personal value override for an environment variable when you develop in the dbt-integrated developer environment (<Constant name="studio_ide" />). By default, <Constant name="dbt" /> uses environment variable values set in the project's development environment. To see and override these values, from <Constant name="dbt" />:
 1. Click your account name in the left side menu and select **Account settings**.
@@ -86,29 +92,79 @@ To refresh the <Constant name="studio_ide" /> mid-development, click on either t
 
 There are some known issues with partial parsing of a project and changing environment variables mid-session in the IDE. If you find that your dbt project is not compiling to the values you've set, try deleting the `target/partial_parse.msgpack` file in your dbt project which will force dbt to re-compile your whole project.
 
-#### Local environment variables
+</TabItem>
 
-If you are using the dbt VS Code extension, you can set environment variables locally in your shell profile (`~/.zshrc` or `~/.bashrc`) or in a `.env` file at the root level of your dbt project.
+<TabItem value="local" label="Local development">
 
-For more information, refer to [Configure the dbt VS Code extension](/docs/configure-dbt-extension#set-environment-variables-locally).
+<Constant name="fusion"/> automatically loads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal). This helps you manage credentials and settings without hardcoding them in your `profiles.yml` or exposing them in your shell history. You can also set variables in your shell profile (such as `~/.zshrc` or `~/.bashrc`) or in the dbt VS Code extension settings.
 
-### Handling secrets
+### Using a `.env` file {#using-a-env-file}
 
-While all environment variables are encrypted at rest in <Constant name="dbt" />, <Constant name="dbt" /> has additional capabilities for managing environment variables with secret or otherwise sensitive values. If you want a particular environment variable to be scrubbed from all logs and error messages, in addition to obfuscating the value in <Constant name="dbt" />, you can prefix the key with `DBT_ENV_SECRET_`.
+1. Create a `.env` file in your current working directory (typically at the root of your dbt project):
+   ```env
+   DBT_MY_DATABASE=my_database
+   DBT_MY_SCHEMA=my_schema
+   DBT_SECRET_KEY=my_secret_value
+   ```
 
-Environment variables prefixed with `DBT_ENV_SECRET_` are protected with additional security controls. They are encrypted at rest using an encryption key (for example, AWS KMS when your deployment is hosted on AWS) and can only be accessed by decrypting them with that key. Decryption is restricted to specific flows where the value is required, such as when a job runs. Secret keys are never written to logs or error messages and are obfuscated in <Constant name="dbt" />, so they are not exposed in the UI or artifacts, and are only available to dbt at runtime as needed.
+2. Reference these variables in your `profiles.yml` using the [`env_var` Jinja function](/reference/dbt-jinja-functions/env_var):
+   ```yaml
+   my_profile:
+     target: dev
+     outputs:
+       dev:
+         type: snowflake
+         account: my_account
+         database: "{{ env_var('DBT_MY_DATABASE') }}"
+         schema: "{{ env_var('DBT_MY_SCHEMA') }}"
+   ```
 
-<Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/DBT_ENV_SECRET.png" title="DBT_ENV_SECRET prefix obfuscation"/>
+3. Run dbt commands normally. <Constant name="fusion"/> will automatically load the variables from the `.env` file. For example, running `dbtf debug` will show your connection using the values from `.env`:
+   ```shell
+   dbtf debug
+   ...
+   Debugging connection:
+   "authenticator": "my_authenticator",
+   "account": "my_account",
+   "user": "my_user",
+   "database": "my_database",        # Loaded from DBT_MY_DATABASE in .env
+   "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
+   ```
 
-**Note**: An environment variable can be used to store a [git token for repo cloning](/docs/build/environment-variables#clone-private-packages). We recommend you make the git token's permissions read only and consider using a machine account or service user's PAT with limited repo access in order to practice good security hygiene.
+:::note
+We recommend placing your `.env` file in the project root and running dbt commands from that location because the file is loaded _only_ from your current working directory. It doesn't support the `--project-dir` flag or <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> environment variable, and dbt won't search your project root if you're running commands from a different directory location.
+:::
 
-### Special environment variables
+### Local precedence order
 
-<Constant name="dbt" /> includes built-in environment variables that <Constant name="dbt_platform" /> sets for you. You can't change them in <Constant name="dbt_platform" />, and the order of precedence on this page doesn't apply to them at the project, environment, or job level.
+When the same environment variable is defined in multiple places, <Constant name="fusion"/> uses the following precedence order (highest to lowest):
+
+1. Shell environment &mdash; Variables set directly in your shell (for example, `export DBT_MY_VAR=value`)
+2. `.env` file &mdash; Variables defined in the `.env` file in your current working directory
+
+This means environment variables set in your shell always override values from the `.env` file.
+
+:::tip Committing `.env` to your `.gitignore` file 
+Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. The `dbt init` command automatically includes `.env` in the generated `.gitignore` file.
+
+`.gitignore` only applies to files that <Constant name="git" /> isn't tracking yet. If `.env` is already committed, <Constant name="git" /> keeps tracking it and <Constant name="dbt" /> still reads it. To stop that, delete `.env` from your repo and commit the deletion.
+:::
 
 <VersionBlock firstVersion="1.12">
 
-#### Committed `.env` files
+<Constant name="dbt_platform" /> job runs also load a `.env` file that's already committed to your repo. Refer to [Committed `.env` files](#committed-env-files).
+
+</VersionBlock>
+
+For more details on managing environment variables with the dbt VS Code extension, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
+
+</TabItem>
+
+</Tabs>
+
+<VersionBlock firstVersion="1.12">
+
+## Committed `.env` files
 
 If your repo contains a committed `.env` file, <Constant name="dbt_platform" /> job runs load it. A `.env` file can fill in a built-in variable that <Constant name="dbt_platform" /> leaves empty, which can change how your job behaves.
 
@@ -125,7 +181,21 @@ Adding `.env` to `.gitignore` doesn't remove a file that's already committed. <C
 
 </VersionBlock>
 
-#### Studio IDE details
+## Handling secrets
+
+While all environment variables are encrypted at rest in <Constant name="dbt" />, <Constant name="dbt" /> has additional capabilities for managing environment variables with secret or otherwise sensitive values. If you want a particular environment variable to be scrubbed from all logs and error messages, in addition to obfuscating the value in <Constant name="dbt" />, you can prefix the key with `DBT_ENV_SECRET_`.
+
+Environment variables prefixed with `DBT_ENV_SECRET_` are protected with additional security controls. They are encrypted at rest using an encryption key (for example, AWS KMS when your deployment is hosted on AWS) and can only be accessed by decrypting them with that key. Decryption is restricted to specific flows where the value is required, such as when a job runs. Secret keys are never written to logs or error messages and are obfuscated in <Constant name="dbt" />, so they are not exposed in the UI or artifacts, and are only available to dbt at runtime as needed.
+
+<Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/DBT_ENV_SECRET.png" title="DBT_ENV_SECRET prefix obfuscation"/>
+
+**Note**: An environment variable can be used to store a [git token for repo cloning](#clone-private-packages). We recommend you make the git token's permissions read only and consider using a machine account or service user's PAT with limited repo access in order to practice good security hygiene.
+
+## Special environment variables
+
+<Constant name="dbt" /> includes built-in environment variables that <Constant name="dbt_platform" /> sets for you. You can't change them in <Constant name="dbt_platform" />, and the order of precedence on this page doesn't apply to them at the project, environment, or job level.
+
+### Studio IDE details
 
 <VersionBlock firstVersion="1.12">
 
@@ -142,7 +212,7 @@ The following environment variable is set automatically for the <Constant name="
 
 Use case &mdash; This is useful in cases where you want to dynamically use the Git branch name as a prefix for a [development schema](/docs/build/custom-schemas) (`{{ env_var('DBT_CLOUD_GIT_BRANCH') }}`).
 
-#### dbt platform context
+### dbt platform context
 
 The following environment variables are set automatically: 
 
@@ -152,7 +222,7 @@ The following environment variables are set automatically:
 - `DBT_CLOUD_INVOCATION_CONTEXT` &mdash; The context type in which `dbt` is invoked. The values are `dev`, `staging`, `prod`, or `ci`. 
     - Additionally, use `DBT_CLOUD_INVOCATION_CONTEXT` in the `generate_schema_name()` macro to define explicit guidelines to use the default schema only (with the `dbt_cloud_pr prefix`) in CI job runs, even if those CI jobs run in the same environment as production jobs.
 
-#### Run details
+### Run details
 
 - `DBT_CLOUD_PROJECT_ID` &mdash; The ID of the <Constant name="dbt" /> Project for this run
 - `DBT_CLOUD_JOB_ID` &mdash; The ID of the <Constant name="dbt" /> Job for this run
@@ -162,7 +232,7 @@ The following environment variables are set automatically:
 - `DBT_CLOUD_ENVIRONMENT_ID` &mdash; The ID of the environment for this run
 - `DBT_CLOUD_ACCOUNT_ID` &mdash; The ID of the <Constant name="dbt" /> account for this run
 
-#### Git details
+### Git details
 
 _The following variables are currently only available for GitHub, GitLab, and Azure DevOps PR builds triggered using a webhook_
 
@@ -170,7 +240,7 @@ _The following variables are currently only available for GitHub, GitLab, and Az
 - `DBT_CLOUD_GIT_SHA` &mdash; The git commit SHA which is being run for this Pull Request build
 
 
-### Example usage
+## Example usage
 
 Environment variables can be used in many ways, and they give you the power and flexibility to do what you want to do more easily in <Constant name="dbt" />.
 
