@@ -51,7 +51,7 @@ The following examples use a `jaffle_shop` project with `stg_customers` and `stg
 
 #### Configure `event_time`
 
-Before sample mode can filter a resource, set [`event_time`](/reference/resource-configs/event-time) on the source, model, or seed to the column dbt should use for time filtering:
+On each model, source, seed, or snapshot you want sampled, set [`event_time`](/reference/resource-configs/event-time) to the timestamp column:
 
 ```yml
 sources:
