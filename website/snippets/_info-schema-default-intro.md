@@ -1,0 +1,1 @@
+{props.label && <strong>{props.label} </strong>}<code>{props.command}</code> generates the [dbt Information Schema](/docs/build/dbt-information-schema) by default. The Information Schema exposes your project's metadata as queryable SQL tables (similar to a database's `INFORMATION_SCHEMA`) so you can query models, sources, and more without parsing `manifest.json`.
