@@ -16,13 +16,13 @@ The release tracks available for your project vary depending on the major versio
 
 ### dbt v2 release tracks
 
-The <Constant name="dbt_platform" /> has five <Constant name="fusion" /> release tracks available to give you control over stability vs. velocity.
+<Constant name="dbt_platform" /> has five v2 release tracks available to give you control over stability vs. velocity.
 
 _`v2 Stable` is the default for all new <Constant name="fusion" />-powered projects._
 
 | Release track | Updates | Description | [Plan availability](https://www.getdbt.com/pricing) | API value |
 | ------------- | ------- | ----------- | ----------------- | --------- |
-| **v2 Nightly** | Nightly | A new build cut from `main` every night, versioned by build date (for example, `2.x.0.dev20261022`). Includes early access to new features. | All plans. See [dbt releases](/docs/dbt/dbt-releases) for current version. | `fusion-nightly` |
+| **v2 Nightly** | Nightly |A new build is created from `main` each night and includes early access to new features. Its version includes the build date (for example, `2.x.0.dev20261022`). | All plans. See [dbt releases](/docs/dbt/dbt-releases) for current version. | `fusion-nightly` |
 | **v2 Preview** | Weekly | The most recent prerelease (alpha, beta, or release candidate) of the next minor version. Each week the prerelease is incremented (for example, `2.1.0a1` to `2.1.0a2`). When a release candidate reaches general availability (GA), Preview moves to the first alpha of the next minor version (for example, `2.2.0a1`). Use it to test upcoming changes before they reach Stable. For what can change at each stage, refer to [Prerelease stages](/docs/dbt-versions#prerelease-stages). | All plans | `fusion-preview` |
 | **v2 Stable** (default) | Each new minor version GA | The latest generally available minor version, including its patches. Balances stability and feature access. | All plans | `fusion-stable` |
 | **v2 Extended** | Each new minor version GA | The previous minor version, including its patches. When a new minor version reaches GA, Extended moves to the previous minor version (for example, `v2.1`, once dbt reaches `v2.2`). Designed for teams that adopt new behavior changes more slowly and need to stay on a previous minor version for longer. | Enterprise, Enterprise+ | `fusion-extended` |
@@ -40,9 +40,9 @@ Choosing a release track can depend on a variety of factors. Keep the following 
 
 Account admins can set the org-wide default release track for new projects via a toggle in **Account Settings**. Individual project owners can then override that default per environment.
 
-### Using the v2 Fallback release track
+### Using the v2 Fallback release track <Lifecycle status="managed, managed_plus"/>
 
-The **v2 Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "v2 Extended" track. This is available only for <Constant name="fusion_engine" /> in Enterprise+ accounts.
+The **v2 Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "v2 Extended" track. 
 
 1. Go to **Account settings**
 2. Click the **Revert to Fallback** release track button in the <Constant name="dbt_platform" /> interface. This is not accessible through environment settings.
