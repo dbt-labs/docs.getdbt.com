@@ -31,7 +31,7 @@ The `--sample` flag is available for the [`run`](/reference/commands/run) and [`
 dbt does not warn you when it reads a full table because `event_time` is missing. Configure `event_time` on every upstream model, source, or seed you expect to be sampled, or you may unintentionally query large datasets at full scale.
 :::
 
-By default, every `ref()` and `source()` that has `event_time` configured is filtered during a `--sample` run. To leave a relation unfiltered, append `.render()` in the model's `.sql` file. Refer to [Opt out of sampling](#opt-out-of-sampling) for an example.
+During a `--sample` run, each `ref()` and `source()` that has `event_time` configured returns only the rows inside the time window you pass to `--sample`. Append `.render()` to a `ref()` or `source()` call to read that relation in full. For more information, refer to [Opt out of sampling](#opt-out-of-sampling).
 
 There are two time-based sample specifications supported for sample mode:
 - **Relative time specs:** Filters sampled data from the time the command is run back to a specified integer and granularity. Supported granularities are:
