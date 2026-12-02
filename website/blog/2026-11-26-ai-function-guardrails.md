@@ -16,7 +16,7 @@ For example, Jaffle Games Shop, an online game store, is swamped after the GTA V
 
 Someone on the data team has a good idea: categorize reviews into common themes, so the team can see what customers are talking about. So they add a `AI_CLASSIFY()` function call to the reviews table. After they've finished iterating in dev, they open a PR to kick off a CI run, and head out to play GTA over lunch – blissfully unaware of the cost implications of this change.
 
-This post covers four patterns to make that work more cost-effective, powered by standard dbt features: 
+AI functions should be treated like production infrastructure: build the cost controls in from the first PR, not after. This post covers four patterns to make that work more cost-effective, powered by standard dbt features: 
 
 - Using sampling in dev and CI
 - Estimating total cost before deploying
@@ -44,7 +44,9 @@ Note: the examples in this post use Snowflake Cortex functions, but the underlyi
 
 ## 1. Sample a handful of rows
 
-During development and CI, it's unnecessary to classify every single record on every single `dbt run`, when you just need to check that the system is working as expected. The data team at Jaffle Games Shop changed their `reviews_classified` model to only classify 50 random reviews outside of production environments. Here's how they did it:
+During development and CI, it's unnecessary to classify every single record on every single `dbt run`, when you just need to check that the system is working as expected. A dev run should prove the logic works, not prove the model can read every review. 
+
+The data team at Jaffle Games Shop changed their `reviews_classified` model to only classify 50 random reviews outside of production environments. Here's how they did it:
 
 ```sql
 select
@@ -68,7 +70,7 @@ dbt platform [automatically sets](/docs/build/environment-variables#special-envi
 
 ## 2. Check the price on a small sample first
 
-Before deploying to production, the team should sense-check the cost of tagging the full reviews table. The 50-row sample run provides concrete spend data that can be extrapolated.
+Before deploying to production, the team should sense-check the cost of tagging the full reviews table. If a PR changes what a model sends to an AI function, the reviewer should see the estimated bill next to the diff. The 50-row sample run provides concrete spend data that can be extrapolated.
 
 The following tabs provide example queries to fetch AI consumption for some common warehouses:
 
@@ -219,6 +221,8 @@ from {{ ref('stg_reviews') }}
 
 ## 4. Prevent accidental full refreshes
 
+Adding a guardrail should make the expensive thing hard to do by accident and easy to do on purpose.
+
 A week later, the team refines the list of topics: adding new themes and removing others. The incremental model will use these new rules on future records, but they also want to re-process the existing reviews with the `--full-refresh` flag.
 
 The risk is that the `--full-refresh` flag is a blunt instrument, regenerating all models in its path. To protect the `reviews_classified` model from being inadvertently rebuilt, the team adds an extra layer of protection with one line of config:
@@ -258,7 +262,7 @@ The [`full_refresh` config](/reference/resource-configs/full_refresh) has three 
 :::
 
 ## Summary
-
+These guardrails are dbt features you already have. Treat AI functions like any other transformation: sample in dev, build incrementally, and rebuild only on purpose.
 <SimpleTable>
 | Rule | Why it matters | How to do it |
 | --- | --- | --- |
@@ -274,6 +278,6 @@ These guardrails are the highest-leverage protections for basic scenarios. There
 
 The [dbt-context-engineering](/blog/dbt-context-engineering) package includes macros to help with these more complex use cases, such as comparing a hash of each row's input and stamping each row with the model or prompt version. Check out those examples and share what worked (or didn't) in the [dbt Community Slack](https://www.getdbt.com/community).
 
-The Jaffle Games Shop data team made it through launch week with every review tagged and the AI bill under control 👏. But there's more to do. The reviews are full of things nobody predicted, and maintaining the list of themes by hand is brittle. In part 2 of this series, we'll let an AI function suggest the topics itself and show how to reuse these guardrails so it can't run twice on the same review.
+The Jaffle Games Shop data team made it through launch week with every review tagged and the AI bill under control 👏. But there's more to do. The reviews are full of things nobody predicted, and maintaining the list of themes by hand is brittle. In part 2 of this series, we'll look at different design patterns that let an AI function suggest the topics itself and show how to reuse these guardrails so it can't run twice on the same review. 
 
 Launch week also brings a new mission: the support inbox is filling up and the team needs to know which tickets to answer first. That calls for a different kind of model, so in part 3 we'll sort the inbox with [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), a decision model, and the [`dbt-decisions`](https://github.com/dbt-labs/dbt-decisions) package.
