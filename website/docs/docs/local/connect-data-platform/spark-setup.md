@@ -20,7 +20,7 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Apache Spark to <Constant name="fusion" /> <Lifecycle status="beta" />
+# Connect Apache Spark to <Constant name="fusion" /> <Lifecycle status="preview" />
 
 <Constant name="fusion_engine" /> supports Apache Spark, enabling faster compilation and execution for your Spark-based dbt projects. Currently, <Constant name="fusion" /> only supports Apache Spark 3.0.
 
