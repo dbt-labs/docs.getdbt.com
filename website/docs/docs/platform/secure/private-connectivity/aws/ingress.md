@@ -9,7 +9,11 @@ availability:
   minPlan: enterprise_plus
 ---
 
-# Configuring AWS PrivateLink for single-tenant ingress
+import SetUpPages from '/snippets/_available-tiers-enterprise-plus.md';
+
+# Configuring AWS PrivateLink for single-tenant ingress <Lifecycle status="public_preview"/>
+
+<SetUpPages features={'/snippets/_available-tiers-enterprise-plus.md'}/>
 
 Inbound AWS PrivateLink lets your services reach a single-tenant <Constant name="dbt_platform" /> instance privately over your access URL, without traffic traversing the public internet. You create an interface VPC endpoint in your AWS account that connects to the PrivateLink endpoint service <Constant name="dbt" /> publishes in front of your instance.
 
