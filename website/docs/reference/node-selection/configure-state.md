@@ -32,12 +32,20 @@ dbt ls --project-dir projects/data_warehouse --select "state:modified" --state t
 dbt ls --project-dir projects/data_warehouse --select "state:modified" --state /full/path/to/tmp/state
 ```
 
-When dbt finds no `manifest.json` at the resolved path, it doesn't tell you the file is missing. It reports the selection method failing instead:
+When dbt finds no `manifest.json` at the resolved path, the error doesn't say the file is missing. With a `state:` selector, it reports the selection method failing instead:
 
 ```text
 Encountered an error:
 Runtime Error
   Got a state selector method, but no comparison manifest
+```
+
+With `--defer`, the error names `--state`, even when `--defer-state` is the path that failed:
+
+```text
+Encountered an error:
+Runtime Error
+  Could not find manifest in --state path: "tmp/state"
 ```
 
 </VersionBlock>
@@ -54,11 +62,13 @@ dbt ls --project-dir projects/data_warehouse --select "state:modified" --state t
 dbt ls --project-dir projects/data_warehouse --select "state:modified" --state /full/path/to/tmp/state
 ```
 
-When dbt finds no `manifest.json` at the resolved path, it names the missing file:
+With a `state:` selector, a missing `manifest.json` at the resolved path names the file:
 
 ```text
 [ManifestLoadFailed (dbt1150)]: Failed to load manifest.json from state path 'tmp/state'
 ```
+
+With `--defer`, a missing manifest doesn't raise an error. dbt skips deferral and the command still succeeds, so double-check your path.
 
 </VersionBlock>
 
