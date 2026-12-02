@@ -11,7 +11,7 @@ availability:
   minPlan: enterprise
 ---
 
-# Setting up state-aware orchestration <Lifecycle status="private_preview" />
+# Setting up state-aware orchestration
 
 <IntroText>
 

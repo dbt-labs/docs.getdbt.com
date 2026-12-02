@@ -327,6 +327,8 @@ Yes. If a group has no [SSO mappings](#sso-mappings), it stays unmanaged &mdash;
 
 Add an SSO mapping to an unmanaged group and it becomes managed: from then on, <Constant name="dbt" /> adjusts membership at sign-in based on the user's IdP groups.
 
+SSO mappings apply per group, so you can mix mapped and manually managed groups in the same account. Any manual change to a mapped group is overridden the next time the user signs in.
+
 </Expandable>
 
 <Expandable alt_header="Can I configure a user's license type based on IdP attributes?">
@@ -345,7 +347,7 @@ Don't try to edit your own user, as this isn't allowed for security reasons. You
 
 Each <Constant name="dbt" /> plan has a base number of Developer and Read-Only licenses. You can add or remove licenses by modifying the number of users in your account settings. 
   - If you're on an Enterprise or Enterprise+ plan and have the correct [permissions](/docs/platform/manage-access/enterprise-permissions), you can add or remove developers by adjusting your developer user seat count in **Account settings** -> **Users**.
-  - If you're on a Starter plan and have the correct [permissions](/docs/platform/manage-access/self-service-permissions), you can add or remove developers by making two changes: adjust your developer user seat count AND your developer billing seat count in **Account settings** -> **Users** and then in **Account settings** -> **Billing**.
+  - If you're on a Starter plan and have the correct [permissions](/docs/platform/manage-access/self-service-permissions), you can add or remove developers by making two changes: invite or delete users in **Account settings** > **Users**, and change your billable seat count on **Billing details** in **Account settings** (under **Billing & Usage**, labeled **Billing** on some accounts, then **Overview** if it appears).
 
 For detailed steps, refer to [Users and licenses](/docs/platform/manage-access/seats-and-users#licenses).
 
