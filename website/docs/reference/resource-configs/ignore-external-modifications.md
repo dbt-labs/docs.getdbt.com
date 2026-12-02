@@ -61,14 +61,12 @@ By default, dbt State reuses a node even if it was changed outside of dbt since 
 
 Set `ignore_external_modifications: false` if you want dbt State to force a rebuild when it detects an external change. dbt State detects external changes by comparing the target's last-modified timestamp in your warehouse against what it recorded on the previous run.
 
-:::note External change detection
-In some cases, dbt may incorrectly identify its own changes as external when `ignore_external_modifications` is set to `false`, triggering an unexpected rebuild. We recommend keeping this set to `true` unless you need dbt to rebuild models whenever it detects an external change.
-:::
-
+<SimpleTable>
 | Value | Behavior |
 |-------|----------|
 | `true` (default) | dbt State reuses a node even if it was modified outside of dbt. |
 | `false` | dbt State forces a rebuild when the target's last-modified time is newer than what dbt State recorded, or if the warehouse timestamp or dbt State's recorded timestamp is unavailable. |
+</SimpleTable>
 
 </VersionBlock>
 
@@ -78,18 +76,18 @@ By default, dbt State forces a rebuild when it detects that a node was changed o
 
 Set `ignore_external_modifications: true` if you want dbt State to reuse a node even when it detects an external change. dbt State detects external changes by comparing the target's last-modified timestamp in your warehouse against what it recorded on the previous run.
 
-:::note External change detection
-In some cases, dbt may incorrectly identify its own changes as external, triggering an unexpected rebuild. We recommend setting `ignore_external_modifications` to `true` unless you need dbt to rebuild models whenever it detects an external change.
-:::
-
+<SimpleTable>
 | Value | Behavior |
 |-------|----------|
 | `true` | dbt State reuses a node even if it was modified outside of dbt. |
 | `false` (default) | dbt State forces a rebuild when the target's last-modified time is newer than what dbt State recorded, or if the warehouse timestamp or dbt State's recorded timestamp is unavailable. |
+</SimpleTable>
 
 </VersionBlock>
 
 With `ignore_external_modifications: true`, dbt State clones the node even if the clone source was modified after the last run. With `false`, dbt State builds the node instead.
+
+In some cases, dbt may identify its own changes as external, which can trigger a rebuild if `ignore_external_modifications` is `false`. We recommend setting `ignore_external_modifications` to `true` unless you need dbt to rebuild models whenever it detects an external change.
 
 This config only applies to the node's own target table. Upstream nodes are always checked for modifications regardless of this setting.
 
