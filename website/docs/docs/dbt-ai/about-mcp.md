@@ -16,7 +16,9 @@ The [dbt MCP server](https://github.com/dbt-labs/dbt-mcp) provides a standardize
 
 </IntroText>
 
-To help with dbt, assistants need your project metadata and, when you allow it, supported actions such as CLI runs, platform APIs, and <Constant name="semantic_layer" /> queries. The dbt MCP server exposes those to MCP clients and supports use cases such as conversational access to data, agentic automation for dbt workflows, and AI-assisted development. This page covers local and remote setups, available tools, and how to get started.
+The dbt MCP server lets AI tools, such as Claude or ChatGPT, work with your dbt project. Connected AI tools can read your project metadata and, when allowed, take actions like running dbt commands, calling <Constant name="dbt_platform"/> APIs, and querying the <Constant name="semantic_layer" />. Use it to ask questions about your data in plain language, automate dbt workflows, or AI-assisted development.
+
+This page covers local and remote setups, available tools, and how to get started.
 
 The dbt MCP server gives MCP clients access to:
 
