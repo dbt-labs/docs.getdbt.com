@@ -50,6 +50,7 @@ const sidebarSettings = {
       items: [
         "docs/about-setup",
         "docs/environments-in-dbt",
+        "docs/environment-variables",
         {
           type: "category",
           label: "dbt platform setup",
@@ -300,7 +301,6 @@ const sidebarSettings = {
             "docs/local/about-local",
             "docs/local/install-dbt",
             "docs/local/dbt-networking-requirements",
-            "docs/local/configure-environment-variables",
             "docs/local/profiles.yml",
             "docs/local/connection-profiles",
             "docs/local/dbt-environments",
@@ -683,7 +683,6 @@ const sidebarSettings = {
           link: { type: "doc", id: "docs/build/enhance-your-code" },
           items: [
             "docs/build/enhance-your-code",
-            "docs/build/environment-variables",
             "docs/build/hooks-operations",
             "docs/build/packages",
             "docs/build/project-variables",

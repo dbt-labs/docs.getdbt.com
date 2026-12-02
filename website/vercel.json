@@ -3430,8 +3430,18 @@
       "permanent": true
     },
     {
+      "source": "/docs/build/environment-variables",
+      "destination": "/docs/environment-variables",
+      "permanent": true
+    },
+    {
+      "source": "/docs/local/configure-environment-variables",
+      "destination": "/docs/environment-variables?env-type=local#using-a-env-file",
+      "permanent": true
+    },
+    {
       "source": "/docs/dbt-cloud/using-dbt-cloud/cloud-environment-variables",
-      "destination": "/docs/build/environment-variables",
+      "destination": "/docs/environment-variables",
       "permanent": true
     },
     {
