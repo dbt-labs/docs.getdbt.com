@@ -18,13 +18,7 @@ You can use environment variables in both the <Constant name="dbt_platform" /> a
 
 Environment variable keys are uppercase and case sensitive, so the key in `env_var()` must exactly match the variable you defined.
 
-## Set and override environment variables {#setting-and-overriding-environment-variables}
-
-Select the tab for where you run dbt to see how to set and override environment variables there.
-
-<Tabs queryString="env-type">
-
-<TabItem value="platform" label="dbt platform">
+## Set and override environment variables in the dbt platform {#setting-and-overriding-environment-variables}
 
 :::info Environment variable naming and prefixing
 Environment variables in the <Constant name="dbt_platform" /> must be prefixed with either `DBT_`, `DBT_ENV_SECRET_`, or `DBT_ENV_CUSTOM_ENV_`. When you reference `{{ env_var('DBT_KEY') }}` in your project code, the key must exactly match the variable defined in the <Constant name="dbt_platform" /> UI.
@@ -92,13 +86,11 @@ To refresh the <Constant name="studio_ide" /> mid-development, click on either t
 
 There are some known issues with partial parsing of a project and changing environment variables mid-session in the IDE. If you find that your dbt project is not compiling to the values you've set, try deleting the `target/partial_parse.msgpack` file in your dbt project which will force dbt to re-compile your whole project.
 
-</TabItem>
-
-<TabItem value="local" label="Local development">
+## Set environment variables in local development {#local-environment-variables}
 
 <Constant name="fusion"/> automatically loads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal). This helps you manage credentials and settings without hardcoding them in your `profiles.yml` or exposing them in your shell history. You can also set variables in your shell profile (such as `~/.zshrc` or `~/.bashrc`) or in the dbt VS Code extension settings.
 
-### Using a `.env` file {#using-a-env-file}
+### Using a `.env` file
 
 1. Create a `.env` file in your current working directory (typically at the root of your dbt project):
    ```env
@@ -157,10 +149,6 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
 </VersionBlock>
 
 For more details on managing environment variables with the dbt VS Code extension, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
-
-</TabItem>
-
-</Tabs>
 
 <VersionBlock firstVersion="1.12">
 

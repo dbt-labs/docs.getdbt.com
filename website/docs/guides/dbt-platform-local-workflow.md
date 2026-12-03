@@ -413,7 +413,7 @@ The following table summarizes the key differences between the two development p
 - [`dbt environment` command](/reference/commands/dbt-environment)
 - [<Constant name="fusion" /> releases and release channels](/docs/dbt/dbt-releases)
 - [About profiles.yml](/docs/local/profiles.yml)
-- [Environment variables (local)](/docs/environment-variables?env-type=local#using-a-env-file)
+- [Environment variables (local)](/docs/environment-variables#local-environment-variables)
 - [VS Code dev containers](https://code.visualstudio.com/docs/devcontainers/containers)
 - [dbt Mesh overview](/docs/mesh/about-mesh)
 - [Deferral in dbt](/docs/platform/about-defer)

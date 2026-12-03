@@ -3436,7 +3436,7 @@
     },
     {
       "source": "/docs/local/configure-environment-variables",
-      "destination": "/docs/environment-variables?env-type=local#using-a-env-file",
+      "destination": "/docs/environment-variables#local-environment-variables",
       "permanent": true
     },
     {
