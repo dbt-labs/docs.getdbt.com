@@ -78,7 +78,6 @@ Choose which AI providers and model families your account can use on the **AI pr
 A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
-<!-- mirna: should this setting apply to dbt Copilot too? The UI text says Copilot runs on these models. -->
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - dbt Labs adds and retires <Term id="managed" /> models over time. For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
