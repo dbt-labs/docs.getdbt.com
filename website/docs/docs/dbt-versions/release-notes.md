@@ -62,6 +62,12 @@ The full list lives in website/release-note-areas.json.
 - **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
 - **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
 
+#### dbt AI and agents {#dbt-ai-and-agents-december-2026}
+
+##### Wizard
+
+- **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** &rarr; **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
