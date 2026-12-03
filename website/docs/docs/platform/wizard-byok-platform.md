@@ -34,7 +34,8 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
 
 ## Things to know before you start
 
-- When any BYOK key is connected, <Constant name="wizard" /> uses your key and ignores the [dbt <Term id="managed" /> models](/docs/platform/manage-dbt-ai#configure-ai-provider).
+- When Key management is set to Your own keys, Wizard uses your keys instead of dbt Labs managed models."
+
 - You'll incur API calls and charges from your provider.
 
 ## Connect your provider {#configure-ai-provider}
