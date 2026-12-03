@@ -34,17 +34,15 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
 
 ## Things to know before you start
 
-- When any BYOK key is connected, <Constant name="wizard" /> uses your key and ignores the [dbt <Term id="managed" /> providers](/docs/platform/manage-dbt-ai#configure-ai-provider).
+- When any BYOK key is connected, <Constant name="wizard" /> uses your key and ignores the [dbt <Term id="managed" /> models](/docs/platform/manage-dbt-ai#configure-ai-provider).
 - You can connect either OpenAI or Azure OpenAI, not both. Connecting one replaces the other.
 - You'll incur API calls and charges from your provider.
 
 ## Connect your provider {#configure-ai-provider}
 
-<!-- TODO: confirm exact UI labels against the shipped UI and add new screenshots of the Managed by you card and each provider drawer. The old account-integration-*.png screenshots show the previous UI. -->
-
 1. Click your account name and select **Account settings** in the side menu.
 2. Click **AI providers**.
-3. On the **Managed by you** card, select the provider you want to connect.
+3. Under **Key management**, select **Your own keys**.
 4. Follow the steps for your provider:
 
 <Tabs queryString="wizard-ai-integration">
@@ -77,6 +75,8 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
   </TabItem>
 
   <TabItem value="azure" label="Azure AI Foundry">
+
+  <!-- mirna: the Key management dropdown says "Requires your own OpenAI or Anthropic API key". Is Azure AI Foundry / Azure OpenAI still a supported BYOK option in the new UI? -->
 
   To learn about deploying models on Azure, refer to [Deploy models on Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-models-openai) and [Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/).
 
