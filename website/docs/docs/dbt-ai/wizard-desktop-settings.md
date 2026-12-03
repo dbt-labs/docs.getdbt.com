@@ -89,7 +89,7 @@ Select **Refresh** to re-check which providers and models are available. If you'
 </SimpleTable>
 
 :::note Signed in with a dbt platform account
-If you sign in with a <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families your admin enabled for that account. For example, if your admin turns on OpenAI and turns off open weight models, you see OpenAI models and no open weight models. To learn how admins set this, refer to [Control AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider).
+If you sign in with a <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families your admin enabled for that account for dbt Labs managed models. For example, if your admin turns on OpenAI and turns off open weight models, you see OpenAI models and no open weight models. Providers you add yourself with [BYOK](/docs/dbt-ai/wizard-desktop-byok) aren't affected by your admin's settings. To learn how admins set this, refer to [Control AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider).
 :::
 
 Each provider lists how many of its models are enabled, such as `6/6 models enabled`. Select **Configure** to add credentials and turn individual models on or off. You then pick the model and reasoning effort per chat from the chat composer, not here.
