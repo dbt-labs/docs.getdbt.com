@@ -49,6 +49,19 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## December 2026
+
+#### Catalog {#catalog-december-2026}
+
+- **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
+
+- **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+- **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+- **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
@@ -60,6 +73,11 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** When dbt AI providers need an account, chat and the model picker now tell you what's missing and open the account picker, instead of showing a generic provider error.
 - **Behavior change:** Remote MCP calls without the required permissions can now fail earlier, and invalid arguments or conflicting project and environment selections return clearer errors. If a call fails, check the permissions on the resource and your configured IDs. For help, refer to [remote MCP troubleshooting](/docs/dbt-ai/mcp-troubleshooting#troubleshooting).
 
+#### dbt State {#dbt-state-november-2026}
+- **New:** Use the [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config to control whether dbt State reuses (`true`) or rebuilds (`false`) a node when it detects an external modification (for example, a direct change to the table in your warehouse).
+
+  The default value of this config is `true` in dbt v1 and `false` in dbt v2. The v2 default will change to `true` in a future release.
+
 ##### Wizard
 
 - **New:** <Constant name="wizard" /> chats in the home tab and <Constant name="studio_ide" /> now run in the background. Switch tabs or close the page and <Constant name="wizard" /> keeps working. Reopen the chat from your chat history to see the result. Each chat shows a status indicator (running, unread, idle, done, waiting for input, or failed), so you can run several chats at once in any mode. Refer to [Background chats](/docs/platform/wizard-home#background-chats).
@@ -69,6 +87,8 @@ The full list lives in website/release-note-areas.json.
 - **New:** <Constant name="wizard" /> now automatically switches to AWS Bedrock if an AI model provider (OpenAI, Anthropic, or Fireworks) has an outage, so you can keep working. Available for <Constant name="dbt_platform" /> accounts hosted on AWS that use dbt <Term id="managed" /> models. Learn more about [automatic backup during outages](/docs/dbt-ai/pricing-billing/overview#automatic-backup-during-outages).
 - **Enhancement:** In the full-screen <Constant name="wizard" />, you can resize the conversation sidebar, collapse it with **Hide conversations**, and reopen it with **Show conversations**. Hover over a truncated chat title to see the full title. Older chats now load as you scroll, without reloading the whole list.
 - **Enhancement:** <Constant name="wizard" /> now uses the built-in [dbt information schema](/docs/build/dbt-information-schema) skill to answer questions about your project, instead of reading product docs. Refer to [Built-in dbt skills](/docs/dbt-ai/wizard-platform-skills#built-in-dbt-skills).
+- **Fix:** If the model you selected becomes unavailable mid-chat, for example because an admin turned off its provider, <Constant name="wizard" /> now runs your request with the **Auto** model instead of failing, then refreshes the model picker to **Auto**. Learn more about [choosing a model](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
+- **Fix:** `get_job_run_details` no longer fails when <Constant name="wizard" /> looks up a job run with large step logs. It now returns the run's status and timing without the step logs. This also applies to the remote dbt MCP server. Refer to [Available tools](/docs/dbt-ai/mcp-available-tools).
 - **Fix:** In the full-screen <Constant name="wizard" />, a long conversation history no longer pushes the message box off the screen. History scrolls in place, and older chats load only when you scroll down the conversation list.
 - **Fix:** When you allow a command for the session, <Constant name="wizard" /> no longer asks you to approve it again later in the same response.
 - **Fix:** When <Constant name="wizard" /> switches to AWS Bedrock during a provider outage, requests in an ongoing conversation no longer fail because of reasoning data from the original provider. Learn more about [automatic backup during outages](/docs/dbt-ai/pricing-billing/overview#automatic-backup-during-outages).
@@ -78,6 +98,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** <Constant name="wizard" /> validation now works with Azure, Snowflake, Gemini, and Databricks models.
 - **Fix:** <Constant name="wizard" /> no longer adds a stray file to new environments or your commits. Creating and restoring environments also works in repositories that already track that file.
 - **Fix:** When <Constant name="wizard" /> prepares validation, fatal <Constant name="platform_cli" /> errors now show as readable messages instead of raw JSON.
+- **Behavior change:** <Constant name="wizard" /> now rejects messages longer than 64 KiB immediately, so long messages no longer fail partway through a run. If you see a "message too long" error, shorten your message or split it across several messages.
 - **Behavior change:** `execute_sql` in <Constant name="wizard" /> and the remote dbt MCP server now runs only a single read-only `SELECT` query. It rejects queries that write data, contain more than one statement, or use Jinja other than literal `ref()` calls. Warehouse permissions still govern what views and functions in a query can do.
 
 ##### Wizard Desktop
@@ -112,12 +133,16 @@ The full list lives in website/release-note-areas.json.
 
 #### Studio IDE {#studio-ide-november-2026}
 
+- **New:** When your environment uses a [custom protected primary branch](/faqs/Environments/custom-branch-settings), <Constant name="studio_ide" /> and <Constant name="wizard" /> now ask you to confirm before you push to that branch. That helps stop accidental pushes that skip your branch protection rules.
+- **Fix:** When a dbt v2 run reuses a model from an earlier run, <Constant name="studio_ide" /> now shows **Reused**. It used to show **Skip**.
 - **Fix:** A long error popup, such as a file path from a lint warning, now wraps onto the next line so you can still see the dismiss button.
 - **Behavior change:** dbt v2 runs in <Constant name="studio_ide" /> now follow the [`threads`](/docs/running-a-dbt-project/using-threads) value in your [user credentials](/docs/dbt-platform-environments#set-user-credentials) instead of the dbt v2 default (for example, 48 on Snowflake). The same change also applies to Canvas runs. Jobs, dbt v1 runs, and editor features such as autocomplete are unchanged.
 
 #### Catalog {#catalog-november-2026}
 
+- **New:** The [Discovery API](/docs/dbt-apis/discovery-api) now exposes a `columnCount` field on applied-state models, sources, seeds, and snapshots. It returns the number of catalog columns: `null` if the node has no catalog entry, and `0` if there are no columns. Refer to the [models object schema](/docs/dbt-apis/discovery-schema-environment-applied-models) for the full field list.
 - **Enhancement:** The [**Marts**](/docs/explore/explore-projects#catalog-overview) table on the Catalog project landing page now shows 20 rows per page by default, up from 5. The page size dropdown includes a **20 Rows** option, so you move through the list with fewer page turns.
+- **Fix:** <Constant name="catalog" /> no longer crashes when an [`accepted_values` data test](/reference/resource-properties/data-tests#accepted_values) uses a Jinja expression, such as `{{ var('x') }}`. The test [details page](/docs/explore/explore-projects#view-resource-details), lineage drawer, and **Columns** tab tooltip now display the raw Jinja text instead.
 - **Fix:** In the [Discovery API](/docs/dbt-apis/discovery-api), a model's parents used to leave out models that live in another project ([Mesh](/docs/mesh/about-mesh)). Those parent models are included now. Lineage already listed these parents.
 
 #### Orchestration and run status {#orchestration-and-run-status-november-2026}
@@ -128,7 +153,9 @@ The full list lives in website/release-note-areas.json.
 #### APIs, Identity, and Administration {#apis-identity-and-administration-november-2026}
 
 - **New:** Set an expiration date when you create a [personal access token](/docs/dbt-apis/user-tokens#set-a-token-expiration) or [service token](/docs/dbt-apis/service-tokens#set-a-token-expiration). Choose 7, 14, 30, 90, or 365 days, or keep the default of no expiry. Existing tokens that don't have an expiration set won't expire.
+- **Enhancement:** More [permission sets](/docs/platform/manage-access/enterprise-permissions#account-permissions) can now access [webhooks](/docs/deploy/webhooks). Notification Manager can create, edit, delete, and test webhooks, and view their deliveries. Account Viewer and Security Admin can view webhook subscriptions. Testing a webhook and viewing its deliveries require write access.
 - **Enhancement:** The [Assign User to Groups API](/dbt-cloud/api-v3?version=2#/operations/Assign%20User%20to%20Groups) (`POST /api/v3/accounts/{account_id}/assign-groups/`) now accepts `add_group_ids` and `remove_group_ids`. Use these fields to add a user to groups, or remove them from groups, without replacing every group they belong to. Sending `desired_group_ids` still replaces the full list.
+- **Fix:** Setting `default_license_type` to a license type that isn't on the account’s plan now returns HTTP 400 with a field error. SSO, SCIM (System for Cross-domain Identity Management), and JIT provisioning also return an error instead of failing silently.
 - **Fix:** SCIM (System for Cross-domain Identity Management) lets an identity provider, such as Okta, manage groups in dbt. Previously, when the provider removed a group’s last member, dbt returned a success response but left the member in the group. dbt now clears the group when it receives an empty member list.
 - **Fix:** Creating an OpenAI key when the account already has one now returns 409 and the message “This account already has an OpenAI key.” Creating the same SCIM user twice at the same time also returns 409. Requests to the v1 and v2 Admin API for something that doesn’t exist, or for an account you can’t access, now return 404 (not found). These requests used to return a server error (500).
 - **Fix:** Attempting to delete a System for Cross-domain Identity Management (SCIM)-managed user while manual updates are disabled now returns HTTP 400 with an actionable message directing you to enable "[Allow manual updates](/docs/platform/manage-access/scim-faq#what-does-allow-manual-updates-mean)" in SSO and SCIM settings, rather than a generic HTTP 500 error.
@@ -136,12 +163,22 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** When an account had more than 1,000 groups, some of a user's assigned [groups](/docs/platform/manage-access/about-user-access#groups) were missing from the user details view. All assigned groups now appear checked. Saving with `POST /api/v3/accounts/{id}/assign-groups/` also keeps the full list of groups.
 - **Fix:** Creating or updating an [IP restriction](/docs/platform/secure/ip-restrictions) with a missing or invalid `type` now returns a 400 error (the request was invalid) and a message that describes the problem, instead of a 500 server error. A missing `name` is rejected with a 400 error too. Before this fix, dbt saved that missing name as the word None.
 - **Fix:** Accounts on the usage plan can now complete the upgrade to [Starter](/docs/platform/billing/plans-and-billing#starter-plan-billing) without the checkout spinning indefinitely. The purchase button stays available when a card is already on file.
+- **Fix:** [SCIM](/docs/platform/manage-access/scim) (System for Cross-domain Identity Management) now gives every user and group a unique UUID, with no overlap between the two. Previously, user and group IDs could overlap, which caused errors for some customers.
+- **Behavior change:** If an API request includes `?account_id=` and that value doesn't match the token or subdomain, the API now returns 403, 404, or 400. Invalid values (for example, it's not an integer, it's duplicated, or it conflicts with another value) return HTTP 400. Before, the parameter could be ignored.
+- **Behavior change:** API requests to a deleted account subdomain now return HTTP 404. Requests to a subdomain that matches two live accounts also return HTTP 404. Related auth checks return HTTP 403. Before, these cases could continue without a clear error.
+- **Behavior change:** `POST /api/v3/accounts/{account_id}/users/{user_id}/account-apikeys/` now returns HTTP 400 for `type` values of `SCIM`, `NATIVE_APP_USER_LINK`, or empty values. Accepted types are `CLOUD_CLI` and `GENERAL`. Validation errors now appear in the `data` field instead of `status.user_message`.
 - **Behavior change:** When creating a personal access token (PAT) using the [Create Account Scoped PAT](/dbt-cloud/api-v3#/operations/Create%20Account%20Scoped%20PAT) endpoint, you can now choose between two token types in the optional `type` field: `1` for a CLI token or `2` for a general token. Values other than `1` or `2` will return a `400` error, and no token will be created. Validation error messages now appear in `data` instead of `status.user_message`.
 - **Behavior change:** On [Admin API v2](/dbt-cloud/api-v2#/operations/List%20Repositories) and [Admin API v3](/dbt-cloud/api-v3#/operations/List%20Repositories) of the repositories API, `full_name` and `web_url` are now taken from the repository's web address. `full_name` is deprecated. The API no longer returns a custom `full_name` you set earlier.
+
+#### Cost Insights {#cost-insights-november-2026}
+
+- **Public preview:** [Custom relation overrides](/docs/explore/set-up-cost-insights#custom-relation-overrides) for Cost Insights are now in public preview for Snowflake connections. If your credentials can't access the `SNOWFLAKE` system database, you can point Cost Insights at your own tables or views instead. 
+- **Fix:** Scheduled Cost Insights runs for Redshift now use the connection’s [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials), the same credentials a manual retest uses. Before, the connection badge could turn red every day and cost data was skipped without a clear warning.
 
 #### Integrations {#integrations-november-2026}
 
 - **Beta:** Bringing your own [custom GitHub application](/docs/platform/git/connect-github#custom-github-application) is now in beta and available to all Enterprise and Enterprise+ accounts. You no longer need to contact your account manager for access. Use it to natively connect GitHub Enterprise Server or GitHub with EU data residency, instead of a git URL and SSH.
+- **Beta:** [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse?version=2.0) connections for dbt v2 on <Constant name="dbt_platform" /> are now in beta. Select **ClickHouse** as a warehouse connection option when managing a project in <Constant name="dbt_platform" />.
 
 #### dbt v2 {#dbt-v2-november-2026}
 
@@ -183,6 +220,9 @@ The full list lives in website/release-note-areas.json.
 - **Enhancement:** On the environment settings page, the delete button now says **Delete environment**. The old label was **Delete**, which made it easier to remove the wrong thing.
 - **Enhancement:** The rollback version section in **Account settings** now uses "dbt v2" instead of "Fusion" in all section headers, modal titles, button labels, and descriptive copy.
 - **Enhancement:** The "Preview" badge no longer appears next to dbt v2 Stable in job and environment version settings or the upgrade checklist for Databricks projects.
+- **Fix:** Sources and the links from those sources to models now appear in the run [**Lineage** tab](/docs/deploy/run-visibility#lineage-tab), even when the source has no recorded run duration.
+- **Fix:** If your account moves to a plan that doesn't include the saved [default license type](/docs/platform/manage-access/seats-and-users#default-license-for-new-users), that type now shows as disabled in settings with the label **Not available on your plan.** Users who sign in with Single Sign-On (SSO) or just-in-time (JIT) provisioning now see a message asking an admin to update the default license. Previously the sign in failed without explanation.
+- **Fix:** On [job](/docs/deploy/deploy-jobs#job-settings-history), [environment](/docs/dbt-platform-environments#environment-settings-history), project, and connection pages, the **History** tab now shows recent changes correctly. Previously, accounts with a lot of activity could see **No recorded history** even after a recent change.
 - **Fix:** Model name search in the run step structured logs view is now case-insensitive and trims surrounding whitespace, so a search for `my_model` matches `My_Model`. Changing the search term also resets pagination to the first page, fixing an issue where narrowing results on a later page showed an empty list with no "No models found" message.
 - **Fix:** Untitled buffers switched to Markdown, JSON, or YAML using Change Language Mode now format with Prettier instead of the SQL formatter. The [Format](/docs/platform/studio-ide/lint-format#format-yaml-markdown-json) button is also no longer hidden for these buffers when SQLFluff is selected as the linter.
 - **Fix:** If you cancel connecting Slack, you return to the Integrations page with a cancellation message instead of an error.

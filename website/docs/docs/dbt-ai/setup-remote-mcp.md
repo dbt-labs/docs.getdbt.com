@@ -30,7 +30,7 @@ The remote MCP server is the ideal choice when:
 <SimpleTable>
 | If you need... | Use... |
 | --- | --- |
-| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)** <br /> Available in public beta for Starter, Enterprise, and Enterprise+ accounts |
+| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)** <br /> Available for Starter, Enterprise, and Enterprise+ accounts |
 | `execute_sql` with token-based auth, automation, shared setup, or clients without OAuth | **Token-based** with a [personal access token (PAT)](/docs/dbt-apis/user-tokens) |
 | Shared or team setup | **Service token** (token-based) |
 | CI or automation | **Service token** (token-based) |
@@ -60,7 +60,7 @@ For available permission sets, refer to [Enterprise permissions](/docs/platform/
 
 Service tokens with metadata read access can use `text_to_sql` to generate SQL. They can't use `execute_sql` to run it.
 
-## OAuth (remote MCP) <Lifecycle status="beta,self_service,managed,managed_plus" /> {#oauth-remote-mcp}
+## OAuth (remote MCP) <Lifecycle status="self_service,managed,managed_plus" /> {#oauth-remote-mcp}
 
 OAuth lets you connect to the remote MCP server without copying API tokens into your MCP client, when your client supports OAuth for HTTP-based MCP servers.
 
@@ -176,7 +176,7 @@ By default, <Constant name="fusion"/> tools use the environment you set in `x-db
 
 ## Examples
 
-The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp) in Beta, you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
+The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp), you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
 
 
 <Tabs groupId="auth-method">
