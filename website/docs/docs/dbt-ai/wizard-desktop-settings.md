@@ -84,6 +84,10 @@ Choose how <Constant name="wizard" /> reaches a model. Come here if you selected
 
 </SimpleTable>
 
+:::note Signed in with a dbt platform account
+If you sign in with a <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families your admin enabled for that account. For example, if your admin turns on OpenAI and turns off open weight models, you see OpenAI models and no open weight models. To learn how admins set this, refer to [Control AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider).
+:::
+
 Each provider lists how many of its models are enabled, such as `6/6 models enabled`. Select **Configure** to add credentials and turn individual models on or off. You then pick the model and reasoning effort per chat from the chat composer, not here.
 
 
