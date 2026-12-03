@@ -24,7 +24,7 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
 ## Prerequisites
 
 - A [<Constant name="dbt_platform" /> account](https://www.getdbt.com/pricing) on a Starter, Enterprise, or Enterprise+ plan
-- Access to the **AI providers** page in **Account settings**. Refer to [Who can manage AI settings](/docs/platform/manage-dbt-ai#who-can-manage-ai-settings)
+- Access to the **AI providers** page in **Account settings**
 - An API key or credentials for your supported AI provider
 <Expandable alt_header="See the full list of supported AI providers">
 
