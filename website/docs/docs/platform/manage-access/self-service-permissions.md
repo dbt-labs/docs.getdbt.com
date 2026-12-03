@@ -58,7 +58,6 @@ The following tables outline the access that users have if they are assigned a D
 
 #### Account permissions for account roles
 
-
 | Account-level permission| Owner | Member | Read-only license|  IT license  |
 |:------------------------|:-----:|:------:|:----------------:|:------------:|
 | Account settings        |   W   |   W    |         -        |       W      |

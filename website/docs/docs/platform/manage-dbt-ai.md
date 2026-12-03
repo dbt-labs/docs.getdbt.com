@@ -44,9 +44,9 @@ Choose which AI providers and model families your account can use on the **AI pr
 
 The **AI model families** section has three settings:
 
-- **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key). 
+- **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
 - **New model family availability**: Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
-- **Enabled model families**: Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. Available only when using dbt-managed keys.
+- **Enabled model families**: Choose which models users can see and use in <Constant name="wizard" />. You turn models on or off by model family. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. This setting is available only with dbt-managed keys.
 
 <Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI providers page" />
 
@@ -55,27 +55,27 @@ The **AI model families** section has three settings:
 1. Click your account name and select **Account settings** in the side menu.
 2. Click **AI providers** and under **Key management**, choose how keys are managed:
    - **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt Labs manages keys.
-   - **Your own keys**: Bring-your-own-key (BYOK) and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
+   - **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt Labs and Your own keys" />
 3. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
    - **Enable new model families automatically**: New model families are available to users as soon as dbt Labs adds them.
    - **Enable new model families manually**: New model families remain unavailable until an admin enables them.
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-new-model-families.png" width="75%" title="The New model family availability dropdown" />
-4. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements. These toggles apply only when using dbt-managed keys and at least one model family is selected.
+4. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off based on your organization's requirements. These toggles apply only with dbt-managed keys, and you must turn on at least one model family.
 5. Click **Save**. To discard your changes, click **Cancel**.
 
 A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
-- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and the **Enabled model families** toggles are hidden, because they only apply to **Managed by dbt Labs**. Your toggle settings are kept if you switch back. To switch back, at least one model family needs to be on.
+- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt Labs**. <Constant name="dbt_platform" /> keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
-#### Wizard Desktop inherits settings
+#### <Constant name="wizard" /> Desktop inherits settings
 
-If a user signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here for dbt Labs managed models. For example, if you turn on OpenAI and turn off open weight models, users will be able to see and select OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
+If a user signs in to [<Constant name="wizard" /> Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here for dbt Labs managed models. For example, if you turn on OpenAI and turn off open weight models, users can select OpenAI models in <Constant name="wizard" /> Desktop but no open weight models. Refer to [<Constant name="wizard" /> Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
 
-These settings only apply to dbt Labs managed models. Anyone can still bring their own key and add their own providers in Desktop.
+These settings apply only to dbt Labs managed models. Users can still bring their own key and add their own providers in <Constant name="wizard" /> Desktop.
 
 ## Manage spend
 
