@@ -4,8 +4,8 @@ id: "use_v2_empty_sql_rewrite"
 sidebar_label: "use v2 empty SQL rewrite"
 ---
 
-:::info <Constant name="fusion" />-only flag
-This behavior change flag is specific to dbt v2.1 and has no equivalent in <Constant name="core" />.
+:::info
+This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Constant name="core" />.
 :::
 
 <SimpleTable>
