@@ -67,7 +67,7 @@ Choose which AI providers and model families your account can use on the **AI pr
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt Labs and Your own keys" />
 
 4. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
-   - **Enable new model families automatically**: New model families are available as soon as dbt Labs adds them.
+   - **Enable new model families automatically**: New model families are available to users as soon as dbt Labs adds them.
    - **Enable new model families manually**: New model families stay off until an admin turns them on.
 
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-new-model-families.png" width="75%" title="The New model family availability dropdown" />
