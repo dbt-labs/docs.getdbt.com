@@ -63,7 +63,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
 
 ##### Wizard
-- **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open-weight models on or off and choose whether to turn on new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, see [Control AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider).
+- **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** → **AI providers**, turn OpenAI, Anthropic, and open-weight models on or off and choose whether to turn on new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, see [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
