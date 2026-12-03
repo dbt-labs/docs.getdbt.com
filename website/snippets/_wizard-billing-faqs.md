@@ -145,9 +145,9 @@ Either way, Copilot Actions are metered separately on an actions-based model and
 
 ### Tracking usage & spend limits
 
-<Expandable alt_header="Do I need a paid dbt plan or credit card to try dbt Wizard?">
+<Expandable alt_header="Do I need a specific dbt plan or a credit card to try dbt Wizard?">
 
-No. You need a free <Constant name="dbt" /> account to manage usage, billing, and spend limits, but you don't need a paid <Constant name="dbt_platform" /> plan or credit card to start the trial. If you don't have an account, you can [create one](https://www.getdbt.com/signup) during setup.
+No. All <Constant name="dbt" /> plans can manage usage, billing, and spend limits. You don't need a credit card to start the trial. If you don't have an account, you can [create one](https://www.getdbt.com/signup) during setup.
 
 </Expandable>
 
@@ -168,6 +168,21 @@ Refer to the [Model Provider Rate Table](https://www.getdbt.com/legal/dbt-wizard
 <Expandable alt_header="How does the spend limit work?">
 
 You'll be able to set a monthly spend limit for <Constant name="wizard" /> in <Constant name="dbt_platform"/>. You'll be alerted as you approach it, and usage pauses if you reach it until the limit is raised or the next billing period begins.
+
+</Expandable>
+
+<Expandable alt_header="How do I make sure I only use my included credits?">
+
+Set your monthly <Constant name="wizard" /> spend limit to `$0` in the Wizard billing page. Your account keeps using its included usage credits and the spend limit stops any usage beyond them.
+
+An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**. 
+
+Refer to the following steps to set the limit:
+
+1. Navigate to [**Account settings**](/docs/platform/account-settings).
+2. Select **Billing & Usage** under the Settings header.
+3. Open **Usage-based features > Wizard**.
+4. Set the monthly spend limit to `$0` and click **Save spend limit**.
 
 </Expandable>
 
