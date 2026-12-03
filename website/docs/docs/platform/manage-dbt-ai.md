@@ -67,11 +67,11 @@ Choose which AI providers and model families your account can use on the **AI pr
 
 4. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
    - **Enable new model families automatically**: New model families are available to users as soon as dbt Labs adds them.
-   - **Enable new model families manually**: New model families remain unavailable until an admin turns enables them.
+   - **Enable new model families manually**: New model families remain unavailable until an admin enables them.
 
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-new-model-families.png" width="75%" title="The New model family availability dropdown" />
 
-5. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on our org requirements.
+5. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements.
 6. Click **Save**. To discard your changes, click **Cancel**.
 
 A few things to know:
