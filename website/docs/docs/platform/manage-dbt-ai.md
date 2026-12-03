@@ -20,7 +20,6 @@ The details on this page are generally for admin tasks. If you're looking for wh
 
 - A [<Constant name="dbt_platform" /> account](https://www.getdbt.com/pricing) on Developer, Starter, Enterprise, or Enterprise+ plans
   - [Legacy team plans](/docs/platform/billing/plans-and-billing#legacy-plans) don't have access to <Constant name="wizard" /> and we recommend moving to a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing) to use it and other features.
-- The right access for the setting you want to change. Refer to [Who can manage AI settings](#who-can-manage-ai-settings).
 - A development environment on a supported [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing updates.
 
 ## Manage account access to AI features {#manage-ai-features}
@@ -84,18 +83,6 @@ A few things to know:
 ### Wizard Desktop inherits your settings {#wizard-desktop}
 
 When someone signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here. For example, if you turn on OpenAI and turn off open weight models, people see OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
-
-### Who can manage AI settings {#who-can-manage-ai-settings}
-
-AI settings live in three places, and each needs different access:
-
-<!-- TODO: confirm with PM. Open questions: can Starter Members edit the AI on/off setting, and does the Enterprise Billing Admin get access to AI providers? -->
-
-| Setting | Where to find it | Enterprise and Enterprise+ | Starter |
-|---|---|---|---|
-| Turn AI features on or off | **Account settings** | Account Admin | Owner |
-| Control AI providers and BYOK keys | **Account settings** → **AI providers** | Account Admin | Owner or Member |
-| Manage <Constant name="wizard" /> trial, spend limit, and usage | **Billing** | Account Admin or Billing Admin | Owner |
 
 ## Manage spend
 
