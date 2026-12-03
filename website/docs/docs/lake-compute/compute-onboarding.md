@@ -22,14 +22,13 @@ You can use Lake Compute in one of two ways:
 - **As a "sidecar" for an existing data warehouse:** Lake Compute runs selected models and publishes the results back to the warehouse, which stays your default adapter. Complete [Set up MDLS](#set-up-mdls) and [Opt in to multi-adapter invocations](#opt-in-to-multi-adapter-invocations) on this page, then follow the warehouse-specific page:
   - [Lake Compute with Snowflake](/docs/lake-compute/compute-onboarding-snowflake)
   - [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery)
-  - [Lake Compute with Databricks](/docs/lake-compute/compute-onboarding-databricks)
 
 ## Set up MDLS
 
 MDLS is Fivetran's managed data lake product, including a hosted Iceberg catalog and compute service (Lake Compute). To start using Lake Compute, you need a Fivetran account and an MDLS instance.
 
 :::info BigQuery uses a GCS destination
-The steps below create an MDLS destination on AWS S3, which is what Lake Compute with Snowflake, Lake Compute with Databricks, and Lake Compute as the only adapter use. For BigQuery, create the destination on Google Cloud Storage (GCS) instead, as described in [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery#before-you-start).
+The steps below create an MDLS destination on AWS S3, which is what Lake Compute with Snowflake and Lake Compute as the only adapter use. For BigQuery, create the destination on Google Cloud Storage (GCS) instead, as described in [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery#before-you-start).
 :::
 
 ### 1. Create a Fivetran account (if you don't already have one)
@@ -178,7 +177,6 @@ This differs from running locally, where you set both `DBT_ENGINE_EXPERIMENTAL_M
 
 - [Lake Compute with Snowflake](/docs/lake-compute/compute-onboarding-snowflake)
 - [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery)
-- [Lake Compute with Databricks](/docs/lake-compute/compute-onboarding-databricks)
 - [Lake Compute FAQs](/docs/lake-compute/compute-faq)
 ### Use Lake Compute as a "sidecar"
 
