@@ -49,6 +49,19 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## December 2026
+
+#### Catalog {#catalog-december-2026}
+
+- **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
+
+- **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+- **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+- **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
 ## November 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-november-2026}
@@ -60,6 +73,11 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** When dbt AI providers need an account, chat and the model picker now tell you what's missing and open the account picker, instead of showing a generic provider error.
 - **Behavior change:** Remote MCP calls without the required permissions can now fail earlier, and invalid arguments or conflicting project and environment selections return clearer errors. If a call fails, check the permissions on the resource and your configured IDs. For help, refer to [remote MCP troubleshooting](/docs/dbt-ai/mcp-troubleshooting#troubleshooting).
 
+#### dbt State {#dbt-state-november-2026}
+- **New:** Use the [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config to control whether dbt State reuses (`true`) or rebuilds (`false`) a node when it detects an external modification (for example, a direct change to the table in your warehouse).
+
+  The default value of this config is `true` in dbt v1 and `false` in dbt v2. The v2 default will change to `true` in a future release.
+
 ##### Wizard
 
 - **New:** <Constant name="wizard" /> chats in the home tab and <Constant name="studio_ide" /> now run in the background. Switch tabs or close the page and <Constant name="wizard" /> keeps working. Reopen the chat from your chat history to see the result. Each chat shows a status indicator (running, unread, idle, done, waiting for input, or failed), so you can run several chats at once in any mode. Refer to [Background chats](/docs/platform/wizard-home#background-chats).
@@ -69,6 +87,8 @@ The full list lives in website/release-note-areas.json.
 - **New:** <Constant name="wizard" /> now automatically switches to AWS Bedrock if an AI model provider (OpenAI, Anthropic, or Fireworks) has an outage, so you can keep working. Available for <Constant name="dbt_platform" /> accounts hosted on AWS that use dbt <Term id="managed" /> models. Learn more about [automatic backup during outages](/docs/dbt-ai/pricing-billing/overview#automatic-backup-during-outages).
 - **Enhancement:** In the full-screen <Constant name="wizard" />, you can resize the conversation sidebar, collapse it with **Hide conversations**, and reopen it with **Show conversations**. Hover over a truncated chat title to see the full title. Older chats now load as you scroll, without reloading the whole list.
 - **Enhancement:** <Constant name="wizard" /> now uses the built-in [dbt information schema](/docs/build/dbt-information-schema) skill to answer questions about your project, instead of reading product docs. Refer to [Built-in dbt skills](/docs/dbt-ai/wizard-platform-skills#built-in-dbt-skills).
+- **Fix:** If the model you selected becomes unavailable mid-chat, for example because an admin turned off its provider, <Constant name="wizard" /> now runs your request with the **Auto** model instead of failing, then refreshes the model picker to **Auto**. Learn more about [choosing a model](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
+- **Fix:** `get_job_run_details` no longer fails when <Constant name="wizard" /> looks up a job run with large step logs. It now returns the run's status and timing without the step logs. This also applies to the remote dbt MCP server. Refer to [Available tools](/docs/dbt-ai/mcp-available-tools).
 - **Fix:** In the full-screen <Constant name="wizard" />, a long conversation history no longer pushes the message box off the screen. History scrolls in place, and older chats load only when you scroll down the conversation list.
 - **Fix:** When you allow a command for the session, <Constant name="wizard" /> no longer asks you to approve it again later in the same response.
 - **Fix:** When <Constant name="wizard" /> switches to AWS Bedrock during a provider outage, requests in an ongoing conversation no longer fail because of reasoning data from the original provider. Learn more about [automatic backup during outages](/docs/dbt-ai/pricing-billing/overview#automatic-backup-during-outages).
@@ -78,6 +98,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** <Constant name="wizard" /> validation now works with Azure, Snowflake, Gemini, and Databricks models.
 - **Fix:** <Constant name="wizard" /> no longer adds a stray file to new environments or your commits. Creating and restoring environments also works in repositories that already track that file.
 - **Fix:** When <Constant name="wizard" /> prepares validation, fatal <Constant name="platform_cli" /> errors now show as readable messages instead of raw JSON.
+- **Behavior change:** <Constant name="wizard" /> now rejects messages longer than 64 KiB immediately, so long messages no longer fail partway through a run. If you see a "message too long" error, shorten your message or split it across several messages.
 - **Behavior change:** `execute_sql` in <Constant name="wizard" /> and the remote dbt MCP server now runs only a single read-only `SELECT` query. It rejects queries that write data, contain more than one statement, or use Jinja other than literal `ref()` calls. Warehouse permissions still govern what views and functions in a query can do.
 
 ##### Wizard Desktop
