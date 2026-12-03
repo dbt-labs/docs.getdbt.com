@@ -59,7 +59,7 @@ models:
 
 By default, dbt State reuses a node even if it was changed outside of dbt since the last run (for example, by a direct change to the table in your warehouse).
 
-`ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt, for example by a direct write in your warehouse. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.
+`ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.
 
 <SimpleTable>
 | Value | Behavior |
@@ -74,13 +74,13 @@ By default, dbt State reuses a node even if it was changed outside of dbt since 
 
 By default, dbt State forces a rebuild when it detects that a node was changed outside of dbt since the last run (for example, by a direct change to the table in your warehouse).
 
-Set `ignore_external_modifications: true` if you want dbt State to reuse a node even when it detects an external change. dbt State detects external changes by comparing the target's last-modified timestamp in your warehouse against what it recorded on the previous run.
+`ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.
 
 <SimpleTable>
 | Value | Behavior |
 |-------|----------|
 | `true` | dbt State reuses a node even if it was modified outside of dbt. |
-| `false` (default) | dbt State forces a rebuild when the target's last-modified time is newer than what dbt State recorded, or if the warehouse timestamp or dbt State's recorded timestamp is unavailable. |
+| `false` (default) | dbt State rebuilds the node instead of reusing it. It also rebuilds if the warehouse timestamp or its own recorded timestamp is unavailable. |
 </SimpleTable>
 
 </VersionBlock>
