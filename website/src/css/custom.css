@@ -3675,12 +3675,21 @@ html[data-theme='dark'] .rss-icon {
 }
 
 .heading-section-hidden {
-  display: none !important;
+  /* The element stays in layout (content-visibility: hidden via hidden="until-found")
+     so find-in-page can reach it. Remove its box so no gaps remain. */
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
 }
 
+/* Browsers without until-found support fall back to display: none. */
 @media print {
   .heading-section-hidden {
+    content-visibility: visible !important;
     display: revert !important;
+    margin: revert !important;
+    padding: revert !important;
+    border-width: revert !important;
   }
 
   .heading-toggle {
