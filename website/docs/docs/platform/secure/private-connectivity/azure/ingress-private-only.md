@@ -18,22 +18,18 @@ import EndpointSteps from '/snippets/_azure-ingress-endpoint-steps.md';
 
 A private-only single-tenant <Constant name="dbt_platform" /> instance has no public endpoint. Your services reach it only over Azure Private Link, using an access URL that doesn't resolve on the public internet. Because nothing resolves publicly, every user, browser and integration that needs <Constant name="dbt" /> must run in, or have DNS and network access to, a virtual network linked to your private DNS zone. You create a private endpoint in your Azure subscription that connects to the Private Link service <Constant name="dbt" /> publishes in front of your instance, then point your access URL at that endpoint with a private DNS zone.
 
-:::info Is this the right guide?
-Your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`) if your instance is private-only. If your access URL is `<account_prefix>.<instance_label>.dbt.com`, your instance is dual-ingress: use [Azure Private Link for single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress) instead.
-:::
+:::info Before you start
+This guide is for **private-only** instances. Your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`). If your access URL is `<account_prefix>.<instance_label>.dbt.com`, your instance is dual-ingress: use [Azure Private Link for single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress) instead.
 
-:::info Single-tenant only, provisioned by dbt Labs
-Ingress Private Link is available only for single-tenant deployments. Multi-tenant ingress isn't currently supported (refer to the [Azure private connectivity matrix](/docs/platform/secure/private-connectivity/azure/azure-overview)).
-
-dbt Labs provisions it for your instance. To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
+Ingress Private Link is available only for single-tenant deployments, and dbt Labs provisions it for your instance. Multi-tenant ingress isn't currently supported (refer to the [Azure private connectivity matrix](/docs/platform/secure/private-connectivity/azure/azure-overview)). To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 :::
 
 ## Roles
 
 This guide uses two roles, matching the Azure Private Link model:
 
-- **Provider**: (<Constant name="dbt" />) Hosts the Private Link service in front of your single-tenant instance and approves your connection request.
-- **Customer**: (You) Creates the private endpoint and the private DNS zone in your own Azure subscription.
+- **Provider** (dbt Labs): Hosts the Private Link service in front of your single-tenant instance and approves your connection request.
+- **Customer** (you): Creates the private endpoint and the private DNS zone in your own Azure subscription.
 
 ## Access URL naming convention
 
@@ -41,11 +37,15 @@ Private-only access URLs have the form `<account_prefix>.<routing_label>.private
 
 Product subdomains sit to the left of the routing label, so each account has three hostnames:
 
+<SimpleTable>
+
 | Hostname | Used for |
 |----------|----------|
 | `<account_prefix>.<routing_label>.private.dbt.com` | The <Constant name="dbt_platform" /> application and APIs |
 | `<account_prefix>.metadata.<routing_label>.private.dbt.com` | The Discovery (metadata) API |
 | `<account_prefix>.semantic-layer.<routing_label>.private.dbt.com` | The <Constant name="semantic_layer" /> |
+
+</SimpleTable>
 
 The same names without the `private` label (for example, `<account_prefix>.<routing_label>.dbt.com`) aren't served on a private-only instance.
 
@@ -53,12 +53,14 @@ Unlike some Private Link services, Azure doesn't create DNS records for a custom
 
 ## Prerequisites
 
-- A single-tenant <Constant name="dbt_platform" /> instance with ingress Private Link enabled by <Constant name="dbt" />.
-- The **Private Link service resource ID or alias** for your instance, provided by dbt (for example, `<service_name>.<guid>.<region>.azure.privatelinkservice`).
+- A single-tenant <Constant name="dbt_platform" /> instance with ingress Private Link enabled by dbt Labs.
+- The **Private Link service resource ID or alias** for your instance, from dbt Labs (for example, `<service_name>.<guid>.<region>.azure.privatelinkservice`).
 - Your **access URL** (`<account_prefix>.<routing_label>.private.dbt.com`).
-- The **Azure subscription ID** where you create the private endpoint, shared with your dbt Labs account team beforehand. <Constant name="dbt" /> must allow your subscription to connect to the service before you can create the endpoint; if it isn't allowed, Azure rejects the request with a message that the Private Link service doesn't exist or isn't visible. Once your subscription is allowed, connection requests from it are approved automatically.
+- The **Azure subscription ID** where you create the private endpoint. Share it with your dbt Labs account team before you start.
 - An Azure virtual network and subnet where workloads that call <Constant name="dbt" /> run (or that your on-premises network can reach).
 - Permissions in your subscription to create private endpoints, private DNS zones, virtual network links, and DNS records.
+
+dbt Labs must allow your subscription before you can create the endpoint. If it isn't allowed yet, Azure rejects the request and says the Private Link service doesn't exist or isn't visible. Once it's allowed, connection requests from your subscription are approved automatically.
 
 <EndpointSteps />
 
@@ -79,9 +81,13 @@ Link every virtual network whose workloads need to reach <Constant name="dbt" />
 
 In the zone, go to **DNS Management → Recordsets** and add one **A** record that points to the private IP address from [Step 3](#step-3-find-the-endpoints-private-ip-address):
 
+<SimpleTable>
+
 | Name | Type | Value |
 |------|------|-------|
 | `*` | A | Endpoint private IP |
+
+</SimpleTable>
 
 <Lightbox src="/img/docs/dbt-platform/azure-ingress-privatelink/zone-private-recordsets-wildcard.png" title="Recordsets page of the private DNS zone with a single wildcard A record pointing to the endpoint's private IP address"/>
 
@@ -123,7 +129,12 @@ Run these checks from a machine inside a linked virtual network. The access URL 
 
    A healthy handshake prints `Verify return code: 0 (ok)`.
 
-3. The metadata and <Constant name="semantic_layer" /> hostnames behave the same way.
+3. The metadata and <Constant name="semantic_layer" /> hostnames resolve to the same private IP address.
+
+   ```shell
+   nslookup <account_prefix>.metadata.<routing_label>.private.dbt.com
+   nslookup <account_prefix>.semantic-layer.<routing_label>.private.dbt.com
+   ```
 
 :::warning Clients must send the correct TLS SNI
 The endpoint selects its certificate by TLS **Server Name Indication (SNI)**. Clients must send your access URL as the SNI. Some Private Link clients and libraries don't set SNI by default; without it, the endpoint returns a default certificate that doesn't match your access URL and the handshake fails.
