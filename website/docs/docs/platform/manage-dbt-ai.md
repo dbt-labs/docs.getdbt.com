@@ -78,11 +78,11 @@ A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
-- dbt Labs adds and retires <Term id="managed" /> models over time. For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
+- For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
 ### Wizard Desktop inherits your settings {#wizard-desktop}
 
-When someone signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here. For example, if you turn on OpenAI and turn off open weight models, people see OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
+If a user signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here. For example, if you turn on OpenAI and turn off open weight models, users will be able to see and select OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
 
 ## Manage spend
 
