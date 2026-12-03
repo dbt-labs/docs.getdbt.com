@@ -79,7 +79,7 @@ The **AI model families** section has three settings:
 A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
-- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and ignores the **Enabled model families** toggles. Your toggle settings are kept if you switch back.
+- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and the **Enabled model families** toggles are hidden, because they only apply to **Managed by dbt Labs**. Your toggle settings are kept if you switch back. To switch back, at least one model family needs to be on.
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
