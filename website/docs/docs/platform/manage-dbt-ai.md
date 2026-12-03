@@ -40,7 +40,9 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 ## Control AI providers {#configure-ai-provider}
 
-Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**.  The **AI model families** section has three settings:
+Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
+
+The **AI model families** section has three settings:
 
 <SimpleTable>
 
@@ -48,7 +50,7 @@ Choose which AI providers and model families your account can use on the **AI pr
 |---|---|
 | **Key management** | Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key). |
 | **New model family availability** | Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**. |
-| **Enabled model families** | Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account.  |
+| **Enabled model families** | Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. Applies only when **Key management** is **Managed by dbt Labs**. |
 
 </SimpleTable>
 
@@ -71,18 +73,21 @@ Choose which AI providers and model families your account can use on the **AI pr
 
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-new-model-families.png" width="75%" title="The New model family availability dropdown" />
 
-5. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements.
+5. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements. These toggles apply only when **Key management** is **Managed by dbt Labs**, and at least one model family needs to stay on to save.
 6. Click **Save**. To discard your changes, click **Cancel**.
 
 A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
+- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and ignores the **Enabled model families** toggles. Your toggle settings are kept if you switch back.
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
 ### Wizard Desktop inherits your settings {#wizard-desktop}
 
-If a user signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here. For example, if you turn on OpenAI and turn off open weight models, users will be able to see and select OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
+If a user signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here for dbt Labs managed models. For example, if you turn on OpenAI and turn off open weight models, users will be able to see and select OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
+
+These settings don't limit providers people add themselves in Desktop, such as Amazon Bedrock, Google Gemini, or Snowflake Cortex.
 
 ## Manage spend
 
