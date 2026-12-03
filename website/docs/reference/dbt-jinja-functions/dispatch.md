@@ -185,6 +185,12 @@ By combining package-level overrides and `dispatch`, it is possible to achieve t
 
 Most packages were initially designed to work on the four original dbt adapters. By using the `dispatch` macro and project config, it is possible to "shim" existing packages to work on other adapters, by way of third-party compatibility packages.
 
+There are two ways to distribute adapter-specific implementations of a package's macros: a separate compatibility ("shim") package, or macros bundled with the adapter itself. Either way, the user opts in by adding to the `search_order` in their root project's `dbt_project.yml`.
+
+Before writing overrides, check whether the package already works on your adapter. Many `dbt_utils` macros build on low-level macros in the `dbt` namespace (such as `dbt.concat` and `dbt.hash`), so implementing those in your adapter can make higher-level macros work without any package-specific override.
+
+### Shim packages
+
 For instance, if I want to use `dbt_utils.get_relations_by_pattern` on Apache Spark, I can install a compatibility package, spark-utils, alongside dbt-utils:
 
 <File name='packages.yml'>
@@ -223,6 +229,22 @@ When dispatching `dbt_utils.get_relations_by_pattern`, dbt will search for:
 As a compatibility package maintainer, I only need to reimplement the macros that don't already work on my adapter. Reimplementing a low-level macro that other macros call provides access to those higher-level macros "for free."
 
 As a `dbt-spark` user, by installing `dbt_utils` and `spark_utils` together, I don't just get access to higher-level utility macros. I may even be able to install and use packages with no Spark-specific logic, and which have never been tested against Spark, so long as they rely on `dbt_utils` macros for cross-adapter compatibility.
+
+### Macros bundled with the adapter
+
+An adapter can instead ship the implementation itself, as a Jinja macro in the adapter's dbt project (for example, `sqlserver__generate_surrogate_key` in `dbt-sqlserver`). dbt exposes these macros through the `dbt` namespace, but doesn't search that namespace for `dbt_utils` macros by default. Users opt in by adding `dbt` to the search order:
+
+<File name='dbt_project.yml'>
+
+```yml
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['my_project', 'dbt', 'dbt_utils']
+```
+
+</File>
+
+This applies to every `dbt_utils` macro the adapter overrides, including ones added in future adapter releases. To use a shim package and bundled macros together, list both: `['my_project', 'dbt', 'spark_utils', 'dbt_utils']`. Because dbt prioritizes package specificity over adapter specificity, a `default__` macro in an earlier package wins over an adapter-specific macro in a later one.
 
 ### Adapter inheritance
 
