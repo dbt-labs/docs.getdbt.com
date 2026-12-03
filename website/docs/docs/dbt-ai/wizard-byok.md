@@ -246,7 +246,7 @@ To set a default Bedrock model, add the model ID to `~/.dbt/wizard/config.toml`:
 model = "BEDROCK_MODEL_ID"
 ```
 
-### Snowflake Cortex <Lifecycle status="preview"/>
+### Snowflake Cortex <Lifecycle status="beta"/>
 
 Snowflake Cortex BYOK support in the CLI is in preview. Availability and setup steps may change. Ensure your Snowflake account has the privileges required for Cortex large language model (LLM) functions. Refer to the [Snowflake Cortex documentation](https://docs.snowflake.com/en/user-guide/snowflake-cortex/overview).
 
@@ -294,7 +294,7 @@ To set a default Snowflake Cortex model, add the model ID to `~/.dbt/wizard/conf
 model = "SNOWFLAKE_CORTEX_MODEL_ID"
 ```
 
-### Databricks Unity AI Gateway <Lifecycle status="beta"/>
+### Databricks Unity AI Gateway <Lifecycle status="preview"/>
 
 <Constant name="wizard" /> connects to Databricks through the [Unity Catalog AI Gateway](https://docs.databricks.com/aws/en/ai-gateway/), so you bring your own models served from your Databricks workspace. Make sure the [serving endpoints](https://docs.databricks.com/en/machine-learning/model-serving/index.html) you plan to use are deployed and that your Databricks token has permission to query them.
 
