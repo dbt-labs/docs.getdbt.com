@@ -594,7 +594,7 @@ The `retry_all` flag along with the `connect_retries` count specification is int
 
 This section applies when your macros read `BINARY` columns from the results of [`run_query`](/reference/dbt-jinja-functions/run_query) or a [statement block](/reference/dbt-jinja-functions/statement-blocks).
 
-Snowflake can send query results to dbt in one of two formats: Arrow or JSON. Arrow is the default. Your Snowflake admin can change the format with the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter. To check the format of your session, run `SHOW PARAMETERS LIKE 'PYTHON_CONNECTOR_QUERY_RESULT_FORMAT' IN SESSION`.
+This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone set the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
 
 Starting in dbt-snowflake v1.13, dbt-snowflake supports a newer major version of the Snowflake Python connector, which dbt-snowflake installs as a dependency. This version changes how `BINARY` values look in your macros when the result format is JSON:
 
@@ -603,9 +603,7 @@ Starting in dbt-snowflake v1.13, dbt-snowflake supports a newer major version of
 | Arrow (default) | `bytearray` | `bytearray` |
 | JSON | `bytes` | `bytearray` |
 
-If you use the default Arrow format, nothing changes for you.
-
-If your session uses the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
+If you use the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
 
 To avoid this, cast the column to text in your SQL query. Do not parse the Python text. Use `to_varchar` with the `HEX` format. The result is the same in all versions of dbt-snowflake and in both result formats:
 
