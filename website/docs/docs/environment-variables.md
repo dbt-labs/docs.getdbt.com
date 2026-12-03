@@ -186,6 +186,12 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
 
 ## Committed `.env` files
 
+:::warning
+
+Never commit `.env` files that contain credentials, tokens, or keys. Committed files should be used as templates for new users, to provide parity between local and platform runs, or used for shared defaults, but sensitive information shouldn't be included.
+
+:::
+
 If your repo contains a committed `.env` file, <Constant name="dbt_platform" /> job runs load it. A `.env` file can fill in a built-in variable that <Constant name="dbt_platform" /> doesn't set, which can change how your job behaves. A committed `.env` file can set any variable except `DBT_ENGINE_V2_PARSER`. If it sets that variable, the run fails with a "Blocked dbt v2 parser override" error.
 
 How precedence works when a variable is set in more than one place:
