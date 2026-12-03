@@ -271,6 +271,8 @@ const sidebarSettings = {
                         "docs/platform/secure/private-connectivity/azure/azure-fabric",
                         "docs/platform/secure/private-connectivity/azure/azure-teradata",
                         "docs/platform/secure/private-connectivity/azure/azure-self-hosted",
+                        "docs/platform/secure/private-connectivity/azure/azure-ingress",
+                        "docs/platform/secure/private-connectivity/azure/azure-ingress-private-only",
                       ],
                     },
                     {
@@ -633,69 +635,6 @@ const sidebarSettings = {
         },
         {
           type: "category",
-          label: "Build your metrics",
-          link: { type: "doc", id: "docs/build/build-metrics-intro" },
-          collapsed: true,
-          items: [
-            "docs/build/build-metrics-intro",
-            "docs/build/latest-metrics-spec",
-            {
-              type: "link",
-              label: "Quickstart with the dbt Semantic Layer",
-              href: `/guides/sl-qs`,
-            },
-            "reference/semantic-layer-reference",
-            {
-              type: "category",
-              label: "About MetricFlow",
-              link: { type: "doc", id: "docs/build/about-metricflow" },
-              items: [
-                "docs/build/about-metricflow",
-                "docs/build/join-logic",
-                "docs/build/metricflow-time-spine",
-                "docs/build/metricflow-commands",
-                "docs/build/validation",
-              ],
-            },
-            {
-              type: "category",
-              label: "Semantic models",
-              link: { type: "doc", id: "docs/build/semantic-models" },
-              items: [
-                "docs/build/semantic-models",
-                "docs/build/dimensions",
-                "docs/build/entities",
-                "docs/build/measures",
-                "docs/build/ossie-semantic-models",
-              ],
-            },
-            {
-              type: "category",
-              label: "Metrics",
-              link: { type: "doc", id: "docs/build/metrics-overview" },
-              items: [
-                "docs/build/metrics-overview",
-                "docs/build/conversion",
-                "docs/build/cumulative",
-                "docs/build/derived",
-                "docs/build/ratio",
-                "docs/build/simple",
-              ],
-            },
-            "docs/build/saved-queries",
-            {
-              type: "category",
-              label: "Advanced data modeling",
-              link: { type: "doc", id: "docs/build/advanced-topics" },
-              items: [
-                "docs/build/fill-nulls-advanced",
-                "docs/build/ref-metrics-in-filters",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
           label: "Enhance your models",
           collapsed: true,
           link: { type: "doc", id: "docs/build/enhance-your-models" },
@@ -801,6 +740,116 @@ const sidebarSettings = {
       ],
     },
     {
+      type: "category",
+      label: "Build your Semantic Layer",
+      collapsed: true,
+      link: { type: "doc", id: "docs/use-dbt-semantic-layer/dbt-sl" },
+      items: [
+        "docs/use-dbt-semantic-layer/dbt-sl",
+        {
+          type: "link",
+          label: "Quickstart for the dbt Semantic Layer",
+          href: `/guides/sl-qs`,
+        },
+        {
+          type: "category",
+          label: "Build your metrics",
+          link: { type: "doc", id: "docs/build/build-metrics-intro" },
+          collapsed: true,
+          items: [
+            "docs/build/build-metrics-intro",
+            "docs/build/latest-metrics-spec",
+            "reference/semantic-layer-reference",
+            {
+              type: "category",
+              label: "About MetricFlow",
+              link: { type: "doc", id: "docs/build/about-metricflow" },
+              items: [
+                "docs/build/about-metricflow",
+                "docs/build/join-logic",
+                "docs/build/metricflow-time-spine",
+                "docs/build/metricflow-commands",
+                "docs/build/validation",
+              ],
+            },
+            {
+              type: "category",
+              label: "Semantic models",
+              link: { type: "doc", id: "docs/build/semantic-models" },
+              items: [
+                "docs/build/semantic-models",
+                "docs/build/dimensions",
+                "docs/build/entities",
+                "docs/build/measures",
+                "docs/build/ossie-semantic-models",
+              ],
+            },
+            {
+              type: "category",
+              label: "Metrics",
+              link: { type: "doc", id: "docs/build/metrics-overview" },
+              items: [
+                "docs/build/metrics-overview",
+                "docs/build/conversion",
+                "docs/build/cumulative",
+                "docs/build/derived",
+                "docs/build/ratio",
+                "docs/build/simple",
+              ],
+            },
+            "docs/build/saved-queries",
+            {
+              type: "category",
+              label: "Advanced data modeling",
+              link: { type: "doc", id: "docs/build/advanced-topics" },
+              items: [
+                "docs/build/fill-nulls-advanced",
+                "docs/build/ref-metrics-in-filters",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Use the dbt Semantic Layer",
+          collapsed: true,
+          link: { type: "doc", id: "docs/use-dbt-semantic-layer/use-sl-intro" },
+          items: [
+            "docs/use-dbt-semantic-layer/use-sl-intro",
+            {
+              type: "category",
+              label: "Configure",
+              link: { type: "doc", id: "docs/use-dbt-semantic-layer/setup-sl" },
+              items: [
+                "docs/use-dbt-semantic-layer/setup-sl",
+                "docs/use-dbt-semantic-layer/sl-architecture",
+              ],
+            },
+            {
+              type: "category",
+              label: "Deploy metrics",
+              link: { type: "doc", id: "docs/use-dbt-semantic-layer/deploy-sl" },
+              items: [
+                "docs/use-dbt-semantic-layer/deploy-sl",
+                "docs/use-dbt-semantic-layer/exports",
+                "docs/use-dbt-semantic-layer/sl-cache",
+              ],
+            },
+            {
+              type: "category",
+              label: "Consume",
+              link: {
+                type: "doc",
+                id: "docs/use-dbt-semantic-layer/consume-metrics",
+              },
+              items: ["docs/use-dbt-semantic-layer/consume-metrics"],
+            },
+            "docs/use-dbt-semantic-layer/sl-faqs",
+          ],
+        },
+      ],
+    },
+    {
       type: 'html',
       value: 'Deploy and explore',
       className: 'sidebar-title',
@@ -847,6 +896,7 @@ const sidebarSettings = {
             "docs/deploy/orchestrate-exposures",
             "docs/deploy/artifacts",
             "docs/deploy/job-notifications",
+            "docs/deploy/slack-job-notifications",
             "docs/deploy/model-notifications",
             "docs/deploy/run-visibility",
             "docs/deploy/retry-jobs",
@@ -955,49 +1005,6 @@ const sidebarSettings = {
           },
           items: ["docs/explore/build-and-view-your-docs"],
         },
-      ],
-    },
-    {
-      type: "category",
-      label: "Use the dbt Semantic Layer",
-      collapsed: true,
-      link: { type: "doc", id: "docs/use-dbt-semantic-layer/dbt-sl" },
-      items: [
-        "docs/use-dbt-semantic-layer/dbt-sl",
-        {
-          type: "link",
-          label: "Quickstart with the dbt Semantic Layer",
-          href: `/guides/sl-qs`,
-        },
-        {
-          type: "category",
-          label: "Configure",
-          link: { type: "doc", id: "docs/use-dbt-semantic-layer/setup-sl" },
-          items: [
-            "docs/use-dbt-semantic-layer/setup-sl",
-            "docs/use-dbt-semantic-layer/sl-architecture",
-          ],
-        },
-        {
-          type: "category",
-          label: "Deploy metrics",
-          link: { type: "doc", id: "docs/use-dbt-semantic-layer/deploy-sl" },
-          items: [
-            "docs/use-dbt-semantic-layer/deploy-sl",
-            "docs/use-dbt-semantic-layer/exports",
-            "docs/use-dbt-semantic-layer/sl-cache",
-          ],
-        },
-        {
-          type: "category",
-          label: "Consume",
-          link: {
-            type: "doc",
-            id: "docs/use-dbt-semantic-layer/consume-metrics",
-          },
-          items: ["docs/use-dbt-semantic-layer/consume-metrics"],
-        },
-        "docs/use-dbt-semantic-layer/sl-faqs",
       ],
     },
     {
@@ -1316,11 +1323,8 @@ const sidebarSettings = {
       type: "category",
       label: "Platform-specific configs",
       link: {
-        type: "generated-index",
-        title: "Platform-specific configs",
-        description:
-          "Platform-specific configs are used to configure the dbt project for a specific database platform.",
-        slug: "/reference/resource-configs",
+        type: "doc",
+        id: "reference/platform-specific-configs",
       },
       items: [
         "reference/resource-configs/azuresynapse-configs",
@@ -1343,7 +1347,6 @@ const sidebarSettings = {
         "reference/resource-configs/hive-configs",
         "reference/resource-configs/ibm-db2-config",
         "reference/resource-configs/ibm-netezza-config",
-        "reference/resource-configs/infer-configs",
         "reference/resource-configs/materialize-configs",
         "reference/resource-configs/mssql-configs",
         "reference/resource-configs/mindsdb-configs",
@@ -1467,6 +1470,7 @@ const sidebarSettings = {
             "reference/resource-configs/evaluate-volatile-sql",
             "reference/resource-configs/pre-clone",
             "reference/resource-configs/execute-hooks-on-any-reuse",
+            "reference/resource-configs/ignore-external-modifications",
             "reference/resource-configs/defer-to-target",
             "reference/resource-configs/allow-clones",
             "reference/resource-configs/metadata-warehouse",
