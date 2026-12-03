@@ -197,11 +197,7 @@ When you run a build job, any saved queries downstream of the dbt models in that
 
    <VersionBlock firstVersion="2.0">
 
-   :::note 45-minute export limit
-   In dbt v2, each saved query export has a 45-minute execution limit. Exports that run longer fail with the error `dbt1014: Export failed with: Task cancelled due to exceeding task timeout`. The query in your data platform may keep running and finish successfully after dbt reports the failure. dbt v1 exports aren't subject to this limit.
-
-   To avoid this error, run the job on a larger warehouse (job-level warehouse overrides apply to exports), simplify or split long-running saved queries, or configure retries in your orchestrator.
-   :::
+   - Exports that run longer than 45 minutes may time out with the error `dbt1014: Export failed with: Task cancelled due to exceeding task timeout`. To avoid this, run the job on a larger warehouse or split long-running saved queries. This limit will be updated in a future release.
 
    </VersionBlock>
 
