@@ -58,7 +58,6 @@ The following tables outline the access that users have if they are assigned a D
 
 #### Account permissions for account roles
 
-<!-- TODO: confirm the IT license value for the AI providers row with PM. Owner, Member, and Read-only are confirmed. -->
 
 | Account-level permission| Owner | Member | Read-only license|  IT license  |
 |:------------------------|:-----:|:------:|:----------------:|:------------:|
