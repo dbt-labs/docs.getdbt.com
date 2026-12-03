@@ -255,25 +255,27 @@ The following environment variables are set automatically:
 
 ### Run details
 
-- `DBT_CLOUD_PROJECT_ID` &mdash; The ID of the <Constant name="dbt" /> Project for this run
-- `DBT_CLOUD_JOB_ID` &mdash; The ID of the <Constant name="dbt" /> Job for this run
-- `DBT_CLOUD_RUN_ID` &mdash; The ID of this particular run
-- `DBT_CLOUD_RUN_REASON_CATEGORY` &mdash; The "category" of the trigger for this run (one of: `scheduled`, `github_pull_request`, `gitlab_merge_request`, `azure_pull_request`, `other`)
-- `DBT_CLOUD_RUN_REASON` &mdash; The specific trigger for this run (for example, `Kicked off from UI by EMAIL` or a custom value set through the API)
-- `DBT_CLOUD_RUN_TRIGGER_CATEGORY` &mdash; The category of the trigger for this run: API, CI, scheduled, or UI. Rerun, merge, and job-completion triggers are categorized as API.
-- `DBT_CLOUD_RUN_UUID` &mdash; The unique identifier (UUID) of this run
-- `DBT_CLOUD_ENVIRONMENT_ID` &mdash; The ID of the environment for this run
-- `DBT_CLOUD_ACCOUNT_ID` &mdash; The ID of the <Constant name="dbt" /> account for this run
+- `DBT_CLOUD_PROJECT_ID`<sup>*</sup> &mdash; The ID of the <Constant name="dbt" /> Project for this run
+- `DBT_CLOUD_JOB_ID`<sup>*</sup> &mdash; The ID of the <Constant name="dbt" /> Job for this run
+- `DBT_CLOUD_RUN_ID`<sup>*</sup> &mdash; The ID of this particular run
+- `DBT_CLOUD_RUN_REASON_CATEGORY`<sup>*</sup> &mdash; The "category" of the trigger for this run (one of: `scheduled`, `github_pull_request`, `gitlab_merge_request`, `azure_pull_request`, `other`)
+- `DBT_CLOUD_RUN_REASON`<sup>*</sup> &mdash; The specific trigger for this run (for example, `Kicked off from UI by EMAIL` or a custom value set through the API)
+- `DBT_CLOUD_RUN_TRIGGER_CATEGORY`<sup>*</sup> &mdash; The category of the trigger for this run: API, CI, scheduled, or UI. Rerun, merge, and job-completion triggers are categorized as API.
+- `DBT_CLOUD_RUN_UUID`<sup>*</sup> &mdash; The unique identifier (UUID) of this run
+- `DBT_CLOUD_ENVIRONMENT_ID`<sup>*</sup> &mdash; The ID of the environment for this run
+- `DBT_CLOUD_ACCOUNT_ID`<sup>*</sup> &mdash; The ID of the <Constant name="dbt" /> account for this run
 - `DBT_CLOUD_ACCOUNT_IDENTIFIER` &mdash; The identifier of the <Constant name="dbt" /> account for this run
 
-When the value isn't empty, <Constant name="dbt" /> also sets a copy of the following variables with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_RUN_ID`: `DBT_CLOUD_PROJECT_ID`, `DBT_CLOUD_RUN_ID`, `DBT_CLOUD_RUN_UUID`, `DBT_CLOUD_JOB_ID`, `DBT_CLOUD_RUN_REASON`, `DBT_CLOUD_PR_ID`, `DBT_CLOUD_RUN_REASON_CATEGORY`, `DBT_CLOUD_RUN_TRIGGER_CATEGORY`, `DBT_CLOUD_GIT_SHA`, `DBT_CLOUD_ENVIRONMENT_ID`, and `DBT_CLOUD_ACCOUNT_ID`. Like other `DBT_ENV_CUSTOM_ENV_` variables, these copies are recorded in the `env` section of the `metadata` in your artifacts. The other `DBT_CLOUD_*` variables aren't copied.
+<sup>*</sup> When the value isn't empty, <Constant name="dbt" /> also sets a copy of these variables with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_RUN_ID`. Like other `DBT_ENV_CUSTOM_ENV_` variables, these copies are recorded in the `env` section of the `metadata` in your artifacts. The other `DBT_CLOUD_*` variables aren't copied.
 
 ### Git details
 
 _The following variables are set for GitHub, GitLab, and Azure DevOps PR builds triggered using a webhook. They're also set for runs triggered through the API that pass `non_native_pull_request_id`, so other Git providers, such as Bitbucket, can use them. They're never set for scheduled, UI-triggered, or merge job runs._
 
-- `DBT_CLOUD_PR_ID` &mdash; The Pull Request ID in the connected version control system
-- `DBT_CLOUD_GIT_SHA` &mdash; The git commit SHA which is being run for this Pull Request build
+- `DBT_CLOUD_PR_ID`<sup>*</sup> &mdash; The Pull Request ID in the connected version control system
+- `DBT_CLOUD_GIT_SHA`<sup>*</sup> &mdash; The git commit SHA which is being run for this Pull Request build
+
+<sup>*</sup> When the value isn't empty, <Constant name="dbt" /> also sets a copy of these variables with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_PR_ID`.
 
 
 ## Example usage
