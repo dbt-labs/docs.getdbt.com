@@ -272,6 +272,7 @@ const sidebarSettings = {
                         "docs/platform/secure/private-connectivity/azure/azure-teradata",
                         "docs/platform/secure/private-connectivity/azure/azure-self-hosted",
                         "docs/platform/secure/private-connectivity/azure/azure-ingress",
+                        "docs/platform/secure/private-connectivity/azure/azure-ingress-private-only",
                       ],
                     },
                     {
