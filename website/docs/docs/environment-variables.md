@@ -16,7 +16,7 @@ You can use environment variables in both the <Constant name="dbt_platform" /> a
 - <Constant name="dbt_platform" /> &mdash; Set values at the project, environment, or job level, or override them for yourself in the <Constant name="studio_ide" />.
 - Local development &mdash; Set values in your shell or a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="fusion" /> or v1.12 or later.
 
-Environment variable keys are case sensitive, so the key in `env_var()` must exactly match the variable you defined. The exception is Windows, where lookups are case insensitive.
+Environment variable keys are case sensitive, so the key in `env_var()` must exactly match the variable you defined. The exception is Windows, where lookups are case insensitive in <Constant name="fusion" /> and v1.12 or later.
 
 ## Set and override environment variables in the dbt platform {#setting-and-overriding-environment-variables}
 
@@ -89,7 +89,7 @@ To refresh the <Constant name="studio_ide" /> mid-development, click the status 
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/refresh-ide.png" title="Refreshing IDE mid-session"/>
 
-dbt normally detects changes to environment variables, but there's one known gap with partial parsing: changing the value of an environment variable that's used in `profiles.yml` doesn't invalidate partial parsing, because dbt only hashes the profile's keys. If your dbt project isn't compiling to the values you've set, try deleting the `target/partial_parse.msgpack` file in your dbt project, which forces dbt to re-compile your whole project.
+dbt detects changes to environment variables used in models, macros, and `dbt_project.yml`. Changes to variables used in some `profiles.yml` credential fields may not invalidate partial parsing. If your dbt project isn't compiling to the values you've set, try deleting the `target/partial_parse.msgpack` file in your dbt project, which forces dbt to re-compile your whole project.
 
 ## Set environment variables in local development {#local-environment-variables}
 
@@ -139,11 +139,17 @@ The `--project-dir` flag and the `DBT_PROJECT_DIR` and `DBT_ENGINE_PROJECT_DIR` 
 
 ### `.env` file syntax
 
-- Lines can start with `export`, for example `export DBT_MY_VAR=value`.
-- Values can be wrapped in single or double quotes.
-- `$VAR` references are expanded.
-- If a variable is defined more than once in the file, the first definition wins.
-- A syntax error silently truncates the file, so dbt ignores the variables after the error. If a variable isn't loading, check the lines above it for typos.
+In both dbt v2 and v1(v1.12+), lines can start with `export` (for example, `export DBT_MY_VAR=value`), and values can be wrapped in single or double quotes.
+
+The two engines differ in how they handle the following cases:
+
+| Behavior | dbt v2 | dbt v1 (v1.12+) |
+| --- | --- | --- |
+| Duplicate keys | The first definition wins. | The last definition wins. |
+| Syntax errors | dbt silently stops reading the file at the error, so variables after it aren't loaded. | dbt logs a warning that it couldn't parse the line and keeps loading later lines. |
+| Variable expansion | Expands `$VAR` and `${VAR}`, but not inside single quotes. | Expands only `${VAR}`, including inside single quotes. A bare `$VAR` stays literal. |
+
+If a variable isn't loading as expected, check the lines above it in the `.env` file for typos.
 
 ### Local precedence order
 
@@ -180,7 +186,7 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
 
 ## Committed `.env` files
 
-If your repo contains a committed `.env` file, <Constant name="dbt_platform" /> job runs load it. A `.env` file can fill in a built-in variable that <Constant name="dbt_platform" /> doesn't set, which can change how your job behaves. A committed `.env` file can set any variable except `DBT_ENGINE_V2_PARSER`.
+If your repo contains a committed `.env` file, <Constant name="dbt_platform" /> job runs load it. A `.env` file can fill in a built-in variable that <Constant name="dbt_platform" /> doesn't set, which can change how your job behaves. A committed `.env` file can set any variable except `DBT_ENGINE_V2_PARSER`. If it sets that variable, the run fails with a "Blocked dbt v2 parser override" error.
 
 How precedence works when a variable is set in more than one place:
 
@@ -238,7 +244,7 @@ The following environment variables are set automatically:
 - `DBT_ENV` &mdash; This key is reserved for the <Constant name="dbt" /> application. Don't set it or rely on its value in your project.
 - `DBT_CLOUD_ENVIRONMENT_NAME` &mdash; The name of the <Constant name="dbt" /> environment in which `dbt` is running. 
 - `DBT_CLOUD_ENVIRONMENT_TYPE` &mdash; The type of <Constant name="dbt" /> environment in which `dbt` is running. The valid values are `dev`, `staging`, or `prod`. The variable isn't set for [General deployment environments](/docs/dbt-platform-environments#types-of-environments), so use a default like `{{ env_var('DBT_CLOUD_ENVIRONMENT_TYPE', '') }}`.<VersionBlock firstVersion="1.12"> If <Constant name="dbt_platform" /> doesn't set this variable, a committed `.env` file can set it. In a production environment, <Constant name="dbt_platform" /> sets it to `prod`, and `.env` can't override that.</VersionBlock>
-- `DBT_CLOUD_INVOCATION_CONTEXT` &mdash; The context type in which `dbt` is invoked. The values are `dev`, `staging`, `prod`, or `ci`. Like `DBT_CLOUD_ENVIRONMENT_TYPE`, it isn't set in general deployment environments.
+- `DBT_CLOUD_INVOCATION_CONTEXT` &mdash; The context type in which `dbt` is invoked. The values are `dev`, `staging`, `prod`, or `ci`. Like `DBT_CLOUD_ENVIRONMENT_TYPE`, it isn't set in general deployment environments, except for CI jobs, which always get `ci`.
     - Additionally, use `DBT_CLOUD_INVOCATION_CONTEXT` in the `generate_schema_name()` macro to define explicit guidelines to use the default schema only (with the `dbt_cloud_pr_JOB_ID_PR_ID` format) in CI job runs, even if those CI jobs run in the same environment as production jobs.
 
 ### Run details
@@ -248,13 +254,13 @@ The following environment variables are set automatically:
 - `DBT_CLOUD_RUN_ID` &mdash; The ID of this particular run
 - `DBT_CLOUD_RUN_REASON_CATEGORY` &mdash; The "category" of the trigger for this run (one of: `scheduled`, `github_pull_request`, `gitlab_merge_request`, `azure_pull_request`, `other`)
 - `DBT_CLOUD_RUN_REASON` &mdash; The specific trigger for this run (for example, `Kicked off from UI by EMAIL` or a custom value set through the API)
-- `DBT_CLOUD_RUN_TRIGGER_CATEGORY` &mdash; The category of the trigger for this run
+- `DBT_CLOUD_RUN_TRIGGER_CATEGORY` &mdash; The category of the trigger for this run: API, CI, scheduled, or UI. Rerun, merge, and job-completion triggers are categorized as API.
 - `DBT_CLOUD_RUN_UUID` &mdash; The unique identifier (UUID) of this run
 - `DBT_CLOUD_ENVIRONMENT_ID` &mdash; The ID of the environment for this run
 - `DBT_CLOUD_ACCOUNT_ID` &mdash; The ID of the <Constant name="dbt" /> account for this run
 - `DBT_CLOUD_ACCOUNT_IDENTIFIER` &mdash; The identifier of the <Constant name="dbt" /> account for this run
 
-<Constant name="dbt" /> also sets a copy of each `DBT_CLOUD_*` variable with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_RUN_ID`. Like other `DBT_ENV_CUSTOM_ENV_` variables, these are recorded in the `env` section of the `metadata` in your artifacts.
+When the value isn't empty, <Constant name="dbt" /> also sets a copy of the following variables with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_RUN_ID`: `DBT_CLOUD_PROJECT_ID`, `DBT_CLOUD_RUN_ID`, `DBT_CLOUD_RUN_UUID`, `DBT_CLOUD_JOB_ID`, `DBT_CLOUD_RUN_REASON`, `DBT_CLOUD_PR_ID`, `DBT_CLOUD_RUN_REASON_CATEGORY`, `DBT_CLOUD_RUN_TRIGGER_CATEGORY`, `DBT_CLOUD_GIT_SHA`, `DBT_CLOUD_ENVIRONMENT_ID`, and `DBT_CLOUD_ACCOUNT_ID`. Like other `DBT_ENV_CUSTOM_ENV_` variables, these copies are recorded in the `env` section of the `metadata` in your artifacts. The other `DBT_CLOUD_*` variables aren't copied.
 
 ### Git details
 
@@ -291,7 +297,7 @@ Env vars work well with username/password and keypair, including scheduled jobs,
 
 However, there are some limitations when using env vars with Snowflake OAuth Connection settings:
 
-- You can't use them in the account/host field or the role field, but they can be used for database and warehouse. For the account/host and role fields, [use extended attributes](/docs/deploy/deploy-environments#deployment-connection).
+- You can't use them in the account/host field or the role field, but they can be used for database and warehouse. For these fields, [use extended attributes](/docs/deploy/deploy-environments#deployment-connection).
 
 The role field has the same limitation because <Constant name="dbt" /> sends it as-is in the OAuth scope. Something to note, if you supply an environment variable in the account/host field, Snowflake OAuth Connection will **fail** to connect. This happens because the field doesn't pass through Jinja rendering, so <Constant name="dbt" /> simply passes the literal `env_var` code into a URL string like `{{ env_var("DBT_ACCOUNT_HOST_NAME") }}.snowflakecomputing.com`, which is an invalid hostname. Use [extended attributes](/docs/dbt-platform-environments#extended-attributes) instead.
 :::
