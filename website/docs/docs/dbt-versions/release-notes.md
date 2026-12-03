@@ -51,6 +51,12 @@ The full list lives in website/release-note-areas.json.
 
 ## December 2026
 
+#### dbt AI and agents {#dbt-ai-and-agents-december-2026}
+
+##### Wizard
+
+- **Enhancement:** Files you @-mention in the <Constant name="wizard" /> message box in <Constant name="dbt_platform"/> now show as chips with a file icon, both while you type and in sent messages. Press <kbd>Tab</kbd> or <kbd>Enter</kbd> to pick a suggestion, and backspace into a chip to edit it as text. In the <Constant name="studio_ide" />, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
+
 #### Catalog {#catalog-december-2026}
 
 - **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
