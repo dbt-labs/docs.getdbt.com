@@ -95,7 +95,7 @@ The following is an example of a CI check in a GitHub pull request. The green ch
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/example-github-pr.png" width="60%" title="Example of CI check in GitHub pull request"/>
 
-### Example of CI report in pull request <Lifecycle status="preview" /> {#example-ci-report}
+### Example of CI report in pull request {#example-ci-report}
 The following is an example of a CI report in a GitHub pull request, which is shown when the **dbt compare** option is enabled for the CI job. It displays a high-level summary of the models that changed from the pull request.
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/example-github-ci-report.png" width="75%" title="Example of CI report comment in GitHub pull request"/>

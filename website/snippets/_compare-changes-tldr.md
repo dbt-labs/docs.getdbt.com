@@ -1,6 +1,6 @@
 import RequiresRegistration from '/snippets/_extension-requires-registration.md';
 
-## Compare changes in development <Lifecycle status="beta,managed,managed_plus" size="85%" />
+## Compare changes in development <Lifecycle status="preview,managed,managed_plus" size="85%" />
 
 <RequiresRegistration />
 
