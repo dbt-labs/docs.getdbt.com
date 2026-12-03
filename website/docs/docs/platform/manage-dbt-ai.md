@@ -38,7 +38,7 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 <WizardSupportedProviders />
 
-## Control AI providers {#configure-ai-provider}
+## Manage AI providers and access {#configure-ai-provider}
 
 Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
 
