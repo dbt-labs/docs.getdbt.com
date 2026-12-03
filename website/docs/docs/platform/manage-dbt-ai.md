@@ -41,7 +41,7 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 ## Control AI providers {#configure-ai-provider}
 
-Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. This is handy if your security or procurement team needs to approve a provider before anyone uses it. The **AI model families** section has three settings:
+Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**.  The **AI model families** section has three settings:
 
 <SimpleTable>
 
@@ -49,7 +49,7 @@ Choose which AI providers and model families your account can use on the **AI pr
 |---|---|
 | **Key management** | Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key). |
 | **New model family availability** | Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**. |
-| **Enabled model families** | Turn each model family on or off: OpenAI, Anthropic, and open weight models. |
+| **Enabled model families** | Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account.  |
 
 </SimpleTable>
 
@@ -57,7 +57,6 @@ Choose which AI providers and model families your account can use on the **AI pr
 
 ### Turn model families on or off {#manage-dbt-managed-providers}
 
-<!-- mirna: with "Your own keys" selected, do the Enabled model families toggles still apply, or only with dbt Labs managed keys? -->
 
 1. Click your account name and select **Account settings** in the side menu.
 2. Click **AI providers**.
