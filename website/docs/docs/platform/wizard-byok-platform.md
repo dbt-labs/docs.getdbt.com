@@ -35,7 +35,6 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
 ## Things to know before you start
 
 - When any BYOK key is connected, <Constant name="wizard" /> uses your key and ignores the [dbt <Term id="managed" /> models](/docs/platform/manage-dbt-ai#configure-ai-provider).
-- You can connect either OpenAI or Azure OpenAI, not both. Connecting one replaces the other.
 - You'll incur API calls and charges from your provider.
 
 ## Connect your provider {#configure-ai-provider}
@@ -76,7 +75,6 @@ If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/d
 
   <TabItem value="azure" label="Azure AI Foundry">
 
-  <!-- mirna: the Key management dropdown says "Requires your own OpenAI or Anthropic API key". Is Azure AI Foundry / Azure OpenAI still a supported BYOK option in the new UI? -->
 
   To learn about deploying models on Azure, refer to [Deploy models on Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-models-openai) and [Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/).
 
