@@ -22,7 +22,7 @@ The details on this page are generally for admin tasks. If you're looking for wh
   - [Legacy team plans](/docs/platform/billing/plans-and-billing#legacy-plans) don't have access to <Constant name="wizard" /> and we recommend moving to a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing) to use it and other features.
 - A development environment on a supported [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing updates.
 
-## Manage account access to AI features {#manage-ai-features}
+## Manage access to AI features {#manage-ai-features}
 
 Eligible accounts, including new ones, have AI features on by default, so most users can open <Constant name="wizard" /> without an admin changing anything first. Admins with governance or compliance requirements can turn AI off or back on anytime by following these steps:
 
@@ -44,37 +44,25 @@ Choose which AI providers and model families your account can use on the **AI pr
 
 The **AI model families** section has three settings:
 
-<SimpleTable>
-
-| Setting | What it does |
-|---|---|
-| **Key management** | Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key). |
-| **New model family availability** | Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**. |
-| **Enabled model families** | Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. Available only when using dbt-managed keys. |
-
-</SimpleTable>
+- **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key). 
+- **New model family availability**: Choose what happens when dbt Labs adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
+- **Enabled model families**: Choose which models users can see and use in <Constant name="wizard" />. You can turn AI models on or off as groups. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. Available only when using dbt-managed keys.
 
 <Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI providers page" />
 
 ### Turn model families on or off {#manage-dbt-managed-providers}
 
-
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI providers**.
-3. Under **Key management**, choose how keys are managed:
-   - **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing). Any keys you saved earlier are kept but not used while dbt Labs manages keys.
-   - **Your own keys**: Your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
-
+2. Click **AI providers** and under **Key management**, choose how keys are managed:
+   - **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt Labs manages keys.
+   - **Your own keys**: Bring-your-own-key (BYOK) and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt Labs and Your own keys" />
-
-4. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
+3. Under **New model family availability**, choose what happens when dbt Labs adds a new model family:
    - **Enable new model families automatically**: New model families are available to users as soon as dbt Labs adds them.
    - **Enable new model families manually**: New model families remain unavailable until an admin enables them.
-
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-new-model-families.png" width="75%" title="The New model family availability dropdown" />
-
-5. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements. These toggles apply only when using dbt-managed keys and at least one model family is selected.
-6. Click **Save**. To discard your changes, click **Cancel**.
+4. Under **Enabled model families**, turn **OpenAI**, **Anthropic**, and **Open weight models** on or off depending on your org requirements. These toggles apply only when using dbt-managed keys and at least one model family is selected.
+5. Click **Save**. To discard your changes, click **Cancel**.
 
 A few things to know:
 
@@ -83,7 +71,7 @@ A few things to know:
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 
-### Wizard Desktop inherits settings {#wizard-desktop}
+#### Wizard Desktop inherits settings
 
 If a user signs in to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here for dbt Labs managed models. For example, if you turn on OpenAI and turn off open weight models, users will be able to see and select OpenAI models in Wizard Desktop and no open weight models. Refer to [Wizard Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
 
