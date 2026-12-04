@@ -274,15 +274,11 @@ These guardrails are dbt features you already have. Treat AI functions like any 
 | 4. Prevent accidental full refreshes | `--full-refresh` applies to all selected nodes | Add `full_refresh` config based on a variable |
 </SimpleTable>
 
-<Lightbox src="/img/blog/2026-11-26-ai-function-guardrails/four-guardrail-patterns.png" width="100%" title="The four guardrails in order: sample a handful of rows, check the price first, never pay twice, and prevent accidental full refreshes" />
-
 ## What's next
 
 These guardrails are the highest-leverage protections for basic scenarios. There are other situations worth considering: a row's change might be metadata other than the review, and changing the AI model or prompt used will invalidate earlier. 
 
 The [dbt-context-engineering](/blog/dbt-context-engineering) package includes macros to help with these more complex use cases, such as comparing a hash of each row's input and stamping each row with the model or prompt version. Check out those examples and share what worked (or didn't) in the [dbt Community Slack](https://www.getdbt.com/community).
-
-<Lightbox src="/img/blog/2026-11-26-ai-function-guardrails/chuck-norris-meme.png" width="80%" title="Launch-day reviews were full of things nobody predicted" />
 
 The Jaffle Games Shop data team made it through launch week with every review tagged and the AI bill under control 👏. But there's more to do. The reviews are full of things nobody predicted, and maintaining the list of themes by hand is brittle. In part 2 of this series, we'll look at different design patterns that let an AI function suggest the topics itself and show how to reuse these guardrails so it can't run twice on the same review. 
 
