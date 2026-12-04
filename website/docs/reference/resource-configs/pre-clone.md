@@ -1,6 +1,6 @@
 ---
 title: pre_clone
-description: "Configure when dbt State pre-populates incremental models and snapshots in the target schema, including temporary CI schemas."
+description: "Configure when dbt State pre-populates incremental models and snapshots in development and temporary CI schemas by cloning their production counterparts."
 id: "pre-clone"
 tags: ['dbt State']
 ---
