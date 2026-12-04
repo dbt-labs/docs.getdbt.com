@@ -93,13 +93,13 @@ var siteSettings = {
       //debug: true,
     },
     announcementBar: {
-      id: "post-dbt-summit-2026",
-      content: "Relive the best of dbt Summit! Get access to the keynotes and breakout sessions from dbt Summit 2026. See the latest product innovations from dbt, and hear how data teams are leveling up for the agentic era.",
+      id: "connect-ai-trusted-context-webinar",
+      content: "Connect AI to your data with trusted context. Join us for a live virtual event on December 16th to learn how dbt and Fivetran give AI the context and semantics needed to make answers reliable.",
       isCloseable: true,
     },
     announcementBarActive: true,
     announcementBarLink:
-      "https://www.getdbt.com/dbt-summit/registration/online",
+      "https://www.getdbt.com/resources/webinars/connect-ai-to-your-data-with-trusted-context?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_connect-ai-to-your-data_aw&utm_content=themed-webinar&utm_term=all_all",
     prism: {
       theme: (() => {
         var theme = themes.nightOwl;
