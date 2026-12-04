@@ -161,7 +161,7 @@ If a variable isn't loading as expected, check the lines above it in the `.env` 
 
 ### VS Code extension behavior
 
-The dbt VS Code extension reads the `.env` file in your project folder, not the current working directory. It uses the following precedence order (lowest to highest):
+The dbt VS Code extension reads the `.env` file in your project folder using the following precedence order (lowest to highest):
 
 1. Shell environment (`process.env`)
 2. `.env` file in your project folder
