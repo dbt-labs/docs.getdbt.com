@@ -78,7 +78,7 @@ snapshots:
 |-------|----------|
 | `never` | Never pre-clone. dbt uses the table in the target schema if it exists and builds it from scratch otherwise. |
 | `if_missing` (default) | Clone only if the table doesn’t exist in the target schema. Subsequent runs build on the existing table. |
-| `always` | Clone before every run, even if the table already exists in the target schema. |
+| `always` | Clone before every run, even if the table already exists in the target schema. This ensures the target table starts each run with the same data as its counterpart in the environment you defer to. |
 
 :::note
 Non-incremental materializations are never pre-cloned. This setting has no effect on them.
@@ -90,7 +90,7 @@ Non-incremental materializations are never pre-cloned. This setting has no effec
 
 Suppose `fct_orders` is an incremental model that already exists in the environment your CI job defers to. With the default `if_missing` setting, the first time the job builds `fct_orders` in a new pull request schema, dbt clones the table into that schema and then runs the model incrementally. If the table still exists on the next run for the same pull request, dbt uses it without cloning again.
 
-On Snowflake, look for `CREATE OR REPLACE TRANSIENT TABLE ... CLONE` in the run’s debug logs to verify which table dbt cloned and which schema it cloned into.
+To verify the clone, open the CI run’s debug logs in dbt.
 
 ### Always sync development with production
 
