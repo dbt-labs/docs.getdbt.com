@@ -31,7 +31,7 @@ Passing an unknown check name fails the command. Passing a disabled check name i
 
 ## Flags
 
-### `--limit`
+### `--limit` <Lifecycle status="beta" />
 
 Use the `--limit` flag to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. If a check finds more violations than the limit, dbt shows the total count and suggests rerunning with `--limit -1` to see all violations at once.
 
