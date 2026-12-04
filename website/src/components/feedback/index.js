@@ -7,6 +7,20 @@ import styles from "./styles.module.css";
 const SOMETHING_ELSE = "Something else";
 const GITHUB_NEW_ISSUE_URL =
   "https://github.com/dbt-labs/docs.getdbt.com/issues/new/choose";
+const GITHUB_IMPROVE_DOCS_URL =
+  "https://github.com/dbt-labs/docs.getdbt.com/issues/new";
+
+// Opens the "Improve content" issue form with the page and feedback source filled in.
+// The source line is how the feedback app links the issue back to the vote:
+// "Docs feedback widget | positive | Something else"
+const buildIssueUrl = (isPositive) => {
+  const params = new URLSearchParams({
+    template: "a-improve-docs.yml",
+    page: window.location.href,
+    source: `Docs feedback widget | ${isPositive ? "positive" : "negative"} | ${SOMETHING_ELSE}`,
+  });
+  return `${GITHUB_IMPROVE_DOCS_URL}?${params.toString()}`;
+};
 
 const HELPFUL_OPTIONS = [
   "It worked as expected",
@@ -82,7 +96,7 @@ export const Feedback = () => {
 
     // Open the tab inside the click handler so popup blockers allow it
     if (option === SOMETHING_ELSE) {
-      window.open(GITHUB_NEW_ISSUE_URL, "_blank", "noopener,noreferrer");
+      window.open(buildIssueUrl(rating), "_blank", "noopener,noreferrer");
     }
 
     submit(option);
