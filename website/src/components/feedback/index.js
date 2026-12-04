@@ -127,24 +127,27 @@ export const Feedback = () => {
           <p id="feedback-followup" className={styles.feedbackPrompt}>
             {rating ? "What worked well?" : "How can we improve?"}
           </p>
-          <div
+          <ul
             className={styles.feedbackOptions}
-            role="group"
             aria-labelledby="feedback-followup"
           >
             {options.map((option) => (
-              <button
-                key={option}
-                type="button"
-                className={`${styles.feedbackOption} ${selectedOption === option ? styles.feedbackOptionSelected : ""}`}
-                onClick={() => handleOptionSelect(option)}
-                aria-pressed={selectedOption === option}
-                disabled={locked}
-              >
-                {option}
-              </button>
+              <li key={option}>
+                <button
+                  type="button"
+                  className={`${styles.feedbackOption} ${selectedOption === option ? styles.feedbackOptionSelected : ""}`}
+                  onClick={() => handleOptionSelect(option)}
+                  aria-pressed={selectedOption === option}
+                  disabled={locked}
+                >
+                  <span>{option}</span>
+                  <span className={styles.feedbackOptionIcon} aria-hidden="true">
+                    {option === SOMETHING_ELSE ? "↗" : "→"}
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
