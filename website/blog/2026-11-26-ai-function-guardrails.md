@@ -23,7 +23,7 @@ AI functions should be treated like production infrastructure: build the cost co
 - Building incrementally
 - Protecting against full refreshes
 
-<Lightbox src="/img/blog/2026-11-26-ai-function-guardrails/jaffle-games-shop-storefront.webp" width="85%" title="The Jaffle Games Shop storefront on a nice, sunny day!" />
+<Lightbox src="/img/blog/2026-11-26-ai-function-guardrails/jaffle-games-shop-storefront.png" width="85%" title="The Jaffle Games Shop storefront on a nice, sunny day!" />
 
 <!-- truncate -->
 
