@@ -59,7 +59,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt State {#dbt-state-december-2026}
 
-- **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, upgrade your dbt version to keep using dbt State.
+- **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.9) to keep using dbt State.
 
 #### Catalog {#catalog-december-2026}
 
