@@ -72,7 +72,7 @@ snapshots:
 
 ## Definition
 
-`pre_clone` controls whether and when dbt State pre-populates incremental models and snapshots in your development environment by cloning their production counterparts before a run. For a continuous integration (CI) job that defers to production, the same setting applies in the temporary pull request schema.
+`pre_clone` controls whether and when dbt State pre-populates incremental models and snapshots in your development environment by cloning their production counterparts before a run. In a continuous integration (CI) job, the same setting controls cloning from the configured deferral environment into the temporary pull request schema.
 
 | Value | Behavior |
 |-------|----------|
