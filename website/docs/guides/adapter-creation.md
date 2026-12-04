@@ -533,10 +533,11 @@ Most modern databases support a majority of the standard SQL spec. There are som
 
 </File>
 
-The `adapter.dispatch()` macro takes a second argument, `packages`, which represents a set of "search namespaces" in which to find potential implementations of a dispatched macro. This allows users of community-supported adapters to extend or "shim" dispatched macros from common packages, such as `dbt-utils`, with adapter-specific versions in their own project or other installed packages. See:
+The `adapter.dispatch()` macro takes a second argument, `macro_namespace`, which names the package whose dispatched macros are being resolved. Users of community-supported adapters can extend or "shim" dispatched macros from common packages, such as `dbt-utils`, with adapter-specific versions in their own project, in other installed packages, or bundled with the adapter itself, by configuring the [`dispatch` project config](/reference/project-configs/dispatch-config). See:
 
 - "Shim" package examples: [`spark-utils`](https://github.com/dbt-labs/spark-utils), [`tsql-utils`](https://github.com/dbt-msft/tsql-utils)
 - [`adapter.dispatch` docs](/reference/dbt-jinja-functions/dispatch)
+- [Using `dbt_utils` with community-supported adapters](https://github.com/dbt-labs/dbt-utils/blob/main/docs/adapter-support.md)
 
 #### Overriding adapter methods
 
