@@ -1,6 +1,6 @@
 ---
 title: pre_clone
-description: "Configure when dbt State pre-populates incremental models and snapshots in dev by cloning their production counterparts."
+description: "Configure when dbt State pre-populates incremental models and snapshots in the target schema, including temporary CI schemas."
 id: "pre-clone"
 tags: ['dbt State']
 ---
@@ -72,19 +72,25 @@ snapshots:
 
 ## Definition
 
-`pre_clone` controls whether and when dbt State pre-populates incremental models and snapshots in your development environment by cloning their production counterparts before a run.
+`pre_clone` controls whether and when dbt State pre-populates incremental models and snapshots in the target schema by cloning them from the environment you defer to before a run. The target can be any schema, including a development schema or the temporary schema for a continuous integration (CI) job.
 
 | Value | Behavior |
 |-------|----------|
-| `never` | Never pre-clone. Incremental models and snapshots start from whatever exists in the development environment. If it doesn't already exist, it's built from scratch. |
-| `if_missing` (default) | Clone only if the target table does not yet exist in development. After the first clone, subsequent runs build incrementally on top of the cloned data. |
-| `always` | Clone before every run, regardless of whether the development table already exists. Guarantees development incremental state matches production on every run. |
+| `never` | Never pre-clone. dbt uses the existing target table or builds it from scratch if it’s missing. |
+| `if_missing` (default) | Clone only if the target table does not yet exist in the target schema. After the first clone, subsequent runs build incrementally on top of the cloned data. |
+| `always` | Clone before every run, even if the table already exists in the target schema. |
 
 :::note
 Non-incremental materializations are never pre-cloned. This setting has no effect on them.
 :::
 
 ## Examples
+
+### Test an incremental model in CI
+
+Suppose your CI job defers to production, where the incremental model `fct_orders` already exists. With the default `if_missing` setting, the first time the job builds `fct_orders` in a new pull request schema, dbt clones the production table into that schema and then runs the model incrementally. If the table still exists on the next run for the same pull request, dbt uses it without cloning again.
+
+On Snowflake, you can verify the clone in the run's debug logs. Look for a `CREATE OR REPLACE TRANSIENT TABLE ... CLONE` statement with the pull request schema as the destination and the production table as the source.
 
 ### Always sync development with production
 
