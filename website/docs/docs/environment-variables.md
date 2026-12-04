@@ -143,11 +143,9 @@ When the same environment variable is defined in multiple places, the dbt CLI us
 
 In the CLI, variables set in your shell always override values from the `.env` file. The dbt VS Code extension uses a different order.
 
-### `.env` file syntax
+### File syntax
 
-In both <Constant name="fusion"/> and v1.12 or later, lines can start with `export` (for example, `export DBT_MY_VAR=value`), and you can wrap values in single or double quotes.
-
-The two engines handle the following cases differently:
+dbt v1 and v2 handle the following cases differently:
 
 | Behavior | <Constant name="fusion"/> | v1.12 or later |
 | --- | --- | --- |
