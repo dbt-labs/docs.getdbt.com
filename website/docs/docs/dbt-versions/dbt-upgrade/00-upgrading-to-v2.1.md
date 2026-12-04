@@ -29,7 +29,7 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ### dbt Information Schema fixes <Lifecycle status="beta" />
 
-- Several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks) have been resolved:
+- Resolved gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks):
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
