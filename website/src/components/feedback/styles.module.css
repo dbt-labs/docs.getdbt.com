@@ -68,36 +68,71 @@
   color: #fff;
 }
 
-/* Follow-up reason chips */
+/* Follow-up reasons: a quiet, divided list */
 .feedbackContainer .feedbackOptions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 420px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.feedbackContainer .feedbackOptions li {
+  margin: 0;
+  padding: 0;
+}
+
+.feedbackContainer .feedbackOptions li + li {
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
 }
 
 .feedbackContainer .feedbackOption {
-  padding: 0.3rem 0.8rem;
-  font-size: 0.825rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.4;
   text-align: left;
   color: var(--ifm-font-color-base);
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  border-radius: 999px;
+  border: 0;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.feedbackContainer .feedbackOption:hover:not(:disabled) {
-  border-color: var(--ifm-color-primary);
+.feedbackContainer .feedbackOptionIcon {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
   color: var(--ifm-color-primary);
 }
 
+.feedbackContainer .feedbackOption:hover:not(:disabled),
+.feedbackContainer .feedbackOption:focus-visible {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.feedbackContainer .feedbackOption:hover:not(:disabled) .feedbackOptionIcon,
+.feedbackContainer .feedbackOption:focus-visible .feedbackOptionIcon {
+  opacity: 1;
+  transform: none;
+}
+
 .feedbackContainer .feedbackOptionSelected,
-.feedbackContainer .feedbackOptionSelected:hover:not(:disabled) {
-  background-color: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
-  color: #fff;
+.feedbackContainer .feedbackOptionSelected:disabled {
+  background-color: rgba(128, 128, 128, 0.1);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.feedbackContainer .feedbackOptionSelected .feedbackOptionIcon {
+  opacity: 1;
+  transform: none;
 }
 
 .feedbackContainer .feedbackButton:disabled,
@@ -106,8 +141,7 @@
   opacity: 0.6;
 }
 
-.feedbackContainer .feedbackButtonSelected:disabled,
-.feedbackContainer .feedbackOptionSelected:disabled {
+.feedbackContainer .feedbackButtonSelected:disabled {
   opacity: 1;
 }
 
@@ -142,4 +176,13 @@
   margin: 0.5rem 0 0;
   max-width: 480px;
   font-size: 0.75rem;
+}
+
+.feedbackContainer .feedbackOption:focus-visible {
+  outline-offset: -2px;
+}
+
+.feedbackContainer .feedbackButton,
+.feedbackContainer .feedbackOption {
+  font-family: inherit;
 }
