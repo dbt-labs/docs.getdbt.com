@@ -65,3 +65,9 @@
   subheader: Run parallel agents, review data diffs and lineage next to the code, and validate changes against your warehouse.
   button_text: Join the waitlist
   url: https://www.getdbt.com/wizard-desktop-waitlist
+
+- name: connect_ai_trusted_context_webinar
+  header: Connect AI to your data with trusted context
+  subheader: Join us December 16th to learn how dbt and Fivetran give AI the context and semantics needed to make answers reliable.
+  button_text: Register here
+  url: https://www.getdbt.com/resources/webinars/connect-ai-to-your-data-with-trusted-context?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_connect-ai-to-your-data_aw&utm_content=themed-webinar&utm_term=all_all
