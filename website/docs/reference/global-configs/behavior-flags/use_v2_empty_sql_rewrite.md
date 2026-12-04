@@ -42,7 +42,7 @@ from {{ source('ds', 'my_table') }}
 from (select * from ds.my_table where false limit 0) as my_table
 ```
 
-If you write an explicit alias after the `ref()` or `source()`, dbt preserves that instead. Note if your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does not resolve the error. Use the bare table name or add an explicit alias after the `ref()` or `source()`.
+If you write an explicit alias after the `ref()` or `source()`, dbt preserves that instead. Note that if your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does not resolve the error. Change those column references to use the bare table name or an explicit alias (for example `my_table.col_a` or `t.col_a`).
 
 This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, and DuckDB. In a multi-adapter project, if the default adapter supports the rewrite but a model with `ref()`, `source()`, or `{{ this }}` targets an unsupported adapter, dbt raises an error.
 
