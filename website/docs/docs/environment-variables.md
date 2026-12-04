@@ -170,42 +170,9 @@ The dbt VS Code extension reads the `.env` file in your project folder, not the 
 
 Unlike the CLI, values from the `.env` file or the `dbt.environmentVariables` setting override variables set in your shell. For more details, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
 
-:::tip Committing `.env` to your `.gitignore` file 
+:::tip Add `.env` to your `.gitignore` file
 Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. In <Constant name="fusion"/> and v1.12 or later, the `dbt init` command includes `.env` in the generated `.gitignore` file. Earlier versions of v1 don't.
-
-`.gitignore` only applies to files that <Constant name="git" /> isn't tracking yet. If `.env` is already committed, <Constant name="git" /> keeps tracking it and <Constant name="dbt" /> still reads it. To stop that, delete `.env` from your repo and commit the deletion.
 :::
-
-<VersionBlock firstVersion="1.12">
-
-<Constant name="dbt_platform" /> job runs also load a `.env` file that's already committed to your repo. Refer to [Committed `.env` files](#committed-env-files).
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.12">
-
-## Committed `.env` files
-
-:::warning
-
-Never commit `.env` files that contain credentials, tokens, or keys. Committed files should be used as templates for new users, to provide parity between local and platform runs, or used for shared defaults, but sensitive information shouldn't be included.
-
-:::
-
-If your repo contains a committed `.env` file, <Constant name="dbt_platform" /> job runs load it. A `.env` file can fill in a built-in variable that <Constant name="dbt_platform" /> doesn't set, which can change how your job behaves. A committed `.env` file can set any variable except `DBT_ENGINE_V2_PARSER`. If it sets that variable, the run fails with a "Blocked dbt v2 parser override" error.
-
-How precedence works when a variable is set in more than one place:
-
-- Built-in variables: If <Constant name="dbt_platform" /> sets the variable, <Constant name="dbt" /> uses that value and ignores `.env`. If <Constant name="dbt_platform" /> doesn't set it, <Constant name="dbt" /> uses the value from `.env`. A variable that's set to an empty value counts as set, so `.env` can't override it.
-<VersionBlock firstVersion="1.12" lastVersion="1.99">
-- Custom variables: A job override wins over an environment value, and an environment value wins over `.env`.
-</VersionBlock>
-
-For example, `DBT_CLOUD_ENVIRONMENT_TYPE` isn't set in a [general deployment environment](/docs/dbt-platform-environments#types-of-environments). If your committed `.env` sets it to `dev`, the job uses `dev`. In a production environment, <Constant name="dbt_platform" /> sets it to `prod`, so the job uses `prod` even if `.env` says something else.
-
-Adding `.env` to `.gitignore` doesn't remove a file that's already committed. <Constant name="git" /> keeps tracking it and <Constant name="dbt" /> still loads it. To stop job runs from loading it, delete `.env` from your repo and commit the deletion.
-
-</VersionBlock>
 
 ## Handling secrets
 
