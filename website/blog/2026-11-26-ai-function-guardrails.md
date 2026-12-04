@@ -33,6 +33,8 @@ Your normal intuition for what's expensive on a warehouse won't directly transfe
 
 Those costs reflect a single run – the bill keeps ticking up as you iterate in development, then run CI checks, and finally deploy to a daily production build.
 
+Model choice is of course another cost lever. Snowflake recently released [Snowflake Decision ](https://www.snowflake.com/en/blog/integrate-ai-every-pipeline-snowflake-decision/)(public preview), a purpose-built model for high-volume classification, scoring, and routing at 4.2 cents per million tokens. Whichever model you use, the guardrails below still apply.
+
 At Jaffle Games Shop, customers write reviews in the store's review tool. Fivetran ingests them into the warehouse, where they land as raw data. From there, dbt takes over:
 
 1. A staging model, `stg_reviews`, tidies them up.
