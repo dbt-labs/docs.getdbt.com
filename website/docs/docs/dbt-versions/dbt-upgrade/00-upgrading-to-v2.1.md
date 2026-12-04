@@ -27,7 +27,7 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
-### dbt Information Schema fixes
+### dbt Information Schema fixes <Lifecycle status="beta" />
 
 - Several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks) have been resolved:
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
