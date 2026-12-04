@@ -1,175 +1,145 @@
-/* Feedback Container */
+/* Feedback container: quiet, divider-topped footer block */
 .feedbackContainer {
-  margin-top: 4rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ifm-toc-border-color, rgba(128, 128, 128, 0.25));
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
 }
 
-.feedbackContainer h2 {
-  margin-bottom: 0;
+.feedbackRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
 }
 
-/* Form Styles */
-.feedbackContainer .feedbackActions {
-  position: relative;
+.feedbackContainer .feedbackQuestion,
+.feedbackContainer .feedbackPrompt {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
 }
 
-/* Button Styles */
+.feedbackContainer .feedbackPrompt {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Yes / No pills */
 .feedbackContainer .feedbackButtons {
   display: flex;
-  gap: .75rem;
-  position: relative;
+  gap: 0.5rem;
 }
 
 .feedbackContainer .feedbackButton {
-  background-color: transparent;
-  color: var(--ifm-heading-color);
-  border: 1px solid var(--color-neutral-primary);
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  border-radius: .75rem;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  font-weight: 500;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-} 
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedbackContainer .feedbackButton svg {
+  width: 16px;
+  height: 16px;
+}
 
 .feedbackContainer .feedbackButton:hover:not(:disabled) {
-  background-color: var(--color-neutral-secondary);
-  border-color: var(--color-neutral-secondary);
-  color: var(--color-white);
-  cursor: pointer;
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
 }
 
-.feedbackContainer .feedbackButton:focus {
-  outline: 2px solid var(--color-coalesce-purple-600);
+.feedbackContainer .feedbackButtonSelected,
+.feedbackContainer .feedbackButtonSelected:hover:not(:disabled) {
+  background-color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+/* Follow-up reason chips */
+.feedbackContainer .feedbackOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feedbackContainer .feedbackOption {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.825rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedbackContainer .feedbackOption:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.feedbackContainer .feedbackOptionSelected,
+.feedbackContainer .feedbackOptionSelected:hover:not(:disabled) {
+  background-color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+.feedbackContainer .feedbackButton:disabled,
+.feedbackContainer .feedbackOption:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.feedbackContainer .feedbackButtonSelected:disabled,
+.feedbackContainer .feedbackOptionSelected:disabled {
+  opacity: 1;
+}
+
+.feedbackContainer .feedbackButton:focus-visible,
+.feedbackContainer .feedbackOption:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
 }
 
-.feedbackContainer .feedbackButtonSelected {
-  background-color: var(--color-neutral-secondary);
-  border-color: var(--color-neutral-secondary);
-  color: var(--color-white);
-}
-
-.feedbackContainer .feedbackButton:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* Submit Button */
-.feedbackContainer .feedbackSubmitButton {
-  background: var(--ifm-color-primary);
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  color: var(--color-neutral-primary);
-  border: none;
-  border-radius: .75rem;
-  padding: 0.5rem 1rem;
+/* Status line (reserves no space when empty) */
+.feedbackContainer .feedbackStatus {
   font-size: 0.875rem;
-  font-weight: 500;
-  margin-top: 1rem;
-  cursor: pointer;
 }
 
-.feedbackContainer .feedbackSubmitButton:hover:not(:disabled) {
-  background-color: var(--ifm-color-primary) !important;
-  background-image: linear-gradient(oklab(0.865972 0.00164044 0.169914 / 0.5) 0%, rgba(0, 0, 0, 0) 50%) !important;
+.feedbackContainer .feedbackStatus:empty {
+  display: none;
 }
 
-.feedbackContainer .feedbackSubmitButton:focus {
-  outline: 2px solid var(--color-coalesce-purple-600);
-  outline-offset: 2px;
+/* Footer links */
+.feedbackContainer .feedbackFooter {
+  font-size: 0.8rem;
+  opacity: 0.8;
 }
 
-.feedbackContainer .feedbackSubmitButton:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-html[data-theme="dark"] .feedbackContainer .feedbackSubmitButton {
-  color: var(--color-neutral-primary);
-}
-
-html[data-theme="dark"] .feedbackContainer .feedbackSubmitButton:hover:not(:disabled) {
-  color: var(--color-neutral-primary) !important;
-  background-color: var(--ifm-color-primary) !important;
-  background-image: linear-gradient(oklab(0.865972 0.00164044 0.169914 / 0.5) 0%, rgba(0, 0, 0, 0) 50%) !important;
-}
-
-/* Feedback Input */
-.feedbackContainer .feedbackInput {
-  margin-top: 1rem;
-  width: 100%;
-  max-width: 360px;
-}
-
-.feedbackContainer .feedbackInput textarea {
-  width: 100%;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid var(--color-terminal-black-300);
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--color-terminal-black-500);
-  background-color: rgba(0, 0, 0, 0);
-}
-
-.feedbackContainer .feedbackInput textarea:focus {
-  outline: 2px solid var(--color-coalesce-purple-600);
-outline-offset: 2px;      
-}
-
-/* Submission Status */
-.feedbackContainer .feedbackMessage {
-  font-size: 0.9rem;
-  display: block;
-  margin: 1rem 0 0;
-  min-height: 33.5px;
-  
-}
-
-.feedbackContainer .validationError {
-  color: var(--ifm-color-danger);
-  margin-top: 0.5rem;
-}
-
-/* Additional Links */
 .feedbackContainer .feedbackLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-/* Disclaimer */
 .feedbackContainer .feedbackDisclaimer {
-  font-size: 0.8em;
-  margin-top: 1rem;
-  max-width: 360px;
-}
-
-/* Dark Mode */
-html[data-theme="dark"] {
-  .feedbackContainer .feedbackButton {
-   background-color: var(--color-neutral-primary);
-   border-color: var(--color-white);
-   color: var(--color-white);
- }
- 
- .feedbackContainer .feedbackButton:hover:not(:disabled) {
-   background-color: color-mix(in oklab,var(--color-white)60%,transparent);
-   border-color: var(--color-white);
-   color: var(--color-neutral-primary);
- }
-
- .feedbackContainer .feedbackButtonSelected {
-   background-color: color-mix(in oklab,var(--color-white)60%,transparent);
-   border-color: var(--color-white);
-   color: var(--color-neutral-primary);
- }
-
- .feedbackContainer .feedbackInput textarea {
-  border: 1px solid var(--color-white);
-  color: var(--color-white);
-}
+  margin: 0.5rem 0 0;
+  max-width: 480px;
+  font-size: 0.75rem;
 }
