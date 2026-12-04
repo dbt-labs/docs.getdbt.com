@@ -3618,3 +3618,81 @@ html[data-theme='dark'] .rss-icon {
   white-space: nowrap;
   border: 0;
 }
+
+/* Collapsible headings (see src/clientModules/collapsibleHeadings). The caret
+   sits in the left margin so heading indentation is unchanged. */
+.heading-collapsible {
+  position: relative;
+}
+
+.heading-toggle {
+  position: absolute;
+  left: -1.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ifm-color-emphasis-600);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.heading-toggle::before {
+  content: '';
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.heading-collapsed > .heading-toggle::before {
+  transform: rotate(-45deg);
+}
+
+.heading-collapsible:hover > .heading-toggle,
+.heading-toggle:focus-visible,
+.heading-collapsed > .heading-toggle {
+  opacity: 1;
+}
+
+.heading-collapsed {
+  cursor: pointer;
+}
+
+/* No hover on touch devices: keep the caret visible but subtle. */
+@media (hover: none) {
+  .heading-toggle {
+    opacity: 0.5;
+  }
+}
+
+.heading-section-hidden {
+  /* The element stays in layout (content-visibility: hidden via hidden="until-found")
+     so find-in-page can reach it. Remove its box so no gaps remain. */
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+}
+
+/* Browsers without until-found support fall back to display: none. */
+@media print {
+  .heading-section-hidden {
+    content-visibility: visible !important;
+    display: revert !important;
+    margin: revert !important;
+    padding: revert !important;
+    border-width: revert !important;
+  }
+
+  .heading-toggle {
+    display: none;
+  }
+}
