@@ -1,0 +1,89 @@
+.card {
+  margin: 1.5rem 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.625rem;
+  background: var(--ifm-background-surface-color);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.title {
+  font-weight: 600;
+}
+
+.run {
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #d94f00;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.run:hover:not(:disabled) {
+  background: #bf4500;
+}
+
+.run:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The terminal stays dark in both themes, like a real terminal. */
+.body {
+  height: 15rem;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  background: #14161a;
+  color: #d7dae0;
+  font: 0.78rem/1.55 var(--ifm-font-family-monospace);
+  white-space: pre;
+}
+
+.idle {
+  color: #7d8590;
+}
+
+.line {
+  color: #d7dae0;
+}
+
+.ok {
+  color: #8bd89b;
+}
+
+.fail {
+  color: #ff7b72;
+}
+
+.summary {
+  color: #fff;
+  font-weight: 600;
+}
+
+.progress {
+  height: 4px;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.bar {
+  height: 100%;
+  background: #2ea043;
+  transition: width 0.1s linear;
+}
+
+.footer {
+  padding: 0.5rem 1rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8125rem;
+}

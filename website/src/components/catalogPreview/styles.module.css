@@ -1,0 +1,246 @@
+/* The preview imitates a screenshot of the product, so it stays light in both
+   themes. The variables below also reach the embedded lineage graph. */
+.root {
+  --ifm-background-surface-color: #fff;
+  --ifm-color-emphasis-100: #f6f6f6;
+  --ifm-color-emphasis-200: #ececec;
+  --ifm-color-emphasis-300: #dcdcdc;
+  --ifm-color-emphasis-400: #c4c4c4;
+  --ifm-color-emphasis-600: #666;
+  --ifm-color-emphasis-700: #555;
+  --ifm-font-color-base: #1f2328;
+
+  margin: 1.5rem 0;
+  border: 1px solid #dcdcdc;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #1f2328;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.crumbs {
+  padding: 0.75rem 1rem 0;
+  color: #555;
+  font-size: 0.78rem;
+}
+
+.env {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  color: #555;
+  font-size: 0.78rem;
+}
+
+.studio {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid #ececec;
+}
+
+.tab,
+.tabOff {
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #555;
+  font: inherit;
+}
+
+.tab {
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #1f2328;
+}
+
+.active {
+  border-bottom-color: #1f2328;
+  color: #1f2328;
+  font-weight: 600;
+}
+
+.tabOff {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.panel {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.label {
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.box {
+  border: 1px solid #e3e3e3;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.55rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.row + .row {
+  border-top: 1px solid #ececec;
+}
+
+.rowButton {
+  cursor: pointer;
+}
+
+.dotOk {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: #2ea043;
+}
+
+.dotPass {
+  display: inline-block;
+  margin-right: 0.4rem;
+  color: #2ea043;
+  font-weight: 700;
+}
+
+.chev {
+  display: inline-block;
+  width: 1rem;
+  color: #666;
+}
+
+.link {
+  text-decoration: underline;
+  cursor: default;
+}
+
+.muted {
+  color: #666;
+}
+
+.tests {
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 1.6rem;
+  list-style: none;
+  border-top: 1px solid #ececec;
+  color: #444;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+}
+
+.tests li {
+  margin: 0;
+  padding: 0.2rem 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.lineage {
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 0.5rem;
+}
+
+.code {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border: 1px solid #e3e3e3;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  color: #1f2328;
+  font-size: 0.78rem;
+}
+
+.cols {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #e3e3e3;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.cols th,
+.cols td {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid #ececec;
+  background: #fff;
+  color: #1f2328;
+  text-align: left;
+}
+
+.cols th {
+  background: #f6f6f6;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.footer {
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #ececec;
+  background: #fafafa;
+  color: #555;
+  font-size: 0.8rem;
+}

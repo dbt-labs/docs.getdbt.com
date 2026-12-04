@@ -35,6 +35,11 @@ import Hero from '@site/src/components/hero'
 import Card from '@site/src/components/card'
 import Callout from '@site/src/components/callout'
 import AgentPrompt from '@site/src/components/agentPrompt';
+import PlatformCta from '@site/src/components/platformCta';
+import LineageGraph from '@site/src/components/lineageGraph';
+import BuildReplay from '@site/src/components/buildReplay';
+import DataPreview from '@site/src/components/dataPreview';
+import CatalogPreview from '@site/src/components/catalogPreview';
 import BlogPostCard from '@site/src/components/blogPostCard';
 import DocCarousel from '@site/src/components/docCarousel';
 import PostCarousel from '@site/src/components/postCarousel';
@@ -129,5 +134,10 @@ const MDXComponents = {
   AvailabilityMatrix: AvailabilityMatrix,
   ReleaseNotesFilter: ReleaseNotesFilter,
   AgentPrompt: AgentPrompt,
+  PlatformCta: PlatformCta,
+  LineageGraph: LineageGraph,
+  BuildReplay: BuildReplay,
+  DataPreview: DataPreview,
+  CatalogPreview: CatalogPreview,
 };
 export default MDXComponents;
