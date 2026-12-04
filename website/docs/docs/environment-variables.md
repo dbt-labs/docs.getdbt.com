@@ -13,12 +13,10 @@ You set an environment variable outside your project, then read it in your proje
 
 You can use environment variables in both the <Constant name="dbt_platform" /> and local development:
 
-- **<Constant name="dbt_platform" />:** Set values at the project, environment, or job level, or override them for yourself in the <Constant name="studio_ide" />. Refer to [Set and override environment variables in the dbt platform](#setting-and-overriding-environment-variables).
-- **Local development:** Set values in your shell or in a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="fusion" /> or v1.12 or later. Refer to [Set environment variables in local development](#local-environment-variables).
+- **[<Constant name="dbt_platform" />](#env-vars-in-dbt-platform):** Set values at the project, environment, or job level, or override them for yourself in the <Constant name="studio_ide" />.
+- **[Local development](#local-environment-variables):** Set values in your shell or in a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="fusion" /> or v1.12 or later. 
 
-Environment variable keys are case sensitive, so the key in `env_var()` must exactly match the variable you defined. The exception is Windows, where lookups are case insensitive in <Constant name="fusion" /> and v1.12 or later.
-
-## Set and override environment variables in the dbt platform {#setting-and-overriding-environment-variables}
+## Environment variables in the dbt platform {#env-vars-in-dbt-platform}
 
 Environment variables in the <Constant name="dbt_platform" /> must start with `DBT_`. The <Constant name="dbt_platform" /> UI converts keys to uppercase, and the API rejects lowercase keys, so reference the uppercase key in `env_var()`.
 
@@ -84,7 +82,7 @@ If you change the value of an environment variable mid-session in the <Constant 
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/refresh-ide.png" title="Refreshing IDE mid-session"/>
 
-## Set environment variables in local development {#local-environment-variables}
+## Environment variables in local development {#local-environment-variables}
 
 :::info Add `.env` to your `.gitignore` file
 
