@@ -231,7 +231,7 @@ my_profile:
       schema: "{{ env_var('DBT_MY_SCHEMA') }}"
 ```
 
-For a full walkthrough of `.env` file usage and variable precedence, see [Environment variables](/docs/build/environment-variables) for more information on where to find your configured variables and [Set environment variables locally](/docs/configure-dbt-extension?version=2.0#set-environment-variables-locally) for local configuration instructions.
+For a full walkthrough of `.env` file usage and variable precedence, see [Environment variables](/docs/environment-variables) for more information on where to find your configured variables and [Set environment variables locally](/docs/configure-dbt-extension?version=2.0#set-environment-variables-locally) for local configuration instructions.
 
 ### Keeping platform and local variables in sync
 
@@ -413,7 +413,7 @@ The following table summarizes the key differences between the two development p
 - [`dbt environment` command](/reference/commands/dbt-environment)
 - [<Constant name="fusion" /> releases and release channels](/docs/dbt/dbt-releases)
 - [About profiles.yml](/docs/local/profiles.yml)
-- [Environment variables (local)](/docs/local/configure-environment-variables)
+- [Environment variables (local)](/docs/environment-variables#local-environment-variables)
 - [VS Code dev containers](https://code.visualstudio.com/docs/devcontainers/containers)
 - [dbt Mesh overview](/docs/mesh/about-mesh)
 - [Deferral in dbt](/docs/platform/about-defer)
