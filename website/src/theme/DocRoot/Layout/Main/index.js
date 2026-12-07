@@ -76,7 +76,7 @@ export default function DocRootLayoutMain({
         const stageLabel = stage || 'preview';
         setPreData({
           showisPrereleaseBanner: true,
-          isPrereleaseBannerText: `You're viewing the ${stageLabel} docs for <a href="https://docs.getdbt.com/docs/dbt/about-dbt">dbt v${dbtVersion}</a>.`,
+          isPrereleaseBannerText: `You're viewing the ${stageLabel} docs for dbt v${dbtVersion}.`,
         });
       } else {
         // For other prerelease versions (like 1.11 beta)
