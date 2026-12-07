@@ -11,7 +11,7 @@ This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Con
 <SimpleTable>
 | use_v2_empty_sql_rewrite | dbt v2.1 |
 |---|---|
-| Introduced | TBD |
+| Introduced | 2.1.0b1 |
 | Matured (default → `true`) | — |
 | Removed | — |
 </SimpleTable>
