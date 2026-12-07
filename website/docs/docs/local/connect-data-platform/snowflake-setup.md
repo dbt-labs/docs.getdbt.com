@@ -588,5 +588,45 @@ However, in the <Constant name="dbt_platform" />, this setting is automatically 
 
 The `retry_all` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters any error.
 
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
+
+## Binary values in query results {#binary-values-in-query-results}
+
+This section applies when your macros read `BINARY` columns from the results of [`run_query`](/reference/dbt-jinja-functions/run_query) or a [statement block](/reference/dbt-jinja-functions/statement-blocks).
+
+This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone sets the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
+
+Starting in dbt-snowflake v1.12.5, dbt-snowflake supports a newer major version of the Snowflake Python connector, which dbt-snowflake installs as a dependency. This version changes how `BINARY` values look in your macros when the result format is JSON:
+<SimpleTable>
+| Result format | dbt-snowflake v1.12.4 and earlier | dbt-snowflake v1.12.5 and later |
+| ------------- | ------------------------------- | ----------------------------- |
+| Arrow (default) | `bytearray` | `bytearray` |
+| JSON | `bytes` | `bytearray` |
+</SimpleTable>
+If you use the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
+
+To avoid this, cast the column to text in your SQL query. Do not parse the Python text. Use `to_varchar` with the `HEX` format. The result is the same in all versions of dbt-snowflake and in both result formats:
+
+<File name='macros/get_file_hashes.sql'>
+
+```jinja2
+{% macro get_file_hashes() %}
+  {% set query %}
+    select to_varchar(file_hash, 'HEX') as file_hash
+    from {{ ref('stg_files') }}
+  {% endset %}
+
+  {% set results = run_query(query) %}
+  {% if execute %}
+    {{ return(results.columns[0].values()) }}
+  {% endif %}
+  {{ return([]) }}
+{% endmacro %}
+```
+
+</File>
+
+</VersionBlock>
+
 </VersionBlock>
 
