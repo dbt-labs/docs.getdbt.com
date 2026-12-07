@@ -15,7 +15,7 @@ import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
 <FusionLifecycle />
 
 ## Resources
-- [dbt v2.1 changelog](https://github.com/dbt-labs/dbt/blob/2.1.latest/CHANGELOG.md)
+- dbt v2.1 changelog (coming soon)
 - [Install dbt](/docs/local/install-dbt)
 - [dbt platform upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 
