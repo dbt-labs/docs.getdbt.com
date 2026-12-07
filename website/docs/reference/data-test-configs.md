@@ -3,10 +3,15 @@ title: Data test configurations
 description: "Read this guide to learn about using data test configurations in dbt."
 meta:
   resource_type: Data tests
+  specific_configs: Data test-specific configurations
 ---
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
+<IntroText>
+
+Data tests are SQL assertions that check the quality of your data. Configs control severity, failure storage, and which rows a test runs on. You can set them in `dbt_project.yml`, in properties YAML (common for generic tests), or with a `{{ config() }}` block in the test's SQL file (typical for singular tests).
+
+</IntroText>
 
 ## Related documentation
 
@@ -21,11 +26,11 @@ Data test configs are applied hierarchically, in the order of specificity outlin
 
 ## Available configurations
 
-Click the link on each configuration option to read more about what it can do.
+<ConfigAvailableIntro meta={frontMatter.meta} />
 
 ### Data test-specific configurations
 
-<ConfigResource meta={frontMatter.meta} />
+These configurations apply only to data tests.
 
 <Tabs
   groupId="config-languages"
@@ -131,7 +136,8 @@ Starting in <Constant name="dbt" /> v1.12, you can set [`sql_header`](/reference
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 <Tabs
   groupId="config-languages"
@@ -228,6 +234,8 @@ This configuration mechanism is supported for specific instances of generic data
 </Tabs>
 
 ### Examples
+
+The following examples show how to tag a test, set severity defaults, disable package tests, use custom configs, and add descriptions.
 
 #### Add a tag to one test
 

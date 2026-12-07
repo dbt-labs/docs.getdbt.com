@@ -4,19 +4,19 @@ description: "Learn how to use source configurations in dbt."
 id: source-configs
 ---
 
-import ConfigGeneral from '/snippets/_config-description-general.md';
+<IntroText>
+
+Sources are the raw tables in your warehouse that dbt reads from. Configs control things like whether a source is enabled, freshness checks, and metadata. You can set source configs only in YAML: in `dbt_project.yml` or in a source's properties file.
+
+</IntroText>
 
 ## Available configurations
 
-<VersionBlock firstVersion="1.9">
-
-Sources configurations support [`enabled`](/reference/resource-configs/enabled), [`event_time`](/reference/resource-configs/event-time), and [`meta`](/reference/resource-configs/meta)
-
-</VersionBlock>
+Sources use [general configurations](#general-configurations), which work across most resource types.
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
 
 <Tabs
   groupId="config-languages"
@@ -121,12 +121,12 @@ You can disable sources imported from a package to prevent them from rendering i
 
 The following examples show how to configure sources in your dbt project.
 
-&mdash; [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package) <br />
-&mdash; [Conditionally enable a single source](#conditionally-enable-a-single-source) <br />
-&mdash; [Disable a single source from a package](#disable-a-single-source-from-a-package) <br />
-&mdash; [Configure a source with an `event_time`](#configure-a-source-with-an-event_time) <br />
-&mdash; [Configure meta to a source](#configure-meta-to-a-source) <br />
-&mdash; [Configure source freshness](#configure-source-freshness) <br />
+- [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package)
+- [Conditionally enable a single source](#conditionally-enable-a-single-source)
+- [Disable a single source from a package](#disable-a-single-source-from-a-package)
+- [Configure a source with an `event_time`](#configure-a-source-with-an-event_time)
+- [Configure meta to a source](#configure-meta-to-a-source)
+- [Configure source freshness](#configure-source-freshness)
 
 #### Disable all sources imported from a package
 To apply a configuration to all sources included from a [package](/docs/build/packages),
