@@ -2,6 +2,7 @@
 title: "Lake Compute with Databricks"
 description: "Set up Unity Catalog, an External Location, and your dbt profile to run selected models on Lake Compute while the rest stay on Databricks."
 id: compute-onboarding-databricks
+unlisted: true
 sidebar_label: "Lake Compute with Databricks"
 ---
 
