@@ -101,9 +101,9 @@ function findSubProduct(name) {
 function TransitionNote() {
   return (
     <>
-      On dbt platform?
+      On dbt platform? Select:
       <br />
-      v2 ={" "}
+      v2 for{" "}
       <a
         href="https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0#dbt-v2-release-tracks"
         target="_blank"
@@ -112,7 +112,7 @@ function TransitionNote() {
         dbt v2 release tracks
       </a>
       <br />
-      v1 ={" "}
+      v1 for{" "}
       <a
         href="https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0#dbt-v1-release-tracks"
         target="_blank"
