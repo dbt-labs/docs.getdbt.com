@@ -11,6 +11,8 @@ availability:
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import OpenAiProjectRegion from '/snippets/_open-ai-project-region.md';
 
+# Configure BYOK for <Constant name="wizard" /> in <Constant name="dbt_platform" /> <Lifecycle status="beta"/>
+
 <IntroText>
 Use bring-your-own-key (BYOK) to connect <Constant name="wizard" /> in <Constant name="dbt_platform" /> to your own AI provider account instead of using dbt Labs' managed infrastructure.
 </IntroText>
