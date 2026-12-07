@@ -33,7 +33,7 @@ Passing an unknown check name fails the command. Passing a disabled check name i
 
 ### `--limit` <Lifecycle status="beta" />
 
-Use the `--limit` flag to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. If a check finds more violations than the limit, dbt shows the total count and suggests re-running with `--limit -1` to see all violations at once.
+By default, `dbt check` shows up to 10 violation rows per check. On large projects, a check may find more violations than this. Use the [`--limit` flag](/reference/commands/check#--limit) to control how many violation rows are shown per check. If a check finds more violations than the limit, dbt shows the total count and suggests rerunning with `--limit -1` to see all violations at once. If you run multiple checks, the limit applies to each check.
 
 ```shell
 dbt check --limit 50     # show up to 50 violations per check
