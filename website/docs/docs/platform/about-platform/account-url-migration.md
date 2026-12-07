@@ -69,14 +69,17 @@ Account admins can update an existing GitLab application or Azure DevOps integra
 
 For Azure DevOps, add the new **Web** redirect URIs to your Microsoft Entra ID app registration, alongside the existing ones, before you update the integration. Replace `YOUR_ACCESS_URL` with your new access URL. To find it, see [Accessing your account](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account).
 
-| Redirect URI | Used for | Required for |
-|---|---|---|
-| `https://YOUR_ACCESS_URL/complete/azure_active_directory` | Developers linking their profile to Azure DevOps | Service principal and service user |
-| `https://YOUR_ACCESS_URL/complete/azure_active_directory_service_user` | Connecting the service user | Service user only |
+- `https://YOUR_ACCESS_URL/complete/azure_active_directory`
 
-<Constant name="dbt_platform" /> shows both URIs for every Azure DevOps integration. If you use a service principal, you can skip the `_service_user` URI. If you're not sure which you use, or you plan to migrate between them, add both.
+  Required for service principal and service user setups. Developers use it to link their profile to Azure DevOps.
 
-<Constant name="dbt_platform" /> never edits your Microsoft Entra ID app registration. For help finding redirect URIs in your app registration, see [Set up a service principal](/docs/platform/git/setup-service-principal#register-a-microsoft-entra-id-app) or [Set up a service user](/docs/platform/git/setup-service-user#add-another-redirect-uri).
+- `https://YOUR_ACCESS_URL/complete/azure_active_directory_service_user`
+
+  Required for service user setups only. It's used to connect the service user.
+
+The integration page lists both URIs, but if you use a service principal, you can skip the `_service_user` URI. If you're not sure which you use, or you plan to migrate between them, add both.
+
+You make these changes in Microsoft Entra ID yourself, because <Constant name="dbt" /> never edits your app registration. For help finding redirect URIs in your app registration, see [Set up a service principal](/docs/platform/git/setup-service-principal#register-a-microsoft-entra-id-app) or [Set up a service user](/docs/platform/git/setup-service-user#add-another-redirect-uri).
 
 | Integration | Action required |
 |---|---|
