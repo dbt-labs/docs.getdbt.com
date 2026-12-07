@@ -38,6 +38,7 @@ export default function DocRootLayoutMain({
     version: dbtVersion,
     EOLDate,
     isPrerelease,
+    stage,
     latestStableRelease,
   } = useContext(VersionContext);
 
@@ -72,9 +73,10 @@ export default function DocRootLayoutMain({
     } else {
       // Check if this is v2 (version 2.x) or a v1 prerelease
       if (parseFloat(dbtVersion) >= 2) {
+        const stageLabel = stage || 'preview';
         setPreData({
           showisPrereleaseBanner: true,
-          isPrereleaseBannerText: `You're viewing the preview docs for <a href="https://docs.getdbt.com/docs/dbt/about-dbt">dbt v2</a>.`,
+          isPrereleaseBannerText: `You're viewing the ${stageLabel} docs for <a href="https://docs.getdbt.com/docs/dbt/about-dbt">dbt v${dbtVersion}</a>.`,
         });
       } else {
         // For other prerelease versions (like 1.11 beta)
@@ -110,7 +112,7 @@ export default function DocRootLayoutMain({
         });
       }
     }
-  }, [dbtVersion]);
+  }, [dbtVersion, stage]);
 
   return (
     <main
