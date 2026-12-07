@@ -17,13 +17,13 @@ The Information Schema doesn't use warehouse compute to build or to query it. db
 
 <VersionBlock firstVersion="2.0" lastVersion="2.0">
 
-When you use the [`--generate-info-schema`](#generating-the-information-schema) flag, dbt writes these files to a versioned directory, such as `target/info_schema/v1/`. The available metadata grows as dbt processes your project:
+When you use the [`--generate-info-schema`](#generating-the-information-schema) flag, dbt writes the Information Schema to a versioned directory, such as `target/info_schema/v1/`. The available metadata grows as dbt processes your project:
 
 </VersionBlock>
 
 <VersionBlock firstVersion="2.1">
 
-`dbt build` and `dbt run` write these files to a versioned directory (such as `target/info_schema/v1/`) by default. For `dbt compile` and `dbt parse`, use the [`--generate-info-schema`](#generating-the-information-schema) flag. The available metadata grows as dbt processes your project:
+`dbt build` and `dbt run` write the Information Schema to a versioned directory (such as `target/info_schema/v1/`) by default. For `dbt compile` and `dbt parse`, use the [`--generate-info-schema`](#generating-the-information-schema) flag. The available metadata grows as dbt processes your project:
 
 </VersionBlock>
 
