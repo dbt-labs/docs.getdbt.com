@@ -30,3 +30,11 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 ### `dbt build` and `dbt run` generate the Information Schema <Lifecycle status="beta" />
 
 `dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
+
+### dbt Information Schema fixes <Lifecycle status="beta" />
+
+- Resolved gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks):
+  - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
+  - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
+
+- `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
