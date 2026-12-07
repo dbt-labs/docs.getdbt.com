@@ -80,7 +80,7 @@ If you have access to **Billing & Usage** (labeled **Billing** on some accounts)
 
 As a Starter and Developer plan user, you can see how the account is tracking against the included models built. As an Enterprise plan user, you can see how much you have drawn down from your annual commit and how much remains.
 
-On **Project home**, if Cost Insights is not enabled, you can see how many models are built each month. Top jobs by models built are available on each **Environment** page.
+If Cost Insights isn't enabled, the **Project home** page shows how many models you build each month. Each **Environment** page shows which jobs build the most models.
 
 <Lightbox src="/img/docs/building-a-dbt-project/billing-project-models-built.png" width="80%" title="Your Project home page displays how many models are built each month when Cost Insights is not enabled."/>
 
