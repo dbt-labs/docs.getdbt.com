@@ -94,6 +94,11 @@ Follow these steps to register an app in Microsoft Entra and refer to their [off
 3. Set **Supported account types** to **Accounts in this organizational directory only**.
 4. Under **Redirect URI**, select **Web** and paste the redirect URI you copied from <Constant name="dbt" />.
 5. Click **Register**.
+6. Click **Expose an API**, then click **Add** next to **Application ID URI**. The field populates automatically.
+7. Click **Save**. You'll use this URI when you finish the integration in <Constant name="dbt" />.
+8. Click **API permissions**, then **Add a permission**. Under **APIs my organization uses**, search for **Azure SQL Database** and add the delegated `user_impersonation` permission. Fabric only accepts tokens issued for its SQL endpoint, and this permission is what lets <Constant name="dbt" /> request one.
+9. Click **Certificates & secrets**, then **New client secret**. Name the secret, set an expiration, and click **Add**.
+10. Copy the secret's **Value** right away. Microsoft hides it after you leave the page.
 6. Click **API permissions**, then **Add a permission**. Under **APIs my organization uses**, search for **Azure SQL Database** and add the delegated `user_impersonation` permission. Fabric only accepts tokens issued for its SQL endpoint, and this permission is what lets <Constant name="dbt" /> request one.
 7. Click **Certificates & secrets**, then **New client secret**. Name the secret, set an expiration, and click **Add**.
 8. Copy the secret's **Value** right away. Microsoft hides it after you leave the page.
