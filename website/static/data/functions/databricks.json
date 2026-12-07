@@ -2,7 +2,7 @@
   "_meta": {
     "platform": "databricks",
     "platform_name": "Databricks",
-    "count": 825
+    "count": 831
   },
   "functions": [
     {
@@ -3541,6 +3541,27 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SEARCH_IP",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/search_ip",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SEARCH_SUBSTRING",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/search_substring",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SEARCH_WORD",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/search_word",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SEC",
       "category": "Built-in",
       "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/sec",
@@ -3870,6 +3891,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "ST_COLLECT_AGG",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_collect_agg",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "ST_CONCAVEHULL",
       "category": "Built-in",
       "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_concavehull",
@@ -3896,6 +3924,13 @@
       "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_covers",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "ST_CROSSES",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_crosses",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "ST_DIFFERENCE",
@@ -4239,6 +4274,13 @@
       "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_numpoints",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "ST_OVERLAPS",
+      "category": "Built-in",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/st_overlaps",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "ST_PERIMETER",
