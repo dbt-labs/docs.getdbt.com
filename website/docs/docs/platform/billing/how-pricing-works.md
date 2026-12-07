@@ -84,7 +84,7 @@ On **Project home**, if Cost Insights is not enabled, you can see how many model
 
 <Lightbox src="/img/docs/building-a-dbt-project/billing-project-models-built.png" width="80%" title="Your Project home page displays how many models are built each month when Cost Insights is not enabled."/>
 
-If Cost Insights is not enabled, go to **Orchestration** > **Jobs**, open a job, then open the **Overview** section and select the **Models** tab to see **Models built** and **Models reused**. Choose **Last week**, **Last 14 days**, or **Last 30 days**.
+If Cost Insights isn't enabled, go to **Orchestration** > **Jobs**, open a job, then open the **Overview** section and select the **Models** tab to see **Models built** and **Models reused**. Choose **Last week**, **Last 14 days**, or **Last 30 days**.
 
 <Lightbox src="/img/docs/building-a-dbt-project/billing-job-overview-models.png" width="80%" title="The Overview Models tab shows Models built and Models reused for the job when Cost Insights is not enabled."/>
 
