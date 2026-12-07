@@ -85,6 +85,7 @@ functions:
 
 ```sql
 {{ config(
+    [volatility](/reference/resource-configs/volatility)="deterministic" | "stable" | "non-deterministic",  # optional
     [database](/reference/resource-configs/database)="<string>",
     [schema](/reference/resource-properties/schema)="<string>",
     [alias](/reference/resource-configs/alias)="<string>",

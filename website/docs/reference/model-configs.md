@@ -10,7 +10,7 @@ import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
 <IntroText>
 
-Models are the SQL (or Python) files that transform data in your warehouse. Configs control how dbt builds them, including materialization, schema, and tags. You can set them in `dbt_project.yml`, in a model's properties YAML file, or with a `{{ config() }}` block in the model file.
+Models are the SQL (or Python) files that transform data in your warehouse. Configs control how dbt builds them, including materialization, schema, and tags. You can set them in `dbt_project.yml`, in a model's properties YAML file, with a `{{ config() }}` block in a SQL model file, or with `dbt.config()` in a Python model file.
 
 </IntroText>
 
