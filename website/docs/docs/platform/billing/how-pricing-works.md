@@ -88,6 +88,6 @@ If Cost Insights isn't enabled, go to **Orchestration** > **Jobs**, open a job, 
 
 <Lightbox src="/img/docs/building-a-dbt-project/billing-job-overview-models.png" width="80%" title="The Overview Models tab shows Models built and Models reused for the job when Cost Insights is not enabled."/>
 
-If you have Cost Insights enabled, refer to [Project dashboard](/docs/explore/explore-cost-data#project-dashboard) and [Job details](/docs/explore/explore-cost-data#job-details) in [Explore cost data](/docs/explore/explore-cost-data) for the Cost Insights charts (**Cost**, **Usage**, **Query run time**, and **Builds**).
+If you have Cost Insights enabled, refer to [Project dashboard](/docs/explore/explore-cost-data#project-dashboard) and [Job details](/docs/explore/explore-cost-data#job-details) in [Explore cost data page](/docs/explore/explore-cost-data) for more information on the Cost Insights charts (**Cost**, **Usage**, **Query run time**, and **Builds**).
 
 Usage data shown in <Constant name="dbt" /> is only an estimate and may be delayed, and some visualizations aren't available on legacy plans. Your final monthly usage appears on your monthly statements (Starter and Enterprise-tier plans).
