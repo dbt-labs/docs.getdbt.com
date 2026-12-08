@@ -67,7 +67,7 @@ GitLab and Azure DevOps integrations set up before your account had an account-s
 
 Account admins can update an existing GitLab application or Azure DevOps integration to your new access URL in <Constant name="dbt_platform" />. See [Update redirect URIs in dbt platform](#update-redirect-uris-in-dbt-platform).
 
-For Azure DevOps, add the new **Web** redirect URIs to your Microsoft Entra ID app registration, alongside the existing ones, before you update the integration. Replace `YOUR_ACCESS_URL` with your new access URL. To find it, see [Accessing your account](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account).
+For Azure DevOps, add the new **Web** redirect URIs to your Microsoft Entra ID app registration, alongside the existing ones, before you update the integration. Replace `YOUR_ACCESS_URL` with your new access URL. To find it, refer to [Accessing your account](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account).
 
 - `https://YOUR_ACCESS_URL/complete/azure_active_directory`: Required for service principal and service user setups. Developers use it to link their profile to Azure DevOps.
 
