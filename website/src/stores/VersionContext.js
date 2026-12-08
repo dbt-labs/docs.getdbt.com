@@ -61,32 +61,20 @@ export const VersionContextProvider = ({ value = "", children }) => {
   const location = useLocation()
   const pendingSubProductRef = useRef(null)
 
-  // Helper to update URL with the version parameter
-  const updateUrlParams = useCallback((newSubProductName) => {
-    // Blog posts aren't versioned content, so never add a version param there
-    if (location.pathname.startsWith('/blog')) return
-
+  // Strip version-related params from the URL bar. A ?version= link is still read
+  // (to select the version, which is persisted in localStorage), but the param
+  // isn't left displayed in the address bar afterwards.
+  const updateUrlParams = useCallback(() => {
     const url = new URL(window.location.href)
-    const sp = findSubProduct(newSubProductName);
+    const hadParams = ['version', 'subProduct', 'name'].some((k) => url.searchParams.has(k))
+    if (!hadParams) return
 
-    // Strip legacy params that are no longer written to the URL
+    url.searchParams.delete('version')
     url.searchParams.delete('subProduct')
     url.searchParams.delete('name')
 
-    if (sp?.version) {
-      // Group-level selections (e.g. "v1") use major version in URL (?version=1)
-      // Specific selections (e.g. "dbt Core v1.12") use full version (?version=1.12)
-      const productName = findProductForSubProduct(newSubProductName);
-      const urlVersion = newSubProductName === productName
-        ? sp.version.split('.')[0]
-        : sp.version;
-      url.searchParams.set('version', urlVersion)
-    } else {
-      url.searchParams.delete('version')
-    }
-
     window.history.replaceState({}, '', url.toString())
-  }, [location.pathname])
+  }, [])
 
   // Resolve a subProduct name from URL search params
   const resolveSubProductFromSearch = useCallback((search) => {
@@ -151,7 +139,7 @@ export const VersionContextProvider = ({ value = "", children }) => {
     const resolved = resolveSubProductFromSearch(window.location.search)
     setSubProductName(resolved)
     window.localStorage.setItem('dbtSubProduct', resolved)
-    updateUrlParams(resolved)
+    updateUrlParams()
   }, [resolveSubProductFromSearch, updateUrlParams])
 
   // Initial sync on mount
@@ -165,7 +153,7 @@ export const VersionContextProvider = ({ value = "", children }) => {
       const resolved = resolveSubProductFromSearch(location.search)
       setSubProductName(resolved)
       window.localStorage.setItem('dbtSubProduct', resolved)
-      updateUrlParams(resolved)
+      updateUrlParams()
     }
   }, [location.search, resolveSubProductFromSearch, updateUrlParams])
 
@@ -220,7 +208,7 @@ export const VersionContextProvider = ({ value = "", children }) => {
       if (resolved) {
         setSubProductName(resolved)
         window.localStorage.setItem('dbtSubProduct', resolved)
-        updateUrlParams(resolved)
+        updateUrlParams()
       }
     }
   }, [location.pathname, updateUrlParams])
@@ -232,7 +220,7 @@ export const VersionContextProvider = ({ value = "", children }) => {
     if (newSubProductName && findSubProduct(newSubProductName)) {
       setSubProductName(newSubProductName)
       window.localStorage.setItem('dbtSubProduct', newSubProductName)
-      updateUrlParams(newSubProductName)
+      updateUrlParams()
     }
   }
 
