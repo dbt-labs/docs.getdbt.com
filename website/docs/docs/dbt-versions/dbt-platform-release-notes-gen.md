@@ -27,6 +27,22 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 9, 2026
+
+### Fixes
+
+#### Catalog
+
+- **Package selector for the current project returns the right resources**: In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
+
+#### APIs, Identity, and Administration
+
+- **Clearer errors for invalid API requests**: A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
+
+#### dbt v2
+
+- **BigQuery dataset location lookups no longer hit rate limits**: dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
+
 ## December 2, 2026
 
 ### New
