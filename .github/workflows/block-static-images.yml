@@ -1,0 +1,45 @@
+name: Check for images in repo
+
+# Images and videos are hosted in S3, not in this repo. This check fails a PR
+# that adds or changes an image or video file under website/static/img/.
+#
+# - The website/static/img/ folder structure stays in place. Folders and
+#   non-media files (for example .gitkeep) never fail the check.
+# - Deleting files is allowed.
+# - This check is NOT a required status check, so a failure shows a red X on
+#   the PR but does not block merging. To start blocking merges later, add
+#   "Check for image and video files in website/static/img" as a required
+#   status check in the branch ruleset for `current`.
+
+on:
+  pull_request:
+    branches: [current]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check-static-images:
+    name: Check for image and video files in website/static/img
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if the PR adds or changes an image or video file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Files in the PR, excluding deletions. For a rename, the new path is listed.
+          # The API avoids needing a checkout or git history.
+          files=$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | select(.status != "removed") | .filename')
+
+          media=$(printf '%s\n' "$files" | grep -iE '^website/static/img/.*\.(png|jpe?g|gif|svg|webp|avif|ico|bmp|tiff?|heic|mp4|mov|webm|avi|mkv|m4v|ogv)$' || true)
+
+          if [ -n "$media" ]; then
+            echo "::error::This PR adds or changes image or video files under website/static/img/. Images and videos are hosted in S3, not in this repo."
+            echo "$media"
+            exit 1
+          fi
+          echo "No image or video files added or changed under website/static/img/."
