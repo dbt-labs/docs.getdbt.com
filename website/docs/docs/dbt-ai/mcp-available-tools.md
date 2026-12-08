@@ -45,7 +45,7 @@ The following tool list is available for your MCP server and is auto-fetched fro
 
 `get_column_lineage` runs on <Constant name="dbt_platform" /> and doesn't require the dbt VS Code extension. It runs in a separate, Studio-like environment that's tied to the development environment in `x-dbt-dev-environment-id`. It doesn't read prod run artifacts or the Discovery API. `x-dbt-prod-environment-id` is only the defer target, which determines the warehouse tables used to resolve references. It doesn't change which models and columns are in the project.
 
-For the tool to return lineage for a column:
+For `get_column_lineage` to return lineage for a column:
 
 - The model, and potentially its upstream models, must set `static_analysis: strict`.
 - The model must be on your project's default branch (for example, `main`). The environment automatically pulls the default branch, not your development branch.
