@@ -12,7 +12,7 @@ import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
 <IntroText>
 
-Functions (user-defined functions, or UDFs) are custom warehouse functions you define and version in your dbt project. Configs control where they are built and how they are selected, including schema, database, alias, and tags. You can set them in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file.
+Functions (user-defined functions, or UDFs) let you define SQL or Python logic once in your dbt project and call it from other queries. Configs control where they are built and how they are selected, including schema, database, alias, and tags. You can set them in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file.
 
 </IntroText>
 
