@@ -75,7 +75,7 @@ For Azure DevOps, add the new **Web** redirect URIs to your Microsoft Entra ID a
 - `https://YOUR_ACCESS_URL/complete/azure_active_directory_service_user`: Required for service user setups and only used to connect the service user.
 
 
-The integration page lists both URIs, but if you use a service principal, you can skip the `_service_user` URI. If you're not sure which you use, or you plan to migrate between them, add both. For help finding redirect URIs in your app registration, see [Set up a service principal](/docs/platform/git/setup-service-principal#register-a-microsoft-entra-id-app) or [Set up a service user](/docs/platform/git/setup-service-user#add-another-redirect-uri).
+The integration page lists both URIs, but if you use a service principal, you can skip the `_service_user` URI. If you're not sure which you use, or you plan to migrate between them, add both. For help finding redirect URIs in your app registration, refer to [Set up a service principal](/docs/platform/git/setup-service-principal#register-a-microsoft-entra-id-app) or [Set up a service user](/docs/platform/git/setup-service-user#add-another-redirect-uri).
 
 | Integration | Action required |
 |---|---|
