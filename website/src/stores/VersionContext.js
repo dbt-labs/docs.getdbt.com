@@ -49,6 +49,7 @@ const VersionContext = createContext({
   product: findProductForSubProduct(defaultSubProductName),
   EOLDate: defaultSubProduct?.EOLDate,
   isPrerelease: isPrerelease(defaultSubProduct),
+  stage: defaultSubProduct?.stage || null,
   customDisplay: defaultSubProductName,
   latestStableRelease: defaultSubProduct?.version,
   updateVersion: () => Object,
@@ -104,7 +105,19 @@ export const VersionContextProvider = ({ value = "", children }) => {
 
     // Resolve from the version param
     if (versionParam) {
-      // Exact version match
+      // For full version params (e.g. "2.1"), prefer specific entries over group-level
+      // aliases. The group entry mirrors the latest version, so without this check
+      // "?version=2.1" would resolve to "v2" (the group) instead of "dbt v2.1".
+      if (versionParam.includes('.')) {
+        for (const product of products) {
+          const sp = product.subProducts.find(
+            (s) => s.version === versionParam && s.name !== product.name
+          );
+          if (sp) return sp.name;
+        }
+      }
+
+      // Exact version match (handles group entries and non-dotted versions)
       const fromVersion = resolveSubProductFromVersion(versionParam)
       if (fromVersion) return fromVersion
 
@@ -240,6 +253,7 @@ export const VersionContextProvider = ({ value = "", children }) => {
     product: currentProductName,
     EOLDate: currentSubProduct?.EOLDate,
     isPrerelease: isPrerelease(currentSubProduct),
+    stage: currentSubProduct?.stage || null,
     customDisplay: subProductName,
     latestStableRelease: latestStableRelease?.version,
     updateVersion,
