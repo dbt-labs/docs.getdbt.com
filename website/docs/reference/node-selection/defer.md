@@ -17,6 +17,8 @@ It is possible to use separate state for `state:modified` and `--defer`, by pass
 
 If `--defer-state` is not specified, deferral will use the manifest supplied to `--state`. In most cases, you will want to use the same state for both; compare logical changes against production, and also "fail over" to the production environment for unbuilt upstream resources.
 
+How relative paths passed to `--state` and `--defer-state` resolve depends on your engine, which matters when you use `--project-dir`. Refer to [path resolution](/reference/node-selection/configure-state#path-resolution) for details.
+
 ### Usage
 
 ```shell
@@ -53,6 +55,8 @@ Deferral requires both `--defer` and `--state` to be set, either by passing flag
 #### Favor state
 
 When `--favor-state` is passed, dbt prioritizes node definitions from the `--state` directory. However, this doesn’t apply if the node is also part of the selected nodes.
+
+<Lightbox src="/img/docs/reference/favor-state-diagram.png" width="85%" alt="A decision tree showing when a ref points to your dev schema and when it points to production." title="Where `ref` resolves with `--defer`, and how `--favor-state` changes the answer." />
 
 ### Example
 
