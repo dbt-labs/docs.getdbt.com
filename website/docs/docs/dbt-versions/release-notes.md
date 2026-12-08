@@ -78,6 +78,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt v2 {#dbt-v2-december-2026}
 
+- **Enhancement:** You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check.
 - `dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 - **Fix:** Resolved several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks).
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
