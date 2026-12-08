@@ -1760,6 +1760,15 @@ td,
   margin-top: 0.5rem;
 }
 
+/* A versioned page title (an h1 inside a VersionBlock) follows a hidden version
+   note, so it isn't :first-child. Infima renders the first-child h1 at 3rem
+   (it overrides --ifm-h1-font-size), so match that size here to keep the title
+   the same in every version. */
+.markdown > .version-md-note + h1 {
+  font-size: 3rem;
+  margin-top: 0.5rem;
+}
+
 @media screen and (max-width: 996px) {
   .markdown h1:first-child {
     font-size: 3rem;
