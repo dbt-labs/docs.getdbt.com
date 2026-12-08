@@ -10,7 +10,7 @@ availability: local_all
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 
-# Configure BYOK for <Constant name="wizard" /> <Lifecycle status="beta"/>
+# Configure BYOK for <Constant name="wizard" /> <Lifecycle status="public_preview"/>
 
 <IntroText>
 You can use the <Constant name="wizard" /> CLI with bring-your-own-key (BYOK), which means you supply your own credentials from a supported AI provider instead of using dbt Labs' infrastructure.
