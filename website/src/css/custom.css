@@ -2056,6 +2056,13 @@ html[data-theme="dark"] .main-wrapper nav a:active {
   }
 }
 
+/* Keep doc content next to the sidebar instead of centering it in the main area */
+@media (min-width: 997px) {
+  main[class*="docMainContainer"] > .container {
+    margin-left: 0;
+  }
+}
+
   .navbar__item.navbar__link {
     align-self: inherit !important;
     border: 0 !important;
