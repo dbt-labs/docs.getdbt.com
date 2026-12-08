@@ -6,7 +6,7 @@ sidebar_label: "How pricing works"
 availability: platform
 ---
 
-As a customer, you pay for the number of seats you have and the amount of usage consumed each month.  Seats are billed primarily on the amount of Developer and Read licenses purchased. 
+As a customer, you pay for the number of seats you have and the amount of usage consumed each month.  Seats are billed primarily on the amount of licenses purchased. 
 
 Usage is based on the number of [Successful Models Built](#what-counts-as-a-successful-model-built) and, if purchased and used, <Constant name="semantic_layer" /> [Queried Metrics](#what-counts-as-a-queried-metric) subject to reasonable usage. All billing computations are conducted in Coordinated Universal Time (UTC).
 
@@ -38,6 +38,9 @@ When a dynamic table is initially created, the model is counted (if the creation
 | Tests                                       | ❌                  |
 | Seeds                                       | ❌                  |
 | Snapshots                                   | ❌                  |
+
+<br />
+When [dbt State](/docs/deploy/dbt-state-about) is enabled, a reused model (skipped or cloned) doesn't count as a Successful Model Built. They're billed separately as daily active target tables (DATTs). For more information, refer to [dbt State usage](/docs/platform/billing/dbt-state-usage).
 
 ### What counts as a Queried Metric?
 
@@ -71,18 +74,20 @@ Viewing usage in the product is restricted to specific roles:
 * Starter plan &mdash; Owner group
 * Enterprise and Enterprise+ plans &mdash; Account and billing admin roles
 
-If you have access to the **Billing** and **Usage** pages in **Account settings**, you can see an estimate of the month's usage, how your account tracks against it, and which projects are building the most models.
+If you have access to **Billing & Usage** (labeled **Billing** on some accounts) in **Account settings**, you can see an estimate of the month's usage, how your account tracks against it, and which projects are building the most models. Go to **Account settings** > **Billing & Usage**, then open **Overview** if it appears.
 
-<Lightbox src="/img/docs/building-a-dbt-project/billing-usage-page.jpg" width="80%" title="To view account-level estimated usage, go to 'Account settings' and then select 'Billing'."/>
+<Lightbox src="/img/docs/building-a-dbt-project/billing-usage-overview.png" width="80%" title="Account-level estimated usage on Billing & Usage Overview"/>
 
 As a Starter and Developer plan user, you can see how the account is tracking against the included models built. As an Enterprise plan user, you can see how much you have drawn down from your annual commit and how much remains.
 
-On each **Project home** page, any user with project access can see how many models are built each month, with top jobs by models built available on each **Environment** page.
+If Cost Insights isn't enabled, the **Project home** page shows how many models you build each month. Each **Environment** page shows which jobs build the most models.
 
-<Lightbox src="/img/docs/building-a-dbt-project/billing-project-page.jpg" width="80%" title="Your Project home page displays how many models are built each month."/>
+<Lightbox src="/img/docs/building-a-dbt-project/billing-project-models-built.png" width="80%" title="Your Project home page displays how many models are built each month when Cost Insights is not enabled."/>
 
-The **Job details** page's **Insights** tab shows models built per month for that job and which take longest to build. 
+If Cost Insights isn't enabled, go to **Orchestration** > **Jobs**, open a job, then open the **Overview** section and select the **Models** tab to see **Models built** and **Models reused**. Choose **Last week**, **Last 14 days**, or **Last 30 days**.
 
-<Lightbox src="/img/docs/building-a-dbt-project/billing-job-page.jpg" width="80%" title="View how many models are being built per month for a particular job by going to the 'Insights' tab in the 'Job details' page."/>
+<Lightbox src="/img/docs/building-a-dbt-project/billing-job-overview-models.png" width="80%" title="The Overview Models tab shows Models built and Models reused for the job when Cost Insights is not enabled."/>
+
+If you have Cost Insights enabled, refer to [Project dashboard](/docs/explore/explore-cost-data#project-dashboard) and [Job details](/docs/explore/explore-cost-data#job-details) in [Explore cost data page](/docs/explore/explore-cost-data) for more information on the Cost Insights charts (**Cost**, **Usage**, **Query run time**, and **Builds**).
 
 Usage data shown in <Constant name="dbt" /> is only an estimate and may be delayed, and some visualizations aren't available on legacy plans. Your final monthly usage appears on your monthly statements (Starter and Enterprise-tier plans).

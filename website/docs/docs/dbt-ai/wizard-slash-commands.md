@@ -11,7 +11,7 @@ availability: local_all
 import SlashGenerated from './_wizard-slash-commands-generated.md';
 import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 
-# <Constant name="wizard" /> slash command reference <Lifecycle status="beta"/>
+# <Constant name="wizard" /> slash command reference <Lifecycle status="public_preview"/>
 
 <IntroText>
 Full reference for <Constant name="wizard" /> interactive TUI slash commands.
@@ -33,4 +33,4 @@ This page covers the slash commands supported by <Constant name="wizard" />. The
 - [Use subagents](/docs/dbt-ai/wizard-subagents) for the `/agent` and `/subagents` commands
 - [Headless mode](/docs/dbt-ai/wizard-headless) for using `wizard exec` in scripts and CI
 - [Configuration reference](/docs/dbt-ai/wizard-config) for `config.toml` keys and precedence
-- [dbt command reference](/reference/dbt-commands) for `dbt run`, `dbt build`, and other dbt Core commands
+- [dbt command reference](/reference/dbt-commands) for `dbt run`, `dbt build`, and other dbt commands
