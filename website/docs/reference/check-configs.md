@@ -12,7 +12,7 @@ import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
 <IntroText>
 
-Checks are SQL rules that assert standards about your project metadata before warehouse work runs. Configs control severity, whether a check is enabled, and how `--select` filters results (`selection_filter_on`). You can set them in `dbt_project.yml`, in a check's properties YAML file, or with a `{{ config() }}` block in the check's SQL file.
+Checks are SQL queries that assert standards about your project metadata before warehouse work runs. Configs control severity, whether a check is enabled, and how `--select` filters results (`selection_filter_on`). You can set them in `dbt_project.yml`, in a check's properties YAML file, or with a `{{ config() }}` block in the check's SQL file.
 
 </IntroText>
 
