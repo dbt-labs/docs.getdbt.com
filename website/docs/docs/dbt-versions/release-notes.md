@@ -78,6 +78,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt v2 {#dbt-v2-december-2026}
 
+- **Enhancement:** You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check.
 - **Fix:** Resolved several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks).
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
