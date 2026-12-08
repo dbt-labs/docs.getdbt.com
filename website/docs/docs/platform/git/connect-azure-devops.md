@@ -40,7 +40,7 @@ To move it to your new access URL, a Microsoft Entra ID admin adds the new redir
 
 1. In the Azure portal, go to **Microsoft Entra ID** > **App registrations** and select the app you use for <Constant name="dbt" />.
 2. Select **Authentication**.
-3. Under the **Web** platform, click **Add URI** and add the redirect URIs shown in <Constant name="dbt" />. Keep the existing URIs. Service principal setups only need the `/complete/azure_active_directory` URI. For details, see [Git providers](/docs/platform/about-platform/account-url-migration#git-providers).
+3. Under the **Web** platform, click **Add URI** and add the redirect URIs shown in <Constant name="dbt_platform" />. Keep the existing URIs. Service principal setups only need the `/complete/azure_active_directory` URI. For details, refer to [Git providers](/docs/platform/about-platform/account-url-migration#git-providers).
 4. Click **Save**.
 
 Then an account admin updates the redirect URIs in <Constant name="dbt_platform" />. For the full steps, refer [Update redirect URIs in dbt platform](/docs/platform/about-platform/account-url-migration#update-redirect-uris-in-dbt-platform).

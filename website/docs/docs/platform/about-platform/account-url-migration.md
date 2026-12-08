@@ -101,7 +101,9 @@ Account admins can update older Snowflake, Databricks, and BigQuery OAuth connec
 
 ### Update redirect URIs in dbt platform
 
-If your account has an account-specific access URL, <Constant name="dbt_platform" /> flags each Snowflake, Databricks, or BigQuery OAuth connection, GitLab application, and Azure DevOps integration that still uses a legacy redirect URI. Updating connections requires the Account Admin or Project Creator [permission set](/docs/platform/manage-access/enterprise-permissions). Updating a GitLab application or Azure DevOps integration requires the Account Admin permission set.
+If your account has an account-specific access URL, <Constant name="dbt_platform" /> flags each Snowflake, Databricks, or BigQuery OAuth connection, GitLab application, and Azure DevOps integration that still uses a legacy redirect URI. 
+- Updating connections requires the Account Admin or Project Creator [permission set](/docs/platform/manage-access/enterprise-permissions). 
+- Updating a GitLab application or Azure DevOps integration requires the [Account Admin](/docs/platform/manage-access/enterprise-permissions?version=2#account-admin) permission set.
 
 1. In <Constant name="dbt_platform" /> **Account settings**, go to **Connections** (or **Integrations** for GitLab and Azure DevOps) and select an item flagged **Legacy redirect URI**. The page shows the new redirect URI. Azure DevOps shows two.
 2. Add the new redirect URI to the OAuth configuration in your data platform, GitLab, or Microsoft Entra ID app registration, alongside the existing one. The existing URI keeps working until you remove it.
