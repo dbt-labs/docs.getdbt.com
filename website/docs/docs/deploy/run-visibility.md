@@ -23,7 +23,7 @@ dbt Labs limits self-service retrieval of run history metadata to 365 days to im
 
 <Lightbox src="/img/docs/dbt-platform/deployment/run-history.png" width="85%" title="Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more."/>
 
-When a run fails, a **Debug with Wizard** badge appears next to it. Select it to start a chat about the failure. Refer to [Debug job failures](#debug-job-failures).
+You can debug a failed run with <Constant name="wizard" /> right from **Run history**. Select the **Debug with Wizard** badge on the failed run to start a chat about it. Refer to [Debug job failures](#debug-job-failures).
 
 ## Job run details
 
@@ -31,7 +31,7 @@ From the **Run history** dashboard, select a run to view complete details about 
 
 Click **Rerun now** to rerun the job immediately. 
 
-On a failed run, use the **Debug with Wizard** button to investigate in <Constant name="wizard" />. Open the menu to debug in Studio instead. Refer to [Debug job failures](#debug-job-failures).
+You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
 
 An example of a completed run with a configuration for a [job completion trigger](/docs/deploy/deploy-jobs#trigger-on-job-completion):
 
