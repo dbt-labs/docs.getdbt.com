@@ -7,7 +7,7 @@ You can debug a failed [job](/docs/deploy/jobs) run with <Constant name="wizard"
 Every failed run has a **Debug with Wizard** option to help troubleshoot why the job failed and how to resolve. The debug option is available to all users who have access to Wizard. Debugging with <Constant name="wizard"/> is available in the following **Orchestration** pages:
 
 - [**Run history**](/docs/deploy/run-visibility#run-history): Displays a **Debug with Wizard** badge on the failed run. Opens <Constant name="wizard" /> home tab and starts a new chat about that run
-- [**Run details**](/docs/deploy/run-visibility#job-run-details): A **Debug with Wizard** split button to click on to see the available places to debug with Wizard in <Constant name="dbt_platform"/>. Clicking the main button opens the home tab. Or you can select the caret which opens a menu with **Debug with Wizard** and **Debug with Wizard in Studio**.
+- [**Run details**](/docs/deploy/run-visibility#job-run-details): Click **Debug with Wizard** to open the home tab. Select the caret on the button to open the menu options *Debug with Wizard** or **Debug with Wizard in Studio**.
   - Selecting **Debug with Wizard in Studio** opens the <Constant name="studio_ide" /> with the <Constant name="wizard" /> panel.
 
 The chat opens pre-filled with a prompt that includes the run ID and job ID, so you can send it as is.
