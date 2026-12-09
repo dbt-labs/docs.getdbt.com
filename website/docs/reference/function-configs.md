@@ -21,6 +21,7 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 <TabItem value="project-yaml">
@@ -30,8 +31,13 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
 ```yml
 functions:
   [<resource-path>](/reference/resource-configs/resource-path):
-    # Function-specific configs are defined in a properties YAML file
-    # Refer to the properties YAML file examples below
+    [+](/reference/resource-configs/plus-prefix)[type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
+    [+](/reference/resource-configs/plus-prefix)[volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
+    [+](/reference/resource-configs/plus-prefix)[runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+    [+](/reference/resource-configs/plus-prefix)snowflake:
+      [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 
 ```
 
@@ -49,7 +55,7 @@ functions:
 functions:
   - name: [<function-name>]
     config:
-      [type](/reference/resource-configs/type): scalar  # optional, defaults to scalar. Eventually will include aggregate | table
+      [type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
       [volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
       [runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
       [entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
@@ -63,6 +69,27 @@ functions:
       [tags](/reference/resource-configs/tags): <string> | [<string>]
       [meta](/reference/resource-configs/meta): {<dictionary>}
 
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [volatility](/reference/resource-configs/volatility)="deterministic" | "stable" | "non-deterministic",  # optional
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
 ```
 
 </File>
@@ -85,6 +112,7 @@ Functions support `database`, `schema`, and `alias` configurations just like mod
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 
@@ -125,6 +153,27 @@ functions:
       [alias](/reference/resource-configs/alias): <string>
       [meta](/reference/resource-configs/meta): {<dictionary>}
 
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [enabled](/reference/resource-configs/enabled)=true | false,
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
 ```
 
 </File>
