@@ -27,12 +27,6 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
-### Test agents with dbt evals <Lifecycle status="Experimental" />
-
-[dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
-
-dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Core concepts](/docs/dbt-ai/dbt-evals/overview?version=2.1#core-concepts) and [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) for more info.
-
 ### `--limit` flag for `dbt check` <Lifecycle status="beta" />
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
@@ -48,3 +42,10 @@ You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--li
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
+
+### Experimental features
+#### Test agents with dbt evals <Lifecycle status="Experimental" />
+
+[dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
+
+dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Core concepts](/docs/dbt-ai/dbt-evals/overview?version=2.1#core-concepts) and [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) for more info.
