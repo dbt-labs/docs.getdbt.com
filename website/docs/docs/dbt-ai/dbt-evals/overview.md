@@ -15,6 +15,14 @@ availability:
 dbt evals check that a data agent answers your business users' questions reliably and consistently, so you can power conversational analytics you trust.
 </IntroText>
 
+:::caution Experimental feature
+dbt evals are experimental. They are off by default and you can turn them on with the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. The `dbt eval` command, the `agents:` and `evals:` YAML, and the `dbt_rt.eval_trials` table can change or go away in any release, without a deprecation period.
+:::
+
+Data agents answer questions about your company's data, and dbt is a critical input to them: a change to a dbt model, or to a metric defined in your project, can make a data agent's answers worse.
+
+You define the questions, and the criteria each answer must meet, in YAML files alongside your dbt models. `dbt eval` spins up an agent that mocks the environment where your business users ask their questions, has it answer them, then grades the answers to help you improve them.
+
 <AgentPrompt heading="Learn and set up evals with an AI assistant" description="Copy this prompt and paste it into your agent, such as dbt Wizard or Claude Code, from your dbt project directory.">
 
 I want to learn about dbt evals and add my first eval to this dbt project.
@@ -31,15 +39,6 @@ Read https://docs.getdbt.com/docs/dbt-ai/dbt-evals/overview.md and https://docs.
 - After it runs, help me read the results with dbt show --info eval_trials, and suggest what to fix in my project or the agent's instructions when a case fails.
 
 </AgentPrompt>
-
-Data agents answer questions about your company's data, and dbt is a critical input to them: a change to a dbt model, or to a metric defined in your project, can make a data agent's answers worse.
-
-You define the questions, and the criteria each answer must meet, in YAML files alongside your dbt models. `dbt eval` spins up an agent that mocks the environment where your business users ask their questions, has it answer them, then grades the answers to help you improve them.
-
-:::caution Experimental feature
-dbt evals are experimental. They are off by default and you can turn them on with the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. The `dbt eval` command, the `agents:` and `evals:` YAML, and the `dbt_rt.eval_trials` table can change or go away in any release, without a deprecation period.
-:::
-
 
 ## How dbt evals work
 
