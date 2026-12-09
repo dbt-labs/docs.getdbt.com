@@ -1288,6 +1288,19 @@ const sidebarSettings = {
         "docs/dbt-apis/sl-python",
       ],
     },
+    {
+      type: "category",
+      label: "Package Hub API",
+      link: { type: "doc", id: "docs/dbt-apis/package-hub-api" },
+      items: [
+        "docs/dbt-apis/package-hub-api",
+        {
+          type: "link",
+          label: "API reference",
+          href: "/dbt-hub/api",
+        },
+      ],
+    },
   ],
   reference: [
     "reference/references-overview",
