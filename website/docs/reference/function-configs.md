@@ -40,8 +40,13 @@ These configurations apply only to functions.
 ```yml
 functions:
   [<resource-path>](/reference/resource-configs/resource-path):
-    # Function-specific configs are defined in the properties YAML file
-    # See functions/schema.yml examples below
+    [+](/reference/resource-configs/plus-prefix)[type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
+    [+](/reference/resource-configs/plus-prefix)[volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
+    [+](/reference/resource-configs/plus-prefix)[runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+    [+](/reference/resource-configs/plus-prefix)snowflake:
+      [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 
 ```
 
@@ -59,7 +64,7 @@ functions:
 functions:
   - name: [<function-name>]
     config:
-      [type](/reference/resource-configs/type): scalar  # optional, defaults to scalar. Eventually will include aggregate | table
+      [type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
       [volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
       [runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
       [entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
