@@ -48,7 +48,7 @@ If <Constant name="wizard" /> stops responding, your account may have used up it
 Use <Constant name="wizard" /> in the home tab to:
 
 - **Answer project-aware questions**: Ask about lineage, dependencies, model logic, and project context.
-- **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context.
+- **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context. On any failed run, click [**Debug with Wizard**](/docs/deploy/run-visibility#debug-failed-runs-with-wizard) to start a chat about it.
 - **Create and manage branches**: Initiate and switch branches directly from the agent workflow.
 - **Make model and project changes**: Refactor SQL, update YAML, and modify project configuration through natural language.
 - **Generate and refine transformation logic**: Build or rewrite models, tests, documentation, and semantic definitions from plain-language prompts.

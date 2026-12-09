@@ -9,7 +9,7 @@ availability: platform_login
 ---
 
 :::info
-Use the [<Constant name="wizard"/>](/docs/dbt-ai/wizard-ide) to investigate and troubleshoot dbt job and run failures by asking the agent about recent failures, root causes, and fixes &mdash; powered by the `troubleshooting-dbt-job-errors` skill in dbt Agent Skills.
+Use the [<Constant name="wizard"/>](/docs/dbt-ai/wizard-ide) to investigate and troubleshoot dbt job and run failures by asking the agent about recent failures, root causes, and fixes &mdash; powered by the `troubleshooting-dbt-job-errors` skill in dbt Agent Skills. On a failed run, click [**Debug with Wizard**](/docs/deploy/run-visibility#debug-failed-runs-with-wizard) to get started.
 :::
 
 These are the available job types in <Constant name="dbt" />: 
