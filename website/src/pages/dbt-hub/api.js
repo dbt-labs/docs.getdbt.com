@@ -9,7 +9,7 @@ const Fallback = (
 
 function dbtHubAPI() {
   return (
-    <Layout permalink="/">
+    <Layout permalink="/" title="dbt Package Hub API reference">
       <BrowserOnly>
         {() => (
           <Suspense fallback={Fallback}>
