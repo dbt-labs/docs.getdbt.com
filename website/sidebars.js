@@ -454,6 +454,8 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-ai/package-skills",
+        "docs/dbt-ai/dbt-evals",
+        "docs/dbt-ai/dbt-evals-config",
         {
           type: "category",
           label: "dbt Copilot",
