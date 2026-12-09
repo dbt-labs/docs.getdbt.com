@@ -33,7 +33,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### dbt AI and agents
 
-- **Debug failed jobs with dbt Wizard**: On a failed run, select **Debug with Wizard** in **Run history**, or use the **Debug with Wizard** button in **Run details**, to open a chat in the <Constant name="wizard" /> home tab that's pre-filled with the run and job IDs. Open the caret menu in **Run details** to choose **Debug with Wizard in Studio** instead. You can also ask <Constant name="wizard" /> to debug a failed job from any chat. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
+- **Debug failed runs with dbt Wizard**: **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
 
 ### Fixes
 
