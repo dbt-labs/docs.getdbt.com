@@ -1,7 +1,7 @@
 ---
 title: "Configure dbt evals"
 id: "config"
-description: "Reference for dbt evals: agents, eval and case config, assertion types, properties, the dbt platform AI gateway, and the dbt_rt.eval_trials results table."
+description: "Reference for dbt evals: agents, eval and case config, assertion types, properties, dbt-managed keys from your dbt platform account, and the dbt_rt.eval_trials results table."
 sidebar_label: "Configure dbt evals"
 tags: [AI, Wizard]
 availability:
@@ -50,7 +50,7 @@ In this example:
   - A function that doesn't exist is an error when dbt parses the project.
 - **`ai_model`** picks the provider:
   - `openai/` and `anthropic/` AI models use `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`.
-  - A `dbt/` AI model, such as `dbt/gpt-5.5`, runs on your <Constant name="dbt_platform" /> account, with no key ([Use dbt as the gateway](#use-dbt-as-the-gateway)).
+  - A `dbt/` AI model, such as `dbt/gpt-5.5`, runs on dbt-managed keys in your <Constant name="dbt_platform" /> account, with no key of your own ([Use dbt-managed keys](#use-dbt-managed-keys)).
 
 Every eval runs on every agent defined in its package. Each agent adds trials, and each trial calls an AI model, so more agents means a longer and more expensive run. To narrow it down:
 
@@ -259,7 +259,7 @@ In this example:
 - **`rubric`** is what a correct trial does. It renders with dbt's Jinja when the eval runs, so `ref()`, `source()`, `metric()`, `doc()`, `var()`, and macros give the judge context from your project.
 - **`model`** is the AI model that judges, as either:
   - `PROVIDER/MODEL`, with that provider's key, such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.
-  - A `dbt/` AI model, such as `dbt/gpt-5.5`, which runs on your <Constant name="dbt_platform" /> account with no key ([Use dbt as the gateway](#use-dbt-as-the-gateway)).
+  - A `dbt/` AI model, such as `dbt/gpt-5.5`, which runs on dbt-managed keys in your <Constant name="dbt_platform" /> account with no key of your own ([Use dbt-managed keys](#use-dbt-managed-keys)).
 
 What the judge sees:
 
@@ -270,9 +270,9 @@ What the judge sees:
 
 dbt checks every grader's key before any agent runs, and names the assertion whose key is missing.
 
-## Use dbt as the gateway
+## Use dbt-managed keys
 
-Agents and judges can use [dbt-managed AI models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) on your <Constant name="dbt_platform" /> account's AI gateway. Use the gateway when you don't want to manage provider API keys: no one on your team has to create, share, or rotate keys, and your account pays for AI model usage.
+Agents and judges can use [dbt-managed AI models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) with the dbt-managed keys in your <Constant name="dbt_platform" /> account, served through its AI gateway. This is optional, and evals still run locally or in CI. Use dbt-managed keys when you don't want to manage provider API keys: no one on your team has to create, share, or rotate keys, and your account pays for AI model usage.
 
 Name the AI model with the `dbt/` prefix:
 
@@ -300,7 +300,7 @@ evals:
 
 </File>
 
-Here `analyst` runs on the gateway and `careful` on your Anthropic key. The `llm_judge` is a separate choice: it runs on the gateway too, but its `model` can be any supported provider's, such as `openai/gpt-5-mini`, with that provider's key. Classifiers don't run on the gateway.
+Here `analyst` runs on dbt-managed keys and `careful` on your Anthropic key. The `llm_judge` is a separate choice: it runs on dbt-managed keys too, but its `model` can be any supported provider's, such as `openai/gpt-5-mini`, with that provider's key. Classifiers don't run on the gateway.
 
 `dbt/` agents don't take `api_base`: they always reach your account's own gateway.
 
