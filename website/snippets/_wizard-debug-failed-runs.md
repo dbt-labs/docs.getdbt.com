@@ -1,4 +1,4 @@
-You can debug a failed [job](/docs/deploy/jobs) run with <Constant name="wizard" /> in two ways: start from the failed run, or ask in a chat. Both use the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured &mdash; no setup required.
+You can debug a failed [job](/docs/deploy/jobs) run with <Constant name="wizard" /> in a couple of ways: start from the failed run, or ask in a chat. Both use the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured and doesn't require setup.
 
 **Start from the failed run**
 
