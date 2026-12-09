@@ -8,9 +8,9 @@ availability: all_users
 
 # dbt Package Hub API
 
-You can use the <Constant name="dbt" /> Package Hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). No account, API key, or token is required, and it's available regardless of your <Constant name="dbt" /> plan.
+You can use the <Constant name="dbt" /> Package Hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). The Package Hub API serves static JSON files, so it's read-only and doesn't require authentication. No account, API key, or token is required, and it's available regardless of your <Constant name="dbt" /> plan. 
 
-The Package Hub API serves static JSON files, so it's read-only and doesn't require authentication. To install a package in your dbt project, refer to [Packages](/docs/build/packages).
+To install a package in your dbt project, refer to [Packages](/docs/build/packages).
 
 ## Endpoints
 
