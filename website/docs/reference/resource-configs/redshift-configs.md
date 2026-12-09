@@ -2,7 +2,7 @@
 title: "Redshift configurations"
 description: "Redshift Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "redshift-configs"
-tags: ['Redshift', 'dbt Fusion', 'dbt Core']
+tags: ['Redshift', 'dbt v2', 'dbt v1']
 ---
 
 <!----
@@ -12,6 +12,9 @@ To-do:
 --->
 
 import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Redshift" connectionNote={<><code>query_group</code> can be set in <code>profiles.yml</code> and overridden on a model. <code>datasharing</code> is set in <code>profiles.yml</code>.</>} summary="sort and dist keys, incremental strategies, query groups, datasharing, late-binding views, and materialized views." />
 
 ## Incremental materialization strategies
 
@@ -118,7 +121,7 @@ The Redshift adapter supports the `query_group` session parameter, enabling dbt 
 
 </VersionBlock>
 
-## Datasharing <Lifecycle status="beta" />
+## Datasharing
 
 <RedshiftDatasharing />
 
@@ -291,7 +294,7 @@ Find more information about materialized view limitations in Redshift's [docs](h
 
 - Redshift doesn't support [unit tests](/docs/build/unit-tests) when the SQL in the common table expression (CTE) contains functions such as `LISTAGG`, `MEDIAN`, `PERCENTILE_CONT`, and so on. These functions must be executed against a user-created table. dbt combines given rows to be part of the CTE, which Redshift does not support.
 
-  In order to support this pattern in the future, dbt would need to "materialize" the input fixtures as tables, rather than interpolating them as CTEs. If you are interested in this functionality, we'd encourage you to participate in this issue in GitHub: [dbt-labs/<Constant name="core" />#8499](https://github.com/dbt-labs/dbt-core/issues/8499)
+  In order to support this pattern in the future, dbt would need to "materialize" the input fixtures as tables, rather than interpolating them as CTEs. If you are interested in this functionality, we'd encourage you to participate in this issue in GitHub: [dbt-labs/dbt#8499](https://github.com/dbt-labs/dbt/issues/8499)
 
 - Redshift doesn't support unit tests that rely on sources in a database that differs from the models. See this issue in GitHub for more detail: https://github.com/dbt-labs/dbt-redshift/issues/995
 

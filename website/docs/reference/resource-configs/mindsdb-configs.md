@@ -4,9 +4,11 @@ description: "Configure MindsDB-specific settings for dbt models, including auth
 id: "mindsdb-configs"
 ---
 
+This page covers how to connect to MindsDB in `profiles.yml`, and how to create a predictor in a model's `config()` block.
+
 ## Authentication
 
-To succesfully connect dbt to MindsDB, you will need to provide the following configuration from the MindsDB instance.
+To successfully connect dbt to MindsDB, you will need to provide the following configuration from the MindsDB instance.
 
 | Key   | Required| Description | Self-hosted | MindsDB Cloud |
 |---------|-------------------------|---------------------------|-------------------------|--------------------------|
