@@ -60,7 +60,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt State {#dbt-state-december-2026}
 
-- **Behavior change:** [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) now defaults to `true` in dbt v2. dbt State reuses nodes even when their target table was modified outside of dbt.
+- **Behavior change:** The [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config now defaults to `true` in dbt v2.
 - **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.9) to keep using dbt State.
 
 #### Catalog {#catalog-december-2026}
