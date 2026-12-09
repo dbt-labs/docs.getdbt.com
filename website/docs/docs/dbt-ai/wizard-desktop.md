@@ -73,7 +73,7 @@ On the **Scan for your dbt projects** screen, choose how <Constant name="wizard"
 
 On the **Connect an AI model provider** screen, choose how <Constant name="wizard" /> accesses an AI model:
 
-- **Start free trial with dbt-managed keys**: dbt Labs manages the keys and keeps you on current models from OpenAI, Anthropic, and open source. Usage is metered against your dbt usage credits.
+- **Start free trial with dbt-managed keys**: dbt Labs manages the keys and keeps you on current models from OpenAI, Anthropic, and open source. Usage is metered against your dbt usage credits. If you sign in with a <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop shows only the dbt managed model families your admin enabled for that account. Refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
 - **Use my own API key**: bring your own provider credentials with [BYOK](/docs/dbt-ai/wizard-desktop-byok) for OpenAI, Anthropic, AWS Bedrock, Azure, Snowflake Cortex, Google Gemini, Databricks, and more. Your provider bills you directly, and this option works without a dbt platform plan.
 - **Skip, I'll do this later**: continue without choosing a provider. To configure one later, go to **Settings** &rarr; **AI providers**.
 
@@ -150,7 +150,7 @@ Refer to [the config reference](/docs/dbt-ai/wizard-config) for the configuratio
 | Rendered tables, charts, and diffs | Yes | Plain text in your terminal | Yes |
 | Parallel work | Yes, each chat gets its own worktree | One session per terminal | Yes |
 | Chat history | Kept in the app | Resume a past session with `wizard resume` | Kept in your dbt account |
-| Availability | Public beta, download the app | Public beta, install the CLI | Public preview, in your dbt account |
+| Availability | Public preview, download the app | Public preview, install the CLI | Beta, in your dbt account |
 
 </SimpleTable>
 
