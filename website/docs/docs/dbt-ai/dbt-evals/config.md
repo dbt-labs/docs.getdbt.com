@@ -9,7 +9,7 @@ availability:
   engine: v2
 ---
 
-# Configure dbt evals <Lifecycle status="Experimental"/>
+# Configuring dbt evals <Lifecycle status="Experimental"/>
 
 <IntroText>
 Configure the agents, evals, cases, and assertions that make up your dbt evals, choose where AI models run, and query the results.
@@ -23,7 +23,7 @@ dbt evals are experimental. They are off by default and you can turn them on wit
 
 Agents and evals are top-level keys, `agents:` and `evals:`, in any properties file of your project. Each eval holds its cases, and each case its assertions.
 
-## Agents
+## Agents config
 
 <File name="models/evals.yml">
 
