@@ -124,7 +124,7 @@ Follow these steps to define UDFs in dbt:
     </TabItem>
     </Tabs>
 
-    **Note**: You can specify configs in a config block in the SQL file or in the corresponding properties YAML file in step 2. 
+    **Note**: You can set configs in `dbt_project.yml`, in the corresponding properties YAML file in step 2, or with a `{{ config() }}` block in the function's SQL file. 
 
 2. Specify the function name and define the config, properties, return type, and optional arguments in a corresponding properties YAML file.
 

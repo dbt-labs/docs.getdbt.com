@@ -135,7 +135,7 @@ functions:
 
 ## Configuring functions
 
-Functions are configured in YAML files, either in `dbt_project.yml` or within an individual function's properties YAML file. The function body is defined in a SQL, Python, or JavaScript file in the `functions/` directory. JavaScript function bodies require <Constant name="core" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file. The function body is defined in a SQL, Python, or JavaScript file in the `functions/` directory. JavaScript function bodies require <Constant name="core" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
 
 In a properties YAML file (for example, `functions/properties.yml`), declare function configurations in each function's `config` block under `functions:`. If you define multiple functions, repeat the relevant `config` values for each function, because you can't declare a shared `config` block at the `functions:` level. If multiple functions share the same `config` values, you can use YAML anchors and aliases to reduce duplication.
 
@@ -201,6 +201,20 @@ functions:
   jaffle_shop:
     is_positive_int:
       +schema: udf_schema
+```
+
+</File>
+
+You can also set configs with a `{{ config() }}` block at the top of the function's SQL file:
+
+<File name='functions/is_positive_int.sql'>
+
+```sql
+{{ config(
+    schema='udf_schema'
+) }}
+
+select a_string rlike '^[0-9]+$'
 ```
 
 </File>
