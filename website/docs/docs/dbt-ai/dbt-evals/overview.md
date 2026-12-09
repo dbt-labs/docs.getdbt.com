@@ -23,7 +23,7 @@ Read https://docs.getdbt.com/docs/dbt-ai/dbt-evals/overview.md and https://docs.
 
 - First, check that this folder is a dbt project (it has a dbt_project.yml file). If it isn't, stop and ask me where my dbt project is.
 - Then explain, in plain language, what an agent, eval, case, assertion, and trial are and how they fit together. Use models and metrics from this project as examples.
-- Check that I'm ready: dbt is v2.1 or later (run dbt --version), the DBT_ENGINE_EXPERIMENTAL_EVALS environment variable is set, and I've chosen where AI models run (my dbt platform account or my own provider keys). If dbt is older than v2.1, tell me before you write anything, because the dbt eval command won't exist.
+- Check that I'm ready: dbt is v2.1 or later (run dbt --version), the DBT_ENGINE_EXPERIMENTAL_EVALS environment variable is set, and I've chosen where AI models run (dbt-managed keys from my dbt platform account, or my own provider keys). If dbt is older than v2.1, tell me before you write anything, because the dbt eval command won't exist.
 - Never ask me to paste an API key into this chat, and never commit one. Tell me to add keys to .env, and check that .env is in .gitignore.
 - Look at my models and metrics, then suggest three questions my business users would ask. Ask me for the right answer to each one. Don't guess it.
 - Write one agent and one eval in a properties file. Start with data_test assertions, and tell me when a classifier or llm_judge assertion would fit better.
@@ -114,7 +114,7 @@ Under the hood, the agent harness `dbt eval` spins up for each trial is [<Consta
 | <Constant name="dbt_platform" /> jobs and <Constant name="studio_ide" /> | ❌ | Not available. |
 </SimpleTable>
 
-You don't need a <Constant name="dbt_platform" /> account to run evals. If you have one, its AI gateway can serve [dbt-managed AI models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) to your agents and judges, so you don't need your own provider keys. Refer to [Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway).
+Evals always run on your machine or in CI, and you don't need a <Constant name="dbt_platform" /> account to run them. The account only matters for AI models: if you have one, you can use its [dbt-managed keys](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) instead of getting your own provider keys. Refer to [Use dbt-managed keys](/docs/dbt-ai/dbt-evals/config#use-dbt-managed-keys).
 
 ## Run your first eval
 
@@ -128,7 +128,7 @@ Before you start, you need:
 
 - dbt v2.1 or later. Check your version with `dbt --version`.
 - A dbt project that builds.
-- Either a <Constant name="dbt_platform" /> account, whose AI gateway serves agents and judges, or an API key for each AI model's provider.
+- AI model access, from either dbt-managed keys in your <Constant name="dbt_platform" /> account or an API key for each AI model's provider. You don't need a <Constant name="dbt_platform" /> account if you use your own keys.
 - A terminal to run `dbt eval` in the first time. If <Constant name="wizard" /> isn't installed, it installs it, as `dbt wizard` does. In CI, install <Constant name="wizard" /> first.
 
 ### 1. Turn on evals
@@ -161,7 +161,7 @@ Without it, dbt ignores your `agents:` and `evals:` YAML and `dbt eval` has noth
 
 Agents and judges run on either:
 
-- **Your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. They run on your account's AI gateway, with no keys of your own. Agents use the login that `dbt-wizard login` saves, and judges the same login ([Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway)).
+- **dbt-managed keys in your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. dbt uses the keys that come with your account, so you don't need keys of your own. Your evals still run locally or in CI. Agents and judges use the login that `dbt-wizard login` saves ([Use dbt-managed keys](/docs/dbt-ai/dbt-evals/config#use-dbt-managed-keys)).
 - **Your own provider keys:** name AI models as `PROVIDER/MODEL`, such as `openai/gpt-5.4-mini`, and add each provider's key to `.env`:
 
   <File name=".env">
@@ -282,5 +282,5 @@ Start with `data_test` when you know the exact answer. Use `classifier` or `llm_
 
 - [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) has examples of agents, evals, and each assertion type.
 - [Properties](/docs/dbt-ai/dbt-evals/config#properties) lists every property of agents, evals, cases, and assertions, with its values and default.
-- [Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway) explains how to run AI models on your <Constant name="dbt_platform" /> account, including in CI.
+- [Use dbt-managed keys](/docs/dbt-ai/dbt-evals/config#use-dbt-managed-keys) explains how to run AI models with the keys in your <Constant name="dbt_platform" /> account, including in CI.
 - [`dbt_rt.eval_trials`](/docs/dbt-ai/dbt-evals/config#dbt_rteval_trials) describes the results table and how to query pass rates.
