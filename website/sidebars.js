@@ -456,7 +456,7 @@ const sidebarSettings = {
         "docs/dbt-ai/package-skills",
         {
           type: "category",
-          label: "Test agents with dbt evals",
+          label: "Test agents with evals",
           collapsed: true,
           link: { type: "doc", id: "docs/dbt-ai/dbt-evals/overview" },
           items: [
