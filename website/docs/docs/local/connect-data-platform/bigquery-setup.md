@@ -20,6 +20,10 @@ availability: local_free
 
 # Connect BigQuery to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 You can configure the BigQuery adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
 The BigQuery adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
@@ -183,11 +187,9 @@ Find BigQuery-specific configuration information in the [BigQuery adapter refere
 
 # Connect BigQuery to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/bigquery-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/bigquery-setup?version=2" />
 
 ## Prerequisites
 
