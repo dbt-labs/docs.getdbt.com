@@ -12,6 +12,14 @@ Every failed run has a **Debug with Wizard** option to help troubleshoot why the
 
 The chat opens pre-filled with a prompt that includes the run ID and job ID, so you can send it as is.
 
+<DocCarousel slidesPerView={1}>
+
+<Lightbox src="/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png" width="85%" title="A failed run in Run history with the Debug with Wizard badge highlighted" />
+
+<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="85%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
+
+</DocCarousel>
+
 </TabItem>
 
 <TabItem value="chat" label="From a chat">
