@@ -25,7 +25,7 @@ dbt Labs limits self-service retrieval of run history metadata to 365 days to im
 
 You can debug a failed run with <Constant name="wizard" /> right from **Run history**. Select the **Debug with Wizard** badge on the failed run to start a chat about it. Refer to [Debug job failures](#debug-job-failures).
 
-<Lightbox src="/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png" width="50%" title="A failed run in Run history with the Debug with Wizard badge highlighted" />
+<Lightbox src="/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png" width="70%" title="A failed run in Run history with the Debug with Wizard badge highlighted" />
 
 ## Job run details
 
@@ -39,7 +39,7 @@ An example of a completed run with a configuration for a [job completion trigger
 
 You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
 
-<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="85%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
+<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="95%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
 
 ### Debug job failures
 
