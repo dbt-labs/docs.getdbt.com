@@ -46,7 +46,7 @@ You can teach <Constant name="wizard" /> your team's conventions with [skills](/
 - Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), either approving each file change or letting <Constant name="wizard" /> edit automatically
 - Ask questions of production data in [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes), including [read-only users](/docs/platform/wizard-read-only-users) with no development access
 - Follow along in the wayfinder bar, which shows your current project and branch and guides you through Git tasks like committing files or creating a branch
-- [Debug failed job runs](#debug-failed-runs) with one click from Run history or Run details
+- [Debug job failures](#debug-job-failures) by clicking **Debug with Wizard** on a failed [run](/docs/deploy/run-visibility), or by asking in chat
 - Get consistent output from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), which encode dbt best practices out of the box
 
 For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases).
@@ -84,7 +84,7 @@ If <Constant name="wizard" /> isn't available, confirm that your plan is eligibl
 
 <WizardVideoCourse />
 
-## Debug failed runs {#debug-failed-runs}
+## Debug job failures {#debug-job-failures}
 
 <WizardDebugFailedRuns />
 

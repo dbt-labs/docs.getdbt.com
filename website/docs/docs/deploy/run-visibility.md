@@ -33,7 +33,7 @@ An example of a completed run with a configuration for a [job completion trigger
 
 <Lightbox src="/img/docs/dbt-platform/deployment/example-job-details.png" width="65%" title="Example of run details" />
 
-### Debug failed runs with Wizard
+### Debug job failures
 
 <WizardDebugFailedRuns />
 
