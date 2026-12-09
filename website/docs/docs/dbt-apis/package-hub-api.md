@@ -32,7 +32,7 @@ curl https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json
 ## Things to know about the data
 
 - Some fields are optional. For example, `require_dbt_version` can be missing or an empty list.
-- `published_at` is a placeholder date in 1970 for most versions, especially older ones.
+- For package versions released prior to January 2027, `published_at` is unreliable and may be the Unix epoch (1970-01-01).
 - A version `id` has the format `namespace/package/tag`. The `tag` can start with `v`, but the `version` field never does.
 
 The full field descriptions are in the API reference.
