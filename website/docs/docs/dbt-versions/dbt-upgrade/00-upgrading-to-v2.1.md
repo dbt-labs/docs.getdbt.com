@@ -27,7 +27,7 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
-### dbt evals <Lifecycle status="Experimental" />
+### Test agents with dbt evals <Lifecycle status="Experimental" />
 
 [dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
 
