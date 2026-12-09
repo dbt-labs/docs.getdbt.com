@@ -1,6 +1,8 @@
 You can debug a failed [job](/docs/deploy/jobs) run with <Constant name="wizard" /> in a couple of ways: start from the failed run, or ask in a chat. Both use the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured and doesn't require setup.
 
-##### Start from the failed run
+<Tabs>
+
+<TabItem value="run" label="From a failed run">
 
 Every failed run has a **Debug with Wizard** option badge to help troubleshoot why the job failed and how to resolve. The debug option is available to all users who have access to Wizard. Debugging with <Constant name="dbt_wizard"/> is available in the following **Orchestration** pages:
 
@@ -10,7 +12,9 @@ Every failed run has a **Debug with Wizard** option badge to help troubleshoot w
 
 The chat opens pre-filled with a prompt that includes the run ID and job ID, so you can send it as is.
 
-##### Start from a chat
+</TabItem>
+
+<TabItem value="chat" label="From a chat">
 
 If you're working in the <Constant name="studio_ide" /> or home tab, you can open <Constant name="wizard" /> directly and ask it to debug a dbt failure (like a job run or command run). For example:
 
@@ -19,4 +23,8 @@ If you're working in the <Constant name="studio_ide" /> or home tab, you can ope
 - "How can I fix the recent job failure?"
 - "Fix the job failure."
 
-<Constant name="wizard" /> will explain the likely root case, suggested next steps to try, and more. The agent notes when your local project state may differ from the job &mdash; for example, if you're on a different branch or have uncommitted changes &mdash; so you have full context before acting on any suggested fixes.
+<Constant name="wizard" /> will explain the likely root cause, suggested next steps to try, and more. The agent notes when your local project state may differ from the job &mdash; for example, if you're on a different branch or have uncommitted changes &mdash; so you have full context before acting on any suggested fixes.
+
+</TabItem>
+
+</Tabs>
