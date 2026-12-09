@@ -25,17 +25,21 @@ dbt Labs limits self-service retrieval of run history metadata to 365 days to im
 
 You can debug a failed run with <Constant name="wizard" /> right from **Run history**. Select the **Debug with Wizard** badge on the failed run to start a chat about it. Refer to [Debug job failures](#debug-job-failures).
 
+<Lightbox src="/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png" width="85%" title="A failed run in Run history with the Debug with Wizard badge highlighted" />
+
 ## Job run details
 
 From the **Run history** dashboard, select a run to view complete details about it. The job run details page displays job trigger, commit SHA, time spent in the scheduler queue, all the run steps and their [logs](#access-logs), [model timing](#model-timing), and more. 
 
 Click **Rerun now** to rerun the job immediately. 
 
-You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
-
 An example of a completed run with a configuration for a [job completion trigger](/docs/deploy/deploy-jobs#trigger-on-job-completion):
 
 <Lightbox src="/img/docs/dbt-platform/deployment/example-job-details.png" width="65%" title="Example of run details" />
+
+You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
+
+<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="85%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
 
 ### Debug job failures
 
