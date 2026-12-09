@@ -17,11 +17,19 @@ The `run_query` macro provides a convenient way to run queries and fetch their r
 
 Returns a [Table](https://agate.readthedocs.io/page/api/table.html) object with the result of the query. If the specified query does not return results (for example, a <Term id="ddl" />, <Term id="dml" />, or maintenance query), then the return value will be `none`.
 
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
+
+:::note Snowflake `BINARY` columns
+With dbt-snowflake v1.12.5 and later, `BINARY` values can look different in your results. Cast `BINARY` columns to text in your query to get the same result in all versions. Refer to [Binary values in query results](/docs/local/connect-data-platform/snowflake-setup#binary-values-in-query-results).
+:::
+
+</VersionBlock>
+
 <VersionBlock firstVersion="2.0">
 
-## Fusion type checking
+## dbt v2 type checking
 
-The <Constant name="fusion_engine" /> processes result sets with more strict null checking. This can cause failures when using `run_query` for <Term id="ddl" /> or maintenance operations (like `OPTIMIZE`, `VACUUM`). When a given result set returns null values in columns declared as non-nullable, fusion will fail - whereas dbt Core would silently ignore it.
+<Constant name="fusion_engine" /> processes result sets with more strict null checking. This can cause failures when using `run_query` for <Term id="ddl" /> or maintenance operations (like `OPTIMIZE`, `VACUUM`). When a given result set returns null values in columns declared as non-nullable, v2 will fail - whereas <Constant name="core" /> would silently ignore it.
 
 For "fire and forget" operations where you don't need the result set, use a [statement block](/reference/dbt-jinja-functions/statement-blocks) with `fetch_result=False` instead, as highlighted in this Databricks example:
 

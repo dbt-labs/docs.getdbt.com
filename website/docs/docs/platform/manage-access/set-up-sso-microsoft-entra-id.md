@@ -153,8 +153,13 @@ If you set up SSO before December 2025, your existing configuration may request 
 21. Click **Add** to finish creating the client secret value (not the client secret ID).
 22. Record the generated client secret somewhere safe. Later in the setup process, we'll use this client secret in <Constant name="dbt" /> to finish configuring the integration.
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/docs/dbt-platform/dbt-platform-enterprise/azure/azure-secret-config.png" title="Configuring certificates & secrets" />
+
 <Lightbox src="/img/docs/dbt-platform/dbt-platform-enterprise/azure/azure-secret-saved.png" title="Recording the client secret" />
+
+</DocCarousel>
 
 ### Collect client credentials
 
@@ -222,6 +227,23 @@ If you set up SSO before December 2025, your existing configuration may request 
 Ensure that the domain name under which user accounts exist in Azure matches the domain you supplied in [Supplying credentials](#supplying-credentials) when you configured SSO.
 
 <Lightbox src="/img/docs/dbt-platform/dbt-platform-enterprise/azure/azure-get-domain.png" title="Obtaining the user domain from Azure" />
+
+</Expandable>
+
+<Expandable alt_header="Receiving a 'Server error' message after signing in">
+
+After completing the Entra ID login flow, you're redirected back to the <Constant name="dbt_platform" /> login page and see the following message:
+```
+Server error! There was a server error. Please try again, or contact support@getdbt.com if this persists.
+```
+
+This typically happens when Microsoft Entra ID can't find a SAML signing certificate configured for the application. The underlying error (`AADSTS500031: Cannot find signing certificate configured`) isn't surfaced to the user.
+
+To confirm this is the cause:
+1. Check your Entra ID **Enterprise Applications → YOUR_APP → Sign-in logs** 
+2. Filter by **Failure** status. 
+3. If you see the `AADSTS500031` error there, resolve it by going to **Enterprise Applications → YOUR_APP → Single sign-on → SAML Signing Certificate**, and add the missing certificate. 
+4. If a certificate exists but is corrupted, create a new certificate, set an expiration date, mark it **Active** to override the existing one, and then remove the unused certificate.
 
 </Expandable>
 
