@@ -161,7 +161,7 @@ Without it, dbt ignores your `agents:` and `evals:` YAML and `dbt eval` has noth
 
 Agents and judges run on either:
 
-- **dbt-managed keys in your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. dbt uses the keys that come with your account, so you don't need keys of your own. Your evals still run locally or in CI. Agents and judges use the login that `dbt-wizard login` saves ([Use dbt-managed keys](/docs/dbt-ai/dbt-evals/config#use-dbt-managed-keys)).
+- **dbt-managed keys in your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. dbt uses the keys that come with your account, so you don't need keys of your own. Your evals still run locally or in CI. Run `wizard login` before `dbt eval`. Agents and judges use the login it saves ([Use dbt-managed keys](/docs/dbt-ai/dbt-evals/config#use-dbt-managed-keys)).
 - **Your own provider keys:** name AI models as `PROVIDER/MODEL`, such as `openai/gpt-5.4-mini`, and add each provider's key to `.env`:
 
   <File name=".env">
