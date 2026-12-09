@@ -272,6 +272,7 @@ const sidebarSettings = {
                         "docs/platform/secure/private-connectivity/azure/azure-teradata",
                         "docs/platform/secure/private-connectivity/azure/azure-self-hosted",
                         "docs/platform/secure/private-connectivity/azure/azure-ingress",
+                        "docs/platform/secure/private-connectivity/azure/azure-ingress-private-only",
                       ],
                     },
                     {
@@ -1322,11 +1323,8 @@ const sidebarSettings = {
       type: "category",
       label: "Platform-specific configs",
       link: {
-        type: "generated-index",
-        title: "Platform-specific configs",
-        description:
-          "Platform-specific configs are used to configure the dbt project for a specific database platform.",
-        slug: "/reference/resource-configs",
+        type: "doc",
+        id: "reference/platform-specific-configs",
       },
       items: [
         "reference/resource-configs/azuresynapse-configs",
@@ -1349,7 +1347,6 @@ const sidebarSettings = {
         "reference/resource-configs/hive-configs",
         "reference/resource-configs/ibm-db2-config",
         "reference/resource-configs/ibm-netezza-config",
-        "reference/resource-configs/infer-configs",
         "reference/resource-configs/materialize-configs",
         "reference/resource-configs/mssql-configs",
         "reference/resource-configs/mindsdb-configs",
@@ -1473,6 +1470,7 @@ const sidebarSettings = {
             "reference/resource-configs/evaluate-volatile-sql",
             "reference/resource-configs/pre-clone",
             "reference/resource-configs/execute-hooks-on-any-reuse",
+            "reference/resource-configs/ignore-external-modifications",
             "reference/resource-configs/defer-to-target",
             "reference/resource-configs/allow-clones",
             "reference/resource-configs/metadata-warehouse",

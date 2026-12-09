@@ -27,6 +27,54 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 9, 2026
+
+### Fixes
+
+#### Catalog
+
+- **Package selector for the current project returns the right resources**: In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
+
+#### APIs, Identity, and Administration
+
+- **Clearer errors for invalid API requests**: A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
+
+#### dbt v2
+
+- **BigQuery dataset location lookups no longer hit rate limits**: dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
+
+## December 2, 2026
+
+### New
+
+#### Catalog
+
+- **See public models across projects**: [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+
+#### APIs, Identity, and Administration
+
+- **Token expiry warning emails**: dbt platform emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
+
+- **Audit logs show which service token was used**: The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
+
+- **GitHub App endpoints in Administrative API v3**: Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+
+### Fixes
+
+#### APIs, Identity, and Administration
+
+- **Clearer error when a token expiry date is missing**: If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
+### Behavior change
+
+#### APIs, Identity, and Administration
+
+- **New accounts default to read-only licenses**: On new accounts, users added by invite, Single Sign-On (SSO), or SCIM get a [read-only license by default](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) instead of a developer license, so they get the least access when nothing else sets a license. The person who creates the account still gets a developer license. Existing accounts are unchanged.
+
+#### Webhooks
+
+- **More roles can open Webhooks settings**: Account Viewer and Security Admin can now view [Webhooks settings](/docs/deploy/webhooks). Notification Manager can view and edit them. Users on IT licenses still cannot access Webhooks settings.
+
 ## November 27, 2026
 
 ### New
@@ -1419,7 +1467,6 @@ Release notes are grouped by date for single-tenant environments.
 - **Performance tab on test and snapshot detail pages**: Test and snapshot detail pages now include a Performance tab showing cost insights data — including cost, usage, build time, and build count charts — matching the existing model performance experience.
 
 #### Orchestration and run status
-
 
 ### Enhancements
 

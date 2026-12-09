@@ -20,7 +20,7 @@ Your services can connect to <Constant name="dbt" /> over private connectivity u
 
 | Connectivity type | MT | ST | Setup guide |
 |-------------------|-----|-----|-------------|
-| Private <Constant name="dbt" /> access | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress) |
+| Private <Constant name="dbt" /> access | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress-private-only) |
 | Dual access (public + private) | ❌ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-ingress) |
 
 ---
@@ -36,7 +36,7 @@ Your services can connect to <Constant name="dbt" /> over private connectivity u
 | Databricks | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-databricks) |
 | Azure Database for PostgreSQL Flexible Server | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-postgres) |
 | Azure Synapse | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-synapse) |
-| Azure Fabric  <Lifecycle status="beta"/> | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-fabric) |
+| Azure Fabric  <Lifecycle status="public_preview"/> | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-fabric) |
 | Teradata VantageCloud | ✅ | ✅ | [View](/docs/platform/secure/private-connectivity/azure/azure-teradata) |
 
 ---
