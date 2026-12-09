@@ -1,7 +1,7 @@
 ---
 title: "What is dbt?"
 id: "introduction"
-sidebar_label: "About dbt"
+sidebar_label: "What is dbt?"
 description: "dbt transforms raw warehouse data into trusted data products and brings purpose-built AI to every stage of the analytics development lifecycle."
 pagination_next: null
 pagination_prev: null
