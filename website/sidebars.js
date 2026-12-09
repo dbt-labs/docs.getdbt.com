@@ -7,7 +7,6 @@ const sidebarSettings = {
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
-    "docs/dbt/dbt-availability",
     "docs/dbt/supported-features",
     "docs/dbt/dbt-releases",
     {
