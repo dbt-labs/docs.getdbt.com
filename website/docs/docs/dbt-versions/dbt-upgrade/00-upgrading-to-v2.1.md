@@ -27,6 +27,10 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
+### dbt evals <Lifecycle status="Experimental" />
+
+[dbt evals](/docs/dbt-ai/dbt-evals/overview) let you test that a data agent answers questions about your data reliably. You define agents, evals, and cases in YAML, then run `dbt eval` locally or in CI. dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) for every property.
+
 ### `--limit` flag for `dbt check` <Lifecycle status="beta" />
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
