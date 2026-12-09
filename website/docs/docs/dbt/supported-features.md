@@ -1,6 +1,7 @@
 ---
 title: "Supported features"
 id: "supported-features"
+sidebar_label: "dbt v2 features"
 description: "Feature support and parity information for dbt."
 pagination_next: null
 pagination_prev: null
