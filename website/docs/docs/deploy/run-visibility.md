@@ -39,7 +39,7 @@ An example of a completed run with a configuration for a [job completion trigger
 
 You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
 
-<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="95%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
+<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="100%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
 
 ### Debug job failures
 
