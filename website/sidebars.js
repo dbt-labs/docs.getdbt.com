@@ -454,8 +454,16 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-ai/package-skills",
-        "docs/dbt-ai/dbt-evals",
-        "docs/dbt-ai/dbt-evals-config",
+        {
+          type: "category",
+          label: "dbt evals",
+          collapsed: true,
+          link: { type: "doc", id: "docs/dbt-ai/dbt-evals/overview" },
+          items: [
+            "docs/dbt-ai/dbt-evals/overview",
+            "docs/dbt-ai/dbt-evals/config",
+          ],
+        },
         {
           type: "category",
           label: "dbt Copilot",

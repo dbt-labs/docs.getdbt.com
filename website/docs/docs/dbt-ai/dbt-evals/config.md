@@ -1,6 +1,6 @@
 ---
 title: "Configure dbt evals"
-id: "dbt-evals-config"
+id: "config"
 description: "Reference for dbt evals: agents, eval and case config, assertion types, properties, the dbt platform AI gateway, and the dbt_rt.eval_trials results table."
 sidebar_label: "Configure dbt evals"
 tags: [AI, Wizard]
@@ -15,7 +15,7 @@ availability:
 Configure the agents, evals, cases, and assertions that make up your dbt evals, choose where AI models run, and query the results.
 </IntroText>
 
-New to evals? Start with [Testing agents with dbt evals](/docs/dbt-ai/dbt-evals), which explains the concepts and walks you through your first eval.
+New to evals? Start with [Testing agents with dbt evals](/docs/dbt-ai/dbt-evals/overview), which explains the concepts and walks you through your first eval.
 
 :::caution Experimental feature
 dbt evals are experimental. They are off by default and you can turn them on with the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. The `dbt eval` command, the `agents:` and `evals:` YAML, and the `dbt_rt.eval_trials` table can change or go away in any release, without a deprecation period.
@@ -103,7 +103,7 @@ For every eval and case property and its default, refer to [Eval and case proper
 
 ## Assertion types
 
-Each case needs at least one assertion, on the case or on one of its columns. An assertion is one check of the agent's answer. Not sure which type to use? Refer to [Choose an assertion type](/docs/dbt-ai/dbt-evals#choose-an-assertion-type).
+Each case needs at least one assertion, on the case or on one of its columns. An assertion is one check of the agent's answer. Not sure which type to use? Refer to [Choose an assertion type](/docs/dbt-ai/dbt-evals/overview#choose-an-assertion-type).
 
 Assertions aren't separate files. You write them in the same YAML file as your evals, under a case's `assertions:` key or under one of its columns. Each example in this section shows where the assertion sits in that file. `# ... rest of config ...` stands for the config in between, such as the case and its `question`.
 

@@ -1,6 +1,6 @@
 ---
 title: "Testing agents with dbt evals"
-id: "dbt-evals"
+id: "overview"
 description: "Check that a data agent answers questions about your company's data reliably and consistently, and catch changes to your dbt project that make its answers less accurate."
 sidebar_label: "dbt evals"
 tags: [AI, Wizard]
@@ -19,7 +19,7 @@ dbt evals check that a data agent answers your business users' questions reliabl
 
 I want to learn about dbt evals and add my first eval to this dbt project.
 
-Read https://docs.getdbt.com/docs/dbt-ai/dbt-evals.md and https://docs.getdbt.com/docs/dbt-ai/dbt-evals-config.md, and treat them as the source of truth for the YAML, commands, and properties. dbt evals are experimental, so don't use a property or command that isn't on those pages.
+Read https://docs.getdbt.com/docs/dbt-ai/dbt-evals/overview.md and https://docs.getdbt.com/docs/dbt-ai/dbt-evals/config.md, and treat them as the source of truth for the YAML, commands, and properties. dbt evals are experimental, so don't use a property or command that isn't on those pages.
 
 - First, check that this folder is a dbt project (it has a dbt_project.yml file). If it isn't, stop and ask me where my dbt project is.
 - Then explain, in plain language, what an agent, eval, case, assertion, and trial are and how they fit together. Use models and metrics from this project as examples.
@@ -110,11 +110,11 @@ Under the hood, the agent harness `dbt eval` spins up for each trial is [<Consta
 | Where | Supported | Notes |
 |---|---|---|
 | Your terminal | ✅ | Run `dbt eval` from your project directory. |
-| CI | ✅ | Install <Constant name="wizard" /> first. Refer to [Run `dbt/` AI models in CI](/docs/dbt-ai/dbt-evals-config#run-dbt-ai-models-in-ci). |
+| CI | ✅ | Install <Constant name="wizard" /> first. Refer to [Run `dbt/` AI models in CI](/docs/dbt-ai/dbt-evals/config#run-dbt-ai-models-in-ci). |
 | <Constant name="dbt_platform" /> jobs and <Constant name="studio_ide" /> | ❌ | Not available. |
 </SimpleTable>
 
-You don't need a <Constant name="dbt_platform" /> account to run evals. If you have one, its AI gateway can serve [dbt-managed AI models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) to your agents and judges, so you don't need your own provider keys. Refer to [Use dbt as the gateway](/docs/dbt-ai/dbt-evals-config#use-dbt-as-the-gateway).
+You don't need a <Constant name="dbt_platform" /> account to run evals. If you have one, its AI gateway can serve [dbt-managed AI models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) to your agents and judges, so you don't need your own provider keys. Refer to [Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway).
 
 ## Run your first eval
 
@@ -161,7 +161,7 @@ Without it, dbt ignores your `agents:` and `evals:` YAML and `dbt eval` has noth
 
 Agents and judges run on either:
 
-- **Your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. They run on your account's AI gateway, with no keys of your own. Agents use the login that `dbt-wizard login` saves, and judges the same login ([Use dbt as the gateway](/docs/dbt-ai/dbt-evals-config#use-dbt-as-the-gateway)).
+- **Your <Constant name="dbt_platform" /> account:** name AI models with the `dbt/` prefix, such as `dbt/gpt-5.5`. They run on your account's AI gateway, with no keys of your own. Agents use the login that `dbt-wizard login` saves, and judges the same login ([Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway)).
 - **Your own provider keys:** name AI models as `PROVIDER/MODEL`, such as `openai/gpt-5.4-mini`, and add each provider's key to `.env`:
 
   <File name=".env">
@@ -210,7 +210,7 @@ evals:
 
 `{{ this }}` holds the rows returned by the query the agent ran to answer the question. Assertions are [data tests](/docs/build/data-tests) on those rows: every row your SQL returns is a failure, and no rows is a pass, here any row whose `n` isn't 3. The agent is told the case's `columns`, so its rows have a column `n` for `not_null` to test.
 
-This example uses only a few properties. For every property you can set on an agent, eval, case, or assertion, refer to [Properties](/docs/dbt-ai/dbt-evals-config#properties).
+This example uses only a few properties. For every property you can set on an agent, eval, case, or assertion, refer to [Properties](/docs/dbt-ai/dbt-evals/config#properties).
 
 ### 4. Run it
 
@@ -248,7 +248,7 @@ If <Constant name="wizard" /> can't start an agent's first trial, for example be
 
 To stop `dbt eval`, press Ctrl+C. It stops the agents that are running and exits.
 
-Run one eval with `dbt eval -s orders`. Every eval runs on every agent you define, unless its `config.agents` names some ([Eval and case config](/docs/dbt-ai/dbt-evals-config#eval-and-case-config)). To run only some agents in one invocation, name them with `--agents`:
+Run one eval with `dbt eval -s orders`. Every eval runs on every agent you define, unless its `config.agents` names some ([Eval and case config](/docs/dbt-ai/dbt-evals/config#eval-and-case-config)). To run only some agents in one invocation, name them with `--agents`:
 
 ```bash
 dbt eval --agents analyst careful    # or --agents analyst,careful
@@ -258,7 +258,7 @@ Only `dbt eval` runs evals: `dbt build` and `dbt run` never do.
 
 ### 5. Read the results
 
-Every trial is a row of the `dbt_rt.eval_trials` table, which each invocation adds its rows to ([`dbt_rt.eval_trials`](/docs/dbt-ai/dbt-evals-config#dbt_rteval_trials)). View it with [`dbt show`](/docs/build/dbt-information-schema#querying-with-dbt-show):
+Every trial is a row of the `dbt_rt.eval_trials` table, which each invocation adds its rows to ([`dbt_rt.eval_trials`](/docs/dbt-ai/dbt-evals/config#dbt_rteval_trials)). View it with [`dbt show`](/docs/build/dbt-information-schema#querying-with-dbt-show):
 
 ```bash
 dbt show --info eval_trials
@@ -271,16 +271,16 @@ Each case needs at least one assertion, on the case or on one of its columns. An
 <SimpleTable>
 | Type | Use it when | Why | Example |
 |---|---|---|---|
-| [`data_test`](/docs/dbt-ai/dbt-evals-config#data_test) | There's one right number or set of rows, or the rows must meet a data test. | Exact and repeatable: no AI is involved. It can't check wording or method. | "The count must be 3." |
-| [`classifier`](/docs/dbt-ai/dbt-evals-config#classifier) | The answer should fall into one of a few categories. | Sorts answers into categories you define, and checks how likely the expected ones are. | "Does the answer report net or gross revenue?" |
-| [`llm_judge`](/docs/dbt-ai/dbt-evals-config#llm_judge) | The answer is open-ended, or you want to check how the agent worked. | The most flexible: it can check method, such as whether the agent used a metric. | "Did it use the `net_revenue` metric?" |
+| [`data_test`](/docs/dbt-ai/dbt-evals/config#data_test) | There's one right number or set of rows, or the rows must meet a data test. | Exact and repeatable: no AI is involved. It can't check wording or method. | "The count must be 3." |
+| [`classifier`](/docs/dbt-ai/dbt-evals/config#classifier) | The answer should fall into one of a few categories. | Sorts answers into categories you define, and checks how likely the expected ones are. | "Does the answer report net or gross revenue?" |
+| [`llm_judge`](/docs/dbt-ai/dbt-evals/config#llm_judge) | The answer is open-ended, or you want to check how the agent worked. | The most flexible: it can check method, such as whether the agent used a metric. | "Did it use the `net_revenue` metric?" |
 </SimpleTable>
 
 Start with `data_test` when you know the exact answer. Use `classifier` or `llm_judge` when a correct answer can be worded differently, or to check how the agent got there.
 
 ## Next steps
 
-- [Configure dbt evals](/docs/dbt-ai/dbt-evals-config) has examples of agents, evals, and each assertion type.
-- [Properties](/docs/dbt-ai/dbt-evals-config#properties) lists every property of agents, evals, cases, and assertions, with its values and default.
-- [Use dbt as the gateway](/docs/dbt-ai/dbt-evals-config#use-dbt-as-the-gateway) explains how to run AI models on your <Constant name="dbt_platform" /> account, including in CI.
-- [`dbt_rt.eval_trials`](/docs/dbt-ai/dbt-evals-config#dbt_rteval_trials) describes the results table and how to query pass rates.
+- [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) has examples of agents, evals, and each assertion type.
+- [Properties](/docs/dbt-ai/dbt-evals/config#properties) lists every property of agents, evals, cases, and assertions, with its values and default.
+- [Use dbt as the gateway](/docs/dbt-ai/dbt-evals/config#use-dbt-as-the-gateway) explains how to run AI models on your <Constant name="dbt_platform" /> account, including in CI.
+- [`dbt_rt.eval_trials`](/docs/dbt-ai/dbt-evals/config#dbt_rteval_trials) describes the results table and how to query pass rates.
