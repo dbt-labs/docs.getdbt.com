@@ -2,7 +2,7 @@
 title: "Testing agents with dbt evals"
 id: "overview"
 description: "Check that a data agent answers questions about your company's data reliably and consistently, and catch changes to your dbt project that make its answers less accurate."
-sidebar_label: "dbt evals"
+sidebar_label: "Overview"
 tags: [AI, Wizard]
 availability:
   surface: local
