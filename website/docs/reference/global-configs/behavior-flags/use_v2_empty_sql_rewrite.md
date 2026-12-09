@@ -53,4 +53,4 @@ This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, an
   - **Snowflake `AT`, `BEFORE`, or `CHANGES` clauses**: dbt cannot replace a `ref()` followed by one of these Time Travel clauses with a subquery. Remove the clause when running with `--empty`, or disable the flag.
   - **BigQuery wildcard tables without an explicit alias**: A wildcard table (`` `project.dataset.events_*` ``) has no stable name to use for the generated subquery. Add an explicit alias after the `ref()`, or disable the flag.
 
-- The rewrite does not apply to SQL executed in [hooks](/docs/build/hooks-operations), [`run_query`](/reference/dbt-jinja-functions/run_query), or [`dbt show --inline`](/reference/commands/show). SQL in these contexts runs against full data.
+- The rewrite does not apply to SQL executed in [hooks](/docs/build/hooks-operations) or [`run_query`](/reference/dbt-jinja-functions/run_query). SQL in these contexts runs against full data.
