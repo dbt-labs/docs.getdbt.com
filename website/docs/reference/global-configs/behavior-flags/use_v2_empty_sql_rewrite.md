@@ -16,7 +16,7 @@ This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Con
 | Removed | — |
 </SimpleTable>
 
-This flag is relevant if your models use implicit table aliases, where column names are qualified with the relation name but no `AS` alias follows the `ref()` or `source()`. For example:
+Enable this flag if running with [`--empty`](/docs/build/empty-flag) fails on models that use implicit table aliases, where column names are qualified with the relation name but no `AS` alias follows the `ref()`, `source()`, or `{{ this }}`. For example:
 
 ```sql
 select
@@ -24,31 +24,33 @@ select
 from {{ source('ds', 'my_table') }}
 ```
 
-By default, the [`--empty` flag](/docs/build/empty-flag) replaces every `ref()`, `source()`, and `{{ this }}` with an anonymous zero-row subquery, which drops the implicit alias. The query then fails at runtime because `my_table` no longer exists as a named relation.
+By default, the `--empty` flag replaces every `ref()`, `source()`, and `{{ this }}` with an anonymous zero-row subquery, which drops the implicit alias. The query then fails at runtime because `my_table` no longer exists as a named relation.
 
 When you set `use_v2_empty_sql_rewrite` to `true`, dbt rewrites each `ref()`, `source()`, and `{{ this }}` into a named zero-row subquery that preserves the alias.
 
 For example:
 
 ```sql
--- before rewrite (default --empty behavior)
+-- flag disabled (default)
 from {{ source('ds', 'my_table') }}
 -- compiles to:
 from (select * from ds.my_table where false limit 0)
 
--- after rewrite (use_v2_empty_sql_rewrite: true)
+-- flag enabled (use_v2_empty_sql_rewrite: true)
 from {{ source('ds', 'my_table') }}
 -- compiles to:
 from (select * from ds.my_table where false limit 0) as my_table
 ```
 
-If you write an explicit alias after the `ref()` or `source()`, dbt preserves that instead. Note that if your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does not resolve the error. Change those column references to use the bare table name or an explicit alias (for example `my_table.col_a` or `t.col_a`).
+If you write an explicit alias after `ref()`, `source()`, or `{{ this }}`, dbt preserves that instead. 
+
+Note that if your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does _not_ resolve the error. Change those column references to use the bare table name or an explicit alias (for example `my_table.col_a` or `t.col_a`).
 
 This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, and DuckDB. In a multi-adapter project, if the default adapter supports the rewrite but a model with `ref()`, `source()`, or `{{ this }}` targets an unsupported adapter, dbt raises an error.
 
 ## Limitations
 
-- When a rewrite fails, dbt raises the `EmptyRewriteFailed` error &mdash; it does not fall back to running the model against full data. The following patterns cause an error when you enable this flag:
+- When a rewrite fails, dbt raises an error &mdash; it does not fall back to running the model against full data. The following patterns cause an error when you enable this flag:
 
   - **Snowflake `AT`, `BEFORE`, or `CHANGES` clauses**: dbt cannot replace a `ref()` followed by one of these Time Travel clauses with a subquery. Remove the clause when running with `--empty`, or disable the flag.
   - **BigQuery wildcard tables without an explicit alias**: A wildcard table (`` `project.dataset.events_*` ``) has no stable name to use for the generated subquery. Add an explicit alias after the `ref()`, or disable the flag.
