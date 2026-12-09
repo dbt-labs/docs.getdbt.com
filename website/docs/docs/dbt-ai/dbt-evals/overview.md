@@ -52,7 +52,7 @@ You run evals in a loop:
 3. **Grade:** dbt checks each answer against the criteria you defined, and tells you which ones passed and failed.
 4. **Improve:** Fix what made an answer wrong, such as a dbt model, a metric, or the agent's instructions. Then run `dbt eval` again.
 
-<Lightbox src="/img/docs/dbt-ai/evals/evals-loop.svg" width="80%" title="The dbt evals loop: define questions, run dbt eval, grade the answers, improve your project, and repeat." />
+<Lightbox src="/img/docs/dbt-ai/evals/evals-loop.png" width="80%" title="The dbt evals loop: define questions, run dbt eval, grade the answers, improve your project, and repeat." />
 
 Run your evals again whenever your dbt project changes. That's how you catch a change that makes the agent's answers worse before your business users do.
 
@@ -72,7 +72,7 @@ Agents and evals are top-level keys, `agents:` and `evals:`, in any properties f
 | **Trial** | One answer by one agent to one case. Since AI answers vary, each agent answers a case `trials` times (default 1), and the case passes for that agent when at least `min_pass_count` of its trials pass (default: all of them). Every trial runs, even after enough have passed. |
 </SimpleTable>
 
-<Lightbox src="/img/docs/dbt-ai/evals/evals-concepts.svg" width="80%" title="Agents answer the questions in an eval's cases. A trial is one agent answering one case, one time." />
+<Lightbox src="/img/docs/dbt-ai/evals/evals-concepts.png" width="80%" title="Agents answer the questions in an eval's cases. A trial is one agent answering one case, one time." />
 
 An eval passes when every case passes for every agent. A trial that couldn't be graded, such as one <Constant name="wizard" /> failed to start or an assertion whose grader errored, doesn't count as passing. A trial that runs past its `timeout` or `max_tokens` once the agent has the question is graded, and fails; one where <Constant name="wizard" /> doesn't start in time isn't graded. When the case falls short of `min_pass_count` only because of trials that couldn't be graded, it's an error rather than a failure.
 
@@ -92,7 +92,7 @@ Under the hood, the agent harness `dbt eval` spins up for each trial is [<Consta
 
 ### What happens in a trial
 
-<Lightbox src="/img/docs/dbt-ai/evals/evals-trial-flow.svg" width="85%" title="One trial: the agent gets the question, returns an answer and SQL, dbt runs the SQL, and graders check the result." />
+<Lightbox src="/img/docs/dbt-ai/evals/evals-trial-flow.png" width="85%" title="One trial: the agent gets the question, returns an answer and SQL, dbt runs the SQL, and graders check the result." />
 
 `dbt eval` runs one <Constant name="wizard" /> [headlessly](/docs/dbt-ai/wizard-headless) from your project directory, and each trial is a session of it, in a read-only sandbox. <Constant name="wizard" /> asks before it runs a tool that can change your project or warehouse, such as its warehouse write tool or `dbt run`, and `dbt eval` always declines, so agents can't write. Each trial goes in three stages:
 
