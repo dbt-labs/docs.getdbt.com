@@ -1,4 +1,3 @@
-import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
 import WizardAgentModes from '/snippets/_wizard-agent-modes.md';
 
 <Expandable alt_header="Availability and considerations">
@@ -111,7 +110,16 @@ You can extend <Constant name="wizard" /> with custom skills to encode your team
 
 ### Debug job failures
 
-<WizardDebugFailedRuns />
+The <Constant name="wizard" /> can investigate and troubleshoot dbt job and run failures directly from the <Constant name="studio_ide" />. This capability is powered by the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured with the agent — no setup required.
+
+You can ask the agent questions and issue commands like:
+
+- "What jobs have failed recently?"
+- "What is the root cause of the job failure?"
+- "How can I fix the recent job failure?"
+- "Fix the job failure."
+
+The agent notes when your local project state may differ from the job — for example, if you're on a different branch or have uncommitted changes — so you have full context before acting on any suggested fixes.
 
 ### Timeout handling
 
