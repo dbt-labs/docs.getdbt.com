@@ -54,6 +54,7 @@ The full field descriptions are in the API reference.
     body="Download the OpenAPI 3.1 spec to generate clients or import into your tools."
     icon="pencil-paper"/>
     <a href="https://hub.getdbt.com/api/v1/openapi.yaml"
+    aria-label="OpenAPI definition (opens in a new tab)"
     className="external-link"
     target="_blank"
     rel="noopener noreferrer">
