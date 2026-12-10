@@ -11,7 +11,7 @@ A bare `datetime2` fails on Microsoft Fabric Data Warehouse when you store it, b
 An integer precision value between 0 and 6 must be specified.
 ```
 
-That message was returned when dbt added a `datetime2` column with no precision on an incremental model. A query that only casts a value, and does not store a column, may not fail.
+That message was returned when dbt added a `datetime2` column with no precision on an incremental model. Storing a column as `datetime2(7)` returns the same message. A query that only casts a value, and does not store a column, may not fail.
 
 Precision is the number of digits after the decimal point in the seconds. Precision 7 is a time like `12:30:45.1234567` (100 nanoseconds). Precision 6 is `12:30:45.123456` (microseconds). `sysdatetime()` returns `datetime2(7)`, so a stored result from that function has the same problem.
 
