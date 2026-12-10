@@ -51,7 +51,6 @@ This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, an
 ## Limitations
 
 - When a rewrite fails, dbt raises an error &mdash; it does not fall back to running the model against full data. The following patterns cause an error when you enable this flag:
-
   - **Snowflake `AT`, `BEFORE`, or `CHANGES` clauses**: dbt cannot replace a `ref()` followed by one of these Time Travel clauses with a subquery. Remove the clause when running with `--empty`, or disable the flag.
   - **BigQuery wildcard tables without an explicit alias**: A wildcard table (`` `project.dataset.events_*` ``) has no stable name to use for the generated subquery. Add an explicit alias after the `ref()`, or disable the flag.
 
