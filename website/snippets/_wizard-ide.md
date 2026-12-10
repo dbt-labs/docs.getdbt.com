@@ -107,7 +107,7 @@ After you run a command, <Constant name="wizard" /> adds an icon and a tooltip t
 
 ### Lineage in chat {#lineage-in-chat}
 
-When <Constant name="wizard" /> looks up lineage, for example when you ask what depends on a model, it shows the result as a lineage graph in the chat.
+When <Constant name="wizard" /> looks up lineage, for example when you ask about model dependencies, it shows the result as a lineage graph in the chat.
 
 In the <Constant name="studio_ide" />, <Constant name="wizard" /> reads lineage from your development session. The graph includes models you just created or changed, even before you commit them.
 
