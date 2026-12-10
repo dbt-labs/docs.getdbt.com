@@ -25,7 +25,7 @@ The `--empty` flag limits the refs and sources to zero rows. dbt will still exec
 
 If your model references columns using the relation name without writing an explicit alias after `ref()`, `source()`, or `{{ this }}`, the default `--empty` behavior can cause a runtime error. This is because `--empty` wraps every `ref()`, `source()`, and `{{ this }}` in an anonymous subquery, which drops the implicit alias.
 
-For example, the following model uses `orders` as an implicit alias:
+This often happens when you move a query from your warehouse into a model and swap the table name for a `ref()`:
 
 ```sql
 select
@@ -33,7 +33,7 @@ select
 from {{ ref('orders') }}
 ```
 
-You can resolve the error by enabling the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) behavior flag in `dbt_project.yml`:
+To fix this across your project without editing individual models, enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) behavior flag in `dbt_project.yml`:
 
 ```yaml
 flags:
