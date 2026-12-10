@@ -27,6 +27,10 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
+### Implicit table alias rewrite for `--empty`
+
+Enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) flag to fix runtime errors when running [`--empty`](/docs/build/empty-flag) on SQL with implicit table aliases. When enabled, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries that preserve the alias. This flag is disabled by default.
+
 ### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
@@ -44,12 +48,6 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
-
-### Managing changes to legacy behaviors
-
-dbt v2.1 introduces new flags for [managing changes to legacy behaviors](/reference/global-configs/behavior-changes). You can opt into recently introduced changes (disabled by default) by setting `true` for `flags` in `dbt_project.yml`.
-
-- (Introduced, disabled by default) [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite). When you enable this flag, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries when running with `--empty`, preserving implicit table aliases. This resolves an error that occurs when your model SQL qualifies column names with the relation name without an explicit alias.
 
 ### Experimental features
 #### Test agents with dbt evals <Lifecycle status="Experimental" />
