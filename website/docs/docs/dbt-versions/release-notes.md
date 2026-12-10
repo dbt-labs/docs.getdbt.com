@@ -55,6 +55,7 @@ The full list lives in website/release-note-areas.json.
 
 ##### Wizard
 
+- **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
 - **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** &rarr; **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
 - **Enhancement:** Files you @-mention in the <Constant name="wizard" /> message box in <Constant name="dbt_platform"/> now show as chips with a file icon, both while you type and in sent messages. Press <kbd>Tab</kbd> or <kbd>Enter</kbd> to pick a suggestion, and backspace into a chip to edit it as text. In the <Constant name="studio_ide" />, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
 
@@ -65,16 +66,28 @@ The full list lives in website/release-note-areas.json.
 #### Catalog {#catalog-december-2026}
 
 - **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+- **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
 - **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 - **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 - **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
 - **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
 
 #### Integrations {#integrations-december-2026}
 - **New:** Developers on Enterprise and Enterprise+ plans can now sign in to Microsoft Fabric with their own Microsoft Entra account using OAuth, instead of a service principal or password. OAuth works in development environments on dbt v1. Refer to [Microsoft Entra ID OAuth](/docs/platform/connect-data-platform/connect-microsoft-fabric?version=1.12#microsoft-entra-id-oauth).
+
+#### dbt v2 {#dbt-v2-december-2026}
+
+- `dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
+- **Enhancement:** You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check.
+- **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
+- **Fix:** Resolved several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks).
+  - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
+  - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
+- **Fix:** `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
 ## November 2026
 
@@ -509,6 +522,7 @@ Two other things moved:
 
 ##### Wizard
 
+- **Enhancement:** When <Constant name="wizard" /> edits files automatically, the diff preview side pane now opens immediately so you can review changes without an extra click. When the side pane is not available, for example in non-fullscreen <Constant name="studio_ide" />, the diff falls back to an inline card.
 - **Enhancement:** New sessions open on the Wizard tab when available, and the <Constant name="studio_ide" /> remembers your last-used tab for each project so you can pick up where you left off.
 
 #### Studio IDE {#studio-ide-august-2026}
@@ -530,10 +544,12 @@ Two other things moved:
 #### Catalog {#catalog-august-2026}
 
 - **Enhancement:** A new `relationName` field on the `ModelAppliedStateNode` and `ModelAppliedStateNestedNode` GraphQL types exposes the fully-qualified, adapter-rendered relation name (for example, `"database"."schema"."model_name"`) from the last successful model build.
+- **Behavior change:** Models are no longer flagged as unhealthy solely because they have not been rebuilt in the past 30 days. The "Stale state" warning banner no longer appears on resource detail pages, and models whose only health issue was staleness now show as healthy in the Trust Signals badge. Source staleness is unchanged and continues to surface as a health issue for sources.
 
 #### Orchestration and run status {#orchestration-and-run-status-august-2026}
 
 - **New:** The [Model timing tab](/docs/deploy/run-visibility#model-timing-tab) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
+- **Enhancement:** After you trigger a run or rerun, the run history list now polls every 2.5 seconds until the new run appears, eliminating the need for a manual page reload. Polling stops automatically once the run is visible or after 45 seconds.
 - **Enhancement:** When compare results are larger than 50 MB, pull request comments now show a "too large to summarize" notice with a link to the full compare report, instead of failing with no message.
 
 #### Semantic Layer {#semantic-layer-august-2026}
