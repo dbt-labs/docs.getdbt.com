@@ -205,6 +205,11 @@
       "permanent": true
     },
     {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-dbt-utils-v1.0",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
+      "permanent": true
+    },
+    {
       "source": "/docs/contribute-core-adapters",
       "destination": "/docs/contribute-dbt-adapters",
       "permanent": true
