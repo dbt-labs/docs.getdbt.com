@@ -86,6 +86,10 @@ The following steps walk you through creating your first check.
     dbt check
     ```
 
+:::tip Start with pre-built checks
+The [dbt_project_evaluator](https://github.com/dbt-labs/dbt-project-evaluator) package provides pre-built checks for modeling, testing, documentation, structure, performance, and governance. Use it as a reference for what to enforce in your own project, or add it to your `packages.yml` to run its checks directly. Refer to the [dbt_project_evaluator documentation](https://dbt-labs.github.io/dbt-project-evaluator/latest/).
+:::
+
 ## Example checks
 
 The following examples show common project quality rules, each defined as a SQL query against the `info_schema` macros and saved as a `.sql` file under `checks/`.
@@ -147,6 +151,13 @@ Checks run with `dbt check` and `dbt build`.
 | `dbt check <name1> <name2> …` | Runs only the named checks. An unknown check name is an error; a disabled check name is accepted and skipped. |
 | `dbt build` | Runs all enabled checks before models compile. A failing check stops the run before any model is compiled or executed. Warn failures are reported and the build continues. Use `--skip-checks` to bypass. |
 </SimpleTable>
+
+By default, `dbt check` shows up to 10 violation rows per check. Use the [`--limit` flag](/reference/commands/check#--limit) to control how many violation rows are shown. You can pass `-1` to show all violations. If you run multiple checks, the limit applies to each one.
+
+```shell
+dbt check --limit 50     # show up to 50 violations per check
+dbt check --limit -1     # show all violations
+```
 
 ## Skipping checks on build
 

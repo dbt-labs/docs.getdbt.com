@@ -4,6 +4,10 @@ description: "Configure Microsoft Fabric Data Warehouse settings in dbt, includi
 id: "fabric-configs"
 ---
 
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Microsoft Fabric Data Warehouse" connectionNote={<>Warehouse snapshots need <code>workspace_id</code> in <code>profiles.yml</code>.</>} />
+
 This page describes configuration options specific to the `dbt-fabric` adapter for Microsoft Fabric Data Warehouse. It outlines supported materializations, incremental strategies (including [merge](#merge) and [microbatch](#microbatch)), [model contracts](#model-contracts), cross-warehouse references, warehouse snapshots, and profile setup.
 
 ## Materializations
@@ -282,7 +286,7 @@ fabric_dw:
       authentication: CLI
       workspace_id: e4487eff-d67d-4b58-917c-ffbb61a5c05f
       warehouse_snapshot_name: dbt-dwtests-snpshot
-      
+```
 ### Behavior
 - Before a dbt operation (`run`, `build`, `snapshot`), the adapter captures the pre-state of affected tables.
 - After execution, the warehouse snapshot is created with snapshot timestamp.

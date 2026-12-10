@@ -16,6 +16,7 @@ availability: all_users
 import CourseCallout from '/snippets/_materialization-video-callout.md';
 import SnapshotCompiledSql from '/snippets/_snapshot-compiled-sql.md';
 import SnapshotFullRefresh from '/snippets/_snapshot-full-refresh.md';
+import SnapshotRunIntervalLimitations from '/snippets/_snapshot-run-interval-limitations.md';
 
 <CourseCallout resource="Snapshots" 
 url="https://learn.getdbt.com/courses/snapshots"
@@ -179,6 +180,8 @@ To add a snapshot to your project follow these steps. For users on versions 1.8 
 
 8.  Snapshots are only useful if you run them frequently &mdash; schedule the `dbt snapshot` command to run regularly.
 
+    <SnapshotRunIntervalLimitations />
+
 </VersionBlock>
 
 ### Configuration best practices
@@ -235,6 +238,8 @@ When you run the [`dbt snapshot` command](/reference/commands/snapshot):
   - The `dbt_valid_to` column will be updated for any existing records that have changed.
   - The updated record and any new records will be inserted into the snapshot table. These records will now have `dbt_valid_to = null` or the value configured in `dbt_valid_to_current` (available in <Constant name="dbt" /> v1.9+).
 
+<Lightbox src="/img/docs/building-a-dbt-project/snapshot-row-history-diagram.png" width="90%" alt="Three snapshot tables over time showing one order, with the previous row getting a valid-to date each time the status changes." title="Each snapshot run closes the old row with a `dbt_valid_to` timestamp and adds a new current row." />
+
 <SnapshotFullRefresh />
 
 <VersionBlock firstVersion="1.9">
@@ -254,6 +259,8 @@ Snapshot "strategies" define how dbt knows if a row has changed. There are two s
 
 ### Timestamp strategy (recommended)
 The `timestamp` strategy uses an `updated_at` field to determine if a row has changed. If the configured `updated_at` column for a row is more recent than the last time the snapshot ran, then dbt will invalidate the old record and record the new one. If the timestamps are unchanged, then dbt will not take any action.
+
+Because the `timestamp` strategy relies on the value of `updated_at` at run time, it does not capture multiple changes that occur between snapshot runs. If a row changes several times between runs, the snapshot records at most one new version per run (the row's state at run time) and does not record each intermediate transition. A row that is deleted and re-inserted between runs is not detected as a deletion. [`hard_deletes`](/reference/resource-configs/hard-deletes) only detects rows that are absent when the snapshot runs. For the `timestamp` strategy, dbt records a change only if the row's `updated_at` is more recent than the last snapshotted version. For the `check` strategy, dbt records a change only if the `check_cols` values differ from the last snapshotted version.
 
 Why timestamp is recommended?
 
@@ -288,6 +295,8 @@ snapshots:
 
 ### Check strategy
 The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one. If the column values are identical, then dbt will not take any action.
+
+Like the `timestamp` strategy, `check` only compares the row state at run time, so it also does not capture intermediate changes between snapshot runs.
 
 The `check` strategy requires the following configurations:
 

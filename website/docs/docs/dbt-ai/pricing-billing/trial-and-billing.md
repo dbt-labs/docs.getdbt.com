@@ -24,7 +24,7 @@ Billing and spend controls are shared across the <Constant name="dbt_platform" /
 
 - Account admin or billing admin permissions to start a trial or change a spend limit.
 - A <Constant name="dbt" /> account to manage usage, billing, spend limits, and more.
-    - If you don't have one, you can create one during setup. No paid <Constant name="dbt_platform" /> plan required. This is generally useful for users on self-hosted <Constant name="dbt" /> running the CLI.
+    - If you don't have one, you can create one during setup. Features are available across [all dbt plans](https://www.getdbt.com/pricing). This is generally useful for users on self-hosted <Constant name="dbt" /> running the CLI.
 - A business email address. Personal domains such as Gmail aren't eligible for a trial.
 
 ## What you get by plan
@@ -67,7 +67,7 @@ There's no **Start trial** button in the CLI. Logging in is what starts your tri
 
 3. Run `wizard` in your project and choose **dbt-managed** when onboarding asks how AI usage is billed. You don't need an AI provider key.
 
-You don't need a paid <Constant name="dbt_platform" /> plan, so this path is the same whether you're on a <Constant name="dbt_platform" /> plan or running against a self-hosted <Constant name="dbt" /> project. Refer to [Use <Constant name="wizard" /> locally](/docs/dbt-ai/wizard-cli) for the full onboarding walkthrough.
+This CLI setup is the same whether you're on a <Constant name="dbt_platform" /> plan (free or paid) or running against a self-hosted <Constant name="dbt" /> project. Refer to [Use the <Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli) for the full onboarding walkthrough. 
 
 </TabItem>
 
@@ -108,10 +108,12 @@ Enterprise and Enterprise+ accounts should add a committed spend amount to their
 
 Your spend limit caps how much dbt <Term id="managed" /> <Constant name="wizard" /> usage your account can consume in a billing period, across both the <Constant name="dbt_platform" /> and local development.
 
-- You only pay for actual usage, up to the limit you choose. The limit is a cap, not a prepaid charge.
+- You only pay for actual usage, up to the limit you choose. The limit is a cap, not a prepaid charge. 
 - If you reach your limit, <Constant name="wizard" /> usage pauses until you raise it or the next billing cycle starts. This applies on every plan, including Enterprise-tiered plans that set the optional limit. Enterprise-tiered accounts that don't have a committed spend amount will be prompted to connect with their account rep about adding a spend amount.
 - Limits are set separately for <Constant name="wizard" /> and [dbt State](/docs/deploy/dbt-state-about), but both draw from your account's overall usage-based spend.
+- To stay within your included credits, refer to the [Billing FAQs](/docs/dbt-ai/wizard-billing-faqs#how-do-i-make-sure-i-only-use-my-included-credits) for more information.
 
+To view or update your limit, go to **Billing & Usage > Usage-based features > Wizard**. Enterprise-tiered plans can [contact their account team](https://www.getdbt.com/contact) to adjust their limit.
 To view or update your limit, go to **Billing & Usage > Usage-based features > Wizard**. Enterprise-tiered plans can [contact their account team](https://www.getdbt.com/contact) to adjust their limit.
 
 <Lightbox src="/img/docs/dbt-platform/wizard-manage-spend.png" width="85%" title="The Manage your dbt Wizard spend limit page, showing pre-set monthly options and a Custom option." />

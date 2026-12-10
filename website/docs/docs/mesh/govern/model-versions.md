@@ -13,7 +13,7 @@ import LatestVersionPointerCollision from '/snippets/_latest-version-pointer-col
 
 <VersionsCallout />
 
-Versioning APIs is a hard problem in software engineering. The root of the challenge is that the producers and consumers of an API have competing incentives:
+Evolving APIs is a hard problem in software engineering. The root of the challenge is that the producers and consumers of an API have competing incentives:
 - Producers of an API need the ability to modify its logic and structure. There is a real cost to maintaining legacy endpoints forever, but losing the trust of downstream users is far costlier.
 - Consumers of an API need to trust in its stability: their queries will keep working, and won't break without warning. Although migrating to a newer API version incurs an expense, an unplanned migration is far costlier.
 
@@ -43,6 +43,8 @@ Instead, for mature models at larger organizations, powering queries inside & ou
 During that migration window, anywhere that model is being used downstream, it can continue to be referenced at a specific version.
 
 <Constant name="dbt" /> 1.6 introduced first-class support for **deprecating models** by specifying a [`deprecation_date`](/reference/resource-properties/deprecation_date). Taken together, model versions and deprecation offer a pathway for model producers to _sunset_ old models, and consumers the time to _migrate_ across breaking changes. It's a way of managing change across an organization: develop a new version, bump the latest, slate the old version for deprecation, update downstream references, and then remove the old version.
+
+<Lightbox src="/img/docs/mesh/model-versions-diagram.png" width="90%" alt="Three versions of a model side by side, labeled old, latest and prerelease, above the steps for retiring an old version." title="A model can have several versions at once. Old versions are deprecated on the date you set." />
 
 There is a real trade-off that exists here—the cost to frequently migrate downstream code, and the cost (and clutter) of materializing multiple versions of a model in the data warehouse. Model versions do not make that problem go away, but by setting a deprecation date, and communicating a clear window for consumers to gracefully migrate off old versions, they put a known boundary on the cost of that migration.
 

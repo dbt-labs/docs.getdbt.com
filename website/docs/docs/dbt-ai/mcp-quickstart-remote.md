@@ -50,11 +50,15 @@ Obtain the following information from <Constant name="dbt_platform"/>:
 <SimpleTable>
 | Type | Info | 
 | ---- | ---- |
-| **[OAuth (remote)](/docs/dbt-ai/setup-remote-mcp#oauth-remote-mcp)** |  No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`. <br /><br /> Available in public beta for Starter, Enterprise, and Enterprise+ accounts. |
+| **[OAuth (remote)](/docs/dbt-ai/setup-remote-mcp#oauth-remote-mcp)** |  No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`. <br /><br /> Available for Starter, Enterprise, and Enterprise+ accounts. |
 | **Token-based** | PAT or service token in the `Authorization` header. Works with any client and is required for shared/CI setups. For `execute_sql`, you must use a PAT (service tokens do not work). |
 </SimpleTable>
 
 <MCPRemoteOauthBetaCallout />
+
+:::tip Read-only users
+Read-only users can query metrics through remote MCP using a shared [analytics credential](/docs/platform/wizard-read-only-users#set-up-analytics-credentials) without having to log in to <Constant name="dbt_platform"/> to set up their own warehouse credentials. Refer to [Read-only users and warehouse credentials](/docs/dbt-ai/setup-remote-mcp#read-only-users-and-warehouse-credentials).
+:::
 
 ### 4. Get your MCP URL and IDs
 

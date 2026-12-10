@@ -17,7 +17,7 @@ This page walks you through setting up dbt State across <Constant name="core" />
 
 Before you set up dbt State, make sure you have:
 
-- **A supported dbt version**: dbt State is natively available in <Constant name="dbt_platform" />, <Constant name="fusion_engine" />, and dbt v1.13. It's also available as a plugin for dbt v1.7–1.12.
+- **A supported dbt version**: dbt State is natively available in <Constant name="dbt_platform" />, <Constant name="fusion_engine" />, and dbt v1.13. It's also available as a plugin for dbt v1.9–1.12.
 - **A supported data platform**: Snowflake, Databricks, BigQuery, or Redshift. More warehouses are on the roadmap.
 - **A dbt account**: dbt State uses your dbt account for authentication, even if you're running dbt locally or in a non-interactive environment like CI/CD pipelines or an external orchestrator. Refer to [About dbt State](/docs/deploy/dbt-state-about#signing-up-for-dbt-state) for sign-up details, and [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage) for pricing details.
 
@@ -70,7 +70,7 @@ dbt State requires a dbt account, even when running dbt locally, to authenticate
 
    <VersionBlock lastVersion="1.12">
 
-   dbt State is available as a plugin for dbt v1.7-1.12. If you are running on dbt v1.9 or older, we encourage you to upgrade to a [more recent version with ongoing support](/docs/dbt-versions#latest-releases).
+   dbt State is available as a plugin for dbt v1.9-1.12.
 
    1. Navigate to your project:
 
@@ -106,7 +106,7 @@ dbt State requires a dbt account, even when running dbt locally, to authenticate
 
       Once started, you cannot pause the trial. After the trial ends, your account receives a free monthly DATT allowance, which varies by plan. For details, refer to [dbt State trial and billing](/docs/deploy/dbt-state-trial).
 
-   The CLI flags `--manage-state` and `--no-manage-state` are not available in older <Constant name="core" /> versions. Use the environment variable (`DBT_ENGINE_ENABLE_STATE`) or project flag (`enable_state`) to enable or disable dbt State.
+   The CLI flags `--manage-state` and `--no-manage-state` are not available in older <Constant name="core" /> versions. Use the environment variable (`DBT_ENGINE_MANAGE_STATE`) to enable or disable dbt State.
 
    </VersionBlock>
 
