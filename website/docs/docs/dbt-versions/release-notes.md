@@ -371,7 +371,7 @@ Admins can check their settings and update the default as needed. This is availa
 
 ##### Wizard
 
-- **Enhancement:** You can now set a $0 monthly [spend limit](/docs/dbt-ai/pricing-billing/trial-and-billing#manage-your-spend-limit) for <Constant name="wizard" />, which stops all paid usage account-wide immediately. Selecting a limit below your current period's accrued spend no longer blocks submission. <Constant name="dbt_platform" /> displays a warning instead, and the limit takes effect right away.
+- **Enhancement:** You can now set a $0 monthly [spend limit](/docs/dbt-ai/pricing-billing/trial-and-billing#manage-your-spend-limit) for <Constant name="wizard" /> to immediately stop all paid usage account-wide. You can also set a limit below your current period's accrued spend. <Constant name="dbt_platform" /> shows a warning instead of blocking submission, and the limit takes effect right away.
 - **Enhancement:** Account admins now receive email when <Constant name="wizard" /> usage credits are exhausted, with separate notices for accounts that have no usage commitment and accounts that have used their full commitment.
 - **Fix:** Pinned models in the <Constant name="wizard" /> context card now display the model name (for example, `customers`) instead of the raw metadata unique ID (for example, `model.jaffle_shop.customers`).
 
@@ -404,7 +404,7 @@ Admins can check their settings and update the default as needed. This is availa
 #### APIs, Identity, and Administration {#apis-identity-and-administration-september-2026}
 
 - **Private beta:** Enterprise and Enterprise+ accounts can now [bring their own GitHub application](/docs/platform/git/connect-github#custom-github-application) to natively connect GitHub Enterprise Server (self-hosted) and GitHub Enterprise Cloud with data residency (hosted on `ghe.com`), instead of using a git URL and SSH. Reach out to your account manager to join the private beta.
-- **Enhancement:** The billing period card in workspace settings now shows a "Day X of Y" counter instead of "X days left." The total days are calculated from the actual billing window length, so the counter stays accurate for billing periods shorter or longer than 30 days.
+- **Enhancement:** The billing period pane in workspace settings now shows a "Day X of Y" tally instead of "X days left." The total days are calculated from the actual billing window length, so the tally stays accurate for billing periods shorter or longer than 30 days.
 - **Enhancement:** The Models built (Enterprise Usage by Month) chart now always displays a rolling 12-month window ending at the current month. Expired or completed billing plans no longer anchor the window to the plan end date.
 - **Enhancement:** The List Service Tokens endpoint (`GET /api/v3/accounts/{account_id}/service-tokens/`) now accepts `limit` and `offset` query parameters. A query with no parameters still returns all service tokens, so existing callers keep the same results.
 - **Enhancement:** The external metadata ingestion checkbox in connection settings is now hidden unless it is already enabled for that connection. The toggle has also been removed from the account-level settings page.
