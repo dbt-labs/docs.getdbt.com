@@ -565,8 +565,8 @@ var siteSettings = {
   ],
   future: {
     // Enables all Docusaurus Faster features
-    // experimental_faster: true,
-    experimental_faster: {
+    // faster: true,
+    faster: {
       swcJsLoader: true,
       swcJsMinimizer: true,
       swcHtmlMinimizer: true,
