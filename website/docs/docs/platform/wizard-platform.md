@@ -13,6 +13,7 @@ availability: platform_usage
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 import WizardVideoCourse from '/snippets/_wizard-video-course.md';
+import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
 
 # About dbt Wizard in dbt platform <Lifecycle status="beta" />
 
@@ -45,6 +46,7 @@ You can teach <Constant name="wizard" /> your team's conventions with [skills](/
 - Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), either approving each file change or letting <Constant name="wizard" /> edit automatically
 - Ask questions of production data in [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes), including [read-only users](/docs/platform/wizard-read-only-users) with no development access
 - Follow along in the wayfinder bar, which shows your current project and branch and guides you through Git tasks like committing files or creating a branch
+- [Debug job failures](#debug-job-failures) by clicking **Debug with Wizard** on a failed [run](/docs/deploy/run-visibility), or by asking in chat
 - Get consistent output from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), which encode dbt best practices out of the box
 
 For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases).
@@ -81,6 +83,10 @@ For more prompt ideas, refer to the [prompt cookbook](/guides/prompt-cookbook).
 If <Constant name="wizard" /> isn't available, confirm that your plan is eligible and that an admin has [enabled account access to AI features](/docs/platform/manage-dbt-ai#manage-ai-features).
 
 <WizardVideoCourse />
+
+## Debug job failures {#debug-job-failures}
+
+<WizardDebugFailedRuns />
 
 ## Trial and usage credits
 
