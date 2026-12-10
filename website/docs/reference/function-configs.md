@@ -184,9 +184,9 @@ functions:
 
 ## Configuring functions
 
-You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file. The function body is defined in a SQL, Python, or JavaScript file in the `functions/` directory. JavaScript function bodies require <Constant name="core" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with `{{ config() }}` in the function's SQL file. The body lives in a SQL, Python, or JavaScript file under `functions/`. JavaScript bodies need <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
 
-In a properties YAML file (for example, `functions/properties.yml`), declare function configurations in each function's `config` block under `functions:`. If you define multiple functions, repeat the relevant `config` values for each function, because you can't declare a shared `config` block at the `functions:` level. If multiple functions share the same `config` values, you can use YAML anchors and aliases to reduce duplication.
+In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn't support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
 
 Function configurations, like model configurations, are applied hierarchically. For more info, refer to [config inheritance](/reference/define-configs#config-inheritance). 
 

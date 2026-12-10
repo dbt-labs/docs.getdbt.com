@@ -6,15 +6,11 @@ title: Function properties
 
 Function properties are YAML properties you define for a [user-defined function (UDF)](/docs/build/udfs). Declare them in `.yml` files under a `functions` key to set things like description, arguments, and return type.
 
-The properties YAML file works with the function body you define in a corresponding SQL, Python, or JavaScript file under `functions/`. JavaScript function bodies require <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs). When you run `dbt build`, dbt uses both files together to generate the `CREATE FUNCTION` statement.
+The properties YAML file pairs with a SQL, Python, or JavaScript body under `functions/`. JavaScript bodies need <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
 
-Declare function properties in a properties YAML file under the `functions:` key, with one list entry per function.
+Put properties under `functions:`, one list entry per function. Set `config` (and other properties) on each `- name:` entry. You can't share one `config` at the `functions:` level; use YAML anchors and aliases to reuse values.
 
-Define properties (including `config`) per function, under each `- name: ...` entry. If you declare multiple functions, repeat the relevant properties for each function. You can't declare a single `config` block at the `functions` level.
-
-If multiple functions share the same `config` values, you can use YAML anchors and aliases to avoid repeating the same block.
-
-We recommend that you put them in the `functions/` directory. You can name these files `properties.yml` or `whatever_you_want.yml`, and nest them in subfolders within that directory.
+We recommend putting these files in the `functions/` directory. You can name them `properties.yml` or `whatever_you_want.yml`, and nest them in subfolders.
 
 <File name='functions/<filename>.yml'>
 
@@ -43,7 +39,7 @@ functions:
       data_type: <string> # required, warehouse-specific
       description: <markdown_string> # optional
     [overloads](/reference/resource-properties/overloads): # optional, SQL UDFs (Snowflake and Postgres) and Python and JavaScript UDFs (Snowflake), available in v1.12+
-      - defined_in: <string> # required, name of the SQL, Python, or JavaScript file containing this overload's body (JavaScript requires dbt Core v1.12+ on Snowflake and BigQuery)
+      - defined_in: <string> # required, name of the SQL, Python, or JavaScript file containing this overload's body
         arguments: # optional
           - name: <string> # required if arguments is specified
             data_type: <string> # required if arguments is specified, warehouse-specific
