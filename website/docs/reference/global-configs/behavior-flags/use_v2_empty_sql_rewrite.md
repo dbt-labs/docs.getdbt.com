@@ -16,6 +16,8 @@ This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Con
 | Removed | — |
 </SimpleTable>
 
+This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, and DuckDB.
+
 Enable this flag if running with [`--empty`](/docs/build/empty-flag) fails on models that use implicit table aliases, where column names are qualified with the relation name but no `AS` alias follows the `ref()`, `source()`, or `{{ this }}`. For example:
 
 ```sql
@@ -28,7 +30,7 @@ By default, the `--empty` flag replaces every `ref()`, `source()`, and `{{ this 
 
 When you set `use_v2_empty_sql_rewrite` to `true`, dbt rewrites each `ref()`, `source()`, and `{{ this }}` into a named zero-row subquery that preserves the alias.
 
-For example:
+The following example shows the compiled output with the flag enabled and disabled:
 
 ```sql
 -- flag disabled (default)
@@ -42,11 +44,13 @@ from {{ source('ds', 'my_table') }}
 from (select * from ds.my_table where false limit 0) as my_table
 ```
 
-If you write an explicit alias after `ref()`, `source()`, or `{{ this }}`, dbt preserves that instead. 
+:::note Schema-prefixed column names
+If your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does _not_ resolve the error. Change those column references to use the bare table name or an explicit alias (for example `my_table.col_a` or `t.col_a`).
+:::
 
-Note that if your SQL qualifies columns with a schema-prefixed name (for example, `my_schema.my_table.col_a`), the flag does _not_ resolve the error. Change those column references to use the bare table name or an explicit alias (for example `my_table.col_a` or `t.col_a`).
+In a multi-adapter project, if the default adapter supports the rewrite but a model with `ref()`, `source()`, or `{{ this }}` targets an unsupported adapter, dbt raises an error.
 
-This flag works with Snowflake, BigQuery, Databricks, Redshift, Apache Spark, and DuckDB. In a multi-adapter project, if the default adapter supports the rewrite but a model with `ref()`, `source()`, or `{{ this }}` targets an unsupported adapter, dbt raises an error.
+If you write an explicit alias after `ref()`, `source()`, or `{{ this }}`, dbt preserves that instead.
 
 ## Limitations
 
