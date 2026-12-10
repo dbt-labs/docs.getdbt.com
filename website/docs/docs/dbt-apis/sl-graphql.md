@@ -231,22 +231,6 @@ MetricTypeParams {
 }
 ```
 </VersionBlock>
-<VersionBlock lastVersion="1.9">
-
-```graphql
-MetricTypeParams {
-  measure: MetricInputMeasure
-  inputMeasures: [MetricInputMeasure!]!
-  numerator: MetricInput
-  denominator: MetricInput
-  expr: String
-  window: MetricTimeWindow
-  grainToDate: TimeGranularity
-  metrics: [MetricInput!]
-}
-```
-
-</VersionBlock>
 
 #### Dimension types
 
