@@ -1,4 +1,4 @@
-   <Expandable alt_header="Apache Spark (CLI only)" lifecycle="beta" lifecycle_size="75">
+   <Expandable alt_header="Apache Spark (CLI only)" lifecycle="public_preview" lifecycle_size="75">
     - Thrift
       - Simple Authentication and Security Layer (SASL) PLAIN
       - No SASL (NOSASL) 
