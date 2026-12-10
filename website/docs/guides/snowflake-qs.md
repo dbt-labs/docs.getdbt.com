@@ -4,6 +4,7 @@ id: "snowflake"
 level: 'Beginner'
 icon: 'snowflake'
 tags: ['dbt platform','Quickstart','Snowflake']
+quickstart_interactive: true
 hide_table_of_contents: true
 product_badge: "dbt v2 compatible"
 agent_guidance:

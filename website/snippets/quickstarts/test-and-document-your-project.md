@@ -6,6 +6,8 @@
 
 <Snippet path="tutorial-document-your-models" />
 
+<LineageExplorer />
+
 #### FAQs
 
 <FAQ path="Docs/long-descriptions" />

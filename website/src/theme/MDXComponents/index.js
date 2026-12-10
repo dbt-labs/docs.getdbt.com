@@ -46,6 +46,7 @@ import Expandable from '@site/src/components/expandable';
 import Steps, { Step } from '@site/src/components/steps';
 import ConfettiTrigger from '@site/src/components/confetti/';
 import WizardPopcorn from '@site/src/components/wizardPopcorn/';
+import { MaterializeToggle, RefBuilder, BreakATest, EnvSwitch, LineageExplorer, RefLineage, FirstModelRun, WizardBuild, CatalogPage } from '@site/src/components/quickstartAha';
 import DownloadCard from '@site/src/components/downloadCard';
 import VersionCallout from '@site/src/components/versionCallout';
 import IntroText from '@site/src/components/IntroText';
@@ -119,6 +120,15 @@ const MDXComponents = {
   Step: Step,
   ConfettiTrigger: ConfettiTrigger,
   WizardPopcorn: WizardPopcorn,
+  MaterializeToggle: MaterializeToggle,
+  RefBuilder: RefBuilder,
+  BreakATest: BreakATest,
+  EnvSwitch: EnvSwitch,
+  LineageExplorer: LineageExplorer,
+  RefLineage: RefLineage,
+  FirstModelRun: FirstModelRun,
+  WizardBuild: WizardBuild,
+  CatalogPage: CatalogPage,
   DownloadCard: DownloadCard,
   SortableTable: SortableTable,
   FilterableTable: FilterableTable,
