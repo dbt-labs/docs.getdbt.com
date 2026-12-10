@@ -21,6 +21,10 @@ availability: local_free
 
 # Connect DuckDB to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 DuckDB with <Constant name="fusion_engine" /> is the easiest way to get a dbt project running locally &mdash; no warehouse account or credentials required. [DuckDB](https://duckdb.org) is an embedded database that runs entirely in-process, so dbt connects directly to a local `.duckdb` file with no additional setup.
 
 DuckDB does not require authentication &mdash; it runs locally on your machine.
@@ -53,8 +57,6 @@ Current adapter feature parity work and SQL analysis gaps are tracked in [dbt#14
 
 # Connect DuckDB to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/duckdb-setup?version=2" /> connection also available.
-
 :::info Community plugin
 
 Some functionality may be limited. If you're interested in contributing, check out the source code for each repository listed below.
@@ -63,7 +65,7 @@ Some functionality may be limited. If you're interested in contributing, check o
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/duckdb-setup?version=2" />
 
 </VersionBlock>
 

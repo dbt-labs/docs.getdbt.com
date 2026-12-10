@@ -163,8 +163,8 @@ Once you log in, dbt keeps you signed in automatically &mdash; you usually won't
 You stay signed in as long as you use dbt at least once every 7 days. If you're inactive for longer than that, dbt might ask you to log in again in your next session to ensure security.
 
 If your access expires, run `dbt login` to sign back in.
-- No dbt account yet? Create a free one with `dbt login` &mdash; it's the best way to use the [full set of features](/docs/dbt-extension-features#feature-availability) and get the most out of the extension. 
-- Not ready to run `dbt login`? No worries &mdash; continue using the vast majority of features.
+- No dbt account yet? Create a free one with `dbt login` to use dbt platform-based capabilities, such as the **Catalog** tab. Refer to [feature availability](/docs/dbt-extension-features#feature-availability) for details.
+- Not ready to run `dbt login`? No worries &mdash; <Term id="lsp" /> and other editor features work without a login.
 
 If you're not sure where you stand, run [`dbt license info`](#troubleshooting) to check your status.
 
@@ -316,7 +316,7 @@ The output shows your current status. Use the following table to interpret it:
 :::note If you just registered a new account
 If you created a new <Constant name="dbt_platform" /> account but haven't verified your email yet, dbt warns you on each run during a short grace period.
 
-After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use the vast majority of features like code error diagnostics and Jinja LSP go-to ref definition, [and more](/docs/dbt-extension-features#feature-availability).
+After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use features that don't need a <Constant name="dbt_platform" /> account, including all <Term id="lsp" /> features and code error diagnostics. Refer to [feature availability](/docs/dbt-extension-features#feature-availability) for details.
 
 Check your inbox for the verification email, or [contact dbt Support](/docs/dbt-support) if you need it resent.
 :::
