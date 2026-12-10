@@ -3,17 +3,26 @@ title: Function configurations
 description: "Read this guide to learn about using function configurations in dbt."
 meta:
   resource_type: Functions
+  specific_configs: Function-specific configurations
 ---
 
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
 <VersionCallout version="1.11" /> 
 
+<IntroText>
+
+Functions (user-defined functions, or UDFs) let you define SQL or Python logic once in your dbt project and call it from other queries. Configs control where they are built and how they are selected, including schema, database, alias, and tags. You can set them in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file.
+
+</IntroText>
+
 ## Available configurations
+
+<ConfigAvailableIntro meta={frontMatter.meta} />
+
 ### Function-specific configurations
 
-<ConfigResource meta={frontMatter.meta} />
+These configurations apply only to functions.
 
 <Tabs
   groupId="config-languages"
@@ -21,6 +30,7 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 <TabItem value="project-yaml">
@@ -30,8 +40,13 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
 ```yml
 functions:
   [<resource-path>](/reference/resource-configs/resource-path):
-    # Function-specific configs are defined in the properties YAML file
-    # See functions/schema.yml examples below
+    [+](/reference/resource-configs/plus-prefix)[type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
+    [+](/reference/resource-configs/plus-prefix)[volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
+    [+](/reference/resource-configs/plus-prefix)[runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+    [+](/reference/resource-configs/plus-prefix)snowflake:
+      [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 
 ```
 
@@ -49,7 +64,7 @@ functions:
 functions:
   - name: [<function-name>]
     config:
-      [type](/reference/resource-configs/type): scalar  # optional, defaults to scalar. Eventually will include aggregate | table
+      [type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
       [volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
       [runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
       [entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
@@ -69,11 +84,33 @@ functions:
 
 </TabItem>
 
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [volatility](/reference/resource-configs/volatility)="deterministic" | "stable" | "non-deterministic",  # optional
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
+```
+
+</File>
+
+</TabItem>
+
 </Tabs>
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 :::note Database, schema, and alias configuration
 Functions support `database`, `schema`, and `alias` configurations just like models. These determine where the function is created in your warehouse. The function will use the standard dbt configuration precedence (specific config > project config > target profile defaults).
@@ -85,6 +122,7 @@ Functions support `database`, `schema`, and `alias` configurations just like mod
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 
@@ -130,17 +168,41 @@ functions:
 </File>
 
 </TabItem>
+
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [enabled](/reference/resource-configs/enabled)=true | false,
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
+```
+
+</File>
+
+</TabItem>
 </Tabs>
 
 
 ## Configuring functions
-Functions are configured in YAML files, either in `dbt_project.yml` or within an individual function's YAML properties file. The function body is defined in a SQL file in the `functions/` directory.
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file. The function body lives in a SQL (or other language) file in the `functions/` directory.
 
 Function configurations, like model configurations, are applied hierarchically. For more info, refer to [config inheritance](/reference/define-configs#config-inheritance). 
 
 Functions respect the same name-generation macros as models: [`generate_database_name`](/docs/build/custom-databases), [`generate_schema_name`](/docs/build/custom-schemas#how-does-dbt-generate-a-models-schema-name), and [`generate_alias_name`](/docs/build/custom-aliases).
 
 ### Examples
+
+The following examples show how to apply the `schema` config to all functions, to functions in your project only, to a single function, and with a `{{ config() }}` block in the function SQL file.
+
 #### Apply the `schema` configuration to all functions
 To apply a configuration to all functions, including those in any installed [packages](/docs/build/packages), nest the configuration directly under the `functions` key:
 
@@ -156,7 +218,7 @@ functions:
 
 
 #### Apply the `schema` configuration to all functions in your project
-To apply a configuration to all functions in your project only (i.e. _excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
+To apply a configuration to all functions in your project only (_excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
 
 For a project named `jaffle_shop`:
 
@@ -198,6 +260,23 @@ functions:
   jaffle_shop:
     is_positive_int:
       +schema: udf_schema
+```
+
+</File>
+
+#### Apply a config in the function SQL file
+
+You can also set configs with a `{{ config() }}` block at the top of the function's SQL file:
+
+<File name='functions/is_positive_int.sql'>
+
+```sql
+{{ config(
+    tags=['validation'],
+    schema='udf_schema'
+) }}
+
+-- function body
 ```
 
 </File>

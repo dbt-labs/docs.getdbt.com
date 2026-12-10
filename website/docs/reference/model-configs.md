@@ -3,19 +3,28 @@ title: Model configurations
 description: "Read this guide to understand model configurations in dbt."
 meta:
   resource_type: Models
+  specific_configs: Model-specific configurations
 ---
 
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
+
+<IntroText>
+
+Models are the SQL (or Python) files that transform data in your warehouse. Configs control how dbt builds them, including materialization, schema, and tags. You can set them in `dbt_project.yml`, in a model's properties YAML file, with a `{{ config() }}` block in a SQL model file, or with `dbt.config()` in a Python model file.
+
+</IntroText>
 
 ## Related documentation
 * [Models](/docs/build/models)
 * [`run` command](/reference/commands/run)
 
 ## Available configurations
+
+<ConfigAvailableIntro meta={frontMatter.meta} />
+
 ### Model-specific configurations
 
-<ConfigResource meta={frontMatter.meta}/>
+These configurations apply only to models.
 
 <Tabs
   groupId="config-languages"
@@ -234,7 +243,8 @@ models:
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 <Tabs
   groupId="config-languages"
@@ -361,6 +371,8 @@ The most specific configuration always takes precedence. In the project YAML fil
 Model configurations in your root dbt project have _higher_ precedence than configurations in installed packages. This enables you to override the configurations of installed packages, providing more control over your dbt runs. 
 
 ## Example
+
+The following examples show how to configure models by directory in `dbt_project.yml`, on a single model in SQL or YAML, and with model freshness.
 
 ### Configuring directories of models in `dbt_project.yml`
 
