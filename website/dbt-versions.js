@@ -123,6 +123,8 @@ exports.versions = products.flatMap((product) =>
 exports.versionedPages = [
   { page: "docs/build/ossie-semantic-models", firstVersion: "1.12", lastVersion: "1.99" },
   { page: "docs/dbt-ai/package-skills", firstVersion: "2.0" },
+  { page: "docs/dbt-ai/dbt-evals/overview", firstVersion: "2.1" },
+  { page: "docs/dbt-ai/dbt-evals/config", firstVersion: "2.1" },
   { page: "reference/project-configs/skill-paths", firstVersion: "2.0" },
   { page: "docs/dbt/fusion", firstVersion: "2.0" },
   { page: "docs/dbt/dbt-availability", firstVersion: "2.0" },
