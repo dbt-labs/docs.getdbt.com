@@ -652,7 +652,7 @@ devon_fulcher:
   page: true
 mirna_wong:
   image_url: /img/blog/authors/mwong.png
-  title: Senior Technical Writer at dbt Labs
+  title: Staff Technical Writer at dbt Labs
   socials:
     linkedin: mirnawong
   name: Mirna Wong
@@ -678,4 +678,11 @@ sam_ferguson:
   image_url: /img/blog/authors/sam-ferguson.jpg
   socials:
     linkedin: novaksam
+  page: true
+sara_gawlinski:
+  name: Sara Gawlinski
+  title: Technical Product Marketing Manager
+  image_url: /img/blog/authors/sara-headshot.png
+  socials:
+    linkedin: saragawlinski
   page: true

@@ -2,7 +2,7 @@
   "_meta": {
     "platform": "snowflake",
     "platform_name": "Snowflake",
-    "count": 1190
+    "count": 1386
   },
   "functions": [
     {
@@ -17,7 +17,7 @@
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/accumulate",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "AGG",
@@ -132,6 +132,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "ARRAY_SUM",
+      "category": "Aggregate",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/array_sum",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "ARRAY_UNION_AGG",
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/array_union_agg",
@@ -171,14 +178,14 @@
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/bitmap_and",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "BITMAP_AND_AGG",
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/bitmap_and_agg",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "BITMAP_BIT_POSITION",
@@ -304,28 +311,28 @@
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/datasketches_hll",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "DATASKETCHES_HLL_ACCUMULATE",
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/datasketches_hll_accumulate",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "DATASKETCHES_HLL_COMBINE",
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/datasketches_hll_combine",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "DATASKETCHES_HLL_ESTIMATE",
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/datasketches_hll_estimate",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "GROUPING",
@@ -1224,6 +1231,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYS_CONTEXT (SNOWFLAKE$ORGANIZATION_SHARING NAMESPACE)",
+      "category": "Context",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/sys_context_snowflake_organization_sharing",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYS_CONTEXT (SNOWFLAKE$SESSION NAMESPACE)",
       "category": "Context",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/sys_context_snowflake_session",
@@ -1298,7 +1312,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_decfloat",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TO_DECIMAL , TO_NUMBER , TO_NUMERIC",
@@ -1311,6 +1325,13 @@
       "name": "TO_DOUBLE",
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_double",
+      "preview_status": "GA",
+      "fusion_typecheck": true
+    },
+    {
+      "name": "TO_IPADDRESS",
+      "category": "Conversion",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_ipaddress",
       "preview_status": "GA",
       "fusion_typecheck": true
     },
@@ -1347,7 +1368,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_uuid",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TO_VARIANT",
@@ -1396,7 +1417,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_decfloat",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TRY_TO_DECIMAL, TRY_TO_NUMBER, TRY_TO_NUMERIC",
@@ -1409,6 +1430,13 @@
       "name": "TRY_TO_DOUBLE",
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_double",
+      "preview_status": "GA",
+      "fusion_typecheck": true
+    },
+    {
+      "name": "TRY_TO_IPADDRESS",
+      "category": "Conversion",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_ipaddress",
       "preview_status": "GA",
       "fusion_typecheck": true
     },
@@ -1431,7 +1459,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_uuid",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "NORMAL",
@@ -1479,6 +1507,20 @@
       "name": "ACCEPTED_VALUES (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_accepted_values",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ACCEPTED_VALUES_PERCENT (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_accepted_values_percent",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ACCURACY (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_accuracy",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -1558,6 +1600,62 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "AVG_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "AVG_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_avg_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "BLANK_COUNT (SYSTEM DATA METRIC FUNCTION)",
@@ -2204,11 +2302,81 @@
       "fusion_typecheck": false
     },
     {
+      "name": "JS_DIVERGENCE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_js_divergence_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "JS_DIVERGENCE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_js_divergence_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "JS_DIVERGENCE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_js_divergence_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "JS_DIVERGENCE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_js_divergence_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "KS_TEST_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_ks_test_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "KS_TEST_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_ks_test_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "KS_TEST_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_ks_test_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "KS_TEST_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_ks_test_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "KURTOSIS (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_kurtosis",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "MAE (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_mae",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAPE (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_mape",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "MAX (SYSTEM DATA METRIC FUNCTION)",
@@ -2218,6 +2386,69 @@
       "fusion_typecheck": true
     },
     {
+      "name": "MAX_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MAX_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_max_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEAN_ERROR (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_mean_error",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "MEDIAN (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median",
@@ -2225,11 +2456,151 @@
       "fusion_typecheck": true
     },
     {
+      "name": "MEDIAN_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MEDIAN_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_median_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "MIN (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "MIN_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MIN_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_min_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MISSING_VALUE_COUNT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_missing_value_count_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MISSING_VALUE_COUNT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_missing_value_count_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MISSING_VALUE_COUNT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_missing_value_count_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "MISSING_VALUE_COUNT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_missing_value_count_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "NAN_COUNT (SYSTEM DATA METRIC FUNCTION)",
@@ -2253,9 +2624,149 @@
       "fusion_typecheck": false
     },
     {
+      "name": "NEGATIVE_COUNT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_COUNT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_count_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "NEGATIVE_PERCENT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEGATIVE_PERCENT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_negative_percent_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEW_VALUE_COUNT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_new_value_count_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEW_VALUE_COUNT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_new_value_count_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEW_VALUE_COUNT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_new_value_count_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NEW_VALUE_COUNT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_new_value_count_last_two_periods",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2435,6 +2946,62 @@
       "fusion_typecheck": false
     },
     {
+      "name": "NULL_COUNT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_COUNT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_count_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "NULL_KEYWORD_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_keyword_count",
@@ -2452,6 +3019,62 @@
       "name": "NULL_PERCENT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "NULL_PERCENT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_null_percent_change_percent_last_two_periods",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2498,6 +3121,41 @@
       "fusion_typecheck": false
     },
     {
+      "name": "PSI_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_psi_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "PSI_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_psi_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "PSI_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_psi_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "PSI_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_psi_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "R_SQUARED (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_r_squared",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "REFERENTIAL_INTEGRITY_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_referential_integrity_count",
@@ -2505,9 +3163,79 @@
       "fusion_typecheck": false
     },
     {
+      "name": "RMSE (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_rmse",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "ROW_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ROW_COUNT_DIFFERENCE (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_row_count_difference",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2582,9 +3310,37 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SCHEMA_CHANGE_ADD_COUNT (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_schema_change_add_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SCHEMA_CHANGE_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_schema_change_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SCHEMA_CHANGE_DROP_COUNT (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_schema_change_drop_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SCHEMA_CHANGE_TYPE_COUNT (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_schema_change_type_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SECONDS_SINCE_ROW_COUNT_CHANGE (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_seconds_since_row_count_change",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2594,6 +3350,13 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_skew",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "SOURCE_TARGET_LAG (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_source_target_lag",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "SPECIAL_CHARACTER_COUNT (SYSTEM DATA METRIC FUNCTION)",
@@ -2615,6 +3378,62 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "STDDEV_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "STDDEV_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_stddev_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "STRING_LENGTH_AVG (SYSTEM DATA METRIC FUNCTION)",
@@ -2652,6 +3471,69 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SUM_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SUM_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_sum_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "TABLE_SIZE_BYTES (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_table_size_bytes",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "TRUE_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_true_count",
@@ -2669,6 +3551,62 @@
       "name": "UNIQUE_COUNT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "UNIQUE_COUNT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_unique_count_change_percent_last_two_periods",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2722,9 +3660,121 @@
       "fusion_typecheck": false
     },
     {
+      "name": "ZERO_COUNT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_COUNT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_count_change_percent_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "ZERO_PERCENT (SYSTEM DATA METRIC FUNCTION)",
       "category": "Data metric",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_last_two_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_PERCENT_LAST_EIGHT_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_percent_last_eight_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_PERCENT_LAST_FOUR_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_percent_last_four_periods",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_PERCENT_LAST_PERIOD (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_percent_last_period",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ZERO_PERCENT_CHANGE_PERCENT_LAST_TWO_PERIODS (SYSTEM DATA METRIC FUNCTION)",
+      "category": "Data metric",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/dmf_zero_percent_change_percent_last_two_periods",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -2995,102 +4045,109 @@
       "fusion_typecheck": false
     },
     {
+      "name": "FL_FILTER_PAGES",
+      "category": "File",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_filter_pages",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "FL_GET_CONTENT_TYPE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_content_type",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_ETAG",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_etag",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_FILE_TYPE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_file_type",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_LAST_MODIFIED",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_last_modified",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_RELATIVE_PATH",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_relative_path",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_SCOPED_FILE_URL",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_scoped_file_url",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_SIZE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_size",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_STAGE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_stage",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_STAGE_FILE_URL",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_stage_file_url",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_AUDIO",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_audio",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_COMPRESSED",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_compressed",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_DOCUMENT",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_document",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_IMAGE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_image",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_VIDEO",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_video",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "GET_ABSOLUTE_PATH",
@@ -3188,14 +4245,14 @@
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_compact_cells",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_COMPACT_CELLS_STRINGS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_compact_cells_strings",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_COVERAGE",
@@ -3251,14 +4308,14 @@
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_is_pentagon",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_IS_VALID_CELL",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_is_valid_cell",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_LATLNG_TO_CELL",
@@ -3314,56 +4371,56 @@
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_coverage",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_TRY_COVERAGE_STRINGS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_coverage_strings",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_TRY_GRID_DISTANCE",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_grid_distance",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_TRY_GRID_PATH",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_grid_path",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_TRY_POLYGON_TO_CELLS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_polygon_to_cells",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_TRY_POLYGON_TO_CELLS_STRINGS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_try_polygon_to_cells_strings",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_UNCOMPACT_CELLS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_uncompact_cells",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "H3_UNCOMPACT_CELLS_STRINGS",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/h3_uncompact_cells_strings",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "HAVERSINE",
@@ -3566,14 +4623,14 @@
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/st_geomfromgeohash",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ST_GEOMPOINTFROMGEOHASH",
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/st_geompointfromgeohash",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ST_HAUSDORFFDISTANCE",
@@ -3601,7 +4658,7 @@
       "category": "Geospatial",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/st_intersection_agg",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ST_INTERSECTS",
@@ -3873,6 +4930,13 @@
       "name": "BIND_VALUES",
       "category": "Information Schema",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/bind_values",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "CODE_BUNDLE_HISTORY",
+      "category": "Information Schema",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/code_bundle_history",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -4164,6 +5228,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "TASK_GRAPH_CHANGES",
+      "category": "Information Schema",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/task_graph_changes",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "TASK_HISTORY",
       "category": "Information Schema",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/task_history",
@@ -4190,6 +5261,13 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/warehouse_metering_history",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "IPADDRESS_TRUNC",
+      "category": "IPADDRESS",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/ipaddress_trunc",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "DATA_QUALITY_MONITORING_EXPECTATION_STATUS",
@@ -4546,98 +5624,98 @@
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_begin",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_CONSTRUCT",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_construct",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_CONTAINS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_contains",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_END",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_end",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_EQUALS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_equals",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_IMMEDIATELY_PRECEDES",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_immediately_precedes",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_IMMEDIATELY_SUCCEEDS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_immediately_succeeds",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_INTERSECT",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_intersect",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_LDIFF",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_ldiff",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_MEETS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_meets",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_OVERLAPS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_overlaps",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_PRECEDES",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_precedes",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_RDIFF",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_rdiff",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERIOD_SUCCEEDS",
       "category": "Period",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/period_succeeds",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ARRAY_APPEND",
@@ -4679,7 +5757,7 @@
       "category": "Semi-structured and structured data",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/array_construct_structured",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ARRAY_CONTAINS",
@@ -5064,7 +6142,7 @@
       "category": "Semi-structured and structured data",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/map_construct",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "MAP_CONTAINS_KEY",
@@ -5085,7 +6163,7 @@
       "category": "Semi-structured and structured data",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/map_entries",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "MAP_INSERT",
@@ -5277,7 +6355,7 @@
       "fusion_typecheck": true
     },
     {
-      "name": "AI_COMPLETE (SINGLE IMAGE)",
+      "name": "AI_COMPLETE (SINGLE FILE)",
       "category": "String & binary",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/ai_complete-single-file",
       "preview_status": "GA",
@@ -5610,7 +6688,7 @@
       "category": "String & binary",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/format_string_template",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "HEX_DECODE_BINARY",
@@ -5841,7 +6919,7 @@
       "category": "String & binary",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/search_ip",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "SEARCH_PREVIEW (SNOWFLAKE.CORTEX)",
@@ -6208,6 +7286,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$ACTIVATE_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_activate_cmk_info_snowflake_managed_volume",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$ADD_EVENT (FOR SNOWFLAKE SCRIPTING)",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_add_event",
@@ -6227,6 +7312,13 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_add_reference",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "SYSTEM$ALLOW_PROVIDER_TO_SHARE_INTO_VPS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_allow_provider_to_share_into_vps",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "SYSTEM$ALLOWLIST",
@@ -6355,6 +7447,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$CANCEL_TASK_GRAPH",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cancel_task_graph",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$CAST_MULTI_PARTY_APPROVAL_VOTE",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cast_multi_party_approval_vote",
@@ -6373,7 +7472,7 @@
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cke_hash_function",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "SYSTEM$CLEANUP_DATABASE_ROLE_GRANTS",
@@ -6509,6 +7608,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$DEACTIVATE_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_deactivate_cmk_info_snowflake_managed_volume",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$DECODE_PAT",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_decode_pat",
@@ -6547,6 +7653,13 @@
       "name": "SYSTEM$DEREGISTER_CMK_INFO_POSTGRES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_deregister_cmk_info_postgres",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$DEREGISTER_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_deregister_cmk_info_snowflake_managed_volume",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -6639,7 +7752,7 @@
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_encode_cke_primary_key",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "SYSTEM$END_DEBUG_APPLICATION",
@@ -6740,6 +7853,34 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$GDS_CREATE_DATABASE_FROM_LISTING",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_create_database_from_listing",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GDS_GET_AVAILABLE_LISTINGS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_get_available_listings",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GDS_REQUEST_LISTING",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_request_listing",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GENERATE_CROSS_REGION_GROUP_SHARING_TOKEN",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_generate_cross_region_group_sharing_token",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$GENERATE_SAML_CSR",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_generate_saml_csr",
@@ -6831,6 +7972,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$GET_CMK_CONFIG_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_cmk_config_snowflake_managed_volume",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$GET_CMK_INFO",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_cmk_info",
@@ -6841,6 +7989,13 @@
       "name": "SYSTEM$GET_CMK_INFO_POSTGRES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_cmk_info_postgres",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_cmk_info_snowflake_managed_volume",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7006,6 +8161,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$GET_REMOTE_STANDARD_LISTING_STATUS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_remote_standard_listing_status",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$GET_RESULTSET_STATUS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_resultset_status",
@@ -7114,6 +8276,27 @@
       "name": "SYSTEM$GET_TZDB_VERSION",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_tzdb_version",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_CONNECTOR_CONFIG",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_connector_config",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_CONNECTOR_LINKED_DATABASE_CONFIG",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_connector_linked_database_config",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_METADATA_AUTO_REFRESH_INTERVAL",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_metadata_auto_refresh_interval",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7314,6 +8497,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$MIGRATE_LEGACY_EVENT_ROUTING_CONFIGURATION",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_migrate_legacy_event_routing_configuration",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$MIGRATE_SAML_IDP_REGISTRATION",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_migrate_saml_idp_registration",
@@ -7342,6 +8532,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$PARQUET_DIRECT_AUTO_REFRESH_STATUS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_parquet_direct_auto_refresh_status",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$PIPE_FORCE_RESUME",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_pipe_force_resume",
@@ -7363,6 +8560,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$PREDECESSORS_STATE",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_predecessors_state",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$PROVISION_PRIVATELINK_ENDPOINT",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_provision_privatelink_endpoint",
@@ -7382,6 +8586,13 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_query_reference",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "SYSTEM$READ_ICEBERG_TABLE_PROPERTY",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_read_iceberg_table_property",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "SYSTEM$READ_OSI_YAML_FROM_SEMANTIC_VIEW",
@@ -7422,6 +8633,13 @@
       "name": "SYSTEM$REGISTER_CMK_INFO_POSTGRES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_register_cmk_info_postgres",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$REGISTER_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_register_cmk_info_snowflake_managed_volume",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7517,6 +8735,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$SAP_PUBLISH_DATA_PRODUCT",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_sap_publish_data_product",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$SCHEDULE_ASYNC_REPLICATION_GROUP_REFRESH",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_schedule_async_replication_group_refresh",
@@ -7601,11 +8826,32 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$SET_ZEROCOPY_METADATA_AUTO_REFRESH_INTERVAL",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_set_zerocopy_metadata_auto_refresh_interval",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$SHOW_ACTIVE_BEHAVIOR_CHANGE_BUNDLES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_active_behavior_change_bundles",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "SYSTEM$SHOW_ALLOWED_PROVIDER_ORGANIZATIONS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_allowed_provider_organizations",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$SHOW_ARTIFACT_GRANTS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_artifact_grants",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "SYSTEM$SHOW_BUDGET_SHARED_RESOURCE_CANDIDATES",
@@ -7653,6 +8899,13 @@
       "name": "SYSTEM$SHOW_OAUTH_CLIENT_SECRETS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_oauth_client_secrets",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$SHOW_ORGANIZATION",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_organization",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7713,9 +8966,37 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$SYNC_ZEROCOPY_OBJECTS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_sync_zerocopy_objects",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$TAG_VALUE_CONTAINS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_tag_value_contains",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$TAG_VALUE_CONTAINS_ON_CURRENT_COLUMN",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_tag_value_contains_on_current_column",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$TAG_VALUE_CONTAINS_ON_CURRENT_TABLE",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_tag_value_contains_on_current_table",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$TASK_COMPLETION_STATE",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_task_completion_state",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7776,6 +9057,20 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$UNMANAGE_ENTITY_FROM_DCM_PROJECT",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_unmanage_entity_from_dcm_project",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$UNMANAGE_FROM_DCM_PROJECT",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_unmanage_from_dcm_project",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$UNREGISTER_PRIVATELINK_ENDPOINT",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_unregister_privatelink_endpoint",
@@ -7825,6 +9120,20 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$VALIDATE_ACCOUNT_DELETION",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_validate_account_deletion",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$VALIDATE_CONSUMER_ACCOUNT",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_validate_consumer_account",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$VALIDATE_STORAGE_INTEGRATION",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_validate_storage_integration",
@@ -7849,6 +9158,13 @@
       "name": "SYSTEM$VERIFY_CMK_INFO_POSTGRES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_verify_cmk_info_postgres",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$VERIFY_CMK_INFO_SNOWFLAKE_MANAGED_VOLUME",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_verify_cmk_info_snowflake_managed_volume",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -7947,6 +9263,27 @@
       "name": "SYSTEM$WHITELIST_PRIVATELINK — DEPRECATED",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_whitelist_privatelink",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_CONNECTOR_LIST_SHARES",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_connector_list_shares",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_REFRESH_SEMANTIC_VIEW",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_refresh_semantic_view",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_SWAP_IMPORTED_DB_WITH_CLD",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_swap_imported_db_with_cld",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -8084,6 +9421,34 @@
       "fusion_typecheck": true
     },
     {
+      "name": "GET_SPARK_APPLICATION_HISTORY",
+      "category": "Table",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/get_spark_application_history",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "GET_TABLE_VERSION_REFS",
+      "category": "Table",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/get_table_version_refs",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "GET_TABLE_VERSIONS",
+      "category": "Table",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/get_table_versions",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "ICEBERG_TABLE_FILE_REGISTRATION_HISTORY",
+      "category": "Table",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/iceberg_table_file_registration_history",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "ICEBERG_TABLE_FILES",
       "category": "Table",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/iceberg_table_files",
@@ -8103,6 +9468,13 @@
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/infer_schema",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "MY_BUDGET_SUMMARY (SNOWFLAKE.LOCAL)",
+      "category": "Table",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/my_budget_summary-snowflake-local",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "REPLICATION_GROUP_LAG_HISTORY",
@@ -8214,7 +9586,7 @@
       "category": "Vector",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/vector_normalize",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "VECTOR_SUM",
@@ -8228,7 +9600,7 @@
       "category": "Vector",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/vector_truncate",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "CONDITIONAL_CHANGE_EVENT",
@@ -8256,7 +9628,7 @@
       "category": "Window",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/interpolate_bfill",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "PERCENT_RANK",
