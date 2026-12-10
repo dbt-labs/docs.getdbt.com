@@ -4,9 +4,9 @@ title: Function properties
 
 <VersionCallout version="1.11" /> 
 
-Function properties are the YAML properties you define for a [user-defined function (UDF)](/docs/build/udfs) in your project. In a properties YAML file (for example, `functions/is_positive_int.yml`), you name the function and specify information such as its description, configuration, arguments, and return type.
+Function properties are YAML properties you define for a [user-defined function (UDF)](/docs/build/udfs). Declare them in `.yml` files under a `functions` key to set things like description, arguments, and return type.
 
-The properties YAML file works with the function body you define in a corresponding SQL, Python, or JavaScript file under `functions/`. JavaScript function bodies require <Constant name="core" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs). When you run `dbt build`, dbt uses both files together to generate the `CREATE FUNCTION` statement.
+The properties YAML file works with the function body you define in a corresponding SQL, Python, or JavaScript file under `functions/`. JavaScript function bodies require <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs). When you run `dbt build`, dbt uses both files together to generate the `CREATE FUNCTION` statement.
 
 Declare function properties in a properties YAML file under the `functions:` key, with one list entry per function.
 
