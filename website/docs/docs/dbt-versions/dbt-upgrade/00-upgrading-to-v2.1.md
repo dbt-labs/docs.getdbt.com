@@ -27,15 +27,17 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
-### `--limit` flag for `dbt check` <Lifecycle status="beta" />
+### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
 
-### `dbt build` and `dbt run` generate the Information Schema <Lifecycle status="beta" />
+### dbt Information Schema updates
 
-`dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
+dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/build/dbt-information-schema):
 
-### dbt Information Schema fixes <Lifecycle status="beta" />
+- The dbt Information Schema now has a full schema reference at [schemas.getdbt.com](https://schemas.getdbt.com/dbt/info-schema/v1/index.html), including an [entity relationship diagram (ERD)](https://schemas.getdbt.com/dbt/info-schema/erd/index.html).
+
+- `dbt build` and `dbt run` now write the dbt Information Schema by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 
 - Resolved gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks):
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
@@ -48,3 +50,10 @@ You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--li
 dbt v2.1 introduces new flags for [managing changes to legacy behaviors](/reference/global-configs/behavior-changes). You can opt into recently introduced changes (disabled by default) by setting `true` for `flags` in `dbt_project.yml`.
 
 - (Introduced, disabled by default) [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite). When you enable this flag, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries when running with `--empty`, preserving implicit table aliases. This resolves an error that occurs when your model SQL qualifies column names with the relation name without an explicit alias.
+
+### Experimental features
+#### Test agents with dbt evals <Lifecycle status="Experimental" />
+
+[dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
+
+dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Core concepts](/docs/dbt-ai/dbt-evals/overview?version=2.1#core-concepts) and [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) for more info.
