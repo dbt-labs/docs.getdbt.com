@@ -17,7 +17,6 @@ groups:
 </File>
 </VersionBlock>
 
-<VersionBlock firstVersion="1.10">
 <File name='models/marts/finance/finance.yml'>
 
 ```yaml
@@ -35,4 +34,3 @@ groups:
 ```
 
 </File>
-</VersionBlock>

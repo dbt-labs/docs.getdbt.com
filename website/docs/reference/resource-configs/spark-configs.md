@@ -337,8 +337,6 @@ snapshots:
 
 </File>
 
-<VersionBlock firstVersion="1.11">
-
 ## Retry handling for PyHive connections
 
 When using HTTP or Thrift connection methods, you can configure how dbt handles polling, timeouts, and connection retries for long-running queries. These settings help prevent queries from hanging indefinitely and automatically recover from connection interruptions during query execution.
@@ -354,4 +352,3 @@ There are three profile configurations available:
 The adapter catches specific connection exceptions (such as `ConnectionResetError`, `BrokenPipeError`, and `TTransportException`) and retries with a fresh cursor when connection loss occurs. After exhausting all retries, dbt raises a `DbtRuntimeError` and suggests increasing `query_retries` in your profile.
 
 
-</VersionBlock>
