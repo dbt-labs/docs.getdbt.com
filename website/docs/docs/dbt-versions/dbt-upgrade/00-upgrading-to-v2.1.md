@@ -27,6 +27,15 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
+### Memory and performance improvements
+
+dbt v2.1 includes significant memory and performance improvements, based on tests across a wide variety of real-world projects:
+
+- **Job memory**: 22–31% reduction in maximum memory usage per job step
+- **Parse memory**: 30–40% reduction in maximum memory usage during parsing
+- **Build time**: 5–8% faster parse, compile, and build
+- **Build memory**: up to 33% reduction in maximum memory usage, though results may vary based on project size and configuration
+
 ### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
