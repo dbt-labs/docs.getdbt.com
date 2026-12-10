@@ -129,7 +129,7 @@ Follow these steps to define UDFs in dbt:
 2. Specify the function name and define the config, properties, return type, and optional arguments in a corresponding properties YAML file.
 
     :::note Function configs are set per function
-In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn’t support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
+    In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn’t support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
     :::
 
     <Tabs>
