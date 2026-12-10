@@ -118,4 +118,4 @@ Once you've upgraded your project to <Constant name="fusion" />, you can:
 - [Configure your local environment](/docs/configure-dbt-extension) to mirror your <Constant name="dbt_platform" /> environment and [set environment variables](/docs/configure-dbt-extension#configure-environment-variables) required by your project.
 - [Compare changes locally](/docs/dbt/vs-compare-changes) to preview data changes caused by your local edits.
 - [Optimize static analysis for development and deployment](/best-practices/optimize-static-analysis-for-development-and-deployment) for stronger local validation without slowing deployment jobs.
-- Review the [limitations and unsupported features](/docs/dbt/supported-features#limitations).
+- Review the [limitations and unsupported features](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations).

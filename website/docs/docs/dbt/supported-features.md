@@ -1,5 +1,5 @@
 ---
-title: "dbt v2 features
+title: "dbt v2 features"
 id: "supported-features"
 sidebar_label: "dbt v2 features"
 description: "Feature support and parity information for dbt."
@@ -11,7 +11,7 @@ pagination_prev: null
 
 <IntroText>
 
-Learn about the features supported by dbt v2, including requirements and limitations.
+Learn about the features supported by dbt v2 and how they compare with dbt v1.
 
 </IntroText>
 
