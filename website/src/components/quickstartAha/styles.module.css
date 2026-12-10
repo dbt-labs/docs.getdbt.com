@@ -140,7 +140,7 @@
 .node[data-cat='table'] .lxTile { fill: var(--c-table); } .node[data-cat='view'] .lxTile { fill: var(--c-view); } .node[data-cat='none'] .lxTile { fill: var(--c-none); }
 .node[data-cat='source'] .lxTile { fill: var(--c-source); } .node[data-cat='staging'] .lxTile { fill: var(--c-staging); } .node[data-cat='marts'] .lxTile { fill: var(--c-marts); } .node[data-cat='exposure'] .lxTile { fill: var(--c-exposure); }
 .node[data-cat='pass'] .lxTile { fill: var(--c-pass); } .node[data-cat='fail'] .lxTile { fill: var(--c-fail); }
-.lxSwatch { display: inline-block; width: 8px; height: 8px; margin-right: 0.25rem; border-radius: 0; background: var(--c-none); vertical-align: 0; }
+.lxSwatch { display: inline-block; width: 8px; height: 8px; margin-right: 0.25rem; border-radius: 0; background: var(--c-none); flex: none; }
 .lxSwatch[data-cat='src'] { background: var(--c-src); } .lxSwatch[data-cat='mdl'] { background: var(--c-mdl); } .lxSwatch[data-cat='exp'] { background: var(--c-exp); }
 .lxSwatch[data-cat='table'] { background: var(--c-table); } .lxSwatch[data-cat='view'] { background: var(--c-view); }
 .lxSwatch[data-cat='source'] { background: var(--c-source); } .lxSwatch[data-cat='staging'] { background: var(--c-staging); } .lxSwatch[data-cat='marts'] { background: var(--c-marts); } .lxSwatch[data-cat='exposure'] { background: var(--c-exposure); }
@@ -159,8 +159,9 @@
 .lxLensPick { display: inline-flex; align-items: stretch; gap: 0; }
 .lxLensPick span { display: inline-flex; align-items: center; padding: 0 0.5rem; border-radius: 4px 0 0 4px; background: var(--dark); color: var(--bg); font-size: 0.8125rem; font-weight: 500; }
 .lxLensPick select { height: 32px; border: 1px solid var(--lineStrong); border-left: 0; border-radius: 0 4px 4px 0; background: var(--bg); color: var(--text); font: inherit; padding: 0 0.5rem; }
-.lxLegend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; font-size: 0.78rem; }
-.lxLegend li { margin: 0; font-size: 0.75rem; line-height: 1.75rem; }
+.lxLegend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; font-size: 0.78rem; }
+/* .frame prefix beats the site's markdown list spacing (li + li), which pushed later items down */
+.frame .lxLegend li { display: inline-flex; align-items: center; margin: 0; font-size: 0.75rem; line-height: 1.75rem; }
 
 .frame code { background: transparent; border: 0; padding: 0; color: inherit; font-family: var(--ifm-font-family-monospace); font-size: 0.8125rem; }
 
