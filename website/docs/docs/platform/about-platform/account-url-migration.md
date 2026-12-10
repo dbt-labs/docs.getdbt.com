@@ -65,25 +65,24 @@ The managed <Constant name="dbt" /> GitHub application, the Slack application, a
 
 GitLab and Azure DevOps integrations set up before your account had an account-specific access URL keep using your legacy region URL for OAuth until you update them. The redirect URI belongs to the integration, not to individual repositories, so repositories you connect through an older integration use the legacy region URL too.
 
-How you update the redirect URI depends on your Git provider:
+Account admins can update an existing GitLab application or Azure DevOps integration to your new access URL in <Constant name="dbt_platform" />. See [Update redirect URIs in dbt platform](#update-redirect-uris-in-dbt-platform).
 
-- **GitLab:** Account admins can update an existing GitLab application to your new access URL in <Constant name="dbt_platform" />. See [Update redirect URIs in dbt platform](#update-redirect-uris-in-dbt-platform).
-- **Azure DevOps:** You can't yet update an existing integration's redirect URI in <Constant name="dbt_platform" />. Instead, delete the integration and create it again in <Constant name="dbt_platform" /> to generate a redirect URI based on your new access URL.
-  - Your existing repositories and project connections use the new integration automatically, so you don't need to reconnect them.
-  - Between deleting the old integration and creating the new one, Azure DevOps operations such as job runs, CI, and Git actions in the <Constant name="studio_ide" /> fail, so do this outside your scheduled job windows and create the new integration right away.
-  - If you create it with the same Microsoft Entra ID app registration, it doesn't interrupt developers' linked Azure DevOps accounts. The new redirect URI takes effect the next time a developer links their profile to Azure DevOps.
-  - If you use a different app registration, each developer needs to [link their profile to Azure DevOps](/docs/platform/git/authenticate-azure#link-your-dbt-profile-to-azure-devops) again.
+For Azure DevOps, add the new **Web** redirect URIs to your Microsoft Entra ID app registration, alongside the existing ones, before you update the integration. Replace `YOUR_ACCESS_URL` with your new access URL. To find it, refer to [Accessing your account](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account).
 
-For Azure DevOps, add these **Web** redirect URIs to your Microsoft Entra ID app registration, alongside the existing ones. Replace `YOUR_ACCESS_URL` with your new access URL. To find it, see [Accessing your account](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account):
+- `https://YOUR_ACCESS_URL/complete/azure_active_directory`: Required for service principal and service user setups. Developers use it to link their profile to Azure DevOps.
 
-- `https://YOUR_ACCESS_URL/complete/azure_active_directory`
-- `https://YOUR_ACCESS_URL/complete/azure_active_directory_service_user`
+
+- `https://YOUR_ACCESS_URL/complete/azure_active_directory_service_user`: Required for service user setups and only used to connect the service user.
+
+
+The integration page lists both URIs, but if you use a service principal, you can skip the `_service_user` URI. If you're not sure which you use, or you plan to migrate between them, add both. For help finding redirect URIs in your app registration, refer to [Set up a service principal](/docs/platform/git/setup-service-principal#register-a-microsoft-entra-id-app) or [Set up a service user](/docs/platform/git/setup-service-user#add-another-redirect-uri).
 
 | Integration | Action required |
 |---|---|
 | [GitLab (managed app)](/docs/platform/git/connect-gitlab#setting-up-a-gitlab-oauth-application) | Add the new redirect URI to your GitLab group application, then [update it in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
 | [GitLab (bring-your-own app)](/docs/platform/git/connect-gitlab#setting-up-a-gitlab-oauth-application) | Add the new redirect URI to your GitLab group application, then [update it in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
-| [Azure DevOps (service principal)](/docs/platform/git/setup-service-principal) | Add the new redirect URIs to your Microsoft Entra ID app registration, then delete the integration in <Constant name="dbt_platform" /> and create it again using the same app registration |
+| [Azure DevOps (service principal)](/docs/platform/git/setup-service-principal) | Add the new redirect URIs to your Microsoft Entra ID app registration, then [update them in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
+| [Azure DevOps (service user)](/docs/platform/git/setup-service-user) | Add the new redirect URIs to your Microsoft Entra ID app registration, then [update them in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
 | GitHub Enterprise (self-managed app) | Before your assignment date, add the callback URL from your assignment notification email to your GitHub app. Update webhook URLs to your new access URL before the end-of-support date. |
 
 ### Data platform connections
@@ -102,16 +101,23 @@ Account admins can update older Snowflake, Databricks, and BigQuery OAuth connec
 
 ### Update redirect URIs in dbt platform
 
-If your account has an account-specific access URL, <Constant name="dbt_platform" /> flags each Snowflake, Databricks, or BigQuery OAuth connection and GitLab application that still uses a legacy redirect URI. Updating connections requires the Account Admin or Project Creator [permission set](/docs/platform/manage-access/enterprise-permissions). Updating a GitLab application requires the Account Admin permission set.
+If your account has an account-specific access URL, <Constant name="dbt_platform" /> flags each Snowflake, Databricks, or BigQuery OAuth connection, GitLab application, and Azure DevOps integration that still uses a legacy redirect URI. 
+- Updating connections requires the Account Admin or Project Creator [permission set](/docs/platform/manage-access/enterprise-permissions). 
+- Updating a GitLab application or Azure DevOps integration requires the [Account Admin](/docs/platform/manage-access/enterprise-permissions?version=2#account-admin) permission set.
 
-1. In <Constant name="dbt_platform" /> **Account settings**, go to **Connections** (or **Integrations** for GitLab) and select a flagged item. The page shows the new redirect URI.
-2. Add the new redirect URI to the OAuth configuration in your data platform or GitLab, alongside the existing one. The existing URI keeps working until you remove it.
-3. In <Constant name="dbt_platform" />, click **Update redirect URI**.
-4. Test data platform connections by signing in again from your development credentials. For GitLab, repeat the [personal GitLab authorization flow](/docs/platform/git/connect-gitlab#personally-authenticating-with-gitlab) from **Account settings** > **Personal profile** > **Linked accounts**. Confirm that the relevant OAuth flow returns successfully to <Constant name="dbt_platform" /> before removing the old redirect URI.
+1. In <Constant name="dbt_platform" /> **Account settings**, go to **Connections** (or **Integrations** for GitLab and Azure DevOps) and select an item flagged **Legacy redirect URI**. The page shows the new redirect URI. Azure DevOps shows two.
+2. Add the new redirect URI to the OAuth configuration in your data platform, GitLab, or Microsoft Entra ID app registration, alongside the existing one. The existing URI keeps working until you remove it.
+3. In <Constant name="dbt_platform" />, click **Update redirect URI** (**Update redirect URIs** for Azure DevOps).
+4. Test the OAuth flow:
+   - For data platform connections, sign in again from your development credentials.
+   - For GitLab, repeat the [personal GitLab authorization flow](/docs/platform/git/connect-gitlab#personally-authenticating-with-gitlab) from **Account settings** > **Personal profile** > **Linked accounts**.
+   - For Azure DevOps, unlink and [link your profile to Azure DevOps](/docs/platform/git/authenticate-azure#link-your-dbt-profile-to-azure-devops) from **Account settings** > **Personal profile** > **Linked accounts**. Other users stay linked while you test.
 
-Updating the redirect URI doesn't interrupt active sessions. The new URI takes effect the next time a session expires and the user signs in again.
+   Confirm that the OAuth flow returns successfully to <Constant name="dbt_platform" /> before removing the old redirect URI.
 
-If sign-in fails after the update, you have 7 days to roll back this change. Open the connection or GitLab application and click **Revert to previous URI** to restore the previous redirect URI while you troubleshoot. After you confirm that every integration works with the new URI, remove the old URI from your data platform or GitLab.
+Updating the redirect URI doesn't interrupt active sessions. The new URI takes effect the next time a session expires and the user signs in again. For Azure DevOps, developers' linked accounts keep working, and the new URI takes effect the next time a developer links their profile to Azure DevOps.
+
+If sign-in fails after the update, you have 7 days to roll back this change. Open the connection, GitLab application, or Azure DevOps integration and click **Revert to previous URI** to restore the previous redirect URI while you troubleshoot. After you confirm that every integration works with the new URI, remove the old URI from your data platform, GitLab, or Microsoft Entra ID app registration.
 
 If several connections share one OAuth app, add the new redirect URI once to that app, then update each connection in <Constant name="dbt_platform" />.
 
