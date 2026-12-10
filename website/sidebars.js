@@ -13,7 +13,6 @@ const sidebarSettings = {
       label: "About dbt",
       collapsed: true,
       items: [
-        "docs/dbt/dbt-availability",
         "docs/dbt/supported-features",
         "docs/dbt/dbt-releases",
         {
