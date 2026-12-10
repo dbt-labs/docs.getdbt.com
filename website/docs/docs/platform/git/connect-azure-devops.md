@@ -32,6 +32,19 @@ Currently, there are multiple methods for integrating Azure DevOps with <Constan
 
 No matter which approach you take, you will need admins for <Constant name="dbt" />, Azure Entra ID, and Azure DevOps to complete the integration. For more information, follow the setup guide that's right for you. 
 
+## Update redirect URIs for your access URL
+
+If you set up your Azure DevOps integration before your account had an [account-specific access URL](/docs/platform/about-platform/account-url-migration), it uses your legacy region URL for OAuth. **Account settings** > **Integrations** flags it with **Legacy redirect URI**.
+
+To move it to your new access URL, a Microsoft Entra ID admin adds the new redirect URIs to your app registration:
+
+1. In the Azure portal, go to **Microsoft Entra ID** > **App registrations** and select the app you use for <Constant name="dbt" />.
+2. Select **Authentication**.
+3. Under the **Web** platform, click **Add URI** and add the redirect URIs shown in <Constant name="dbt_platform" />. Keep the existing URIs. Service principal setups only need the `/complete/azure_active_directory` URI. For details, refer to [Git providers](/docs/platform/about-platform/account-url-migration#git-providers).
+4. Click **Save**.
+
+Then an account admin updates the redirect URIs in <Constant name="dbt_platform" />. For the full steps, refer [Update redirect URIs in dbt platform](/docs/platform/about-platform/account-url-migration#update-redirect-uris-in-dbt-platform).
+
 ## Troubleshooting
 
 <Expandable alt_header="CI jobs don't trigger on pull requests" >
