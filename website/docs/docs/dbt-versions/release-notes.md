@@ -403,6 +403,7 @@ Admins can check their settings and update the default as needed. This is availa
 #### APIs, Identity, and Administration {#apis-identity-and-administration-september-2026}
 
 - **Private beta:** Enterprise and Enterprise+ accounts can now [bring their own GitHub application](/docs/platform/git/connect-github#custom-github-application) to natively connect GitHub Enterprise Server (self-hosted) and GitHub Enterprise Cloud with data residency (hosted on `ghe.com`), instead of using a git URL and SSH. Reach out to your account manager to join the private beta.
+- **Enhancement:** The List Service Tokens endpoint (`GET /api/v3/accounts/{account_id}/service-tokens/`) now accepts `limit` and `offset` query parameters. A query with no parameters still returns all service tokens, so existing callers keep the same results.
 - **Enhancement:** The external metadata ingestion checkbox in connection settings is now hidden unless it is already enabled for that connection. The toggle has also been removed from the account-level settings page.
 - **Enhancement:** Read-only users can now see their assigned analytics connection in project settings instead of **Not configured**.
 - **Enhancement:** When a GitLab host is unreachable, affected API endpoints now return HTTP 503 with the message "GitLab is unavailable, please try again." instead of an unclear failure. This applies when you create a repository or list GitLab groups.
