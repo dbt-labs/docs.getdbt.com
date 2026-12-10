@@ -96,7 +96,12 @@
     },
     {
       "source": "/docs/fusion/fusion-availability",
-      "destination": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
       "permanent": true
     },
     {
