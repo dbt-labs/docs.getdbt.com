@@ -1,5 +1,5 @@
 ---
-title: "Supported features"
+title: "dbt v2 features
 id: "supported-features"
 sidebar_label: "dbt v2 features"
 description: "Feature support and parity information for dbt."
