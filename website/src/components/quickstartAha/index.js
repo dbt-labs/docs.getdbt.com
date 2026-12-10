@@ -4,11 +4,9 @@ import Lightbox from '@site/src/components/lightbox';
 import gated from './gate';
 import EnvSwitchBase from './EnvSwitch';
 import LineageExplorerBase from './LineageExplorer';
-import WizardBuildBase from './WizardBuild';
 
 export const EnvSwitch = gated(EnvSwitchBase);
 export const LineageExplorer = gated(LineageExplorerBase);
-export const WizardBuild = gated(WizardBuildBase);
 
 // Platform quickstarts get the interactive lineage graph. Other guides that
 // share the snippet keep the static DAG image.

@@ -82,8 +82,6 @@
 }
 .btnGhost:hover { background: var(--hover); border-color: var(--lineActive); }
 .btn:focus-visible, .btnGhost:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.fine, .muted { color: var(--muted); font-size: 0.8rem; }
-.fine { margin: 0.35rem 0 0; }
 .errText { color: var(--bad); font-size: 0.78rem; margin-left: 0.4rem; }
 
 /* lineage graph nodes and edges */
@@ -164,45 +162,6 @@
 .frame .lxLegend li { display: inline-flex; align-items: center; margin: 0; font-size: 0.75rem; line-height: 1.75rem; }
 
 .frame code { background: transparent; border: 0; padding: 0; color: inherit; font-family: var(--ifm-font-family-monospace); font-size: 0.8125rem; }
-
-/* wizard chat pane: mirrors the Studio IDE Wizard panel */
-.wzShell { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; }
-.wzHeader { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1rem 0.4rem; font-size: 0.875rem; }
-.wzHeaderIcons { display: inline-flex; gap: 0.9rem; color: var(--muted); font-size: 1rem; line-height: 1; }
-.wzBody { display: flex; flex-direction: column; gap: 0.35rem; min-height: 110px; padding: 0.25rem 1rem 0.75rem; }
-.wzBody p { margin: 0; }
-.wzUser { align-self: flex-end; width: fit-content; max-width: 88%; margin: 0.5rem 0; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); box-shadow: 0 1px 2px var(--elev); }
-.wzRow { display: flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0; color: var(--muted); font-size: 0.8125rem; }
-.wzCaret { width: 0.9rem; text-align: center; }
-.frame code.wzChip { padding: 0 0.25rem; border-radius: 4px; background: var(--bg2); color: var(--text); font-size: 0.75rem; }
-.wzAgent { padding-left: 1.25rem; }
-.wzCard { margin: 0.4rem 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); overflow: hidden; }
-.wzCardHead { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; font-weight: 500; }
-.wzCard .wzCardHead:last-child { border-bottom: 0; }
-.wzDiff { color: var(--ok); font-family: var(--ifm-font-family-monospace); font-size: 0.75rem; }
-.wzAdded { margin: 0; padding: 0.5rem 0.75rem; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: var(--okBg); color: var(--text); font-size: 0.75rem; line-height: 1.6; white-space: pre-wrap; }
-.wzAsk { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.75rem; }
-.frame code.wzCmd { display: block; color: var(--muted); font-size: 0.875rem; }
-.wzOptions { list-style: none; margin: 0; padding: 0; }
-.wzOptions li { margin: 0; }
-.wzOption { display: flex; align-items: flex-start; gap: 0.5rem; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 0.875rem; line-height: 1.4; text-align: left; cursor: pointer; }
-.wzOption:hover { border-color: var(--line); background: var(--bg2); }
-.wzOption:focus-visible { outline: none; border-color: var(--lineStrong); background: var(--bg2); }
-.wzNum { width: 1.25rem; flex: none; margin-top: 0.1rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.wzOptLabel { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-.wzOptLabel b { font-weight: 500; }
-.wzOptLabel small, .wzAnswer small { color: var(--muted); font-size: 0.75rem; }
-.wzAnswer { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.25rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); }
-.wzAnswer b { font-weight: 500; }
-.wzInputBar { border-top: 1px solid var(--line); box-shadow: 0 -1px 2px var(--elev); }
-.wzInputRow { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.5rem 0.5rem 0.25rem 0.75rem; }
-.wzInputRow > span { flex: 1; min-width: 0; padding: 0.25rem 0; }
-.wzPlaceholder { color: var(--muted); }
-.wzSend { width: 28px; height: 28px; flex: none; border: 0; border-radius: 50%; background: var(--dark); color: var(--bg); font-size: 0.95rem; line-height: 1; cursor: pointer; }
-.wzSend:hover { opacity: 0.85; }
-.wzSend:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.wzStatus { display: flex; align-items: center; height: 2.25rem; padding: 0 0.75rem; color: var(--muted); font-size: 0.8125rem; }
-.wzDisclosure { margin: 0; padding: 0 0.75rem 0.75rem; color: var(--muted); font-size: 0.75rem; text-align: center; }
 
 /* Deploy pipeline: five places joined by arrows. Side by side when the
    widget is wide enough, stacked when it is not. */
