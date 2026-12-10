@@ -1,22 +1,5 @@
 Groups are defined in `.yml` files, nested under a `groups:` key. In version 1.10 and higher, you can add a `description` and a `meta` config to add more information about the group.
 
-
-<VersionBlock lastVersion="1.9">
-<File name='models/marts/finance/finance.yml'>
-
-```yaml
-groups:
-  - name: finance
-    owner:
-      # 'name' or 'email' is required; additional properties allowed
-      email: finance@jaffleshop.com
-      slack: finance-data
-      github: finance-data-team
-```
-
-</File>
-</VersionBlock>
-
 <File name='models/marts/finance/finance.yml'>
 
 ```yaml
