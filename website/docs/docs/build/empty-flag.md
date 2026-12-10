@@ -11,7 +11,7 @@ availability: all_users
 
 :::note
 
-The `--empty` flag is not currently available for Python models. If you use the flag with a Python model, dbt ignores it.
+The `--empty` flag is not available for Python models. If you use the flag with a Python model, dbt ignores it.
 
 :::
 
@@ -21,9 +21,9 @@ The `--empty` flag limits the refs and sources to zero rows. dbt will still exec
 
 <VersionBlock firstVersion="2.1">
 
-### Implicit table aliases
+## Implicit table aliases
 
-If your model references columns using the relation name without writing an explicit alias after the `ref()`, `source()`, or `{{ this }}`, the default `--empty` behavior can cause a runtime error. This is because `--empty` wraps every `ref()`, `source()`, and `{{ this }}` in an anonymous subquery, which drops the implicit alias.
+If your model references columns using the relation name without writing an explicit alias after `ref()`, `source()`, or `{{ this }}`, the default `--empty` behavior can cause a runtime error. This is because `--empty` wraps every `ref()`, `source()`, and `{{ this }}` in an anonymous subquery, which drops the implicit alias.
 
 For example, the following model uses `orders` as an implicit alias:
 
