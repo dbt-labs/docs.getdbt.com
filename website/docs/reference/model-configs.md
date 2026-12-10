@@ -250,8 +250,6 @@ models:
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yaml
 models:
   [<resource-path>](/reference/resource-configs/resource-path):
@@ -270,7 +268,6 @@ models:
     [+](/reference/resource-configs/plus-prefix)[event_time](/reference/resource-configs/event-time): my_time_field
 
 ```
-</VersionBlock>
 </File>
 
 </TabItem>
@@ -279,8 +276,6 @@ models:
 <TabItem value="property-yaml">
 
 <File name='models/properties.yml'>
-
-<VersionBlock firstVersion="1.9">
 
 ```yaml
 
@@ -302,7 +297,6 @@ models:
       [event_time](/reference/resource-configs/event-time): my_time_field
 ```
 
-</VersionBlock>
 </File>
 
 </TabItem>
@@ -311,8 +305,6 @@ models:
 
 <File name='models/<model_name>.sql'>
 
-
-<VersionBlock firstVersion="1.9">
 
 ```sql
 
@@ -333,8 +325,6 @@ models:
 ) }}
 
 ```
-</VersionBlock>
-
 </File>
 
 </TabItem>
