@@ -14,7 +14,7 @@ import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 import WizardCliDbtCliSupport from '/snippets/_wizard-cli-dbt-cli-support.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 
-# Use <Constant name="wizard" /> locally <Lifecycle status="beta"/>
+# Use <Constant name="wizard" /> locally <Lifecycle status="public_preview"/>
 
 <IntroText>
 Install <Constant name="wizard" /> locally and start an agentic dbt development session from your terminal. 
@@ -85,6 +85,5 @@ If you want to re-run onboarding — re-authenticate, reset project config, or r
 - [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows
 - [Use skills locally](/docs/dbt-ai/wizard-skills) for giving Wizard reusable instructions for your project
 - [Use MCP servers](/docs/dbt-ai/wizard-mcp) to connect <Constant name="wizard" /> CLI to more tools and context
-- [Migrate from Claude Code](/docs/dbt-ai/wizard-migrate) for bringing existing Claude Code project context into <Constant name="wizard" />
 
 <WizardFeedbackCallout />

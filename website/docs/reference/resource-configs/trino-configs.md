@@ -4,6 +4,10 @@ description: "Configure Starburst/Trino-specific settings for dbt models, includ
 id: "trino-configs"
 ---
 
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Starburst/Trino" connectionNote={<><code>session_properties</code>, <code>client_tags</code>, and <code>http_headers</code> can be set in <code>profiles.yml</code>. Set <code>client_tags</code> or <code>http_headers</code> on a model to override them. Use a pre-hook to change session properties for one model.</>} summary="cluster requirements, session and connector properties, file formats, seeds, materializations, snapshots, grants, persisting model descriptions, user-defined functions, model contracts, and query routing." />
+
 ## Cluster requirements
 
 The designated cluster must have an attached catalog where objects such as tables and views can be created, renamed, altered, and dropped. Any user connecting to the cluster with dbt must also have these same permissions for the target catalog.
@@ -383,6 +387,32 @@ Column descriptions sync to Data Discovery in batches. The `starburst_max_column
 The `starburst_metadata_failure_strategy` controls how dbt handles errors from the Data Discovery API:
 - `continue_on_error` (default) &mdash; Logs a warning and continues the run.
 - `fail_fast` &mdash; Aborts the run.
+
+In `dbt-trino` v1.11.0 and later, column names are matched case-insensitively, including quoted names. dbt warns about missing columns and skips their descriptions for both SQL comments and Data Discovery synchronization.
+
+## User-defined functions
+
+Starting v1.11, `dbt-trino` supports scalar SQL [user-defined functions (UDFs)](/docs/build/udfs).
+
+### Function location
+
+On Trino and Starburst Enterprise, use a catalog whose connector supports stored functions, such as Hive or Memory. For connector requirements, refer to Trino's [CREATE FUNCTION documentation](https://trino.io/docs/current/sql/create-function.html).
+
+Starburst Galaxy stores all functions in the built-in `galaxy.functions` schema. Set `database: galaxy` and `schema: functions` in your function configuration; dbt uses this schema without adding the target schema prefix. Because all projects in your account share this schema, use distinct function names across projects.
+
+### Function volatility
+
+Trino defaults to `DETERMINISTIC`. Set `volatility: non-deterministic` to generate `NOT DETERMINISTIC`. The `stable` value is ignored with a warning.
+
+Trino checks that the declared volatility matches the function body. For example, a body that calls `random()` requires `volatility: non-deterministic`. For more information, refer to Trino's [function characteristics](https://trino.io/docs/current/udf/function.html#description).
+
+### Considerations
+
+- Python, JavaScript, aggregate, and table functions aren't supported.
+- The SQL body must be a single expression, without `SELECT` statements or subqueries. The adapter adds `RETURN`.
+- Use [Trino data types](https://trino.io/docs/current/language/types.html) for arguments and returns, such as `double` or `real` instead of `float`.
+- Argument `default_value`, function `grants`, and `persist_docs` aren't supported. Setting `grants` logs a warning. The function's `description` becomes its `COMMENT`.
+- Changing an argument's type leaves the old signature in place. Remove it manually with [DROP FUNCTION](https://trino.io/docs/current/sql/drop-function.html).
 
 ## Model contracts
 

@@ -17,6 +17,14 @@ The `run_query` macro provides a convenient way to run queries and fetch their r
 
 Returns a [Table](https://agate.readthedocs.io/page/api/table.html) object with the result of the query. If the specified query does not return results (for example, a <Term id="ddl" />, <Term id="dml" />, or maintenance query), then the return value will be `none`.
 
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
+
+:::note Snowflake `BINARY` columns
+With dbt-snowflake v1.12.5 and later, `BINARY` values can look different in your results. Cast `BINARY` columns to text in your query to get the same result in all versions. Refer to [Binary values in query results](/docs/local/connect-data-platform/snowflake-setup#binary-values-in-query-results).
+:::
+
+</VersionBlock>
+
 <VersionBlock firstVersion="2.0">
 
 ## dbt v2 type checking

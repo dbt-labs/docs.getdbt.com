@@ -365,6 +365,19 @@ h3 {
   font-size: var(--text-4xl);
 }
 
+.markdown a.card,
+.markdown a.card:hover {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-decoration: none;
+}
+
+.markdown a.card h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
 .markdown h3 {
   font-size: var(--text-3xl);
 }
@@ -1744,6 +1757,15 @@ td,
 
 .markdown h1:first-child {
   font-size: var(--ifm-h1-font-size);
+  margin-top: 0.5rem;
+}
+
+/* A versioned page title (an h1 inside a VersionBlock) follows a hidden version
+   note, so it isn't :first-child. Infima renders the first-child h1 at 3rem
+   (it overrides --ifm-h1-font-size), so match that size here to keep the title
+   the same in every version. */
+.markdown > .version-md-note + h1 {
+  font-size: 3rem;
   margin-top: 0.5rem;
 }
 

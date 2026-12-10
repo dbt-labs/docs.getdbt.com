@@ -8,6 +8,7 @@ pagination_prev: null
 ---
 
 import FusionReleases from '/src/components/fusionReleases';
+import V2ReleaseChannels from '/snippets/_v2-release-channels.md';
 
 # Self-hosted dbt releases
 
@@ -21,25 +22,21 @@ Each of the versions on this page links to the matching section in the [v2 chang
 
 dbt v2 is distributed through three release channels:
 
-| Channel | Description | Stability |
-|---------|-------------|-----------|
-| `latest` | The known `good` stable version | ✅ Recommended for production |
-| `canary` | The latest version to be officially released | ⚠️ Most recent stable version but still undergoing thorough testing |
-| `dev` | The latest development build | ❌ May be unstable; may not have passed all internal tests |
+<V2ReleaseChannels />
 
-## Known-bad releases
+### Version formats
 
-If a shipped v2 release is later found to contain a regression, dbt Labs flags it as a known-bad release. If you have a flagged version installed, the dbt VS Code extension shows a warning notification telling you which version to update to. To move off a flagged version, update it using your installation method (for example, pip or Homebrew). For details, including how air-gapped users receive these notifications, refer to [Known-bad releases](/docs/dbt-versions/dbt-version-compatibility#known-bad-releases).
+Daily development builds are versioned by build date, prefixed with `dev`. For example, `2.0.0.dev20261022`. Prerelease builds of an upcoming minor version are labeled `a` for alpha, `b` for beta, or `rc` for release candidate. For what can change at each stage, refer to [Prerelease stages and the release cycle](/docs/dbt-versions#prerelease-stages).
 
 ## dbt platform release tracks
 
 On <Constant name="dbt_platform" />, each [environment](/docs/deploy/deploy-environments) uses the account default or your chosen **release track**. Release tracks control how often that environment receives new v2 builds. They're separate from the local CLI release channels in the previous section.
 
-For cadence, plan availability, and API values (`nightly`, `stable`, and more), refer to [release tracks](/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks). To change the release track for an environment, follow [Upgrade dbt in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version).
+For cadence, plan availability, and API values, refer to [release tracks](/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks). To change the release track for an environment, follow [Upgrade dbt in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version).
 
 :::tip Live data below is for local CLI channels
 
-The **Current versions** cards and full release list below pull the public v2 manifest used for _local_ installs (`dev`, `canary`, `latest`). You should use [release tracks](/docs/dbt-versions/dbt-release-tracks) for <Constant name="dbt_platform" /> planning.
+The **Current versions** cards and full release list below pull the public v2 manifest used for _local_ installs (`nightly`, `preview`, `stable`). You should use [release tracks](/docs/dbt-versions/dbt-release-tracks) for <Constant name="dbt_platform" /> planning.
 
 :::
 
@@ -49,7 +46,7 @@ The **Current versions** cards and full release list below pull the public v2 ma
 
 The following commands apply only to _local_ installations of dbt. They don't affect which v2 build your <Constant name="dbt_platform" /> environments use. Instead, you can set a [release track](https://github.com/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks) per environment in <Constant name="dbt_platform" />.
 
-Running the system update command without a version flag installs the `latest` stable release:
+Running the system update command without a version flag installs the `stable` release:
 
 ```shell
 dbt system update
@@ -58,8 +55,8 @@ dbt system update
 To install a specific channel or version, pass the `--version` flag:
 
 ```shell
-dbt system update --version canary    # Install the canary release
-dbt system update --version dev       # Install the dev release
+dbt system update --version preview    # Install the preview release
+dbt system update --version nightly   # Install the nightly release
 dbt system update --version 2.0.0     # Install a specific version
 ```
 

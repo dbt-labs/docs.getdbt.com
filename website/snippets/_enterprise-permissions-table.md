@@ -25,6 +25,7 @@ Key:
 | Account-level permission | Account Admin | Billing admin | Cost Insights Admin | Cost Insights Viewer | Manage marketplace apps | Notification Manager | Project creator | Security admin | Account Viewer |
 |:-------------------------|:-------------:|:-------------:|:-------------------:|:--------------------:|:-----------------------:|:--------------------:|:---------------:|:--------------:|:------:|
 | Account settings<sup>*</sup>        | W             | -             | -                   | -                    | -                       | -                    | R               | R              | R      |
+| App integrations (OAuth) | W             | -             | -                   | -                    | -                       | R                    | W               | W              | R      |
 | Audit logs               | R             | -             | -                   | -                    | -                       | -                    | -               | R              | R      |
 | Auth provider            | W             | -             | -                   | -                    | -                       | -                    | -               | W              | R      |
 | Billing                  | W             | W             | -                   | -                    | -                       | -                    | -               | -              | R      |
@@ -40,11 +41,13 @@ Key:
 | Project (create)         | W             | -             | -                   | -                    | -                       | -                    | W               | -              | -      |
 | Public models            | R             | R             | -                   | -                    | -                       | -                    | R               | R              | R      |
 | Service tokens           | W             | -             | -                   | -                    | -                       | -                    | -               | R              | R      |
-| Webhooks                 | W             | -             | -                   | -                    | -                       | -                    | -               | -              | -      |
+| Webhooks<sup>***</sup>   | W             | -             | -                   | -                    | -                       | W                    | -               | R              | R      |
 
 <sup>*</sup>Permission sets with write (**W**) access to Account settings can modify account-level settings. The **Notification Manager** permission set has dedicated write access to **Job notifications** (Slack, Microsoft Teams, and email) without requiring full Account settings access.
 
 <sup>**</sup>**Cost Insights Admin** can edit [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials) and [Cost Insights](/docs/explore/set-up-cost-insights) settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
+
+<sup>***</sup>Read (**R**) access to **Webhooks** lets you view webhook subscriptions. Testing a webhook and viewing its deliveries require write (**W**) access.
 
 ::::note Credentials access
 Users can access the **Credentials** page under **Your profile** when they have `develop_access` or `user_credential_write` on at least one project.
@@ -85,6 +88,7 @@ Key:
 | Account-level permission | Admin | Analyst | Analyst read | Cost Insights Admin | Cost Insights Viewer | Database admin | Developer | Git Admin | Job admin | Job creator | Job runner | Job viewer | Metadata (Discovery API only) | Semantic Layer | Stakeholder/Read-Only | Team admin |
 |--------------------------|:-----:|:-------:|:------------:|:-------------------:|:--------------------:|:--------------:|:---------:|:---------:|:---------:|:-----------:|:----------:|:----------:|:-----------------------------:|:--------------:|:---------------------:|:----------:|
 | Account settings         |   R   |    -    |      R       |          -          |          -           |       R        |     -     |     R     |     -     |      -      |     -      |     -      |               -               |       -        |           R           |     R      |
+| App integrations (OAuth) |   R   |    R    |      -       |          -          |          -           |       R        |     R     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Auth provider            |   -   |    -    |      -       |          -          |          -           |       -        |     -     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Billing                  |   -   |    -    |      -       |          -          |          -           |       -        |     -     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Connections              |   R   |    R    |      R       |    R<sup>*</sup>    |          R           |       R        |     R     |     R     |     R     |      R      |     -      |     -      |               -               |       R        |           R           |     R      |
@@ -120,7 +124,7 @@ Key:
 | Semantic Layer config    |   W   |    R    |      R       |         -           |          -           |       W        |     R     |      -       |     R     |     R     |      R      |      -      |      -      |                  -                      |        W       |     R       |     R      |
 
 
-<sup>*</sup>These permissions are `R`ead-only by default, but may be changed to `W`rite with [environment permissions](/docs/platform/manage-access/environment-permissions#environments-and-roles).
+<sup>*</sup>These permissions are `R`ead-only by default, but may be changed to `W`rite with [environment permissions](/docs/platform/manage-access/environment-permissions#environment-write-permissions). That setting lets those sets create, edit, and delete jobs and runs. It does not let them create or delete the environment. Write (`W`) on Environments is a different right. Admin and Job admin have it, and it includes creating and deleting environments.
 
 <sup>**</sup>Custom env. variables for the `Developer` and `Analyst` roles are set in the **Credentials** section of **Account settings**.
 
