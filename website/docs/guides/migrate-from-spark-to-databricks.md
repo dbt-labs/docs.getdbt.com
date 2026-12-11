@@ -49,7 +49,7 @@ If you use <Constant name="core" />, you no longer have to download an independe
 
 You can migrate your projects to the Databricks-specific adapter from the generic Apache Spark adapter. If you're using <Constant name="core" />, then skip to Step 4.
 
-The migration to the `dbt-databricks` adapter from `dbt-spark` shouldn't cause any downtime for production jobs. dbt Labs recommends that you schedule the connection change when usage of the IDE is light to avoid disrupting your team.
+The migration to the `dbt-databricks` adapter from `dbt-spark` shouldn't cause any downtime for production jobs. dbt recommends that you schedule the connection change when usage of the IDE is light to avoid disrupting your team.
 
 To update your Databricks connection in <Constant name="dbt" />:
 
