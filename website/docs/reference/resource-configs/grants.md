@@ -1,4 +1,5 @@
 ---
+description: "Manage access to the database objects dbt produces by applying grants to models, seeds, and snapshots at build time."
 resource_types: [models,seeds,snapshots]
 datatype: "{<dictionary>}"
 default_value: {}
@@ -327,13 +328,19 @@ models:
 
 <div warehouse="Redshift">
 
-* Granting to / revoking from is only fully supported for Redshift users (not [groups](https://docs.aws.amazon.com/redshift/latest/dg/r_Groups.html) or [roles](https://docs.aws.amazon.com/redshift/latest/dg/r_roles-managing.html)). See [dbt-redshift#415](https://github.com/dbt-labs/dbt-redshift/issues/415) for the corresponding issue.
+* Redshift supports granting to users, [groups](https://docs.aws.amazon.com/redshift/latest/dg/r_Groups.html), and [roles](https://docs.aws.amazon.com/redshift/latest/dg/r_roles-managing.html). Use the `group:` or `role:` prefix in grantee names to grant to groups or roles. Unprefixed names are treated as users.
+
+```yaml
+models:
+  +grants:
+    select: ["user1", "user:user2", "group:analysts", "role:reporter"]
+```
 
 </div>
 
 <div warehouse="Snowflake">
 
-* dbt accounts for the [`copy_grants` configuration](/reference/resource-configs/snowflake-configs#copying-grants) when calculating which grants need to be added or removed.
+* dbt uses [`copy_grants`](/reference/resource-configs/snowflake-configs#copying-grants) when it applies grants. If `copy_grants` is `false` (the default) and Snowflake recreates a table or view, `dbt-snowflake` v1.13 and later adds `IGNORE GRANTS` so privileges do not carry over. On earlier adapter versions, Snowflake may keep those privileges after its [CREATE OR REPLACE grant change](https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_08/bcr-2433), and dbt does not remove the extras.
 * Granting to / revoking from is only fully supported for Snowflake roles (not [database roles](https://docs.snowflake.com/user-guide/security-access-control-overview#types-of-roles)).
 
 </div>

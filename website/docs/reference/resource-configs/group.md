@@ -1,4 +1,5 @@
 ---
+description: "Assign dbt resources to groups to organize ownership and control access to private models."
 resource_types: [models, seeds, snapshots, tests, analyses, metrics]
 id: "group"
 ---
@@ -97,7 +98,6 @@ snapshots:
 
 </File>
 
-<VersionBlock firstVersion="1.9">
 <File name='snapshots/properties.yml'>
 
 ```yaml
@@ -109,8 +109,6 @@ snapshots:
 ```
 
 </File>
-</VersionBlock>
-
 <File name='snapshots/<filename>.sql'>
 
 ```sql

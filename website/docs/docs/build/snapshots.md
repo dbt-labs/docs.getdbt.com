@@ -3,6 +3,7 @@ title: "Add snapshots to your DAG"
 sidebar_label: "Snapshots"
 description: "Configure snapshots in dbt to track changes to your data over time."
 id: "snapshots"
+availability: all_users
 ---
 
 ## Related documentation
@@ -10,9 +11,12 @@ id: "snapshots"
 - [Snapshot configurations](/reference/snapshot-configs)
 - [Snapshot properties](/reference/snapshot-properties)
 - [`snapshot` command](/reference/commands/snapshot)
+- [Choosing incremental models or snapshots](/best-practices/how-we-handle-cdc/2-choosing-incremental-or-snapshots) for guidance on using snapshots for CDC
 
 import CourseCallout from '/snippets/_materialization-video-callout.md';
 import SnapshotCompiledSql from '/snippets/_snapshot-compiled-sql.md';
+import SnapshotFullRefresh from '/snippets/_snapshot-full-refresh.md';
+import SnapshotRunIntervalLimitations from '/snippets/_snapshot-run-interval-limitations.md';
 
 <CourseCallout resource="Snapshots" 
 url="https://learn.getdbt.com/courses/snapshots"
@@ -43,8 +47,6 @@ This order is now in the "shipped" state, but we've lost the information about w
 
 
 ## Configuring snapshots
-
-<VersionBlock firstVersion="1.9">
 
 Configure your snapshots in YAML files to tell dbt how to detect record changes. Define snapshots configurations in YAML files, alongside your models, for a cleaner, faster, and more consistent set up. Place snapshot YAML files in the models directory or in a snapshots directory. 
 
@@ -89,7 +91,7 @@ The following table outlines the configurations available for snapshots:
 - Developers can still set a custom location with [`schema`](/reference/resource-configs/schema) and [`database`](/reference/resource-configs/database)  configs, consistent with other resource types.
 - A number of other configurations are also supported (for example, `tags` and `post-hook`). For the complete list, refer to [Snapshot configurations](/reference/snapshot-configs).
 - You can configure snapshots from both the `dbt_project.yml` file and a `config` block. For more information, refer to the [configuration docs](/reference/snapshot-configs).
-- Starting <Constant name="core" /> v1.12, you can inspect the SQL generated for snapshots by running [`dbt compile`](/reference/commands/compile). You can find compiled SQL files in the `target/compiled/` directory of your dbt project.
+- Starting <Constant name="dbt" /> v1.12, you can inspect the SQL generated for snapshots by running [`dbt compile`](/reference/commands/compile). You can find compiled SQL files in the `target/compiled/` directory of your dbt project.
 
 ### Add a snapshot to your project
 
@@ -176,7 +178,7 @@ To add a snapshot to your project follow these steps. For users on versions 1.8 
 
 8.  Snapshots are only useful if you run them frequently &mdash; schedule the `dbt snapshot` command to run regularly.
 
-</VersionBlock>
+    <SnapshotRunIntervalLimitations />
 
 ### Configuration best practices
 
@@ -197,7 +199,7 @@ Why timestamp is the preferred strategy:
 
 <Expandable alt_header="Use dbt_valid_to_current for easier date range queries">
 
-By default, `dbt_valid_to` is `NULL` for current records. However, if you set the [`dbt_valid_to_current` configuration](/reference/resource-configs/dbt_valid_to_current) (available in dbt Core v1.9+), `dbt_valid_to` will be set to your specified value (such as `9999-12-31`) for current records.
+By default, `dbt_valid_to` is `NULL` for current records. However, if you set the [`dbt_valid_to_current` configuration](/reference/resource-configs/dbt_valid_to_current) (available in <Constant name="dbt" /> v1.9+), `dbt_valid_to` will be set to your specified value (such as `9999-12-31`) for current records.
 
 This allows for straightforward date range filtering.
 
@@ -207,8 +209,6 @@ This allows for straightforward date range filtering.
 
 The unique key is used by dbt to match rows up, so it's extremely important to make sure this key is actually unique! If you're snapshotting a source, I'd recommend adding a uniqueness test to your source ([example](https://github.com/dbt-labs/jaffle_shop/blob/8e7c853c858018180bef1756ec93e193d9958c5b/models/staging/schema.yml#L26)).
 </Expandable>
-
-<VersionBlock firstVersion="1.9">
 
 <Expandable alt_header="Use a schema that is separate to your models' schema">
 
@@ -221,25 +221,23 @@ Snapshots can't be rebuilt. Because of this, it's a good idea to put snapshots i
  If you need to clean or transform your data before snapshotting, create an ephemeral model or a staging model that applies the necessary transformations. Then, reference this model in your snapshot configuration. This approach keeps your snapshot definitions clean and allows you to test and run transformations separately.
 
 </Expandable>
-</VersionBlock>
-
 ### How snapshots work
 
 When you run the [`dbt snapshot` command](/reference/commands/snapshot):
 
-- **On the first run:** dbt will create the initial snapshot table — this will be the result set of your `select` statement, with additional columns including `dbt_valid_from` and `dbt_valid_to`. All records will have a `dbt_valid_to = null` or the value specified in [`dbt_valid_to_current`](/reference/resource-configs/dbt_valid_to_current) (available in dbt Core 1.9+) if configured.
+- **On the first run:** dbt will create the initial snapshot table — this will be the result set of your `select` statement, with additional columns including `dbt_valid_from` and `dbt_valid_to`. All records will have a `dbt_valid_to = null` or the value specified in [`dbt_valid_to_current`](/reference/resource-configs/dbt_valid_to_current) (available in <Constant name="dbt" /> 1.9+) if configured.
 - **On subsequent runs:** dbt will check which records have changed or if any new records have been created:
   - The `dbt_valid_to` column will be updated for any existing records that have changed.
-  - The updated record and any new records will be inserted into the snapshot table. These records will now have `dbt_valid_to = null` or the value configured in `dbt_valid_to_current` (available in dbt Core v1.9+).
+  - The updated record and any new records will be inserted into the snapshot table. These records will now have `dbt_valid_to = null` or the value configured in `dbt_valid_to_current` (available in <Constant name="dbt" /> v1.9+).
 
-<VersionBlock firstVersion="1.9">
+<Lightbox src="/img/docs/building-a-dbt-project/snapshot-row-history-diagram.png" width="90%" alt="Three snapshot tables over time showing one order, with the previous row getting a valid-to date each time the status changes." title="Each snapshot run closes the old row with a `dbt_valid_to` timestamp and adds a new current row." />
+
+<SnapshotFullRefresh />
 
 #### Note 
 - These column names can be customized to your team or organizational conventions using the [snapshot_meta_column_names](#snapshot-meta-fields) config.
 - Use the `dbt_valid_to_current` config to set a custom indicator for the value of `dbt_valid_to` in current snapshot records (like a future date such as `9999-12-31`). By default, this value is `NULL`. When set, dbt will use this specified value instead of `NULL` for `dbt_valid_to` for current records in the snapshot table.
 - Use the [`hard_deletes`](/reference/resource-configs/hard-deletes) config to track hard deletes by adding a new record when row become "deleted" in source. Supported options are `ignore`, `invalidate`, and `new_record`.
-</VersionBlock>
-
 Snapshots can be referenced in downstream models the same way as referencing models — by using the [ref](/reference/dbt-jinja-functions/ref) function.
 
 ## Detecting row changes
@@ -249,6 +247,8 @@ Snapshot "strategies" define how dbt knows if a row has changed. There are two s
 
 ### Timestamp strategy (recommended)
 The `timestamp` strategy uses an `updated_at` field to determine if a row has changed. If the configured `updated_at` column for a row is more recent than the last time the snapshot ran, then dbt will invalidate the old record and record the new one. If the timestamps are unchanged, then dbt will not take any action.
+
+Because the `timestamp` strategy relies on the value of `updated_at` at run time, it does not capture multiple changes that occur between snapshot runs. If a row changes several times between runs, the snapshot records at most one new version per run (the row's state at run time) and does not record each intermediate transition. A row that is deleted and re-inserted between runs is not detected as a deletion. [`hard_deletes`](/reference/resource-configs/hard-deletes) only detects rows that are absent when the snapshot runs. For the `timestamp` strategy, dbt records a change only if the row's `updated_at` is more recent than the last snapshotted version. For the `check` strategy, dbt records a change only if the `check_cols` values differ from the last snapshotted version.
 
 Why timestamp is recommended?
 
@@ -264,8 +264,6 @@ The `timestamp` strategy requires the following configurations:
 
 **Example usage:**
 
-<VersionBlock firstVersion="1.9">
-
 <File name='snapshots/orders_snapshot.yml'>
 
 ```yaml
@@ -279,10 +277,10 @@ snapshots:
       updated_at: updated_at
 ```
 </File>
-</VersionBlock>
-
 ### Check strategy
 The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one. If the column values are identical, then dbt will not take any action.
+
+Like the `timestamp` strategy, `check` only compares the row state at run time, so it also does not capture intermediate changes between snapshot runs.
 
 The `check` strategy requires the following configurations:
 
@@ -297,8 +295,6 @@ The `check` snapshot strategy can be configured to track changes to _all_ column
 :::
 
 #### Example usage
-
-<VersionBlock firstVersion="1.9">
 
 <File name='snapshots/orders_snapshot.yml'>
 
@@ -316,8 +312,6 @@ snapshots:
 ```
 
 </File>
-
-</VersionBlock>
 
 ####  Example usage with `updated_at`
 
@@ -349,8 +343,6 @@ In this example:
 - Use this approach when your `updated_at` column isn't reliable for tracking record updates, but you still want to use it &mdash; rather than the snapshot's execution time &mdash; whenever row changes are detected.
 
 ### Hard deletes (opt-in)
-
-<VersionBlock firstVersion="1.9">
 
 In dbt v1.9 and higher, the [`hard_deletes`](/reference/resource-configs/hard-deletes) config replaces the `invalidate_hard_deletes` config to give you more control on how to handle deleted rows from the source. The `hard_deletes` config is not a separate strategy but an additional opt-in feature that can be used with any snapshot strategy.
 
@@ -395,13 +387,11 @@ The resulting table will look like this:
 | 1  | deleted | 2024-01-01 11:20 | 2024-01-01 11:20 | 2024-01-01 12:00 | True           |
 | 1  | restored | 2024-01-01 12:00 | 2024-01-01 12:00 |                 | False        |
 
-</VersionBlock>
-
 ## Snapshot meta-fields
 
-Snapshot <Term id="table">tables</Term> will be created as a clone of your source dataset, plus some additional meta-fields*.
+Snapshot <Term id="table">tables</Term> will be created as a clone of your source dataset, plus some additional meta-fields.
 
-In <Constant name="core" /> v1.9+ (or available sooner in [the **Latest** release track in <Constant name="dbt" />](/docs/dbt-versions/cloud-release-tracks)):
+In <Constant name="dbt" /> v1.9+ (or available sooner in [the **v1 Latest** release track in the <Constant name="dbt_platform" />](/docs/dbt-versions/dbt-release-tracks)):
 - These column names can be customized to your team or organizational conventions using the [`snapshot_meta_column_names`](/reference/resource-configs/snapshot_meta_column_names) config.
 - Use the [`dbt_valid_to_current` config](/reference/resource-configs/dbt_valid_to_current) to set a custom indicator for the value of `dbt_valid_to` in current snapshot records (like a future date such as `9999-12-31`). By default, this value is `NULL`. When set, dbt will use this specified value instead of `NULL` for `dbt_valid_to` for current records in the snapshot table.
 - Use the [`hard_deletes`](/reference/resource-configs/hard-deletes) config to track deleted records as new rows with the `dbt_is_deleted` meta field when using the `hard_deletes='new_record'` field.
@@ -409,15 +399,19 @@ In <Constant name="core" /> v1.9+ (or available sooner in [the **Latest** releas
 
 | Field          | <div style={{width:'250px'}}>Meaning</div> | Notes | Example|
 | -------------- | ------- | ----- | ------- |
-| `dbt_valid_from` | The timestamp when this snapshot row was first inserted and became valid. | This column can be used to order the different "versions" of a record. | `snapshot_meta_column_names: {dbt_valid_from: start_date}` |
+| `dbt_valid_from` | The timestamp when this snapshot row became valid. | Use this to order versions of a record. For a given row, this often matches `dbt_updated_at`, but they mean different things. Refer to [Strategy and meta-field timestamps](#strategy-and-meta-field-timestamps) for examples by strategy. | `snapshot_meta_column_names: {dbt_valid_from: start_date}` |
 | `dbt_valid_to`   | The timestamp when this row became invalidated. For current records, this is `NULL` by default or the value specified in `dbt_valid_to_current`. | The most recent snapshot record will have `dbt_valid_to` set to `NULL` or the specified value.  | `snapshot_meta_column_names: {dbt_valid_to: end_date}` |
-| `dbt_scd_id`     | A unique key generated for each snapshot row. | This is used internally by dbt. | `snapshot_meta_column_names: {dbt_scd_id: scd_id}` |
-| `dbt_updated_at` | The `updated_at` timestamp of the source record when this snapshot row was inserted. | This is used internally by dbt. | `snapshot_meta_column_names: {dbt_updated_at: modified_date}` |
+| `dbt_scd_id`     | A unique key generated for each snapshot row. | Used internally by dbt to identify each SCD version. Refer to [How dbt_scd_id is calculated](/reference/resource-configs/snapshot_meta_column_names#how-dbt_scd_id-is-calculated) to learn how dbt builds this key. | `snapshot_meta_column_names: {dbt_scd_id: scd_id}` |
+| `dbt_updated_at` | The source record's change timestamp when this snapshot row was inserted. | Used internally by dbt. [Strategy and meta-field timestamps](#strategy-and-meta-field-timestamps) describes which value populates this column for each strategy. | `snapshot_meta_column_names: {dbt_updated_at: modified_date}` |
 | `dbt_is_deleted` | A string value indicating if the record has been deleted. (`True` if deleted, `False` if not deleted). |Added when `hard_deletes='new_record'` is configured.  | `snapshot_meta_column_names: {dbt_is_deleted: is_deleted}` |
 
 All of these column names can be customized using the `snapshot_meta_column_names` config. Refer to this [example](/reference/resource-configs/snapshot_meta_column_names#example) for more details.
 
-*The timestamps used for each column are subtly different depending on the strategy you use:
+On insert, `dbt_valid_from` and `dbt_updated_at` are set from the same value. They represent validity start and recorded change time, respectively.
+
+### Strategy and meta-field timestamps
+
+The timestamps used for each column depend on the strategy you use:
 
 - For the `timestamp` strategy, the configured `updated_at` column is used to populate the `dbt_valid_from`, `dbt_valid_to` and `dbt_updated_at` columns.
 

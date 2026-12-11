@@ -4,7 +4,7 @@ sidebar_label: "invocation"
 id: invocation
 ---
 
-The `dbt invocation` command is available in the [<Constant name="platform_cli" />](/docs/cloud/cloud-cli-installation) and allows you to:
+The `dbt invocation` command is available in the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) and allows you to:
 - List active invocations to debug long-running or hanging invocations.
 - Identify and investigate sessions causing the `Session occupied` error.
 - Monitor currently active dbt commands (like `run`, `build`) in real-time.
@@ -78,6 +78,14 @@ Active Invocations:
 ➜  jaffle-shop git:(test-cli) ✗ 
 ```
 
+To reattach to a specific active invocation, copy its `ID` and pass it to the `--id` flag:
+
+```shell
+dbt reattach --id 6dcf4723-e057-48b5-946f-a4d87e1d117a
+```
+
+If you leave out the `--id`, dbt reattaches to the most recent invocation started from your machine for the current project.
+
 :::tip
 
 To cancel an active session in the terminal, use the `Ctrl + Z` shortcut.
@@ -86,7 +94,5 @@ To cancel an active session in the terminal, use the `Ctrl + Z` shortcut.
 
 ## Related docs
 
-- [Install <Constant name="dbt" /> CLI](/docs/cloud/cloud-cli-installation)
-- [Troubleshooting <Constant name="dbt" /> CLI 'Session occupied' error](/faqs/Troubleshooting/long-sessions-cloud-cli)
-
-
+- [Install <Constant name="dbt" /> CLI](/docs/platform/dbt-cli-installation)
+- [Troubleshooting <Constant name="dbt" /> CLI 'Session occupied' error](/faqs/Troubleshooting/long-sessions-dbt-cli)

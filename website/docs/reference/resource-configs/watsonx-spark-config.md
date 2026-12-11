@@ -1,7 +1,12 @@
 ---
 title: "IBM watsonx.data Spark configurations"
+description: "Configure IBM watsonx.data Spark-specific settings for dbt models, including instance requirements and catalog permissions."
 id: "watsonx-spark-config"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="IBM watsonx.data Spark" connectionNote={<><code>catalog</code> and <code>use_ssl</code> are set in <code>profiles.yml</code>.</>} summary="instance requirements, session and connector properties, file formats, seeds, and materializations." />
 
 ## Instance requirements
 

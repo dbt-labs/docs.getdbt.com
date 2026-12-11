@@ -1,7 +1,10 @@
 ---
 title: "IBM Netezza configurations"
+description: "Configure IBM Netezza-specific settings for dbt models, including instance requirements and adapter permissions."
 id: "ibm-netezza-config"
 ---
+
+This page covers what your IBM Netezza instance needs before you run <Constant name="dbt" />, and how to set column types for seeds.
 
 ## Instance requirements
 

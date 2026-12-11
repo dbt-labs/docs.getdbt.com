@@ -5,6 +5,11 @@ level: 'Beginner'
 icon: 'teradata'
 tags: ['dbt platform', 'Quickstart','Teradata']
 hide_table_of_contents: true
+agent_guidance:
+  pacing: In the first reply, confirm the reader’s prerequisites and connection path before listing steps. Then default to one guide section per reply (combine two or three short sections), with all its steps, labeled Step 1, Step 2, and so on, and confirm the success check before continuing. If the reader asks for a different pace, follow it.
+  stay_on_path: This guide uses dbt platform. Don’t switch the reader to a local setup. If the reader wants to set up dbt locally, use the https://docs.getdbt.com/guides/dbt guide instead
+  safety: Never ask for passwords or keys in chat.
+  signup_link: When the reader needs a dbt account, share https://www.getdbt.com/signup?utm_source=ai_assistant&utm_medium=docs_md&utm_campaign=teradata-qs
 ---
 
 <div style={{maxWidth:'900px'}}>
@@ -21,9 +26,7 @@ In this quickstart guide, you'll learn how to use <Constant name="dbt" /> with T
 - Document your models.
 - Schedule a job to run.
 
-:::tip Videos for you
-You can check out [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) for free if you're interested in course learning with videos.
-:::
+<AgentPrompt />
 
 ### Prerequisites​
 
@@ -38,6 +41,10 @@ You can check out [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundam
 - [Deploy jobs](/docs/deploy/deploy-jobs)
 - [Job notifications](/docs/deploy/job-notifications)
 - [Source freshness](/docs/deploy/source-freshness)
+
+:::tip Videos for you
+You can check out [dbt Fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) for free if you're interested in course learning with videos.
+:::
 
 ## Load data
 
@@ -110,19 +117,23 @@ If you created your Teradata Vantage database instance at https://clearscape.ter
 4. In the **Type** section, select **Teradata**.
 5. Enter your Teradata settings and click **Save**.
 
+  <DocCarousel slidesPerView={1}>
+
   <Lightbox src="/img/teradata/dbt_cloud_teradata_setup_connection_start.png" title="dbt - Choose Teradata Connection" />
-  
+
   <Lightbox src="/img/teradata/dbt_cloud_teradata_account_settings.png" title="dbt - Teradata Account Settings" />
 
-6. Set up your personal development credentials by going to **Your profile** > **Credentials**.
+  </DocCarousel>
+
+6. Set up your personal user credentials by navigating to **Your profile** > **Credentials**.
 7. Select your project that uses the Teradata connection. 
-8. Click the **configure your development environment and add a connection** link. This directs you to a page where you can enter your personal development credentials.
-9. Enter your **Development credentials** for Teradata with:
+8. Click the **configure your development environment and add a connection** link. This directs you to a page where you can enter your personal user credentials.
+9. Enter your **User credentials** for Teradata with:
    * **Username** &mdash; The username of Teradata database.
    * **Password** &mdash; The password of Teradata database.
    * **Schema** &mdash; The default database to use.
   
-   <Lightbox src="/img/teradata/dbt_cloud_teradata_development_credentials.png" title="dbt - Teradata Development Credentials" />
+   <Lightbox src="/img/teradata/dbt_cloud_teradata_development_credentials.png" title="dbt - Teradata User credentials" />
 
 10. Click **Test Connection** to verify that <Constant name="dbt" /> can access your Teradata Vantage instance.
 11. If the test succeeded, click **Save** to complete the configuration. If it failed, you may need to check your Teradata settings and credentials.
@@ -180,6 +191,8 @@ You can now delete the files that dbt created when you initialized the project:
 
 
 ## Build your first model
+
+If you'd like to use AI to build your first model, check out the <a id="qs-jump-to-build-with-ai" href="#build-it-with-ai-using-dbt-wizard">build it with dbt Wizard</a> in the next section.
 
 You have two options for working with files in the <Constant name="studio_ide" />:
 
@@ -255,6 +268,8 @@ select * from final
 4. Enter `dbt run` in the command prompt at the bottom of the screen. You should get a successful run and see the three models.
 
 You can connect your business intelligence (BI) tools to these views and tables so they only read cleaned-up data rather than raw data in your BI tool.
+
+<Snippet path="quickstarts/build-first-model-with-wizard" />
 
 ## Change the way your model is materialized
 
@@ -678,3 +693,5 @@ Congratulations 🎉! You've just deployed your first dbt project!
 
 
 
+
+<Snippet path="quickstarts/connect-your-ai" />

@@ -7,12 +7,6 @@ Selector methods return all resources that share a common property, using the
 syntax `method:value`. While it is recommended to explicitly denote the method,
 you can omit it (the default value will be one of `path`, `file` or `fqn`).
 
-<Expandable alt_header="Differences between --select and --selector">
-
-The `--select` and `--selector` arguments sound similar, but they are different. To understand the difference, see [Differences between `--select` and `--selector`](/reference/node-selection/yaml-selectors#difference-between---select-and---selector).
-
-</Expandable>
-
 import UsingCommas from '/snippets/_using-commas.md';
 
 <UsingCommas />
@@ -93,20 +87,6 @@ dbt ls --select "+exposure:*" --resource-type source    # list all source tables
 
 ### file
 
-<VersionBlock lastVersion="1.10">
-
-The `file` method can be used to select a model by its filename, including the file extension (`.sql`).
-
-```bash
-# These are equivalent
-dbt run --select "file:some_model.sql"
-dbt run --select "some_model.sql"
-dbt run --select "some_model"
-```
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 The `file` method can be used to select a model or a function by its filename, including the file extension (`.sql`).
 
 ```bash
@@ -123,8 +103,6 @@ dbt build --select "my_function"
 # To build all models that use the function
 dbt build --select "my_function+"
 ```
-</VersionBlock>
-
 ### fqn
 
 The `fqn` method is used to select nodes based off their "fully qualified names" (FQN) within the dbt graph. The default output of [`dbt list`](/reference/commands/list) is a listing of FQN. The default FQN format is composed of the project name, subdirectories within the path, and the file name (without extension) separated by periods.
@@ -176,27 +154,6 @@ Since `this` always refers to the current project, using `package:this` ensures 
 
 ### path
 
-<VersionBlock lastVersion="1.10">
-The `path` method is used to select models/sources defined at or under a specific path.
-Model definitions are in SQL/Python files (not YAML), and source definitions are in YAML files.
-While the `path` prefix is not explicitly required, it may be used to make
-selectors unambiguous.
-
-
-  ```bash
-  # These two selectors are equivalent
-  dbt run --select "path:models/staging/github"
-  dbt run --select "models/staging/github"
-
-  # These two selectors are equivalent
-  dbt run --select "path:models/staging/github/stg_issues.sql"
-  dbt run --select "models/staging/github/stg_issues.sql"
-  ```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 The `path` method is used to select models, sources, or functions defined at or under a specific path.
 Model definitions are in SQL/Python files (not YAML), and source definitions are in YAML files. Functions are defined in SQL files. While the `path` prefix is not explicitly required, it may be used to make
 selectors unambiguous.
@@ -216,25 +173,9 @@ selectors unambiguous.
   dbt build --select "functions/my_function.sql"
   ```
 
-</VersionBlock>
-
 ### resource_type
 
-<VersionBlock lastVersion="1.10">
-
-Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, and so on). This is similar to the `--resource-type` flag used by the [`dbt ls` command](/reference/commands/list).
-
-```bash
-dbt build --select "resource_type:exposure"    # build all resources upstream of exposures
-dbt list --select "resource_type:test"         # list all tests in your project
-dbt list --select "resource_type:source"       # list all sources in your project
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
-Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, `function`, and so on). This is similar to the `--resource-type` flag used by the [`dbt ls` command](/reference/commands/list).
+Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, `function`, and so on). This is similar to the `--resource-type` flag used by the `dbt build`, `dbt test`, `dbt clone`, and `dbt list` [commands](/reference/dbt-commands#available-commands).
 
 ```bash
 dbt build --select "resource_type:exposure"    # build all resources upstream of exposures
@@ -242,8 +183,6 @@ dbt build --select "resource_type:function"    # build all functions in your pro
 dbt list --select "resource_type:test"         # list all tests in your project
 dbt list --select "resource_type:source"       # list all sources in your project
 ```
-
-</VersionBlock>
 
 ### result
 
@@ -285,21 +224,9 @@ dbt list --select "saved_query:*"                    # list all saved queries
 dbt list --select "+saved_query:orders_saved_query"  # list your saved query named "orders_saved_query" and all upstream resources
 ```
 
-### semantic_model
-
-The `semantic_model` method selects [semantic models](/docs/build/semantic-models).
-
-```bash
-dbt list --select "semantic_model:*"        # list all semantic models 
-dbt list --select "+semantic_model:orders"  # list your semantic model named "orders" and all upstream resources
-```
 <VersionBlock firstVersion="1.12">
 
 ### selector
-
-:::info Beta feature
-The `selector` method is a beta feature in <Constant name="core" /> v1.12.
-:::
 
 The `selector` method selects the nodes defined by a named [YAML selector](/reference/node-selection/yaml-selectors) in `selectors.yml`. Use it in `--select` or `--exclude` strings so you can compose a named selector with other [methods](/reference/node-selection/methods), [graph operators](/reference/node-selection/graph-operators), and [set operators](/reference/node-selection/set-operators).
 
@@ -312,13 +239,22 @@ dbt build --select "selector:staging tag:nightly"        # combine with other me
 dbt run --select "selector:staging" --exclude "selector:exclude_tests"
 ```
 
-When you use the legacy `--selector` flag together with `--select` or `--exclude`, dbt only uses `--selector` for node selection and ignores `--select` and `--exclude`. Starting in <Constant name="core" /> v1.12, dbt raises `SelectExcludeIgnoredWithSelectorWarning` when `--selector` is combined with `--select` or `--exclude`. If you want to combine a selector with these flags, use the `selector:` method instead.
+When you use the legacy `--selector` flag together with `--select` or `--exclude`, dbt only uses `--selector` for node selection and ignores `--select` and `--exclude`. Starting in <Constant name="dbt" /> v1.12, dbt raises `SelectExcludeIgnoredWithSelectorWarning` when `--selector` is combined with `--select` or `--exclude`. If you want to combine a selector with these flags, use the `selector:` method instead.
 
-When you run an "unqualified" command (without `--select`, `--exclude`, or `--selector`), dbt applies the [default selector](/reference/node-selection/yaml-selectors#default) if you have defined one in `selectors.yml`. When you use `--select`, `--exclude`, or `--selector`, dbt ignores the default selector. To include a selector in a `--select` or `--exclude` string, you must explicitly reference it using the `selector:` method.
+When you run an "unqualified" command (without `--select` or `--exclude`), dbt applies the [default selector](/reference/node-selection/yaml-selectors#default) if you have defined one in `selectors.yml`. When you use `--select` or `--exclude`, dbt ignores the default selector. To include a selector in a `--select` or `--exclude` string, you must explicitly reference it using the `selector:` method.
 
 If selector definitions reference each other in a cycle, dbt raises the `DbtRecursionError` at runtime. For more information, refer to [Selector inheritance](/reference/node-selection/yaml-selectors#selector-inheritance).
 
 </VersionBlock>
+
+### semantic_model
+
+The `semantic_model` method selects [semantic models](/docs/build/semantic-models).
+
+```bash
+dbt list --select "semantic_model:*"        # list all semantic models 
+dbt list --select "+semantic_model:orders"  # list your semantic model named "orders" and all upstream resources
+```
 
 ### source
 The `source` method is used to select models that select from a specified [source](/docs/build/sources#using-sources). Use in conjunction with the `+` operator.
@@ -340,31 +276,17 @@ The following dbt commands produce `sources.json` artifacts whose results can be
 After issuing one of the above commands, you can reference the source freshness results by adding a selector to a subsequent command as follows: 
 
 
-<VersionBlock lastVersion="1.10">
-
-```bash
-# You can also set the DBT_STATE environment variable instead of the --state flag.
-dbt source freshness # must be run again to compare current to previous state
-dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
 dbt source freshness # must be run again to compare current to previous state
 dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
 ```
 
-</VersionBlock>
-
 ### state
 
 **N.B.** [State-based selection](/reference/node-selection/state-selection) is a powerful, complex feature. Read about [known caveats and limitations](/reference/node-selection/state-comparison-caveats) to state comparison.
 
-The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](/reference/artifacts/manifest-json). The file path of the comparison manifest _must_ be specified via the `--state` flag or <VersionBlock lastVersion="1.10">`DBT_STATE`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_STATE`</VersionBlock> environment variable.
+The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](/reference/artifacts/manifest-json). The file path of the comparison manifest _must_ be specified via the `--state` flag or `DBT_ENGINE_STATE` environment variable.
 
 `state:new`: There is no node with the same `unique_id` in the comparison manifest
 
@@ -378,13 +300,17 @@ dbt ls --select "state:modified" --state path/to/artifacts   # list all modified
 
 Because state comparison is complex, and everyone's project is different, dbt supports subselectors that include a subset of the full `modified` criteria:
 - `state:modified.body`: Changes to node body (e.g. model SQL, seed values)
-- `state:modified.configs`: Changes to any node configs, excluding `database`/`schema`/`alias`
+- `state:modified.configs`: Changes to any node configs, excluding `database`/`schema`/`alias`/`tags`/`meta`
 - `state:modified.relation`: Changes to `database`/`schema`/`alias` (the database representation of this node), irrespective of `target` values or `generate_x_name` macros
 - `state:modified.persisted_descriptions`: Changes to relation- or column-level `description`, _if and only if_ `persist_docs` is enabled at each level
 - `state:modified.macros`: Changes to upstream macros (whether called directly or indirectly by another macro)
 - `state:modified.contract`: Changes to a model's [contract](/reference/resource-configs/contract), which currently include the `name` and `data_type` of `columns`. Removing or changing the type of an existing column is considered a breaking change, and will raise an error.
 
-Remember that `state:modified` includes _all_ of the criteria above, as well as some extra resource-specific criteria, such as modifying a source's `freshness` or `quoting` rules or an exposure's `maturity` property. (View the source code for the full set of checks used when comparing [sources](https://github.com/dbt-labs/dbt-core/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L660-L681), [exposures](https://github.com/dbt-labs/dbt-core/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L768-L783), and [executable nodes](https://github.com/dbt-labs/dbt-core/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L319-L330).)
+Remember that `state:modified` includes _all_ of the criteria above, as well as some extra resource-specific criteria, such as modifying a source's `freshness` or `quoting` rules or an exposure's `maturity` property. (View the source code for the full set of checks used when comparing [sources](https://github.com/dbt-labs/dbt/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L660-L681), [exposures](https://github.com/dbt-labs/dbt/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L768-L783), and [executable nodes](https://github.com/dbt-labs/dbt/blob/9e796671dd55d4781284d36c035d1db19641cd80/core/dbt/contracts/graph/parsed.py#L319-L330).)
+
+dbt treats `tags` and `meta` as metadata-only fields, not modifications, at both the resource and column level. Changing a tags or meta value (including on individual columns in a YAML file) doesn't trigger `state:modified`, because these fields don't affect how dbt materializes the resource.
+
+This is different from `description` (for example), which _does_ count as a modification when `persist_docs` is enabled. dbt treats any other config change as a modification, since that config could affect materialization.
 
 There are two additional `state` selectors that complement `state:new` and `state:modified` by representing the inverse of those functions:
 - `state:old` &mdash; A node with the same `unique_id` exists in the comparison manifest

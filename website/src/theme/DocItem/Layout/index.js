@@ -75,7 +75,7 @@ function useDocTOC() {
 
     // Headings to remove from TOC
     const headingsToFilter = document.querySelectorAll(
-      ".tabs-container h2, .tabs-container h3, .expandable-anchor h2, .expandable-anchor h3"
+      ".tabs-container h2, .tabs-container h3, .expandable-anchor h2, .expandable-anchor h3, .faq-container h2, .faq-container h3"
     );
     
     // if headings exist on page
@@ -104,6 +104,9 @@ function useDocTOC() {
             level = 2;
           } else if (heading.nodeName === "H3") {
             level = 3;
+          } else if (heading.nodeName === "H4") {
+            // Only shown on pages that set toc_max_heading_level to 4
+            level = 4;
           } else {
             level = null;
           }

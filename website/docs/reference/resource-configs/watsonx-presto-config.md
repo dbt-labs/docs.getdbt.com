@@ -1,7 +1,12 @@
 ---
 title: "IBM watsonx.data Presto configurations"
+description: "Configure IBM watsonx.data Presto-specific settings for dbt models, including instance requirements and catalog permissions."
 id: "watsonx-presto-config"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="IBM watsonx.data Presto" summary="instance requirements, session and connector properties, file formats, seeds, and table and view materializations." />
 
 ## Instance requirements
 

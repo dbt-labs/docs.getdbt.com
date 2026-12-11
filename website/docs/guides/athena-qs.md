@@ -89,7 +89,7 @@ Save the `aws_access_key_id` and `aws_secret_access_key` for a future step.
 ### AWS credentials file
 
 To obtain your AWS credentials file:
-1. Follow the instructions for [configuring the credentials file](https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-files.html) usin the AWS CLI
+1. Follow the instructions for [configuring the credentials file](https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-files.html) using the AWS CLI
 1. Locate the `~/.aws/credentials` file on your computer
     1. Windows: `%USERPROFILE%\.aws\credentials`
     2. Mac/Linux: `~/.aws/credentials`
@@ -112,12 +112,12 @@ To configure the Athena connection in <Constant name="dbt" />:
 To configure the Athena credentials in your environment:
 1. Click **Deploy** on the left-side menu and click **Environments**.
 1. Click **Create environment** and fill out the **General settings**. 
-    - Your **dbt version** must be on a [release track](/docs/dbt-versions/cloud-release-tracks) to use the Athena connection. 
+    - Your **dbt version** must be on a [release track](/docs/dbt-versions/dbt-release-tracks) to use the Athena connection. 
 1. Select the Athena connection from the **Connection** dropdown. 
 1. Fill out the `aws_access_key` and `aws_access_id` recorded in previous steps, as well as the `Schema` to write to. 
 1. Click **Test connection** and once it succeeds, **Save** the environment.
 
-Repeat the process to create a [development environment](/docs/dbt-cloud-environments#types-of-environments). 
+Repeat the process to create a [development environment](/docs/dbt-platform-environments#types-of-environments). 
 
 ## Set up a dbt managed repository 
 <Snippet path="tutorial-managed-repo" />
@@ -137,6 +137,8 @@ Now that you have a repository configured, you can initialize your project and s
     - In the command line bar at the bottom, enter `dbt run` and click **Enter**. You should see a `dbt run succeeded` message.
 
 ## Build your first model
+
+If you'd like to use AI to build your first model, check out the <a id="qs-jump-to-build-with-ai" href="#build-it-with-ai-using-dbt-wizard">build it with dbt Wizard</a> section below.
 
 You have two options for working with files in the <Constant name="studio_ide" />:
 
@@ -209,7 +211,7 @@ select * from final
 
 4. Enter `dbt run` in the command prompt at the bottom of the screen. You should get a successful run and see the three models.
 
-Later, you can connect your business intelligence (BI) tools to these views and tables so they only read cleaned up data rather than raw data in your BI tool.
+Later, you can connect your business intelligence (BI) tools (like [dbt Charts](https://dbtcharts.com/)) to these views and tables so they only read cleaned up data rather than raw data.
 
 #### FAQs
 
@@ -218,6 +220,8 @@ Later, you can connect your business intelligence (BI) tools to these views and 
 <FAQ path="Models/create-a-schema" />
 <FAQ path="Models/run-downtime" />
 <FAQ path="Troubleshooting/sql-errors" />
+
+<Snippet path="quickstarts/build-first-model-with-wizard" />
 
 ## Change the way your model is materialized
 
@@ -331,3 +335,5 @@ Later, you can connect your business intelligence (BI) tools to these views and 
 <Snippet path="quickstarts/test-and-document-your-project" />
 
 <Snippet path="quickstarts/schedule-a-job" />
+
+<Snippet path="quickstarts/connect-your-ai" />

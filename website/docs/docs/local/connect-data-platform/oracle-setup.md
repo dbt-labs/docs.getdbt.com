@@ -1,5 +1,5 @@
 ---
-title: "Connect Oracle to dbt Core"
+title: "Connect Oracle to dbt v1"
 sidebar_label: "Oracle"
 description: "Read this guide to learn about the Oracle warehouse setup in dbt."
 id: "oracle-setup"
@@ -15,6 +15,7 @@ meta:
   slack_channel_link: 'https://getdbt.slack.com/archives/C01PWH4TXLY'
   platform_name: 'Oracle'
   config_page: '/reference/resource-configs/oracle-configs'
+availability: local_free
 ---
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
@@ -334,25 +335,6 @@ export DBT_ORACLE_CONNECT_STRING="(description=(retry_count=20)(retry_delay=3)(a
 
 <File name='~/.dbt/profiles.yml'>
 
-<VersionBlock lastVersion="1.10">
-
-```yaml
-dbt_test:
-   target: "{{ env_var('DBT_TARGET', 'dev') }}"
-   outputs:
-      dev:
-         type: oracle
-         user: "{{ env_var('DBT_ORACLE_USER') }}"
-         pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
-         database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
-         schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
-         connection_string: "{{ env_var('DBT_ORACLE_CONNECT_STRING') }}"
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```yaml
 dbt_test:
    target: "{{ env_var('DBT_ENGINE_TARGET', 'dev') }}"
@@ -365,8 +347,6 @@ dbt_test:
          schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
          connection_string: "{{ env_var('DBT_ORACLE_CONNECT_STRING') }}"
 ```
-
-</VersionBlock>
 
 </File>
 </TabItem>
@@ -386,31 +366,6 @@ export DBT_ORACLE_SERVICE=example_high.adb.oraclecloud.com
 
 <File name='~/.dbt/profiles.yml'>
 
-<VersionBlock lastVersion="1.10">
-
-```yaml
-dbt_test:
-   target: "{{ env_var('DBT_TARGET', 'dev') }}"
-   outputs:
-      dev:
-         type: oracle
-         user: "{{ env_var('DBT_ORACLE_USER') }}"
-         pass: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
-         protocol: "tcps"
-         host: "{{ env_var('DBT_ORACLE_HOST') }}"
-         port: 1522
-         service: "{{ env_var('DBT_ORACLE_SERVICE') }}"
-         database: "{{ env_var('DBT_ORACLE_DATABASE') }}"
-         schema: "{{ env_var('DBT_ORACLE_SCHEMA') }}"
-         retry_count: 1
-         retry_delay: 3
-         threads: 4
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```yaml
 dbt_test:
    target: "{{ env_var('DBT_ENGINE_TARGET', 'dev') }}"
@@ -429,8 +384,6 @@ dbt_test:
          retry_delay: 3
          threads: 4
 ```
-
-</VersionBlock>
 
 </File>
 

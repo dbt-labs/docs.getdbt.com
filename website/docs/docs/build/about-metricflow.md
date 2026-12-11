@@ -6,31 +6,37 @@ sidebar_label: About MetricFlow
 tags: [Metrics, Semantic Layer]
 pagination_next: "docs/build/join-logic"
 pagination_prev: null
+availability: all_users
 ---
 
 This guide introduces MetricFlow's fundamental ideas for people new to this feature. MetricFlow, which powers the <Constant name="semantic_layer" />, helps you define and manage the logic for your company's metrics. It's an opinionated set of abstractions and helps data consumers retrieve metric datasets from a data platform quickly and efficiently.
 
 MetricFlow handles SQL query construction and defines the specification for dbt semantic models and metrics. It allows you to define metrics in your dbt project and query them with [MetricFlow commands](/docs/build/metricflow-commands) whether in <Constant name="dbt" /> or <Constant name="core" />.
 
+<VersionBlock firstVersion="2.0">
+
+In the <Constant name="studio_ide" />, <Constant name="wizard" /> Desktop, and the Wizard CLI, MetricFlow turns your questions about metrics into SQL. It uses the metric's definition and applies filters from both the definition and your question. Refer to [How dbt Wizard queries metrics](/docs/dbt-ai/wizard-how-it-works#how-dbt-wizard-queries-metrics).
+
+</VersionBlock>
 
 ## Prerequisites
 Before you start, consider the following guidelines:
 
 <VersionBlock lastVersion="1.11">
 
-- Define metrics in YAML and query them using these [new metric specifications](https://github.com/dbt-labs/dbt-core/discussions/7456).
-- You must be on [dbt version](/docs/dbt-versions/upgrade-dbt-version-in-cloud) 1.6 or higher to use MetricFlow. 
+- Define metrics in YAML and query them using these [new metric specifications](https://github.com/dbt-labs/dbt/discussions/7456).
+- You must be on [dbt version](/docs/dbt-versions/upgrade-dbt-platform-version) 1.6 or higher to use MetricFlow. 
 - Use MetricFlow with Snowflake, BigQuery, Databricks, Postgres (<Constant name="core" /> only), Trino, or Redshift. 
-- Discover insights and query your metrics using the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl) and its diverse range of [available integrations](/docs/cloud-integrations/avail-sl-integrations). 
+- Discover insights and query your metrics using the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl) and its diverse range of [available integrations](/docs/platform-integrations/avail-sl-integrations). 
 
 </VersionBlock>
 
 <VersionBlock firstVersion="1.12">
 
 - Define metrics in YAML and query them using the [latest metric specifications](/docs/build/semantic-models).
-- Available on the [<Constant name="fusion_engine"/>](/docs/fusion/install-fusion) or [dbt Latest](/docs/dbt-versions/cloud-release-tracks) in the <Constant name="dbt_platform" />.
+- Available on the [<Constant name="fusion_engine"/>](/docs/local/install-dbt) or [dbt Latest](/docs/dbt-versions/dbt-release-tracks) in the <Constant name="dbt_platform" />.
 - Use MetricFlow with Snowflake, BigQuery, Databricks, Postgres (<Constant name="core" /> only), or Redshift. 
-- Discover insights and query your metrics using the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl) and its diverse range of [available integrations](/docs/cloud-integrations/avail-sl-integrations).
+- Discover insights and query your metrics using the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl) and its diverse range of [available integrations](/docs/platform-integrations/avail-sl-integrations).
 
 </VersionBlock>
 
@@ -39,7 +45,7 @@ Before you start, consider the following guidelines:
 
 MetricFlow is a SQL query generation tool designed to streamline metric creation across different data dimensions for diverse business needs. 
 - It operates through YAML files, where a semantic graph links language to data. This graph comprises [semantic models](/docs/build/semantic-models) (data entry points) and [metrics](/docs/build/metrics-overview) (functions for creating quantitative indicators).
-- MetricFlow is developed and maintained as part of the [Open Semantic Interchange (OSI)](https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/) initiative. 
+- MetricFlow is developed and maintained by dbt Labs and works with the [Apache Ossie](https://github.com/apache/ossie) format. Starting in <Constant name="dbt" /> v1.12, you can also define semantic models using [Ossie documents](/docs/build/ossie-semantic-models) as an alternative to dbt's native YAML configuration.
 - MetricFlow is compatible with dbt version 1.6 and higher.
 - MetricFlow is distributed under the [Apache 2.0 license](https://github.com/dbt-labs/metricflow/blob/main/LICENSE). Data practitioners and enthusiasts are highly encouraged to contribute. Read more about [MetricFlow's license history](https://github.com/dbt-labs/metricflow?tab=readme-ov-file#license-history). 
 - As a part of the <Constant name="semantic_layer" />, MetricFlow empowers organizations to define metrics using YAML abstractions.
@@ -80,7 +86,7 @@ For a semantic model, there are three main pieces of metadata:
 </VersionBlock>
 
 <VersionBlock lastVersion="1.11">
-<Lightbox src="/img/docs/dbt-cloud/semantic-layer/semantic_foundation.jpg" width="70%" title="A semantic model is made up of different components: Entities, Measures, and Dimensions."/>
+<Lightbox src="/img/docs/dbt-platform/semantic-layer/semantic_foundation.jpg" width="70%" title="A semantic model is made up of different components: Entities, Measures, and Dimensions."/>
 </VersionBlock>
 
 ### Metrics 
@@ -120,8 +126,6 @@ The following example data is based on the Jaffle Shop repo. You can view the co
 
 - `orders` is a production data platform export that has been cleaned up and organized for analytical consumption
 - `customers` is a partially denormalized table in this case with a column derived from the orders table through some upstream process
-
-<!-- ![MetricFlow-SchemaExample](/img/docs/building-a-dbt-project/MetricFlow-SchemaExample.jpeg) -->
 
 To make this more concrete, consider the metric `order_total`, which is defined using the SQL expression:
 

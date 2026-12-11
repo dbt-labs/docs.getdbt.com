@@ -3,6 +3,7 @@ title: "How to find your dbt MCP IDs"
 sidebar_label: "Finding your IDs"
 description: "Step-by-step instructions for finding the numeric IDs needed for dbt MCP configuration."
 id: "mcp-find-ids"
+availability: all_users
 ---
 
 Several dbt MCP environment variables and headers require numeric IDs from your <Constant name="dbt_platform"/> account. This guide shows exactly where to find each one.
@@ -33,10 +34,10 @@ Your hostname is the domain you use to access <Constant name="dbt_platform"/>. B
 | Account type | Example Access URL | DBT_HOST value |
 | --- | --- | --- |
 | US multi-tenant | `cloud.getdbt.com` | `cloud.getdbt.com` |
-| Multi-cell | `abc123.us1.dbt.com` | `us1.dbt.com` (set `MULTICELL_ACCOUNT_PREFIX=abc123`) |
+| Accounts with a subdomain prefix | `abc123.us1.dbt.com` | `abc123.us1.dbt.com` |
 | Single-tenant | `your-company.getdbt.com` | `your-company.getdbt.com` |
 
-For more information on regions and hosting, refer to [Access, Regions, & IP addresses](/docs/cloud/about-cloud/access-regions-ip-addresses).
+For more information on regions and hosting, refer to [Access, Regions, & IP addresses](/docs/platform/about-platform/access-regions-ip-addresses).
 
 ## DBT_ACCOUNT_ID (account ID) {#dbt-account-id}
 
@@ -49,7 +50,7 @@ Alternatively, see [Finding your user and account IDs](/faqs/Accounts/find-user-
 ## DBT_PROD_ENV_ID (production environment ID) {#dbt-prod-env-id}
 
 1. Log in to your <Constant name="dbt_platform"/> account.
-2. Go to **Deploy** → **Environments**.
+2. Go to **Orchestration** → **Environments**.
 3. Click on your production environment.
 4. The environment ID is in the URL: `https://cloud.getdbt.com/deploy/ACCOUNT_ID/projects/PROJECT_ID/environments/ENVIRONMENT_ID`. So for example, if the URL is `https://YOUR_ACCESS_URL/deploy/12345/projects/67890/environments/54321`, the environment ID would be `54321`.
 
@@ -89,6 +90,6 @@ Used for shared or team setups. Better for CI/automation.
 
 1. Go to **Account settings** → **API tokens** → **Service tokens**.
 2. Click **+ New token**, assign the required permissions, and copy the token value.
-3. For full MCP access, the service token needs at least `Semantic Layer Only`, `Metadata Only`, and `Developer` permissions.
+3. Assign the `Developer` permission set, scoped either to the project that owns the environment you'll use for `x-dbt-prod-environment-id` or to all projects. A token without this permission set is rejected with a `401` when the MCP client connects. No other permission sets are required.  `Developer` can only be assigned to a service token on Enterprise and Enterprise+ plans; on other plans, use [OAuth](/docs/dbt-ai/setup-remote-mcp#oauth-remote-mcp).
 
-For more information, see [User tokens (PAT)](/docs/dbt-cloud-apis/user-tokens) and [Service tokens](/docs/dbt-cloud-apis/service-tokens).
+For more information, see [User tokens (PAT)](/docs/dbt-apis/user-tokens) and [Service tokens](/docs/dbt-apis/service-tokens).
