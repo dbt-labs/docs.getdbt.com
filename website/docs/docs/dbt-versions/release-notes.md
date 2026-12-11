@@ -55,8 +55,17 @@ The full list lives in website/release-note-areas.json.
 
 ##### Wizard
 
+- **New:** GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 are now available in the <Constant name="wizard" /> model picker. When you choose **Auto**, <Constant name="wizard" /> now uses GPT-6.2 Sol if it's available to your account. The models you see depend on your account's AI providers and the model families your admin turned on. Learn more about [choosing a model](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
+- **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
 - **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** &rarr; **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
+- **Enhancement:** Lineage that <Constant name="wizard" /> looks up now shows up as a lineage graph in the chat. In the <Constant name="studio_ide" />, <Constant name="wizard" /> reads lineage from your development session, so it includes models you just created or changed, even before you commit them. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide#lineage-in-chat).
+- **Enhancement:** In the [home tab](/docs/platform/wizard-home), <Constant name="wizard" /> no longer commits directly to your environment's [custom primary branch](/faqs/Environments/custom-branch-settings), or pushes `main` or `master` when another branch is your primary branch. It creates a new branch and pushes that instead.
 - **Enhancement:** Files you @-mention in the <Constant name="wizard" /> message box in <Constant name="dbt_platform"/> now show as chips with a file icon, both while you type and in sent messages. Press <kbd>Tab</kbd> or <kbd>Enter</kbd> to pick a suggestion, and backspace into a chip to edit it as text. In the <Constant name="studio_ide" />, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
+- **Fix:** When you stop a [background chat](/docs/platform/wizard-home#background-chats), <Constant name="wizard" /> now stops after the step that's already running, instead of first running every tool call it had queued.
+- **Fix:** Reopening a [background chat](/docs/platform/wizard-home#background-chats) just as it finishes no longer shows duplicate completion footers for the same turn.
+- **Fix:** When a job run artifact is too large to download, `get_job_run_artifacts` now tells <Constant name="wizard" /> that changing the filter won't help and points it to the model metadata and lineage tools, instead of retrying the same download. This also applies to the remote dbt MCP server. Refer to [Available tools](/docs/dbt-ai/mcp-available-tools).
+- **Fix:** If you're an admin, the button in the <Constant name="wizard" /> panel now takes you to the <Constant name="wizard" /> usage page in **Account settings** when your trial hasn't started, your trial has expired, or you've reached your spend limit.
+- **Behavior change:** The <Constant name="wizard" /> [home tab](/docs/platform/wizard-home) no longer starts a <Constant name="studio_ide" /> development session for developers. Instead, each chat gets its own copy of your project, and <Constant name="wizard" /> edits files, runs dbt commands, and uses git there.
 
 #### dbt State {#dbt-state-december-2026}
 
@@ -370,6 +379,7 @@ Admins can check their settings and update the default as needed. This is availa
 
 ##### Wizard
 
+- **Enhancement:** You can now set a $0 monthly [spend limit](/docs/dbt-ai/pricing-billing/trial-and-billing#manage-your-spend-limit) for <Constant name="wizard" /> to immediately stop all paid usage account-wide. You can also set a limit below your current period's accrued spend. <Constant name="dbt_platform" /> shows a warning instead of blocking submission, and the limit takes effect right away.
 - **Enhancement:** Account admins now receive email when <Constant name="wizard" /> usage credits are exhausted, with separate notices for accounts that have no usage commitment and accounts that have used their full commitment.
 - **Fix:** Pinned models in the <Constant name="wizard" /> context card now display the model name (for example, `customers`) instead of the raw metadata unique ID (for example, `model.jaffle_shop.customers`).
 
@@ -402,6 +412,9 @@ Admins can check their settings and update the default as needed. This is availa
 #### APIs, Identity, and Administration {#apis-identity-and-administration-september-2026}
 
 - **Private beta:** Enterprise and Enterprise+ accounts can now [bring their own GitHub application](/docs/platform/git/connect-github#custom-github-application) to natively connect GitHub Enterprise Server (self-hosted) and GitHub Enterprise Cloud with data residency (hosted on `ghe.com`), instead of using a git URL and SSH. Reach out to your account manager to join the private beta.
+- **Enhancement:** The billing period pane in workspace settings now shows a "Day X of Y" tally instead of "X days left." The total days are calculated from the actual billing window length, so the tally stays accurate for billing periods shorter or longer than 30 days.
+- **Enhancement:** The Models built (Enterprise Usage by Month) chart now always displays a rolling 12-month window ending at the current month. Expired or completed billing plans no longer anchor the window to the plan end date.
+- **Enhancement:** The List Service Tokens endpoint (`GET /api/v3/accounts/{account_id}/service-tokens/`) now accepts `limit` and `offset` query parameters. A query with no parameters still returns all service tokens, so existing callers keep the same results.
 - **Enhancement:** The external metadata ingestion checkbox in connection settings is now hidden unless it is already enabled for that connection. The toggle has also been removed from the account-level settings page.
 - **Enhancement:** Read-only users can now see their assigned analytics connection in project settings instead of **Not configured**.
 - **Enhancement:** When a GitLab host is unreachable, affected API endpoints now return HTTP 503 with the message "GitLab is unavailable, please try again." instead of an unclear failure. This applies when you create a repository or list GitLab groups.
@@ -418,6 +431,9 @@ Admins can check their settings and update the default as needed. This is availa
 #### Integrations {#integrations-september-2026}
 
 - **New:** [DuckDB support for Apache Iceberg](/docs/build/iceberg/adapters/duckdb-iceberg-support) is now generally available for local use with <Constant name="fusion" />.
+- **Enhancement:** GitHub integration flows now return HTTP 503 with the message "GitHub is temporarily unavailable. Please try again in a few minutes." during GitHub outages, timeouts, and upstream 5xx errors, instead of a raw or generic failure.
+- **Fix:** When a connection test fails because an adapter requires a higher dbt version than the environment provides, you now see a clear HTTP 400 error message instead of a generic HTTP 500 server error.
+- **Fix:** When a managed repository cannot be downloaded because of a GitHub App permissions issue, you now see the message "This managed repository couldn't be downloaded due to a dbt Labs configuration issue. Please contact support." instead of a silent or generic failure.
 
 #### dbt platform {#dbt-platform-september-2026}
 
