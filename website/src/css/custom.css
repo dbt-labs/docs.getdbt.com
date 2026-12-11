@@ -2168,12 +2168,19 @@ button .DocSearch-Button-Keys {
     background-color: #FFF !important;
     color: #6A7282 !important;
   }
+  /* Target the search wrapper by both class and structure to ensure the padding
+     is zeroed and width is constrained regardless of CSS module class name. */
+  div[class*="navbarSearchContainer"],
+  .navbar__items--right > div:has(button.DocSearch-Button) {
+    flex: 0 0 auto;
+    padding: 0 !important;
+  }
+
   button.DocSearch-Button {
     border: 1px solid #D1D5DC;
     border-radius: 12px;
     height: 40px;
-    min-width: 188px;
-    width: 100%;
+    width: 170px !important;
     font-family: var(--font-sans);
   }
 
@@ -2195,22 +2202,30 @@ button .DocSearch-Button-Keys {
   /* keys wrapper */
   button .DocSearch-Button-Keys {
     border: none;
-    padding: 0.24em 0.5em;
+    padding: 0 0.25em;
     gap: 0;
-    margin-right: -13px;
+    margin-right: 0;
     display: flex;
+    min-width: 0;
   }
 
-  /* single key */
+  /* single key — no box, no border, no background; override fixed 24px width
+     from new docsearch which was creating a gap between ⌘ and K */
   button .DocSearch-Button-Key {
-    font-size: 1.12rem;
-    line-height: 1em;  
-    vertical-align: middle; 
-    margin-right: 0;
-    padding: 0.24em 0.4em 2px;
-    width: 0;
-    height: 1em;
-    gap: 0;
+    vertical-align: middle;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    font-size: 1rem;
+  }
+
+  /* remove the extra gap docsearch adds after the ctrl (⌘) key */
+  button .DocSearch-Button-Key:first-child {
+    margin-inline-end: 0;
   }
 
   /* Add dark background on hover for searchbox */
@@ -2219,6 +2234,13 @@ button .DocSearch-Button-Keys {
   [data-theme="dark"] button.DocSearch-Button:hover {
     background-color: #FFF !important;
     color: #6A7282 !important;
+  }
+
+  /* Restore symmetric padding so the icon is centered in the hover square,
+     and use margin-left to create the visual gap from the search box. */
+  .navbar__item:has(.navbar__account) {
+    padding: 10px !important;
+    margin-left: 1px;
   }
 }
 
