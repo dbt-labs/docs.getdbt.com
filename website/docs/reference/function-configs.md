@@ -21,6 +21,7 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 <TabItem value="project-yaml">
@@ -30,8 +31,13 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
 ```yml
 functions:
   [<resource-path>](/reference/resource-configs/resource-path):
-    # Function-specific configs are defined in the properties YAML file
-    # See functions/schema.yml examples below
+    [+](/reference/resource-configs/plus-prefix)[type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
+    [+](/reference/resource-configs/plus-prefix)[volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
+    [+](/reference/resource-configs/plus-prefix)[runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
+    [+](/reference/resource-configs/plus-prefix)[packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+    [+](/reference/resource-configs/plus-prefix)snowflake:
+      [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 
 ```
 
@@ -42,14 +48,14 @@ functions:
 
 <TabItem value="property-yaml">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 
 functions:
   - name: [<function-name>]
     config:
-      [type](/reference/resource-configs/type): scalar  # optional, defaults to scalar. Eventually will include aggregate | table
+      [type](/reference/resource-configs/type): scalar | aggregate # optional, defaults to scalar
       [volatility](/reference/resource-configs/volatility): deterministic | stable | non-deterministic # optional
       [runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
       [entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
@@ -63,6 +69,27 @@ functions:
       [tags](/reference/resource-configs/tags): <string> | [<string>]
       [meta](/reference/resource-configs/meta): {<dictionary>}
 
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [volatility](/reference/resource-configs/volatility)="deterministic" | "stable" | "non-deterministic",  # optional
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
 ```
 
 </File>
@@ -85,6 +112,7 @@ Functions support `database`, `schema`, and `alias` configurations just like mod
   values={[
     { label: 'Project YAML file', value: 'project-yaml', },
     { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL file config', value: 'config', },
   ]
 }>
 
@@ -111,7 +139,7 @@ functions:
 
 <TabItem value="property-yaml">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 
@@ -130,11 +158,35 @@ functions:
 </File>
 
 </TabItem>
+
+<TabItem value="config">
+
+<File name='functions/<function_name>.sql'>
+
+```sql
+{{ config(
+    [enabled](/reference/resource-configs/enabled)=true | false,
+    [tags](/reference/resource-configs/tags)="<string>" | ["<string>"],
+    [database](/reference/resource-configs/database)="<string>",
+    [schema](/reference/resource-properties/schema)="<string>",
+    [alias](/reference/resource-configs/alias)="<string>",
+    [meta](/reference/resource-configs/meta)={<dictionary>}
+) }}
+
+-- function body
+```
+
+</File>
+
+</TabItem>
 </Tabs>
 
 
 ## Configuring functions
-Functions are configured in YAML files, either in `dbt_project.yml` or within an individual function's YAML properties file. The function body is defined in a SQL file in the `functions/` directory.
+
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with `{{ config() }}` in the function's SQL file. The body lives in a SQL, Python, or JavaScript file under `functions/`. JavaScript bodies need <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
+
+In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn't support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
 
 Function configurations, like model configurations, are applied hierarchically. For more info, refer to [config inheritance](/reference/define-configs#config-inheritance). 
 
@@ -156,7 +208,7 @@ functions:
 
 
 #### Apply the `schema` configuration to all functions in your project
-To apply a configuration to all functions in your project only (i.e. _excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
+To apply a configuration to all functions in your project only (that is, _excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
 
 For a project named `jaffle_shop`:
 
@@ -175,9 +227,9 @@ Similarly, you can use the name of an installed package to configure functions i
 
 #### Apply the `schema` configuration to one function only
 
-To apply a configuration to one function only in a properties file, specify the configuration in the function's `config` block:
+To apply a configuration to one function only in a properties YAML file, specify the configuration in the function's `config` block:
 
-<File name='functions/schema.yml'>
+<File name='functions/is_positive_int.yml'>
 
 ```yml
 
@@ -198,6 +250,20 @@ functions:
   jaffle_shop:
     is_positive_int:
       +schema: udf_schema
+```
+
+</File>
+
+You can also set configs with a `{{ config() }}` block at the top of the function's SQL file:
+
+<File name='functions/is_positive_int.sql'>
+
+```sql
+{{ config(
+    schema='udf_schema'
+) }}
+
+select a_string rlike '^[0-9]+$'
 ```
 
 </File>
@@ -228,7 +294,7 @@ functions:
 
 </File>
 
-<File name='functions/schema.yml'>
+<File name='functions/is_positive_int.yml'>
 
 ```yml
 

@@ -65,7 +65,7 @@ This property is supported in [Snowflake](https://docs.snowflake.com/en/develope
 
 When you use `default_value`, the order of your arguments matter. Any required arguments (those without default values) have to come before optional ones. Here's an example with the correct order: 
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 functions:
@@ -102,7 +102,7 @@ sum_2_values()                 # ❌ error: val1 is required and must be passed
 
 ### Simple function arguments
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 
@@ -120,7 +120,7 @@ functions:
 
 ### Complex data types
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 
@@ -142,7 +142,7 @@ functions:
 
 ### Array data types (BigQuery example)
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 
