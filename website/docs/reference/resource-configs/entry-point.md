@@ -56,7 +56,7 @@ def main(a_string: str) -> int:
 
 After defining the UDF, you can specify `main` as the `entry_point` in the YAML file. `entry_point: main` points to the `main` function as the entry point for the UDF, while `_digits_only` and `_to_flag` are helper functions.
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 functions:
