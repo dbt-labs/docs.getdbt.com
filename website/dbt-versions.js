@@ -127,7 +127,6 @@ exports.versionedPages = [
   { page: "docs/dbt-ai/dbt-evals/config", firstVersion: "2.1" },
   { page: "reference/project-configs/skill-paths", firstVersion: "2.0" },
   { page: "docs/dbt/fusion", firstVersion: "2.0" },
-  { page: "docs/dbt/dbt-availability", firstVersion: "2.0" },
   { page: "docs/dbt/dbt-readiness", firstVersion: "2.0" },
   { page: "docs/dbt/new-concepts", firstVersion: "2.0" },
   { page: "docs/dbt/supported-features", firstVersion: "2.0" },
