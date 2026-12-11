@@ -20,6 +20,8 @@ Now that you've built your customer model, you need to commit the changes you ma
 
 Use <Constant name="dbt" />'s Scheduler to deploy your production jobs confidently and build observability into your processes. You'll learn to create a deployment environment and run a job in the following steps.
 
+<EnvSwitch />
+
 ### Create a deployment environment
 
 1. From the main menu, go to **Orchestration** > **Environments**.

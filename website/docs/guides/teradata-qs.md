@@ -4,6 +4,7 @@ id: "teradata"
 level: 'Beginner'
 icon: 'teradata'
 tags: ['dbt platform', 'Quickstart','Teradata']
+quickstart_interactive: true
 hide_table_of_contents: true
 agent_guidance:
   pacing: In the first reply, confirm the reader’s prerequisites and connection path before listing steps. Then default to one guide section per reply (combine two or three short sections), with all its steps, labeled Step 1, Step 2, and so on, and confirm the success check before continuing. If the reader asks for a different pace, follow it.
@@ -628,6 +629,8 @@ Adding [documentation](/docs/build/documentation) to your project allows you to 
 
 3. Click the book icon in the Develop interface to launch documentation in a new tab.
 
+<LineageExplorer />
+
 #### FAQs
 
 <FAQ path="Docs/long-descriptions" />
@@ -656,6 +659,8 @@ Now that you've built your customer model, you need to commit the changes you ma
 ## Deploy dbt
 
 Use <Constant name="dbt" />'s Scheduler to deploy your production jobs confidently and build observability into your processes. You'll learn to create a deployment environment and run a job in the following steps.
+
+<EnvSwitch />
 
 ### Create a deployment environment
 

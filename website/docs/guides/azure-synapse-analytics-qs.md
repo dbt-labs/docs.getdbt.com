@@ -5,6 +5,7 @@ level: 'Beginner'
 icon: 'azure-synapse-analytics-2'
 hide_table_of_contents: true
 tags: ['dbt platform','Quickstart']
+quickstart_interactive: true
 ---
 
 <div style={{maxWidth: '900px'}}>
