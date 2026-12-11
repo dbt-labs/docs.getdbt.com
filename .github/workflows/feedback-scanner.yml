@@ -1,0 +1,50 @@
+name: Docs feedback scanner
+
+# Live closer for feedback widget issues.
+#
+# Reads open issues whose Feedback source is
+# "Docs feedback widget | negative | Something else".
+# Closes an issue when the comment never says what to change, then
+# posts the issue link and the reason to Slack.
+#
+# Leaves the issue open when it names something specific, contains
+# profanity, has the needs-triage label, or we are not sure.
+# Product feedback stays open for the team. "Already documented"
+# stays open, because that close needs a real page link.
+#
+# Positive Something else is not scanned. That is still an open question.
+#
+# Friday 14:00 UTC is 9:00 AM US Eastern standard time (10:00 AM during
+# daylight time). GitHub only runs this schedule from the default branch,
+# after this file is merged.
+#
+# Repo secret: DOCS_FEEDBACK_SCANNER_SLACK_WEBHOOK
+# Incoming webhook for #tmp-test-agents. If it is missing, the job
+# fails and no issues are closed.
+
+on:
+  schedule:
+    - cron: "0 14 * * 5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    if: github.repository == 'dbt-labs/docs.getdbt.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Scan feedback issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SLACK_WEBHOOK_URL: ${{ secrets.DOCS_FEEDBACK_SCANNER_SLACK_WEBHOOK }}
+        run: node .github/scripts/feedback-scanner.js
