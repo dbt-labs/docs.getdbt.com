@@ -4,9 +4,13 @@ title: Function properties
 
 <VersionCallout version="1.11" /> 
 
-Function properties can be declared in `.yml` files under a `functions` key.
+Function properties are YAML properties you define for a [user-defined function (UDF)](/docs/build/udfs). Declare them in `.yml` files under a `functions` key to set things like description, arguments, and return type.
 
-We recommend that you put them in the `functions/` directory. You can name these files `schema.yml` or `whatever_you_want.yml`, and nest them in subfolders within that directory.
+The properties YAML file pairs with a SQL, Python, or JavaScript body under `functions/`. JavaScript bodies need <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
+
+Put properties under `functions:`, one list entry per function. Set `config` (and other properties) on each `- name:` entry. You can't share one `config` at the `functions:` level; use YAML anchors and aliases to reuse values.
+
+We recommend putting these files in the `functions/` directory. You can name them `properties.yml` or `whatever_you_want.yml`, and nest them in subfolders.
 
 <File name='functions/<filename>.yml'>
 
@@ -34,8 +38,8 @@ functions:
     [returns](/reference/resource-properties/returns): # required
       data_type: <string> # required, warehouse-specific
       description: <markdown_string> # optional
-    [overloads](/reference/resource-properties/overloads): # optional, SQL UDFs (Snowflake and Postgres) and Python UDFs (Snowflake), available in v1.12+
-      - defined_in: <string> # required, name of the SQL or Python file containing this overload's body
+    [overloads](/reference/resource-properties/overloads): # optional, SQL UDFs (Snowflake and Postgres) and Python and JavaScript UDFs (Snowflake), available in v1.12+
+      - defined_in: <string> # required, name of the SQL, Python, or JavaScript file containing this overload's body
         arguments: # optional
           - name: <string> # required if arguments is specified
             data_type: <string> # required if arguments is specified, warehouse-specific
@@ -53,7 +57,7 @@ functions:
 
 ## Example
 
-<File name='functions/schema.yml'>
+<File name='functions/is_positive_int.yml'>
 
 ```yml
 functions:
