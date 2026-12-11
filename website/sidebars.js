@@ -272,6 +272,7 @@ const sidebarSettings = {
                         "docs/platform/secure/private-connectivity/azure/azure-teradata",
                         "docs/platform/secure/private-connectivity/azure/azure-self-hosted",
                         "docs/platform/secure/private-connectivity/azure/azure-ingress",
+                        "docs/platform/secure/private-connectivity/azure/azure-ingress-private-only",
                       ],
                     },
                     {
@@ -453,6 +454,16 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-ai/package-skills",
+        {
+          type: "category",
+          label: "Test agents with evals",
+          collapsed: true,
+          link: { type: "doc", id: "docs/dbt-ai/dbt-evals/overview" },
+          items: [
+            "docs/dbt-ai/dbt-evals/overview",
+            "docs/dbt-ai/dbt-evals/config",
+          ],
+        },
         {
           type: "category",
           label: "dbt Copilot",
@@ -1469,6 +1480,7 @@ const sidebarSettings = {
             "reference/resource-configs/evaluate-volatile-sql",
             "reference/resource-configs/pre-clone",
             "reference/resource-configs/execute-hooks-on-any-reuse",
+            "reference/resource-configs/ignore-external-modifications",
             "reference/resource-configs/defer-to-target",
             "reference/resource-configs/allow-clones",
             "reference/resource-configs/metadata-warehouse",

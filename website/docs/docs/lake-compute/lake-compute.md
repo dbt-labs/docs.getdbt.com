@@ -19,7 +19,7 @@ Lake Compute is a hosted, serverless compute engine for running dbt models, powe
 
 Lake Compute supports two execution models:
 
-- **As a "sidecar" alongside your existing data warehouse, such as Snowflake or Databricks:**
+- **As a "sidecar" alongside your existing supported data warehouse:**
  Start small by moving some models to Lake Compute and keeping the rest in your primary warehouse. You choose the execution engine model by model, and you can move more models over time.
 - **As the primary compute adapter, along with an Iceberg catalog, such as Fivetran MDLS:** 
 Adopt completely by running all of your models on Lake Compute.
@@ -46,7 +46,6 @@ After you complete setup, you need a dbt project running on **dbt v2**. You also
 The currently supported data warehouses are:
 - Snowflake
 - BigQuery
-- Databricks
 
 In "sidecar" execution, Lake Compute runs alongside your warehouse, reading from and writing/propagating back to the warehouse’s managed Iceberg catalog (Snowflake Horizon or Databricks Unity) or, for BigQuery, publishing results to BigQuery as Iceberg tables through a BigLake connection.
 
@@ -125,5 +124,4 @@ Not yet supported:
 - [Lake Compute setup](/docs/lake-compute/compute-onboarding)
 - [Lake Compute with Snowflake](/docs/lake-compute/compute-onboarding-snowflake)
 - [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery)
-- [Lake Compute with Databricks](/docs/lake-compute/compute-onboarding-databricks)
 - [Lake Compute FAQs](/docs/lake-compute/compute-faq)

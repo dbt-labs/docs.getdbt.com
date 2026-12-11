@@ -22,6 +22,10 @@ availability: local_free
 
 # Connect Snowflake to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
 
 The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
@@ -252,11 +256,9 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 # Connect Snowflake to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/snowflake-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta}/>
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/snowflake-setup?version=2" />
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 
@@ -594,15 +596,15 @@ The `retry_all` flag along with the `connect_retries` count specification is int
 
 This section applies when your macros read `BINARY` columns from the results of [`run_query`](/reference/dbt-jinja-functions/run_query) or a [statement block](/reference/dbt-jinja-functions/statement-blocks).
 
-This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone set the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
+This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone sets the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
 
 Starting in dbt-snowflake v1.12.5, dbt-snowflake supports a newer major version of the Snowflake Python connector, which dbt-snowflake installs as a dependency. This version changes how `BINARY` values look in your macros when the result format is JSON:
-
+<SimpleTable>
 | Result format | dbt-snowflake v1.12.4 and earlier | dbt-snowflake v1.12.5 and later |
 | ------------- | ------------------------------- | ----------------------------- |
 | Arrow (default) | `bytearray` | `bytearray` |
 | JSON | `bytes` | `bytearray` |
-
+</SimpleTable>
 If you use the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
 
 To avoid this, cast the column to text in your SQL query. Do not parse the Python text. Use `to_varchar` with the `HEX` format. The result is the same in all versions of dbt-snowflake and in both result formats:
