@@ -5,6 +5,9 @@ import { ThumbsDown } from "./ThumbsDown";
 import styles from "./styles.module.css";
 
 const SOMETHING_ELSE = "Something else";
+const UPDATE_THIS_DOC = "Update this doc";
+// Reasons that open a prefilled GitHub issue as well as saving the vote
+const ISSUE_OPTIONS = [SOMETHING_ELSE, UPDATE_THIS_DOC];
 const GITHUB_NEW_ISSUE_URL =
   "https://github.com/dbt-labs/docs.getdbt.com/issues/new/choose";
 const GITHUB_IMPROVE_DOCS_URL =
@@ -12,12 +15,12 @@ const GITHUB_IMPROVE_DOCS_URL =
 
 // Opens the "Improve content" issue form with the page and feedback source filled in.
 // The source line is how the feedback app links the issue back to the vote:
-// "Docs feedback widget | positive | Something else"
-const buildIssueUrl = (isPositive) => {
+// "Docs feedback widget | negative | Update this doc"
+const buildIssueUrl = (isPositive, option) => {
   const params = new URLSearchParams({
     template: "a-improve-docs.yml",
     page: window.location.href,
-    source: `Docs feedback widget | ${isPositive ? "positive" : "negative"} | ${SOMETHING_ELSE}`,
+    source: `Docs feedback widget | ${isPositive ? "positive" : "negative"} | ${option}`,
   });
   return `${GITHUB_IMPROVE_DOCS_URL}?${params.toString()}`;
 };
@@ -34,14 +37,15 @@ const NOT_HELPFUL_OPTIONS = [
   "Help me get started faster",
   "Make it easier to find what I’m looking for",
   "Make it easier to understand the product and feature",
-  "Update this doc",
+  UPDATE_THIS_DOC,
   SOMETHING_ELSE,
 ];
 
 /**
  * Feedback component to handle visitor feedback for the current docs page.
  * Visitors pick a rating, then one predefined reason. "Something else"
- * opens a new GitHub issue instead of collecting free text.
+ * and "Update this doc" also open a new GitHub issue instead of
+ * collecting free text.
  * Rendered as a non-heading so it never shows up in the right-hand TOC.
  */
 export const Feedback = () => {
@@ -95,8 +99,12 @@ export const Feedback = () => {
     setSelectedOption(option);
 
     // Open the tab inside the click handler so popup blockers allow it
-    if (option === SOMETHING_ELSE) {
-      window.open(buildIssueUrl(rating), "_blank", "noopener,noreferrer");
+    if (ISSUE_OPTIONS.includes(option)) {
+      window.open(
+        buildIssueUrl(rating, option),
+        "_blank",
+        "noopener,noreferrer"
+      );
     }
 
     submit(option);
@@ -156,7 +164,7 @@ export const Feedback = () => {
                 >
                   <span>{option}</span>
                   <span className={styles.feedbackOptionIcon} aria-hidden="true">
-                    {option === SOMETHING_ELSE ? "↗" : "→"}
+                    {ISSUE_OPTIONS.includes(option) ? "↗" : "→"}
                   </span>
                 </button>
               </li>
