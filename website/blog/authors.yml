@@ -679,3 +679,10 @@ sam_ferguson:
   socials:
     linkedin: novaksam
   page: true
+sara_gawlinski:
+  name: Sara Gawlinski
+  title: Technical Product Marketing Manager
+  image_url: /img/blog/authors/sara-headshot.png
+  socials:
+    linkedin: saragawlinski
+  page: true

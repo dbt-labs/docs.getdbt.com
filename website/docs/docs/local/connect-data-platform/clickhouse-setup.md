@@ -21,6 +21,10 @@ availability: local_free
 
 # Connect ClickHouse to <Constant name="fusion" /> <Lifecycle status="beta" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 The ClickHouse adapter for the <Constant name="fusion_engine" /> connects to [ClickHouse](https://clickhouse.com) over HTTP or HTTPS. It supports [ClickHouse Cloud](https://clickhouse.com/cloud) and self-managed ClickHouse.
 
 ## Installing dbt
@@ -57,10 +61,6 @@ The ClickHouse adapter is under active development. If you encounter an issue, o
 
 # Connect ClickHouse to <Constant name="core" />
 
-<ProductCard text="Fusion compatible" url="/docs/local/connect-data-platform/clickhouse-setup?version=2" />
-
-A <Constant name="fusion" /> connection is also available.
-
 :::info Community plugin
 
 Some core functionality may be limited. If you're interested in contributing, check out the source code for each repository listed below.
@@ -69,7 +69,7 @@ Some core functionality may be limited. If you're interested in contributing, ch
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/clickhouse-setup?version=2" />
 
 </VersionBlock>
 
