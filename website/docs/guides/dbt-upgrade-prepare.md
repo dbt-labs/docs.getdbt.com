@@ -117,7 +117,7 @@ With the readiness experience enabled, you can monitor your project's eligibilit
 
 Common blockers to eligibility include:
 - No environment is on a [release track](/docs/dbt-versions/dbt-release-tracks#which-release-tracks-are-available) that supports <Constant name="fusion" /> (a pinned legacy version such as 1.9 blocks eligibility)
-- Your [data platform isn’t supported](/docs/dbt/supported-features?version=2.0#requirements). 
+- Your [data platform isn’t supported](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters). 
 - None of the project’s jobs have run successfully
 - The job hasn’t run in the last 7 days, or its most recent run failed, showing an unknown status.
 - The job isn’t on the **v1 Latest** release track.
