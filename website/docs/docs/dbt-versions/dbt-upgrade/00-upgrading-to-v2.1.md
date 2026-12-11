@@ -29,7 +29,7 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ### Memory and performance improvements
 
-dbt v2.1 uses significantly less memory and runs faster, based on tests across a large set of real-world projects of varying sizes:
+dbt v2.1 uses significantly less memory and runs faster than dbt v2, based on tests across a large set of real-world projects of varying sizes:
 
 - **Parsing**: 30–40% lower peak memory and 30–40% faster. Because dbt parses your project at the start of every command that reads it, commands like `parse`, `compile`, `build`, `run`, and `test` benefit from this improvement.
 - **Compiling and building**: Up to 30% lower peak memory, and often faster. Results vary depending on project size, configuration, and selection &mdash; runs that select a few models benefit the most, while full builds of large projects may see less improvement.
