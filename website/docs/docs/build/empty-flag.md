@@ -15,7 +15,7 @@ The `--empty` flag is not available for Python models. If you use the flag with 
 
 :::
 
-Use the `--empty` flag to validate the <Term id="dml">DML</Term> and <Term id="ddl">DDL</Term> against the warehouse. dbt executes your SQL with zero-row inputs so you can confirm column references, joins, and dependencies are correct without the cost of processing actual data. The [`run`](/reference/commands/run), [`build`](/reference/commands/build), [`snapshot`](/reference/commands/snapshot), and [`compile`](/reference/commands/compile) commands support the `--empty` flag. Starting in <Constant name="dbt" /> v1.12, [`seed`](/reference/commands/seed) also supports the `--empty` flag for building schema-only dry runs.
+Use the `--empty` flag to validate the <Term id="dml">DML</Term> and <Term id="ddl">DDL</Term> against the warehouse. dbt executes your SQL with zero-row inputs so you can confirm your code runs without the cost of processing actual data. The [`run`](/reference/commands/run), [`build`](/reference/commands/build), [`snapshot`](/reference/commands/snapshot), and [`compile`](/reference/commands/compile) commands support the `--empty` flag. Starting in <Constant name="dbt" /> v1.12, [`seed`](/reference/commands/seed) also supports the `--empty` flag for building schema-only dry runs.
 
 <VersionBlock firstVersion="2.1">
 
