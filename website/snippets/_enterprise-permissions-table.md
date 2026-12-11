@@ -29,7 +29,7 @@ Key:
 | Audit logs               | R             | -             | -                   | -                    | -                       | -                    | -               | R              | R      |
 | Auth provider            | W             | -             | -                   | -                    | -                       | -                    | -               | W              | R      |
 | Billing                  | W             | W             | -                   | -                    | -                       | -                    | -               | -              | R      |
-| Connections              | W             | -             | R<sup>**</sup>       | R                    | -                       | R                    | W               | -              | -      |
+| Connections              | W             | -             | R<sup>**</sup>       | R                    | -                       | R                    | W               | -              | R      |
 | Cost Insights            | R             | -             | R                   | R                    | -                       | -                    | R               | -              | R      |
 | Groups                   | W             | -             | -                   | -                    | -                       | -                    | R               | W              | R      |
 | Invitations              | W             | -             | -                   | -                    | -                       | -                    | W               | W              | R      |
