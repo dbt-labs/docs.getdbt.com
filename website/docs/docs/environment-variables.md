@@ -27,15 +27,12 @@ Two prefixes add behavior on top of the `DBT_` requirement:
 
 ### dbt platform order of precedence
 
-You can set an environment variable's value in several places in the <Constant name="dbt_platform" />. When a variable has more than one value, <Constant name="dbt" /> uses the following order of precedence (lowest to highest):
+You can set an environment variable's value in several places in the <Constant name="dbt_platform" />. When a variable is set in more than one place, <Constant name="dbt" /> uses the first match it finds in this list:
 
- <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/env-var-precdence.png" title="Environment variables order of precedence"/>
-
-
-1. The optional default argument you supply to the `env_var` Jinja function in code (_lowest precedence_). The project-wide default overrides it.
-2. The project-wide default value. An environment value overrides it.
-3. The environment level. A job override or a personal override overrides it.
-4. The job level (job override) or the <Constant name="studio_ide" /> level for an individual developer (personal override) (_highest precedence_).
+1. The job level (job override) or the <Constant name="studio_ide" /> level for an individual developer (personal override) _(highest precedence)_
+2. The environment level
+3. The project-wide default value
+4. The optional default argument you supply to the `env_var` Jinja function in code _(lowest precedence)_
 
 ### Setting environment variables
 
@@ -135,7 +132,7 @@ The `--project-dir` flag and the `DBT_PROJECT_DIR` and `DBT_ENGINE_PROJECT_DIR` 
 
 ### Local order of precedence
 
-When a variable is set in more than one place, the dbt CLI uses uses the first match in this list:
+When a variable is set in more than one place, the dbt CLI uses the first match in this list:
 
 1. **Shell environment:** Variables set directly in your shell (for example, `export DBT_MY_VAR=value`)
 2. **`.env` file:** Variables defined in the `.env` file
@@ -158,9 +155,9 @@ If a variable isn't loading as expected, check the lines above it in the `.env` 
 
 When a variable is set in more than one place, dbt VS Code uses the first match in this list:
 
-1. Shell environment (`process.env`)
+1. The `dbt.environmentVariables` VS Code setting
 2. `.env` file in your project folder
-3. The `dbt.environmentVariables` VS Code setting
+3. Shell environment (`process.env`)
 
 Unlike the CLI, values from the `.env` file or the `dbt.environmentVariables` setting override variables set in your shell. For more details, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
 
