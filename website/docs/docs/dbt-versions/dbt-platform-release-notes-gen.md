@@ -29,6 +29,12 @@ Release notes are grouped by date for single-tenant environments.
 
 ## December 9, 2026
 
+### New
+
+#### dbt AI and agents
+
+- **Debug failed runs with dbt Wizard**: **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
+
 ### Fixes
 
 #### Catalog
