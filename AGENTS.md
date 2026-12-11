@@ -55,7 +55,7 @@ Use this section if you're drafting, editing, or reviewing content in this repo.
 
 ### Project overview
 
-- **Framework**: Docusaurus 3.7.0, deployed on Vercel
+- **Framework**: Docusaurus 3.10.2, deployed on Vercel
 - **PR base branch**: `current`
 - **Content format**: Markdown (`.md`) and MDX (`.mdx`)
 
@@ -231,8 +231,8 @@ Managed in `website/dbt-versions.js`. First entry = latest/default.
 Show/hide content based on selected version:
 
 ```jsx
-<VersionBlock firstVersion="1.5" lastVersion="1.9">
-Content only visible for versions 1.5 through 1.9
+<VersionBlock firstVersion="1.11" lastVersion="1.99">
+Content only visible for versions 1.11 through 1.99
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">

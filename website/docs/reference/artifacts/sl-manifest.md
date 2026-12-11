@@ -28,13 +28,6 @@ Top-level keys for the semantic manifest are:
 - `project_configuration` &mdash; Contains information around your project configurations
 - `saved_queries` &mdash; Saves commonly used queries in MetricFlow
 </VersionBlock>
-<VersionBlock lastVersion="1.9">
-Top-level keys for the semantic manifest are:
--  `semantic_models` &mdash; Starting points of data with entities, dimensions, and measures, and correspond to models in your dbt project. 
--  `metrics` &mdash; Functions combining measures, constraints, and so on to define quantitative indicators.
-- `project_configuration` &mdash; Contains information around your project configurations
-- `saved_queries` &mdash; Saves commonly used queries in MetricFlow
-</VersionBlock>
 
 ### Example
 

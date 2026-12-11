@@ -269,6 +269,7 @@ var siteSettings = {
           <div class="footer-grid">
             <div class="footer-grid-item">
               <h3 class="heading-5">Resources</h3>
+              <a href='/docs/dbt-versions/release-notes'>Release notes</a>
               <a href='/docs/about-dbt-extension'>VS Code Extension</a>
               <a href="https://www.getdbt.com/resources" target="_blank">Resource Hub</a>
               <a href="https://www.getdbt.com/dbt-learn" target="_blank">dbt Learn</a>
@@ -565,8 +566,8 @@ var siteSettings = {
   ],
   future: {
     // Enables all Docusaurus Faster features
-    // experimental_faster: true,
-    experimental_faster: {
+    // faster: true,
+    faster: {
       swcJsLoader: true,
       swcJsMinimizer: true,
       swcHtmlMinimizer: true,

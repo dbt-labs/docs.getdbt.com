@@ -27,6 +27,17 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
+### Memory and performance improvements
+
+dbt v2.1 uses significantly less memory and runs faster than dbt v2, based on tests across a large set of real-world projects of varying sizes:
+
+- **Parsing**: 30–40% lower peak memory and 30–40% faster. Because dbt parses your project at the start of every command that reads it, commands like `parse`, `compile`, `build`, `run`, and `test` benefit from this improvement.
+- **Compiling and building**: Up to 30% lower peak memory, and often faster. Results vary depending on project size, configuration, and selection &mdash; runs that select a few models benefit the most, while full builds of large projects may see less improvement.
+
+### Implicit table alias rewrite for `--empty`
+
+Enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) flag to fix runtime errors when running [`--empty`](/docs/build/empty-flag) on SQL with implicit table aliases. When enabled, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries that preserve the alias. This flag is disabled by default.
+
 ### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.

@@ -48,8 +48,6 @@ This order is now in the "shipped" state, but we've lost the information about w
 
 ## Configuring snapshots
 
-<VersionBlock firstVersion="1.9">
-
 Configure your snapshots in YAML files to tell dbt how to detect record changes. Define snapshots configurations in YAML files, alongside your models, for a cleaner, faster, and more consistent set up. Place snapshot YAML files in the models directory or in a snapshots directory. 
 
 <File name='snapshots/orders_snapshot.yml'>
@@ -182,8 +180,6 @@ To add a snapshot to your project follow these steps. For users on versions 1.8 
 
     <SnapshotRunIntervalLimitations />
 
-</VersionBlock>
-
 ### Configuration best practices
 
 <Expandable alt_header="Use the timestamp strategy where possible">
@@ -214,8 +210,6 @@ This allows for straightforward date range filtering.
 The unique key is used by dbt to match rows up, so it's extremely important to make sure this key is actually unique! If you're snapshotting a source, I'd recommend adding a uniqueness test to your source ([example](https://github.com/dbt-labs/jaffle_shop/blob/8e7c853c858018180bef1756ec93e193d9958c5b/models/staging/schema.yml#L26)).
 </Expandable>
 
-<VersionBlock firstVersion="1.9">
-
 <Expandable alt_header="Use a schema that is separate to your models' schema">
 
 Snapshots can't be rebuilt. Because of this, it's a good idea to put snapshots in a separate schema so end users know they're special. From there, you may want to set different privileges on your snapshots compared to your models, and even run them as a different user (or role, depending on your warehouse) to make it very difficult to drop a snapshot unless you really want to.
@@ -227,8 +221,6 @@ Snapshots can't be rebuilt. Because of this, it's a good idea to put snapshots i
  If you need to clean or transform your data before snapshotting, create an ephemeral model or a staging model that applies the necessary transformations. Then, reference this model in your snapshot configuration. This approach keeps your snapshot definitions clean and allows you to test and run transformations separately.
 
 </Expandable>
-</VersionBlock>
-
 ### How snapshots work
 
 When you run the [`dbt snapshot` command](/reference/commands/snapshot):
@@ -242,14 +234,10 @@ When you run the [`dbt snapshot` command](/reference/commands/snapshot):
 
 <SnapshotFullRefresh />
 
-<VersionBlock firstVersion="1.9">
-
 #### Note 
 - These column names can be customized to your team or organizational conventions using the [snapshot_meta_column_names](#snapshot-meta-fields) config.
 - Use the `dbt_valid_to_current` config to set a custom indicator for the value of `dbt_valid_to` in current snapshot records (like a future date such as `9999-12-31`). By default, this value is `NULL`. When set, dbt will use this specified value instead of `NULL` for `dbt_valid_to` for current records in the snapshot table.
 - Use the [`hard_deletes`](/reference/resource-configs/hard-deletes) config to track hard deletes by adding a new record when row become "deleted" in source. Supported options are `ignore`, `invalidate`, and `new_record`.
-</VersionBlock>
-
 Snapshots can be referenced in downstream models the same way as referencing models — by using the [ref](/reference/dbt-jinja-functions/ref) function.
 
 ## Detecting row changes
@@ -276,8 +264,6 @@ The `timestamp` strategy requires the following configurations:
 
 **Example usage:**
 
-<VersionBlock firstVersion="1.9">
-
 <File name='snapshots/orders_snapshot.yml'>
 
 ```yaml
@@ -291,8 +277,6 @@ snapshots:
       updated_at: updated_at
 ```
 </File>
-</VersionBlock>
-
 ### Check strategy
 The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one. If the column values are identical, then dbt will not take any action.
 
@@ -312,8 +296,6 @@ The `check` snapshot strategy can be configured to track changes to _all_ column
 
 #### Example usage
 
-<VersionBlock firstVersion="1.9">
-
 <File name='snapshots/orders_snapshot.yml'>
 
 ```yaml
@@ -330,8 +312,6 @@ snapshots:
 ```
 
 </File>
-
-</VersionBlock>
 
 ####  Example usage with `updated_at`
 
@@ -363,8 +343,6 @@ In this example:
 - Use this approach when your `updated_at` column isn't reliable for tracking record updates, but you still want to use it &mdash; rather than the snapshot's execution time &mdash; whenever row changes are detected.
 
 ### Hard deletes (opt-in)
-
-<VersionBlock firstVersion="1.9">
 
 In dbt v1.9 and higher, the [`hard_deletes`](/reference/resource-configs/hard-deletes) config replaces the `invalidate_hard_deletes` config to give you more control on how to handle deleted rows from the source. The `hard_deletes` config is not a separate strategy but an additional opt-in feature that can be used with any snapshot strategy.
 
@@ -408,8 +386,6 @@ The resulting table will look like this:
 | 1  | shipped | 2024-01-01 11:05 | 2024-01-01 11:05 | 2024-01-01 11:20 | False          |
 | 1  | deleted | 2024-01-01 11:20 | 2024-01-01 11:20 | 2024-01-01 12:00 | True           |
 | 1  | restored | 2024-01-01 12:00 | 2024-01-01 12:00 |                 | False        |
-
-</VersionBlock>
 
 ## Snapshot meta-fields
 
