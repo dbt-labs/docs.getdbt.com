@@ -13,6 +13,7 @@ availability: platform_usage
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 import WizardVideoCourse from '/snippets/_wizard-video-course.md';
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
 import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
 
 # About dbt Wizard in dbt platform <Lifecycle status="beta" />
@@ -33,9 +34,9 @@ AI features are being enabled by default. They're already on for new accounts an
 - **[Studio IDE](/docs/dbt-ai/wizard-ide):** Work with <Constant name="wizard" /> alongside the code editor, console, and file explorer.
 - **[Terminal (CLI)](/docs/dbt-ai/wizard-cli):** Use the same agent from your terminal, with or without a <Constant name="dbt_platform" /> account.
 - **[Wizard Desktop](/docs/dbt-ai/wizard-desktop):** A native app for building and validating data, with rich data visualizations, data diffs, and lineage rendered alongside the chat.
+- **[Catalog search](/docs/explore/explore-projects#wizard-summary):** Open the full <Constant name="catalog" /> search results page to see the **Wizard summary** based on your search. To follow up in <Constant name="wizard" />, select a topic under **Continue asking about**.
 
 You can teach <Constant name="wizard" /> your team's conventions with [skills](/docs/dbt-ai/wizard-platform-skills), hand off bigger jobs to [subagents](/docs/dbt-ai/wizard-platform-subagents), or connect your project to other AI tools with the [<Constant name="dbt_platform" /> MCP server](/docs/dbt-ai/wizard-platform-mcp).
-
 
 ## What you can do
 
@@ -54,6 +55,12 @@ For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases)
 :::tip Best practices for using dbt Wizard
 Most of the workflows in [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) apply here too &mdash; the prompts work the same in <Constant name="studio_ide" /> and the <Constant name="wizard" /> home tab.
 :::
+
+## Wizard summary in Catalog <Lifecycle status="preview" /> {#wizard-summary-in-catalog}
+
+<WizardSummaryCatalogSearch />
+
+For search filters and other Catalog search features, refer to [Discover data with Catalog](/docs/explore/explore-projects#search-resources).
 
 ## Supported AI providers
 
