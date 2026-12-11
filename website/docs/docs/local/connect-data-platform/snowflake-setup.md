@@ -22,6 +22,10 @@ availability: local_free
 
 # Connect Snowflake to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
 
 The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
@@ -252,11 +256,9 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 # Connect Snowflake to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/snowflake-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta}/>
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/snowflake-setup?version=2" />
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 

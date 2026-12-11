@@ -1,5 +1,5 @@
 ---
-title: "dbt Quickstarts"
+title: "Quickstarts"
 id: get-started-dbt
 hide_table_of_contents: true
 pagination_next: null

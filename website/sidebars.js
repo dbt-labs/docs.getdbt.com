@@ -2,48 +2,50 @@ const sidebarSettings = {
   docs: [
     {
       type: 'html',
-      value: 'About',
+      value: 'Get started',
       className: 'sidebar-title',
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
-    "docs/dbt/supported-features",
-    "docs/dbt/dbt-releases",
-    {
-      type: "category",
-      label: "About the dbt platform",
-      link: { type: "doc", id: "docs/platform/about-platform/dbt-platform-features" },
-      items: [
-        "docs/platform/about-platform/architecture",
-        "docs/platform/about-platform/browsers",
-        "docs/platform/about-platform/login",
-        "docs/platform/about-platform/change-your-dbt-theme",
-        "docs/platform/about-platform/dbt-platform-features",
-        "docs/platform/about-platform/access-regions-ip-addresses",
-        "docs/platform/about-platform/account-url-migration",
-        "docs/platform/about-platform/tenancy",
-      ],
-    }, // About dbt platform directory
-    {
-      type: "category",
-      label: "Supported data platforms",
-      collapsed: true,
-      link: { type: "doc", id: "docs/supported-data-platforms" },
-      items: [
-        "docs/supported-data-platforms",
-        "docs/community-adapters",
-        "docs/contribute-dbt-adapters",
-      ],
-    }, // Supported data platforms directory
-    {
-      type: 'html',
-      value: 'Get started',
-      className: 'sidebar-title',
-    },
     "docs/get-started-dbt",
     {
       type: "category",
-      label: "Get started with dbt",
+      label: "About dbt",
+      collapsed: true,
+      items: [
+        "docs/dbt/supported-features",
+        "docs/dbt/dbt-releases",
+        {
+          type: "category",
+          label: "About the dbt platform",
+          link: { type: "doc", id: "docs/platform/about-platform/dbt-platform-features" },
+          items: [
+            "docs/platform/about-platform/architecture",
+            "docs/platform/about-platform/browsers",
+            "docs/platform/about-platform/login",
+            "docs/platform/about-platform/change-your-dbt-theme",
+            "docs/platform/about-platform/dbt-platform-features",
+            "docs/platform/about-platform/access-regions-ip-addresses",
+            "docs/platform/about-platform/account-url-migration",
+            "docs/platform/about-platform/tenancy",
+          ],
+        }, // About dbt platform directory
+        {
+          type: "category",
+          label: "Supported data platforms",
+          collapsed: true,
+          link: { type: "doc", id: "docs/supported-data-platforms" },
+          items: [
+            "docs/supported-data-platforms",
+            "docs/community-adapters",
+            "docs/contribute-dbt-adapters",
+          ],
+        }, // Supported data platforms directory
+      ],
+    }, // About dbt directory
+    {
+      type: "category",
+      label: "Set up and configuration",
       collapsed: true,
       link: { type: "doc", id: "docs/about-setup" },
       items: [

@@ -31,12 +31,11 @@ function resolveSubProductFromVersion(versionString) {
   return null;
 }
 
-// Default subProduct: first non-beta subProduct across all products
+// Default subProduct: the group-level entry of the first product (for example "v2").
+// The group entry mirrors the newest track but has no `stage`, so new readers get
+// the latest content without the prerelease banner that selecting the specific
+// beta entry (for example "dbt v2.1") shows.
 function getDefaultSubProductName() {
-  for (const product of products) {
-    const sp = product.subProducts.find((s) => !isPrerelease(s));
-    if (sp) return sp.name;
-  }
   return products[0]?.subProducts[0]?.name;
 }
 
@@ -242,9 +241,16 @@ export const VersionContextProvider = ({ value = "", children }) => {
   const latestStableRelease = versions.find((ver) => !ver?.isPrerelease)
 
   const fullVersion = currentSubProduct?.version || defaultSubProduct?.version;
-  const urlVersion = subProductName === currentProductName
-    ? fullVersion?.split('.')[0]
-    : fullVersion;
+  // Undefined until the selection has been resolved on the client. Otherwise
+  // useVersionUrlSync (a child effect, which runs before this provider's mount
+  // effect) would write the default's full version (?version=2.1) into the URL,
+  // and the provider would then resolve to that specific entry instead of the
+  // group-level default.
+  const urlVersion = !subProductName
+    ? undefined
+    : subProductName === currentProductName
+      ? fullVersion?.split('.')[0]
+      : fullVersion;
 
   const context = {
     version: fullVersion,
