@@ -49,7 +49,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### Catalog
 
-- **Wizard summary on Catalog search results**: The **Wizard summary** on Catalog search results is now available in public preview. After you run a keyword search and open the full results page, it can appear above the results, summarize the top matches, and offer **Continue asking about** topic buttons that open dbt Wizard with that search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
+- **Wizard summary in Catalog search results**: Now in public preview, dbt Wizard can summarize the top matches above the full keyword search results. Select a **Continue asking about** topic button to follow up in dbt Wizard with your search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
 - **See public models across projects**: [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 
 #### APIs, Identity, and Administration
