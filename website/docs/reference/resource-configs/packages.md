@@ -38,7 +38,7 @@ Python UDFs are currently supported in Snowflake and BigQuery. Each warehouse us
 
 <TabItem value="snowflake">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 functions:
@@ -78,7 +78,7 @@ $$
 
 <TabItem value="bigquery">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 functions:
