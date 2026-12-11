@@ -80,12 +80,14 @@ If you have access to **Billing & Usage** (labeled **Billing** on some accounts)
 
 As a Starter and Developer plan user, you can see how the account is tracking against the included models built. As an Enterprise plan user, you can see how much you have drawn down from your annual commit and how much remains.
 
-On each **Project home** page, any user with project access can see how many models are built each month, with top jobs by models built available on each **Environment** page.
+If Cost Insights isn't enabled, the **Project home** page shows how many models you build each month. Each **Environment** page shows which jobs build the most models.
 
-<Lightbox src="/img/docs/building-a-dbt-project/billing-project-page.jpg" width="80%" title="Your Project home page displays how many models are built each month."/>
+<Lightbox src="/img/docs/building-a-dbt-project/billing-project-models-built.png" width="80%" title="Your Project home page displays how many models are built each month when Cost Insights is not enabled."/>
 
-The **Job details** page's **Insights** tab shows models built per month for that job and which take longest to build. 
+If Cost Insights isn't enabled, go to **Orchestration** > **Jobs**, open a job, then open the **Overview** section and select the **Models** tab to see **Models built** and **Models reused**. Choose **Last week**, **Last 14 days**, or **Last 30 days**.
 
-<Lightbox src="/img/docs/building-a-dbt-project/billing-job-page.jpg" width="80%" title="View how many models are being built per month for a particular job by going to the 'Insights' tab in the 'Job details' page."/>
+<Lightbox src="/img/docs/building-a-dbt-project/billing-job-overview-models.png" width="80%" title="The Overview Models tab shows Models built and Models reused for the job when Cost Insights is not enabled."/>
+
+If you have Cost Insights enabled, refer to [Project dashboard](/docs/explore/explore-cost-data#project-dashboard) and [Job details](/docs/explore/explore-cost-data#job-details) in [Explore cost data page](/docs/explore/explore-cost-data) for more information on the Cost Insights charts (**Cost**, **Usage**, **Query run time**, and **Builds**).
 
 Usage data shown in <Constant name="dbt" /> is only an estimate and may be delayed, and some visualizations aren't available on legacy plans. Your final monthly usage appears on your monthly statements (Starter and Enterprise-tier plans).

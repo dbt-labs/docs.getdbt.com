@@ -55,7 +55,7 @@ Use this section if you're drafting, editing, or reviewing content in this repo.
 
 ### Project overview
 
-- **Framework**: Docusaurus 3.7.0, deployed on Vercel
+- **Framework**: Docusaurus 3.10.2, deployed on Vercel
 - **PR base branch**: `current`
 - **Content format**: Markdown (`.md`) and MDX (`.mdx`)
 
