@@ -13,7 +13,7 @@ You set an environment variable outside your project, then read it in your proje
 
 You can use environment variables in both the <Constant name="dbt_platform" /> and local development:
 
-- **[<Constant name="dbt_platform" />](#env-vars-in-dbt-platform):** Set values at the project, environment, or job level, or override them for yourself in the <Constant name="studio_ide" />.
+- **[<Constant name="dbt_platform" />](#env-vars-in-dbt-platform):** Set values at the project, environment, or job level, or set a personal override that applies only to your own work in the <Constant name="studio_ide" />.
 - **[Local development](#local-environment-variables):** Set values in your shell or in a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="fusion" /> or v1.12 or later. 
 
 ## Environment variables in the dbt platform {#env-vars-in-dbt-platform}
@@ -31,7 +31,6 @@ You can set an environment variable's value in several places in the <Constant n
 
  <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/env-var-precdence.png" title="Environment variables order of precedence"/>
 
-There are four levels of environment variables:
 
 1. The optional default argument you supply to the `env_var` Jinja function in code (_lowest precedence_). The project-wide default overrides it.
 2. The project-wide default value. An environment value overrides it.
@@ -64,7 +63,7 @@ Every job runs in a specific deployment environment. By default, a job inherits 
 
 ### Overriding environment variables at the personal level
 
-You can also set a personal override for an environment variable when you develop in the <Constant name="studio_ide" />. By default, <Constant name="dbt" /> uses the environment variable values set in the project's development environment. To see and override these values:
+You can set a personal override for an environment variable when you develop in the <Constant name="studio_ide" />. By default, <Constant name="dbt" /> uses the environment variable values set in the project's development environment. To see and override these values:
 
 1. Click your account name in the left side menu and select **Account settings**.
 2. Under the **Your profile** section, click **Credentials** and then select your project.
@@ -136,7 +135,7 @@ The `--project-dir` flag and the `DBT_PROJECT_DIR` and `DBT_ENGINE_PROJECT_DIR` 
 
 ### Local order of precedence
 
-When the same environment variable is defined in multiple places, the dbt CLI uses the following precedence order (highest to lowest):
+When a variable is set in more than one place, the dbt CLI uses uses the first match in this list:
 
 1. **Shell environment:** Variables set directly in your shell (for example, `export DBT_MY_VAR=value`)
 2. **`.env` file:** Variables defined in the `.env` file
@@ -157,7 +156,7 @@ If a variable isn't loading as expected, check the lines above it in the `.env` 
 
 ### VS Code extension behavior
 
-The dbt VS Code extension reads the `.env` file in your project folder using the following precedence order (lowest to highest):
+When a variable is set in more than one place, dbt VS Code uses the first match in this list:
 
 1. Shell environment (`process.env`)
 2. `.env` file in your project folder
