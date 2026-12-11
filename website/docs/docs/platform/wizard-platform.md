@@ -33,7 +33,7 @@ AI features are being enabled by default. They're already on for new accounts an
 - **[Studio IDE](/docs/dbt-ai/wizard-ide):** Work with <Constant name="wizard" /> alongside the code editor, console, and file explorer.
 - **[Terminal (CLI)](/docs/dbt-ai/wizard-cli):** Use the same agent from your terminal, with or without a <Constant name="dbt_platform" /> account.
 - **[Wizard Desktop](/docs/dbt-ai/wizard-desktop):** A native app for building and validating data, with rich data visualizations, data diffs, and lineage rendered alongside the chat.
-- **[Catalog search](/docs/explore/explore-projects#wizard-summary):** Open a full <Constant name="catalog" /> search results page to get a **Wizard summary**, then use **Continue asking about** to hand off into <Constant name="wizard" />.
+- **[Catalog search](/docs/explore/explore-projects#wizard-summary):** Open the full <Constant name="catalog" /> search results page to see the **Wizard summary** based on your search. To follow up in <Constant name="wizard" />, select a topic under **Continue asking about**.
 
 You can teach <Constant name="wizard" /> your team's conventions with [skills](/docs/dbt-ai/wizard-platform-skills), hand off bigger jobs to [subagents](/docs/dbt-ai/wizard-platform-subagents), or connect your project to other AI tools with the [<Constant name="dbt_platform" /> MCP server](/docs/dbt-ai/wizard-platform-mcp).
 

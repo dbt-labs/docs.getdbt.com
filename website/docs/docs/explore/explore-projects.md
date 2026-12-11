@@ -223,7 +223,7 @@ Under the **Models** option, you can filter on model properties (access or mater
 
 <WizardSummaryCatalogSearch />
 
-For more about <Constant name="wizard" />, refer to [About dbt Wizard in dbt platform](/docs/platform/wizard-platform#wizard-summary-in-catalog).
+For more information about <Constant name="wizard" />, refer to [About dbt Wizard in dbt platform](/docs/platform/wizard-platform#wizard-summary-in-catalog).
 
 ### Example of keyword search
 

@@ -64,7 +64,7 @@ The full list lives in website/release-note-areas.json.
 
 #### Catalog {#catalog-december-2026}
 
-- **Preview:** After you run a keyword search in <Constant name="catalog" /> and open the full results page, a **Wizard summary** can appear above the results in preview. It summarizes the top matches and offers **Continue asking about** topic buttons that open <Constant name="wizard" /> with that search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
+- **Preview:** <Constant name="wizard" /> summaries top matches above te full keyword search results in <Constant name="catalog" /> . Use the **Continue asking about** topic buttons to follow up in dbt Wizard with your search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
 - **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 - **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
