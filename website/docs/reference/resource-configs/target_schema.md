@@ -41,7 +41,7 @@ On **BigQuery**, this is analogous to a `dataset`.
 
 ## Default
 
-<VersionBlock firstVersion="1.9">In <Constant name="dbt" /> v1.9+, this is not a required parameter. </VersionBlock>
+In <Constant name="dbt" /> v1.9+, this is not a required parameter. 
 
 ## Examples
 ### Build all snapshots in a schema named `snapshots`

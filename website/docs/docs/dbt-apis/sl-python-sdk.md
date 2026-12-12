@@ -115,11 +115,6 @@ To improve performance, you can opt into lazy loading by passing `lazy=True` whe
 <VersionBlock firstVersion="1.12">
 Lazy loading is currently only supported for `dimensions` and `entities` on `Metric` objects.
 </VersionBlock>
-<VersionBlock lastVersion="1.9">
-
-Lazy loading is currently only supported for `dimensions`, `entities`, and `measures` on `Metric` objects.
-
-</VersionBlock>
 
 For example, the following code fetches all available metrics from the metadata API and displays only the dimensions of certain metrics:
 

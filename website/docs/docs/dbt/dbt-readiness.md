@@ -45,7 +45,7 @@ Start a new branch to begin resolving deprecation warnings using one of the foll
 
 ### Validate and upgrade your dbt packages
 
-The most commonly used dbt Labs managed packages (such as `dbt_utils` and `dbt_project_evaluator`) are already compatible with <Constant name="fusion" />, as are a large number of external and community packages. Review [the dbt package hub](https://hub.getdbt.com) to see verified <Constant name="fusion" />-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](/docs/dbt/supported-features#package-support) for more information.
+The most commonly used dbt Labs managed packages (such as `dbt_utils` and `dbt_project_evaluator`) are already compatible with <Constant name="fusion" />, as are a large number of external and community packages. Review [the dbt package hub](https://hub.getdbt.com) to see verified <Constant name="fusion" />-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support) for more information.
 
 - [ ] Make sure that all of your packages are upgraded to the most recent version, many of which contain enhancements to support <Constant name="fusion" />. 
 - [ ] Check package repositories to make sure they're compatible with <Constant name="fusion" />. If a package you use is not yet compatible, we recommend opening an issue with the maintainer, making the contribution yourself, or removing the package temporarily before you upgrade.
@@ -65,10 +65,10 @@ For more information about using `strict` in development and `baseline` in deplo
 
 ### Check for known dbt v2 limitations
 
-Your project may implement features that <Constant name="fusion" /> currently [limits](/docs/dbt/supported-features#limitations) or doesn't support. 
+Your project may implement features that <Constant name="fusion" /> currently [limits](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations) or doesn't support. 
 
 - [ ] Remove unnecessary features from your project to make it <Constant name="fusion" /> compatible. 
-- [ ] Monitor progress for critical features, knowing we are working to bring them to <Constant name="fusion" />. You can monitor their progress using the issues linked in the [limitations table](/docs/dbt/supported-features#limitations). 
+- [ ] Monitor progress for critical features, knowing we are working to bring them to <Constant name="fusion" />. You can monitor their progress using the issues linked in the [limitations table](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations). 
 
 ### Review jobs configured in the dbt platform
 
