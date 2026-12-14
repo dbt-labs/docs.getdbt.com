@@ -7,6 +7,39 @@ const sidebarSettings = {
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
+    "docs/dbt/supported-features",
+    "docs/dbt/dbt-releases",
+    {
+      type: "category",
+      label: "About the dbt platform",
+      link: { type: "doc", id: "docs/platform/about-platform/dbt-platform-features" },
+      items: [
+        "docs/platform/about-platform/architecture",
+        "docs/platform/about-platform/browsers",
+        "docs/platform/about-platform/login",
+        "docs/platform/about-platform/change-your-dbt-theme",
+        "docs/platform/about-platform/dbt-platform-features",
+        "docs/platform/about-platform/access-regions-ip-addresses",
+        "docs/platform/about-platform/account-url-migration",
+        "docs/platform/about-platform/tenancy",
+      ],
+    }, // About dbt platform directory
+    {
+      type: "category",
+      label: "Supported data platforms",
+      collapsed: true,
+      link: { type: "doc", id: "docs/supported-data-platforms" },
+      items: [
+        "docs/supported-data-platforms",
+        "docs/community-adapters",
+        "docs/contribute-dbt-adapters",
+      ],
+    }, // Supported data platforms directory
+    {
+      type: 'html',
+      value: 'Get started',
+      className: 'sidebar-title',
+    },
     "docs/get-started-dbt",
     "docs/dbt/supported-features",
     {
@@ -438,6 +471,16 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-ai/package-skills",
+        {
+          type: "category",
+          label: "Test agents with evals",
+          collapsed: true,
+          link: { type: "doc", id: "docs/dbt-ai/dbt-evals/overview" },
+          items: [
+            "docs/dbt-ai/dbt-evals/overview",
+            "docs/dbt-ai/dbt-evals/config",
+          ],
+        },
         {
           type: "category",
           label: "dbt Copilot",
@@ -1728,6 +1771,7 @@ const sidebarSettings = {
                     "reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails",
                     "reference/global-configs/behavior-flags/source_freshness_run_project_hooks",
                     "reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values",
+                    "reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite",
                     "reference/global-configs/behavior-flags/validate_macro_args",
                   ],
                 },

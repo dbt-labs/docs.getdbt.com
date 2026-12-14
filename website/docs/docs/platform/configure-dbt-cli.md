@@ -82,7 +82,7 @@ SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally us
 
 :::
 
-From the <Constant name="platform_cli" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
+If you use <Constant name="core" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
 
 The available SQLFluff commands are: 
 
