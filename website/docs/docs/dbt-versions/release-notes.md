@@ -515,7 +515,7 @@ Two other things moved:
 
 #### Integrations {#integrations-september-2026-pre-dbt-summit}
 
-- **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](/reference/resource-configs/snowflake-configs).
+- **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](/reference/resource-configs/snowflake-interactive-tables).
 
 #### dbt platform {#dbt-platform-september-2026-pre-dbt-summit}
 
