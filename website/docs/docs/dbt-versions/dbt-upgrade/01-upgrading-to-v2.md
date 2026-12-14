@@ -462,6 +462,32 @@ In v2, it will not produce this extra column in the table resulting from `dbt se
 | cat    |  
 | bear   |  
 
+#### Seeds infer date and timestamp columns
+
+In v2, dbt may infer a date or timestamp type for values that v1 left as text. For example, `2022-10-01 00:00:00.00` loads as text in <Constant name="core_v1" /> and as a timestamp in v2.
+
+This can also change values you already stored. If you reseed into a table with an existing `varchar` column, dbt can rewrite timestamp-like text in the process. For example, on Snowflake, `2022-10-01 00:00:00.00` becomes `2022-10-01T00:00:00`.
+
+Models that still parse these columns as text can then fail. For example, on Snowflake, `to_date(reportingdate, 'YYYY-MM-DD HH24:MI:SS.FF')` fails with `Can't parse '2022-10-01T00:00:00' as date`.
+
+If you run into this, you can choose one of the options to fix it:
+
+- Remove the text parsing from the model. For example, use `reportingdate::date`.
+- Keep the column as text with [`column_types`](/reference/resource-configs/column_types), then run `dbt seed --full-refresh` once.
+
+```yaml
+# dbt_project.yml
+seeds:
+  my_project:
+    my_seed:
+      +column_types:
+        reportingdate: varchar
+```
+
+:::tip Before you upgrade
+If you need a seed column to stay text after you upgrade to v2, set `column_types` for that column and run `dbt seed --full-refresh`.
+:::
+
 #### Move standalone anchors under `anchors:` key
 
 As part of the ongoing process of making the dbt authoring language more precise, unexpected top-level keys in a YAML file will result in errors. A common use case behind these unexpected keys is standalone anchor definitions at the top level of a YAML file. You can use the new top-level `anchors:` key as a container for these reusable configuration blocks.
@@ -624,7 +650,7 @@ For more information, see [config.meta_get()](/reference/dbt-jinja-functions/con
 
 - v2 supports exporting traces and logs in JSONL, Parquet, and OTLP formats. For details, refer to [dbt v2 telemetry and observability](/reference/telemetry-observability).
 - The v2 compiler parses and type-checks [Snowflake model function](https://docs.snowflake.com/en/guides-overview-ml-functions) calls (`model!method(...)`), accepting any arguments and treating results as `VARIANT`. Cast the result to the type you need (for example, `model!predict(col)::float`).
-- In <Constant name="dbt" /> v2, [`dbt login`](/reference/commands/login?version=2.0) opens your browser to sign in to <Constant name="dbt_platform" /> or create a free account. Run [`dbt login status`](/reference/commands/login?version=2.0#dbt-login-status) to view your current authentication status.
+- In <Constant name="dbt" /> v2, [`dbt login`](/reference/commands/login?version=2.0) opens your browser to sign in to <Constant name="dbt_platform" /> or create an account. [All dbt plans](https://www.getdbt.com/pricing) support v2. Run [`dbt login status`](/reference/commands/login?version=2.0#dbt-login-status) to view your current authentication status.
 
 ## Package support
 
@@ -644,3 +670,16 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 </SimpleTable>
 
 If you have a older project that isn’t ready to move to v2, continue using v1.x for compatibility. For new or upgraded projects, we recommend v2.
+
+## Limitations
+
+If your project uses any of the following, you can still use v2, but full migration may not be possible unless the project is updated:
+
+- Models that rely on materialization features v2 doesn't fully support, or that need configurations it's still missing
+- Tooling that depends on v1.x's exact log output
+- Workflows built around dbt platform features v2 doesn't yet support, like model-level notifications
+- Using the dbt VS Code extension in Cursor's Agent mode &mdash; lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
+- [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) &mdash; You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with <Constant name="fusion_engine"/> but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with <Constant name="fusion" />. Support varies by where you run it:
+    - **<Constant name="dbt_platform"/> CI jobs**: CI jobs on a <Constant name="fusion"/> version invoke [`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
+    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="core"/> engine templater rather than <Constant name="fusion"/>. 
+    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="fusion"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)

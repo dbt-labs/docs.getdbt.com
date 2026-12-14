@@ -23,7 +23,7 @@ If you have a older project that isn’t ready to move to v2, continue using v1.
 
 ## Which one should I use?
 
-For most people: <Constant name="fusion" />. It has more [capabilities](/docs/dbt/dbt-availability?version=2.0#what-you-get-with-v2) out of the box than the open source v2 &mdash; including a built-in high-performance SQL linter &mdash; even if you never create a dbt account.
+For most people: <Constant name="fusion" />. It has more [capabilities](/docs/dbt/supported-features) out of the box than the open source v2 &mdash; including a built-in high-performance SQL linter &mdash; even if you never create a dbt account.
 
 We recommend everyone to just [install dbt](/docs/local/install-dbt) and get <Constant name="fusion" /> by default.
 
@@ -44,7 +44,7 @@ To check which distribution you're using, run `dbt --version` in the command lin
 
 **Unchanged:**
 - <Constant name="core_v1" /> is still fully available and still Apache 2.0.
-- <Constant name="fusion" /> is still completely free to use, with some features unlocked by a free login or a paid dbt platform account &mdash; not required for any distribution.
+- <Constant name="fusion" /> is still completely free to use, with some features unlocked when you sign in to a dbt platform account on [any plan](https://www.getdbt.com/pricing). A dbt platform account isn't required for any distribution.
 - Contributing to dbt is still open to everyone.
 
 

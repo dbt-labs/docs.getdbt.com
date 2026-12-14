@@ -7,6 +7,9 @@ tags: ['Snowflake', 'dbt v2', 'dbt v1']
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 import SnowflakePythonParams from '/snippets/_snowflake-python-config-params.md';
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Snowflake" connectionNote={<>The default warehouse is set in <code>profiles.yml</code>. Set <code>snowflake_warehouse</code> on a model to override it.</>} summary="dynamic and interactive tables, transient and temporary tables, query tags, clustering, incremental merge behavior, Python models, virtual warehouses, grants and access policies, semantic views, table tags, and secure views." />
 
 <SnowflakeColumn />
 
@@ -24,96 +27,6 @@ While this materialization is specific to Snowflake, it very much follows the im
 of [materialized views](/docs/build/materializations#Materialized-View).
 In particular, dynamic tables have access to the `on_configuration_change` setting.
 Dynamic tables are supported with the following configuration parameters:
-
-<VersionBlock lastVersion="1.10">
-
-| Parameter          | Type       | Required | Default     | Change Monitoring Support |
-|--------------------|------------|----------|-------------|---------------------------|
-| [`on_configuration_change`](/reference/resource-configs/on_configuration_change) | `<string>` | no       | `apply`     | n/a                       |
-| [`target_lag`](#target-lag)      | `<string>` | yes      |        | alter          |
-| [`snowflake_warehouse`](#configuring-virtual-warehouses)   | `<string>` | yes      |       | alter  |
-| [`refresh_mode`](#refresh-mode)       | `<string>` | no       | `AUTO`      | refresh        |
-| [`initialize`](#initialize)     | `<string>` | no       | `ON_CREATE` | n/a   |
-
-
-<Tabs
-  groupId="config-languages"
-  defaultValue="project-yaml"
-  values={[
-    { label: 'Project YAML file', value: 'project-yaml', },
-    { label: 'Properties YAML file', value: 'property-yaml', },
-    { label: 'SQL file config', value: 'config', },
-  ]
-}>
-
-<TabItem value="project-yaml">
-
-<File name='dbt_project.yml'>
-
-```yaml
-models:
-  [<resource-path>](/reference/resource-configs/resource-path):
-    [+](/reference/resource-configs/plus-prefix)[materialized](/reference/resource-configs/materialized): dynamic_table
-    [+](/reference/resource-configs/plus-prefix)[on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail
-    [+](/reference/resource-configs/plus-prefix)[target_lag](#target-lag): downstream | <time-delta>
-    [+](/reference/resource-configs/plus-prefix)[snowflake_warehouse](#configuring-virtual-warehouses): <warehouse-name>
-    [+](/reference/resource-configs/plus-prefix)[refresh_mode](#refresh-mode): AUTO | FULL | INCREMENTAL
-    [+](/reference/resource-configs/plus-prefix)[initialize](#initialize): ON_CREATE | ON_SCHEDULE 
-
-```
-
-</File>
-
-</TabItem>
-
-
-<TabItem value="property-yaml">
-
-<File name='models/properties.yml'>
-
-```yaml
-
-models:
-  - name: [<model-name>]
-    config:
-      [materialized](/reference/resource-configs/materialized): dynamic_table
-      [on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail
-      [target_lag](#target-lag): downstream | <time-delta>
-      [snowflake_warehouse](#configuring-virtual-warehouses): <warehouse-name>
-      [refresh_mode](#refresh-mode): AUTO | FULL | INCREMENTAL 
-      [initialize](#initialize): ON_CREATE | ON_SCHEDULE 
-```
-
-</File>
-
-</TabItem>
-
-
-<TabItem value="config">
-
-<File name='models/<model_name>.sql'>
-
-```jinja
-
-{{ config(
-    [materialized](/reference/resource-configs/materialized)="dynamic_table",
-    [on_configuration_change](/reference/resource-configs/on_configuration_change)="apply" | "continue" | "fail",
-    [target_lag](#target-lag)="downstream" | "<integer> seconds | minutes | hours | days",
-    [snowflake_warehouse](#configuring-virtual-warehouses)="<warehouse-name>",
-    [refresh_mode](#refresh-mode)="AUTO" | "FULL" | "INCREMENTAL",
-    [initialize](#initialize)="ON_CREATE" | "ON_SCHEDULE", 
-
-) }}
-
-```
-
-</File>
-
-</TabItem>
-
-</Tabs>
-
-</VersionBlock>
 
 <VersionBlock lastVersion="1.11">
 
@@ -418,8 +331,6 @@ Learn more about `scheduler` in [Snowflake's docs](https://docs.snowflake.com/en
 
 </VersionBlock>
 
-<VersionBlock firstVersion="1.11">
-
 ### Refresh warehouse
 
 Starting `dbt-snowflake` v1.11, you can use the `refresh_warehouse` parameter in your model configuration to specify a separate warehouse for the dynamic table's self-refresh operations. This is separate from [`snowflake_warehouse`](#configuring-virtual-warehouses), which controls <Term id="ddl" /> execution. By setting `refresh_warehouse`, you can use a smaller warehouse for automatic refreshes while keeping a larger `snowflake_warehouse` for DDL operations.
@@ -448,10 +359,6 @@ select * from {{ source('raw', 'events') }}
 
 Learn more about the `WAREHOUSE` parameter in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-warehouses).
 
-</VersionBlock>
-
-<VersionBlock firstVersion="1.9">
-
 ### Refresh mode
 
 Snowflake allows three options for refresh mode:
@@ -468,10 +375,6 @@ Snowflake allows two options for initialize:
 - **ON_SCHEDULE** &mdash; Refreshes the dynamic table at the next scheduled refresh.
 
 Learn more about `initialize` in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-refresh).
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
 
 ### Immutable where
 
@@ -523,8 +426,6 @@ select * from {{ source('raw', 'events') }}
 ```
 
 Learn more about `COPY GRANTS` in [Snowflake's docs](https://docs.snowflake.com/en/sql-reference/sql/create-dynamic-table).
-
-</VersionBlock>
 
 <VersionBlock firstVersion="1.12">
 
@@ -603,7 +504,7 @@ SnowflakeDynamicTableConfig.__init__() missing 6 required positional arguments: 
 Ensure that `QUOTED_IDENTIFIERS_IGNORE_CASE` on your account is set to `FALSE`. 
 
 
-## Interactive tables <Lifecycle status="beta" /> {#interactive-tables}
+## Interactive tables <Lifecycle status="preview" /> {#interactive-tables}
 
 Starting in `dbt-snowflake` v1.12, the Snowflake adapter supports [interactive tables](https://docs.snowflake.com/en/user-guide/interactive), which are optimized for low-latency queries. This materialization is specific to Snowflake, which means that any model configuration that dbt usually provides by default (for example, for a `view`) may not apply to interactive tables.
 
@@ -1545,8 +1446,6 @@ To have dbt manage the full grant list after a recreate on these versions, set `
 
 </VersionBlock>
 
-<VersionBlock firstVersion="1.10">
-
 ## Setting row access policies 
 
 Configure [row access policies](https://docs.snowflake.com/en/user-guide/security-row-intro) on tables, views, and dynamic tables by using the `row_access_policy` config for models. The policy must already exist in Snowflake before you apply it to the model.
@@ -1580,8 +1479,6 @@ select ...
 
 </File>
 
-</VersionBlock>
-
 ## Secure views
 
 To create a Snowflake [secure view](https://docs.snowflake.net/manuals/user-guide/views-secure.html), use the `secure` config for view models. Secure views can be used to limit access to sensitive data. Note: secure views may incur a performance penalty, so you should only use them if you need them.
@@ -1614,8 +1511,6 @@ Per the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/in
   >- DML operations (for tables only).
   >- Background maintenance operations on metadata performed by Snowflake.
 
-<VersionBlock firstVersion="1.9">
-
 ## Pagination for object results
 
 By default, when dbt encounters a schema with up to 100,000 objects, it will paginate the results from `show objects` at 10,000 per page for up to 10 pages.
@@ -1636,4 +1531,3 @@ flags:
 
 ```
 
-</VersionBlock>

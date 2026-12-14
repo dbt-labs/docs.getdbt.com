@@ -23,6 +23,12 @@ availability:
     link="/docs/dbt-apis/service-tokens"
     icon="dbt-bit"/>
 
+<Card
+    title="Service principals"
+    body="Give non-human integrations their own identity and permissions, with service tokens you can revoke without losing access settings."
+    link="/docs/dbt-apis/service-principals"
+    icon="dbt-bit"/>
+
 </div>
 
 ## Types of API access tokens
