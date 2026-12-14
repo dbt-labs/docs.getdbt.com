@@ -13,10 +13,11 @@ Once you've caught up on everything [dbt has to offer](/docs/introduction), star
 
 <div className="grid--3-col">
 
+
 <Card
-    title="Install dbt"
-    body="Install dbt from your command line."
-    link="/docs/local/install-dbt"
+    title="Sign up for the dbt platform"
+    body="Create a dbt platform account to access dbt platform-based capabilities."
+    link="https://www.getdbt.com/signup"
     icon="dbt-bit"/>
 
 <Card
@@ -26,11 +27,10 @@ Once you've caught up on everything [dbt has to offer](/docs/introduction), star
     icon="dbt-bit"/>
 
 <Card
-    title="Sign up for the dbt platform"
-    body="Create a dbt platform account to access dbt platform-based capabilities."
-    link="https://www.getdbt.com/signup"
+    title="Install dbt"
+    body="Install dbt from your command line."
+    link="/docs/local/install-dbt"
     icon="dbt-bit"/>
-
 </div>
 
 ### Already using dbt? Start here
