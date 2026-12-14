@@ -6,6 +6,8 @@ sidebar_label: "Semantic Views"
 tags: ['Snowflake', 'dbt v1']
 ---
 
+<VersionBlock lastVersion="1.99">
+
 <span id="semantic-views"></span>
 
 [Snowflake Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) provide a native schema-level object for centralizing metric definitions and reducing fragmented metric logic across BI and analytics tools.
@@ -134,3 +136,5 @@ select * from semantic_view(
   WHERE ...
 )
 ```
+
+</VersionBlock>

@@ -6,6 +6,8 @@ sidebar_label: "Interactive tables"
 tags: ['Snowflake', 'dbt v2', 'dbt v1']
 ---
 
+<VersionBlock firstVersion="1.12">
+
 <Lifecycle status="preview" />
 
 <span id="interactive-tables"></span>
@@ -253,3 +255,6 @@ Note that a `change_tracking` model config is _not_ a substitute here, since tha
 :::
 
 If your interactive table model fails to rerun after the initial execution with an error about missing positional arguments, ensure that `QUOTED_IDENTIFIERS_IGNORE_CASE` on your account is set to `FALSE`.
+
+</VersionBlock>
+
