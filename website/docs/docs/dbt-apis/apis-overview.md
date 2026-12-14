@@ -14,7 +14,7 @@ import ApiRateLimitsCallout from '/snippets/_api-rate-limits-callout.md';
 
 # APIs overview
 
-Accounts on the Starter, Enterprise, and Enterprise+ plans can query the <Constant name="dbt" /> APIs, except for the Package Hub API, which is open to everyone.
+dbt offers these APIs for administering accounts, reading project metadata, querying metrics, and listing packages, along with webhook notifications for job events. Accounts on the Starter, Enterprise, and Enterprise+ plans can query the <Constant name="dbt" /> APIs, except for the Package Hub API, which is open to everyone.
 
 <Constant name="dbt" /> provides the following APIs:
 
