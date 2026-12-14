@@ -85,8 +85,8 @@ Project creators can only grant permission sets they hold themselves, so they ca
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-add-token.png" width="85%" title="A service principal with no service tokens"/>
 
-:::caution
-dbt shows the token once. If you lose it, revoke it and create a new one.
+:::caution Store your token somewhere safe
+dbt only shows the token once. If you lose it, you need to revoke it and create a new one.
 :::
 
 TODO: Add the token dialog fields (name, expiry) once there's a Figma for that step.
