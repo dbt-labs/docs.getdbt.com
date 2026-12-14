@@ -52,9 +52,9 @@ Upgrade your existing projects to v2 and learn about the tools available to you 
     icon="dbt-bit" />
 
 <Card
-    title="Hybrid dbt platform and local workflows"
-    body="Learn how to keep credentials, environment variables, and dbt versions in sync between dbt platform and local development."
-    link="/guides/dbt-platform-local-workflow"
+    title="Release notes"
+    body="See what's new and what's changed in dbt, including new features, enhancements, and fixes."
+    link="/docs/dbt-versions/release-notes"
     icon="dbt-bit" />
 
 </div>
