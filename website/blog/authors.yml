@@ -682,7 +682,7 @@ sam_ferguson:
 vince_faller:
   name: Vince Faller
   title: Senior Developer Experience Advocate
-  # image_url: /img/blog/authors/vince-faller.jpg  # uncomment once uploaded to S3
+  image_url: /img/blog/authors/vince-faller.jpg
   socials:
     linkedin: vincefaller
   page: true
