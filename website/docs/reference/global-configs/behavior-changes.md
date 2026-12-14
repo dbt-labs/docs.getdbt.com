@@ -31,6 +31,8 @@ Behavior change flags go through three phases of development:
 2. **Mature (enabled by default):** The default value of the flag is switched to the new behavior by default. You can still preserve the old behavior, but you may see deprecation warnings.
 3. **Removed (generally enabled):** The old behavior is removed from the dbt codebase(s). Most flags are supported indefinitely, but there is no commitment to supporting them forever. If a flag is removed, there will be significant advance warning.
 
+In dbt v2, flag lifecycle changes follow the [prerelease stages](/docs/dbt-versions#prerelease-stages) of each minor version. New flags are introduced as opt-in by default. A flag's default can change to the new behavior only during an alpha prerelease, never during beta or release candidate. By the time a minor version reaches beta, its flag defaults are settled, so you have advance notice before general availability (GA).
+
 ### Introduced in <Constant name="core_v1" />
 
 This table outlines which month of the **v1 Latest** release track in <Constant name="dbt" /> and which version of <Constant name="core" /> contains the behavior change's introduction (disabled by default) or maturity (enabled by default). Flags marked 2.0 in the **Removed** column are removed in dbt v2 and the new behavior is always enabled.
@@ -64,6 +66,7 @@ The following flags are specific to <Constant name="fusion" /> and have no equiv
 
 | Flag | Adapter | Default | Introduced | Becomes default |
 |---|---|---|---|---|
+| [use_v2_empty_sql_rewrite](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) | Snowflake, BigQuery, Databricks, Redshift, Apache Spark, DuckDB | `false` | 2.1.0b1 | Not yet set |
 | [require_resource_names_without_plus_prefix](/reference/global-configs/behavior-flags/require_resource_names_without_plus_prefix) | All | `false` | 2.0.0-preview.208 | Not yet set |
 | [use_catalogs_v2](/docs/build/iceberg/catalogs-yml?version=2#new-spec-recommended) | All | `true` | 2.0.0-preview.174 | 2.0.0 |
 | bigquery_noop_alter_relation_comment | BigQuery | `false` | 2.0.0-preview.124 | Not yet set |

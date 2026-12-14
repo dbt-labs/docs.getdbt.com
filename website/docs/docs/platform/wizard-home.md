@@ -11,8 +11,10 @@ image: /img/docs/dbt-platform/wizard-home-empty.png
 import WizardExploreUsage from '/snippets/_wizard-explore-usage.md';
 import WizardAgentModes from '/snippets/_wizard-agent-modes.md';
 import WizardModelPicker from '/snippets/_wizard-model-picker.md';
+import WizardBackgroundChats from '/snippets/_wizard-background-chats.md';
+import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
 
-# dbt Wizard home tab <Lifecycle status="preview" />
+# dbt Wizard home tab <Lifecycle status="beta" />
 
 <IntroText>
 The <Constant name="wizard" /> home tab is an agent-native development experience in <Constant name="dbt_platform" />. 
@@ -47,7 +49,7 @@ If <Constant name="wizard" /> stops responding, your account may have used up it
 Use <Constant name="wizard" /> in the home tab to:
 
 - **Answer project-aware questions**: Ask about lineage, dependencies, model logic, and project context.
-- **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context.
+- **Debug failed jobs**: Investigate run and job failures using dbt Agent Skills with full project context. Click **Debug with Wizard** on a failed [run](/docs/deploy/run-visibility#debug-job-failures), or ask in chat. Refer to [Debug job failures](#debug-job-failures).
 - **Create and manage branches**: Initiate and switch branches directly from the agent workflow.
 - **Make model and project changes**: Refactor SQL, update YAML, and modify project configuration through natural language.
 - **Generate and refine transformation logic**: Build or rewrite models, tests, documentation, and semantic definitions from plain-language prompts.
@@ -104,6 +106,14 @@ The home tab and <Constant name="studio_ide" /> support different parts of the d
 </SimpleTable>
 
 For most development workflows, you can move between the two surfaces freely. Use the home tab to investigate and generate, and drop into <Constant name="studio_ide" /> when you need direct control.
+
+## Debug job failures {#debug-job-failures}
+
+<WizardDebugFailedRuns />
+
+## Background chats
+
+<WizardBackgroundChats />
 
 ## Choose a model
 

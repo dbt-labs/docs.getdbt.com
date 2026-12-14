@@ -45,7 +45,7 @@ availability:
    ```
 
 :::note
-We recommend placing your `.env` file in the project root and running dbt commands from that location because the file is loaded _only_ from your current working directory. It doesn't support the `--project-dir` flag or <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> environment variable, and dbt won't search your project root if you're running commands from a different directory location.
+We recommend placing your `.env` file in the project root and running dbt commands from that location because the file is loaded _only_ from your current working directory. It doesn't support the `--project-dir` flag or `DBT_ENGINE_PROJECT_DIR` environment variable, and dbt won't search your project root if you're running commands from a different directory location.
 :::
 
 ### Precedence order
@@ -57,8 +57,16 @@ When the same environment variable is defined in multiple places, <Constant name
 
 This means environment variables set in your shell always override values from the `.env` file.
 
-:::tip
-Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. The `dbtf init` command automatically includes `.env` in the generated `.gitignore` file.
+:::tip Committing `.env` to your `.gitignore` file 
+Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. The `dbt init` command automatically includes `.env` in the generated `.gitignore` file.
+
+`.gitignore` only applies to files that <Constant name="git" /> isn't tracking yet. If `.env` is already committed, <Constant name="git" /> keeps tracking it and <Constant name="dbt" /> still reads it. To stop that, delete `.env` from your repo and commit the deletion.
 :::
+
+<VersionBlock firstVersion="1.12">
+
+<Constant name="dbt_platform" /> job runs also load a `.env` file that's already committed to your repo. If <Constant name="dbt_platform" /> sets a variable, its value wins over `.env`. If it leaves the variable empty, <Constant name="dbt_platform" /> uses the value from the `.env` file. Refer to [special environment variables](/docs/build/environment-variables#special-environment-variables).
+
+</VersionBlock>
 
 For more details on managing environment variables locally, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
