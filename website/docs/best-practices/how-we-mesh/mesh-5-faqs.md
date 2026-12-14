@@ -159,7 +159,7 @@ Not directly, but contracts are [assigned to models](/docs/mesh/govern/model-con
 
 <DetailsToggle alt_header="Can I make a model “public” only for specific team(s) to use?">
 
-This is not currently possible, but something we hope to enable in the near future. If you’re interested in this functionality, please reach out to your dbt Labs account team.
+This is not currently possible, but something we hope to enable in the near future. If you’re interested in this functionality, please reach out to your Fivetran account team.
 
 </DetailsToggle>
 
