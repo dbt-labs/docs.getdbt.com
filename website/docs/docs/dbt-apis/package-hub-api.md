@@ -8,9 +8,9 @@ availability: all_users
 
 # dbt Package Hub API
 
-You can use the <Constant name="dbt" /> Package Hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). The Package Hub API serves static JSON files, so it's read-only and doesn't require authentication. No account, API key, or token is required, and it's available regardless of your <Constant name="dbt" /> plan. 
+You can use the <Constant name="dbt" /> Package Hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). The Package Hub API serves static JSON files, so it's read-only and doesn't require authentication. No account, API key, or token is required, and it's available  to everyone, regardless of how you're using <Constant name="dbt" />. 
 
-To install a package in your dbt project, refer to [Packages](/docs/build/packages).
+For instructions on installing packages in your dbt project, refer to [Packages](/docs/build/packages).
 
 ## Endpoints
 
@@ -29,7 +29,7 @@ curl https://hub.getdbt.com/api/v1/index.json
 curl https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json
 ```
 
-## Things to know about the data
+## About the data
 
 - Some fields are optional. For example, `require_dbt_version` can be missing or an empty list.
 - For package versions released prior to January 2027, `published_at` is unreliable and may be the Unix epoch (1970-01-01).
