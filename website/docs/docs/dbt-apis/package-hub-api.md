@@ -1,5 +1,5 @@
 ---
-title: "dbt Package Hub API"
+title: "dbt Package hub API"
 id: package-hub-api
 sidebar_label: "Package Hub API"
 description: "Read-only JSON API for browsing dbt packages on the dbt Package Hub."
