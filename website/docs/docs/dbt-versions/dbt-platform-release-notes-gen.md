@@ -433,6 +433,10 @@ Release notes are grouped by date for single-tenant environments.
 
 - **Dates on Insights charts**: Charts now show dates such as `2026-01` or `2026-01-15` from oldest to newest. Tables keep your query's row order until you sort a column.
 
+#### Catalog
+
+- **Readable dates in <Constant name="catalog" /> tables**: In <Constant name="catalog" />, **Last executed** on **All models**, and **Freshness checked at** and **Last loaded at** on source tables, now show a readable date and time. These columns used to show a raw timestamp.
+
 ### Behavior change
 
 #### APIs, Identity, and Administration
