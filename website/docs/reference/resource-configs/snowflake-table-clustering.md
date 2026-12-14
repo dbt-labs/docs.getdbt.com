@@ -67,6 +67,8 @@ create or replace table my_database.my_schema.my_table as (
 ```
 
 
+<VersionBlock firstVersion="1.11">
+
 ## Dynamic table clustering
 
 Starting in <Constant name="dbt"/> v1.11, dynamic tables support the `cluster_by` configuration. When set, dbt includes the clustering specification in the `CREATE DYNAMIC TABLE` statement.
@@ -111,6 +113,8 @@ as (
 ```
 
 You can specify clustering for dynamic tables when you create them using `CLUSTER BY` in the `CREATE DYNAMIC TABLE` statement. You don’t need to run a separate `ALTER TABLE` statement.
+
+</VersionBlock>
 
 ## Automatic clustering
 

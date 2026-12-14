@@ -30,17 +30,25 @@ A dynamic table is a Snowflake materialization that Snowflake refreshes for you.
 
 For more information on dynamic tables, visit [Dynamic tables](/reference/resource-configs/snowflake-dynamic-tables).
 
+<VersionBlock firstVersion="1.12">
+
 ## Interactive tables <Lifecycle status="preview" /> {#interactive-tables}
 
 An interactive table is a Snowflake table built for fast queries. dbt's support for this materialization is in preview. You can leave the table static, or have Snowflake refresh it on its own.
 
 For more information on interactive tables, visit [Interactive tables](/reference/resource-configs/snowflake-interactive-tables).
 
+</VersionBlock>
+
+<VersionBlock lastVersion="1.99">
+
 ## Semantic Views
 
 A Semantic View stores metric definitions in Snowflake so those definitions can be shared across tools. You create them in dbt with the `dbt_semantic_view` package.
 
 For more information on Semantic Views, visit [Semantic Views](/reference/resource-configs/snowflake-semantic-views).
+
+</VersionBlock>
 
 ## Temporary tables
 
