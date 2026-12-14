@@ -64,6 +64,7 @@ To use a third-party Snowflake package that isn't available in Snowflake Anacond
 Here’s a complete example configuration using a zip file, including using `imports` in a Python model:
 
 ```python
+import pandas as pd
 
 def model(dbt, session):
     # Configure the model
