@@ -22,11 +22,15 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 
 ## Account vs project service principals
 
+<SimpleTable>
+
 | | Account scoped | Project scoped |
 |---|---|---|
 | Access | Any permission set, across projects | One project, set when you create it |
 | Who manages it | Account admins and owners | Project admins, project creators, account admins, and owners |
 | Visible to project admins | No | Yes, for their project |
+
+</SimpleTable>
 
 - You can't change a service principal's scope or project after you create it.
 - Project admins can't see account service principals, because a token carries all of the principal's access, which can include Account Admin. If a project needs automation, create a project scoped service principal.
