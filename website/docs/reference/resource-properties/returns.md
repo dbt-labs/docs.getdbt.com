@@ -49,7 +49,7 @@ An optional markdown string describing what the function returns. This is helpfu
 
 ### Simple scalar function
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 
@@ -69,7 +69,7 @@ functions:
 
 ### Function with complex return type
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 
@@ -90,7 +90,7 @@ functions:
 
 ### BigQuery function with ARRAY return type
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 

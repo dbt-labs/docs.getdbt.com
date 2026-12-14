@@ -9,7 +9,7 @@ dbt v2 is available across adapters (data warehouse connectors). Track status by
 | BigQuery | Generally available |
 | Databricks | Generally available |
 | Redshift | Generally available |
-| Apache Spark (CLI only)| Beta |
+| Apache Spark (CLI only) | Public preview |
 | DuckDB (CLI only) | Generally available |
 | ClickHouse | Beta |
 </SimpleTable>

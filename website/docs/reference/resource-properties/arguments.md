@@ -30,16 +30,7 @@ For **macros**, you can add `arguments` to a [macro property](/reference/macro-p
 
 ## type
 
-<VersionBlock lastVersion="1.9">
-
-The data type of your argument. This is only used for documentation purposes — there are no restrictions on the values you can use here.
-
-</VersionBlock>
-<VersionBlock firstVersion="1.10">
-
 The data type of your argument. Setting [`validate_macro_args`](/reference/global-configs/behavior-flags/validate_macro_args) to `true` ensures that documented macro argument names match those in the macro definition and validates their types against the [supported types](#supported-types). When set to `false`, `type` is only used for documentation purposes and there are no restrictions on the values you can specify.
-
-</VersionBlock>
 
 <MacroArgsNote />
 

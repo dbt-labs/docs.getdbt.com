@@ -77,7 +77,7 @@ If you're ready to get started, let's begin!
 
 ## Test package with <Constant name="fusion" />
 
-Now that you've run `dbt-autofix`, let's test your package with <Constant name="fusion"/> to ensure it's compatible before [updating](https://docs.getdbt.com/guides/dbt-package-compat?step=6) your `require-dbt-version` config. Refer to the [<Constant name="fusion"/> limitations documentation](/docs/dbt/supported-features#limitations) for more information on what to look out for. You can test your package two ways:
+Now that you've run `dbt-autofix`, let's test your package with <Constant name="fusion"/> to ensure it's compatible before [updating](https://docs.getdbt.com/guides/dbt-package-compat?step=6) your `require-dbt-version` config. Refer to the [<Constant name="fusion"/> limitations documentation](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations) for more information on what to look out for. You can test your package two ways:
 
 <!-- no toc -->
 - [Running your integration tests with <Constant name="fusion" />](#running-your-integration-tests-with-v2) &mdash; Use if your package has [integration tests](https://docs.getdbt.com/guides/building-packages?step=4) using an `integration_tests/` folder.

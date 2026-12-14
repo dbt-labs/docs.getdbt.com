@@ -27,7 +27,7 @@ The server exposes a set of tools that operate on top of your dbt project. You a
 | Governed metrics | Business questions answered from your certified Semantic Layer definitions | `list_metrics`, `get_dimensions`, `query_metrics` |
 | Flexible SQL | Exploratory queries generated and run with full awareness of your models | `text_to_sql`, `execute_sql` |
 | Operations | Job run history, failure details, and retries through the Administrative API | `list_jobs_runs`, `get_job_run_error`, `retry_job_run` |
-| Column lineage | Dependencies traced to the individual column with <Constant name="fusion_engine" /> | `fusion.get_column_lineage` |
+| Column lineage | Dependencies traced to the individual column with <Constant name="fusion_engine" /> | `get_column_lineage` |
 | Product docs | Answers to dbt questions pulled from the official documentation | `search_product_docs`, `get_product_doc_pages` |
 
 The [dbt Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl) is the anchor of that list and has the greatest potential to unlock value for nontechnical stakeholders. Your metrics are defined explicitly, so when Claude answers a question about revenue or active users, it returns the trusted number. Everything else builds trustworthy context around that governed core, and each tool serves a person asking a question as readily as an agent taking an action.
@@ -82,7 +82,7 @@ Targets and recurring updates lean on the same governed metrics, which makes the
 
 This one is closest to home for analytics engineers. We spend most of our days maintaining the platform, not necessarily building net-new models, and AI is most useful when combined with other data tooling. Use the dbt discovery, model health, lineage, and Administrative API tools alongside an observability connector like Datadog and an incident tool like incident.io. When a job fails or a dashboard looks off, Claude correlates the dbt run error and failing test with infrastructure signals, uses lineage to scope the blast radius, and drafts an incident summary in one place.
 
-_One more worth trying: safe change management._ Before you rename or drop a column, chain `fusion.get_column_lineage` and `get_model_details` with your issue tracker in Linear, Jira, or GitHub. Claude traces every downstream model, exposure, and dashboard that depends on the field, then opens tickets or creates a review checklist so the change ships with its full blast radius mapped. I would be remiss if I didn't mention that this is a perfect [Wizard](/docs/platform/wizard-overview) use case.
+_One more worth trying: safe change management._ Before you rename or drop a column, chain `get_column_lineage` and `get_model_details` with your issue tracker in Linear, Jira, or GitHub. Claude traces every downstream model, exposure, and dashboard that depends on the field, then opens tickets or creates a review checklist so the change ships with its full blast radius mapped. I would be remiss if I didn't mention that this is a perfect [Wizard](/docs/platform/wizard-overview) use case.
 
 ## Getting started
 

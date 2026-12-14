@@ -1,7 +1,7 @@
 ---
 title: "dbt-releases"
 id: "dbt-releases"
-sidebar_label: "dbt releases"
+sidebar_label: "dbt v2 releases"
 description: "Track current versions and release history for v2."
 pagination_next: null
 pagination_prev: null

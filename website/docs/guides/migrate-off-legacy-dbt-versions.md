@@ -34,7 +34,7 @@ The fastest way to migrate is the **Legacy dbt versions** dashboard in your acco
    - **Jobs**: the number of unsupported jobs over the total number of jobs.
    - **Last runs**: the date and time of the most recent job run, or **No runs recorded**.
 
-   The **All environments** tab lists everything still on a legacy version. The **Upgraded** tab lists environments you already upgraded from the dashboard, which you can revert.
+   The **All environments** tab lists everything still on a legacy version. The **Upgraded** tab lists environments with an active trial, which you can revert or make permanent.
 
 <Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/projects-and-environments.png" width="90%" title="Projects and environments on legacy versions" />
 
@@ -82,24 +82,34 @@ Once the migration is merged, [upgrade the project's environments](#upgrade-envi
 
 ## Upgrade environments {#upgrade-environments}
 
-Start with development or test environments. Moving them to a release track first lets you find any remaining issues before you touch production. These are intermediate steps to complete the upgrade. Once you validate the jobs run from the dashboard, you'll need to [complete the upgrade]#complete-the-upgrade) from the Orchestration settings.
+Start with development or test environments. Moving them to a release track first lets you find any remaining issues before you touch production. The upgrade has two stages. First, you start a trial, in which your jobs run on **v1 Latest** and you can revert the change. Then, after you verify that your jobs run successfully, you [make the upgrade permanent](#make-the-upgrade-permanent).
 
-1. On the **Legacy dbt versions** dashboard, find the environment and click **Upgrade**. To upgrade several at once, select the checkboxes next to the environments (or a whole project) and click **Upgrade** above the list.
-2. Read the confirmation window and click **Upgrade**. Upgrading starts a trial period in which your jobs run on **v1 Latest**. Upgrading:
-   - Moves the environment to the **v1 Latest** release track. Normal runs of jobs on unsupported versions use **v1 Latest**, including jobs explicitly pinned below v1.8. Job pins on supported versions and explicit per-run version overrides keep priority.
+### Start a trial
+
+1. On the **Legacy dbt versions** dashboard, find the environment and click **Start trial**. To start a trial for several environments at once, select the checkboxes next to the environments (or a whole project) and click **Start trial** above the list.
+2. Read the confirmation window and click **Start trial**. The trial period is when your jobs run on **v1 Latest**. You can revert the trial. Starting a trial:
+   - Moves the environment to the **v1 Latest** release track. Eligible runs use **v1 Latest**, including jobs explicitly pinned below v1.8. Job pins on supported versions and explicit per-run version overrides keep priority.
    - Takes effect on each job's next run. It doesn't start runs, unpause jobs, or verify compatibility.
    - Leaves saved versions, code, schedules, and <Constant name="studio_ide" /> sessions as they are.
-<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/environment-upgrade-confirmation.png" width="60%" title="The environment upgrade confirmation" />
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/environment-upgrade-confirmation.png" width="60%" title="The environment trial confirmation" />
 
-3. Confirm the environment now appears on the **Upgraded** tab.
+3. Confirm the environment now appears on the **Upgraded** tab. For each environment with an active trial, the row shows the **Revert** and **Make upgrade permanent** actions together.
 
-<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/upgraded-environments-tab.png" width="90%" title="The Upgraded tab with a Revert option" />
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/upgraded-environments-tab.png" width="90%" title="The Upgraded tab with Revert and Make upgrade permanent options" />
 
-If a job fails after the upgrade, select the environment on the **Upgraded** tab and click **Revert**. Jobs run on the previously configured version until you upgrade again. Reverting is temporary, because legacy versions are being retired on <Constant name="legacy_deprecation_date" />.
+If a job fails during the trial, find the environment on the **Upgraded** tab and click **Revert**. Jobs run on the previously configured version until you start a trial again. Reverting is temporary, because legacy versions are being retired on <Constant name="legacy_deprecation_date" />.
 
-### Complete the upgrade
+### Make the upgrade permanent {#make-the-upgrade-permanent}
 
-Upgrading from the dashboard only puts the environment on a trial run, where jobs execute on **v1 Latest**. After you verify that your jobs run successfully, update the environments and jobs to the **v1 Latest** release track yourself. Refer to [Upgrade an environment from its settings](#upgrade-an-environment-from-its-settings) and [Update jobs](#update-jobs).
+A trial is not a permanent change. After you verify that your jobs run successfully on **v1 Latest**, make the upgrade permanent. This saves the eligible environment and job settings to the **v1 Latest** release track and ends the trial.
+
+1. On the **Upgraded** tab of the **Legacy dbt versions** dashboard, find the environment and click **Make upgrade permanent**. To make several upgrades permanent at once, select the checkboxes next to the environments and use the **Make upgrade permanent** action above the list. If you use **Select all**, the dashboard shows the number of eligible environments. This number changes when you clear the selection of an environment.
+2. Read the warning window. The change can't be undone, so you can't revert the environment after you confirm.
+3. Click to confirm. The dashboard shows progress while it saves the settings. If the change is only partly successful, the dashboard shows how many environments it changed and how many it skipped. It keeps the selection so that you can find the skipped environments.
+
+The dashboard checks again if each environment is eligible when you confirm. An environment can be ineligible, for example if you don't have permission to change it or if its trial is no longer active. In this case, the **Make upgrade permanent** action is disabled and the dashboard shows the reason. If you change views, for example with the browser **Back** or **Forward** buttons, the dashboard closes the confirmation window. Open it again to continue.
+
+If you can't use the dashboard, update the environments and jobs yourself. Refer to [Upgrade an environment from its settings](#upgrade-an-environment-from-its-settings) and [Update jobs](#update-jobs).
 
 
 ### Move to v2 later
@@ -145,7 +155,7 @@ Moving from a pinned legacy version to a release track can surface behavior chan
 
 - Test in a development environment before upgrading your production and default development environments.
 - Review your compile, build, and job run results after the change.
-- Check the **Upgraded** tab of the dashboard, and revert an environment if you need a fallback.
+- Check the **Upgraded** tab of the dashboard, and revert an environment if you need a fallback. After you click **Make upgrade permanent**, you can't revert the environment.
 
 ## Get help
 
