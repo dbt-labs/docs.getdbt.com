@@ -60,6 +60,11 @@
   ],
   "redirects": [
     {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-dbt-utils-v1.0",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
+      "permanent": true
+    },
+    {
       "source": "/docs/deploy/dbt-state-enable-jobs",
       "destination": "/docs/deploy/dbt-state-enable-env-jobs",
       "permanent": true
@@ -96,7 +101,12 @@
     },
     {
       "source": "/docs/fusion/fusion-availability",
-      "destination": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
       "permanent": true
     },
     {

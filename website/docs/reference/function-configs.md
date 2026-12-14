@@ -57,7 +57,7 @@ functions:
 
 <TabItem value="property-yaml">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 
@@ -149,7 +149,7 @@ functions:
 
 <TabItem value="property-yaml">
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yaml
 
@@ -193,7 +193,10 @@ functions:
 
 
 ## Configuring functions
-You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file. The function body lives in a SQL (or other language) file in the `functions/` directory.
+
+You can configure functions in `dbt_project.yml`, in a function's properties YAML file, or with `{{ config() }}` in the function's SQL file. The body lives in a SQL, Python, or JavaScript file under `functions/`. JavaScript bodies need <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery. For language and adapter support, refer to [User-defined functions](/docs/build/udfs).
+
+In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn't support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
 
 Function configurations, like model configurations, are applied hierarchically. For more info, refer to [config inheritance](/reference/define-configs#config-inheritance). 
 
@@ -218,7 +221,7 @@ functions:
 
 
 #### Apply the `schema` configuration to all functions in your project
-To apply a configuration to all functions in your project only (_excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
+To apply a configuration to all functions in your project only (that is, _excluding_ any functions in installed packages), provide your [project name](/reference/project-configs/name.md) as part of the resource path.
 
 For a project named `jaffle_shop`:
 
@@ -237,9 +240,9 @@ Similarly, you can use the name of an installed package to configure functions i
 
 #### Apply the `schema` configuration to one function only
 
-To apply a configuration to one function only in a properties file, specify the configuration in the function's `config` block:
+To apply a configuration to one function only in a properties YAML file, specify the configuration in the function's `config` block:
 
-<File name='functions/schema.yml'>
+<File name='functions/is_positive_int.yml'>
 
 ```yml
 
@@ -272,11 +275,10 @@ You can also set configs with a `{{ config() }}` block at the top of the functio
 
 ```sql
 {{ config(
-    tags=['validation'],
     schema='udf_schema'
 ) }}
 
--- function body
+select a_string rlike '^[0-9]+$'
 ```
 
 </File>
@@ -307,7 +309,7 @@ functions:
 
 </File>
 
-<File name='functions/schema.yml'>
+<File name='functions/is_positive_int.yml'>
 
 ```yml
 

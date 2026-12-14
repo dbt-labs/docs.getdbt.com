@@ -42,6 +42,7 @@ You can pick the model and reasoning effort for each chat from the chat composer
 You can update or disable a provider directly in Wizard Desktop's **Settings** &rarr; **AI providers** page:
 
 - To update credentials: Select **Configure**, enter the new key, and select **Save**. Leave the key blank to keep the saved one.
+- To clear a stored key: Select **Configure**, then select **Clear stored key** to remove the key saved in the app. This option appears only when a key is saved in the app and isn't shown when the key comes from an environment variable.
 - To turn a provider off: Select **Configure**, clear every model, and select **Save**.
 
 ## Switch the dbt account for managed models

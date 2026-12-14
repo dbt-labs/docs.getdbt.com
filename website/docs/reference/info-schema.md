@@ -8,7 +8,19 @@ availability:
   access: free
 ---
 
-The [dbt Information Schema](/docs/build/dbt-information-schema) is a contracted interface into the metadata for all of the resources in your dbt project. Information Schema tables are produced by [`dbt build`](/reference/commands/build), [`dbt run`](/reference/commands/run), [`dbt compile`](/reference/commands/compile), or [`dbt parse`](/reference/commands/parse) with the `--generate-info-schema` flag.
+The [dbt Information Schema](/docs/build/dbt-information-schema) is a contracted interface into the metadata for all of the resources in your dbt project.
+
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
+
+Information Schema tables are produced by [`dbt build`](/reference/commands/build), [`dbt run`](/reference/commands/run), [`dbt compile`](/reference/commands/compile), or [`dbt parse`](/reference/commands/parse) with the `--generate-info-schema` flag.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+Running [`dbt build`](/reference/commands/build) and [`dbt run`](/reference/commands/run) produces the Information Schema tables by default. For [`dbt compile`](/reference/commands/compile) and [`dbt parse`](/reference/commands/parse), use the `--generate-info-schema` flag.
+
+</VersionBlock>
 
 **Current schema**: [`v1`](https://schemas.getdbt.com/dbt/info-schema/v1/index.html), [entity relationship diagram (ERD)](https://schemas.getdbt.com/dbt/info-schema/erd/index.html)
 

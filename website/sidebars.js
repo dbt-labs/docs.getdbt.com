@@ -7,7 +7,6 @@ const sidebarSettings = {
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
-    "docs/dbt/dbt-availability",
     "docs/dbt/supported-features",
     "docs/dbt/dbt-releases",
     {
@@ -454,6 +453,16 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-ai/package-skills",
+        {
+          type: "category",
+          label: "Test agents with evals",
+          collapsed: true,
+          link: { type: "doc", id: "docs/dbt-ai/dbt-evals/overview" },
+          items: [
+            "docs/dbt-ai/dbt-evals/overview",
+            "docs/dbt-ai/dbt-evals/config",
+          ],
+        },
         {
           type: "category",
           label: "dbt Copilot",
@@ -1743,6 +1752,7 @@ const sidebarSettings = {
                     "reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails",
                     "reference/global-configs/behavior-flags/source_freshness_run_project_hooks",
                     "reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values",
+                    "reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite",
                     "reference/global-configs/behavior-flags/validate_macro_args",
                   ],
                 },

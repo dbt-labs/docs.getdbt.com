@@ -46,8 +46,6 @@ These configurations apply only to snapshots.
 <TabItem value="project-yaml">
 
 
-<VersionBlock firstVersion="1.9">
-
 <File name='dbt_project.yml'>
 
 ```yaml
@@ -67,14 +65,10 @@ snapshots:
 
 </File>
 
-</VersionBlock>
-
 </TabItem>
 
 <TabItem value="property-yaml">
 
-<VersionBlock firstVersion="1.9">
-  
 Refer to [configuring snapshots](/docs/build/snapshots#configuring-snapshots) for the available configurations.
 
 <File name='snapshots/schema.yml'>
@@ -95,8 +89,6 @@ snapshots:
       [dbt_valid_to_current](/reference/resource-configs/dbt_valid_to_current): <string>
 ```
 </File>
-
-</VersionBlock>
 
 </TabItem>
 
@@ -183,8 +175,6 @@ General configurations apply across multiple resource types.
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 
 ```yaml
 snapshots:
@@ -198,15 +188,11 @@ snapshots:
     [+](/reference/resource-configs/plus-prefix)[grants](/reference/resource-configs/grants): {<dict>}
     [+](/reference/resource-configs/plus-prefix)[event_time](/reference/resource-configs/event-time): my_time_field
 ```
-</VersionBlock>
-
 </File>
 
 </TabItem>
 
 <TabItem value="property-yaml">
-
-<VersionBlock firstVersion="1.9">
 
 <File name='snapshots/properties.yml'>
 
@@ -227,8 +213,6 @@ snapshots:
 ```
 
 </File>
-</VersionBlock>
-
 </TabItem>
 
 <TabItem value="config">
