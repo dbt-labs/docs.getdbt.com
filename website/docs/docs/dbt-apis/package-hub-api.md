@@ -1,14 +1,14 @@
 ---
 title: "dbt Package hub API"
 id: package-hub-api
-sidebar_label: "Package Hub API"
-description: "Read-only JSON API for browsing dbt packages on the dbt Package Hub."
+sidebar_label: "Package hub API"
+description: "Read-only JSON API for browsing dbt packages on the dbt Package hub."
 availability: all_users
 ---
 
-# dbt Package Hub API
+# dbt Package hub API
 
-You can use the <Constant name="dbt" /> Package Hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). The Package Hub API serves static JSON files, so it's read-only and doesn't require authentication. No account, API key, or token is required, and it's available  to everyone, regardless of how you're using <Constant name="dbt" />. 
+You can use the <Constant name="dbt" /> Package hub API to programmatically look up packages versions and list packages available on [hub.getdbt.com](https://hub.getdbt.com). The Package hub API serves static JSON files, so it's read-only and doesn't require authentication. No account, API key, or token is required, and it's available  to everyone, regardless of how you're using <Constant name="dbt" />. 
 
 For instructions on installing packages in your dbt project, refer to [Packages](/docs/build/packages).
 
