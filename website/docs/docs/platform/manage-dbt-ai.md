@@ -32,7 +32,7 @@ Eligible accounts, including new ones, have AI features on by default, so most u
 4. Turn **Enable account access to AI features** off to disable access or on to enable it.
 5. Click **Save**.
 
-Turning AI features off applies to the whole account, including <Constant name="wizard" />. The [dbt Support Assistant](/docs/dbt-support?version=2#ask-dbt-support-assistant) is managed separately by dbt Labs (contact the [dbt Support team](mailto:support@dbtlabs.com) for more info).
+Turning AI features off applies to the whole account, including <Constant name="wizard" />. The [dbt Support Assistant](/docs/dbt-support?version=2#ask-dbt-support-assistant) is managed separately by Fivetran (contact our [support team](mailto:support@dbtlabs.com) for more info).
 
 ## Supported AI providers
 

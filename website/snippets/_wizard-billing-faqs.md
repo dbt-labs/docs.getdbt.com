@@ -31,7 +31,7 @@ Yes. The consumption pool and usage credits will be shared across all users with
 
 <Expandable alt_header="Which AI models are available for use through dbt managed inference?">
 
-Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for the models available as of September 1, 2026. dbt Labs bills usage of these models through your <Constant name="dbt" /> account.
+Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for the models available as of September 1, 2026. Fivetran bills usage of these models through your <Constant name="dbt" /> account.
 
 </Expandable>
 
@@ -73,7 +73,7 @@ dbt-managed Wizard usage pauses unless paid access is configured by purchasing a
 
 Self-serve accounts will be able to add a payment method and choose a monthly spend limit.
 
-Enterprise and Enterprise+ accounts should contact their dbt Labs account team. BYOK usage remains separate and is billed by your provider.
+Enterprise and Enterprise+ accounts should contact their Fivetran account team. BYOK usage remains separate and is billed by your provider.
 
 </Expandable>
 

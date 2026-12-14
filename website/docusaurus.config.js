@@ -311,7 +311,7 @@ var siteSettings = {
             </div>
             <div class="footer-sub-items-links">
               <a href='https://www.getdbt.com/terms-of-use/'>Terms of Service</a>
-              <a href='https://www.getdbt.com/cloud/privacy-policy/'>Privacy Policy</a>
+              <a href='https://www.fivetran.com/legal/privacy/'>Privacy Policy</a>
               <a href='https://www.getdbt.com/security/'>Security</a>
               <button id="ot-sdk-btn" onclick="openPreferenceCenter()">Cookie Settings</button>
             </div>
