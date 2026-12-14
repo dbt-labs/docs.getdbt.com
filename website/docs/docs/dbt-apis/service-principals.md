@@ -119,8 +119,8 @@ The service principal and its other tokens keep working.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
 
-:::caution
-You can't undo this. All of its service tokens become invalid, and anything using them breaks.
+:::caution You can't undo this
+All of its service tokens become invalid, and anything using them breaks.
 :::
 
 ## Managed service principals
