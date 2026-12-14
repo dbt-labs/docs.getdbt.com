@@ -7,7 +7,7 @@ const sidebarSettings = {
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
-    "docs/get-started-dbt",
+    "docs/quickstarts",
     "docs/dbt/supported-features",
     {
       type: "category",
