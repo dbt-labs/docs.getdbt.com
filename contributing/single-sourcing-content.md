@@ -90,7 +90,7 @@ This component can be added directly to a markdown file in a similar way as othe
 Both properties can be used together to set a range where the content should show. In the example below, this content will only show if the selected version is between **1.5** and **1.9**:
 
 ```markdown
-<VersionBlock firstVersion="1.5" lastVersion="1.9">
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
 
 	Versioned content here
 
@@ -122,7 +122,7 @@ $ dbt test --select [...] --defer --state path/to/artifacts
 You see this version block when the selected version is `<= 1.9`
 
 ```code
-<VersionBlock lastVersion="1.9">
+<VersionBlock lastVersion="1.13">
 
 ```shell
 $ dbt run --models [...] --defer --state path/to/artifacts
