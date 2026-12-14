@@ -42,10 +42,15 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 <TabItem value="account" label="Account scoped">
 
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
-2. Click **Service principals**, then **Create service principal**.
-3. Enter a name.
-4. Add permissions. Each row is a **Permission set**, a **Project**, and **Environment write access**.
-5. Click **Save**.
+2. Click **Service principals**. The **Account scoped** tab lists your account service principals.
+3. Click **Create service principal**.
+4. Enter a **Principal name** and a description.
+5. Click **Add permission**. Each row is a **Permission set**, a **Project**, and **Environment write access**. Click **Add permission set** to add more rows.
+6. Click **Save**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Account scoped tab on the Service principals page"/>
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/create-account-scoped-service-principal.png" width="85%" title="Create an account scoped service principal"/>
 
 </TabItem>
 
@@ -53,9 +58,16 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
 2. Click **Projects** and select the project.
-3. Under **Service principals**, click **Create service principal**.
-4. Enter a name and add permissions.
-5. Click **Save**.
+3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
+4. Enter a **Principal name** and a description.
+5. Click **Add permission** to add permissions.
+6. Click **Save**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-service-principal.png" width="85%" title="Create a project scoped service principal"/>
+
+You can also see all project scoped service principals on the **Project scoped** tab of the **Service principals** page.
 
 </TabItem>
 
@@ -67,15 +79,17 @@ Project creators can only grant permission sets they hold themselves, so they ca
 
 ## Add a service token
 
-1. Open the service principal and click **Edit**.
-2. Click **New service token**.
+1. Open the service principal. The **Service tokens** table shows each token's name, who created it, when it was last used, and when it expires.
+2. Click **Edit**, then **New service token**.
 3. Copy the token and store it somewhere safe.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-add-token.png" width="85%" title="A service principal with no service tokens"/>
 
 :::caution
 dbt shows the token once. If you lose it, revoke it and create a new one.
 :::
 
-TODO: Add token dialog fields (name, expiry) once the Figma is shared.
+TODO: Add the token dialog fields (name, expiry) once there's a Figma for that step.
 
 ## Edit a service principal
 
@@ -83,13 +97,31 @@ TODO: Add token dialog fields (name, expiry) once the Figma is shared.
 2. Change the name or permissions.
 3. Click **Save**.
 
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-details.png" width="85%" title="The service principal details page. Click Edit to make changes"/>
+
 New permissions apply to all of its tokens on the next request. Tokens aren't revoked or reissued, so check them before you add permissions.
 
-## Revoke a token or delete a service principal
+## Revoke a token
 
 1. Open the service principal and click **Edit**.
-2. To revoke a token, click the trash can icon next to it.
-3. To delete the service principal, click **Delete**. This stops all of its tokens.
+2. Click the trash can icon next to the service token.
+3. Click **Save**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token or add a new one"/>
+
+The service principal and its other tokens keep working.
+
+## Delete a service principal
+
+1. Open the service principal and click **Edit**.
+2. Click **Delete**.
+3. In the confirmation, click **Yes, delete it**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
+
+:::caution
+You can't undo this. All of its service tokens become invalid, and anything using them breaks.
+:::
 
 ## Managed service principals
 
