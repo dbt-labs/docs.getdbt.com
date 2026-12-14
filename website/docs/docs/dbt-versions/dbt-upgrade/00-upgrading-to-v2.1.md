@@ -27,6 +27,17 @@ dbt is committed to providing backward compatibility for all versions 2.x. Any b
 
 ## New and changed features and functionality
 
+### Memory and performance improvements
+
+dbt v2.1 uses significantly less memory and runs faster than dbt v2, based on tests across a large set of real-world projects of varying sizes:
+
+- **Parsing**: 30–40% lower peak memory and 30–40% faster. Because dbt parses your project at the start of every command that reads it, commands like `parse`, `compile`, `build`, `run`, and `test` benefit from this improvement.
+- **Compiling and building**: Up to 30% lower peak memory, and often faster. Results vary depending on project size, configuration, and selection &mdash; runs that select a few models benefit the most, while full builds of large projects may see less improvement.
+
+### Implicit table alias rewrite for `--empty`
+
+Enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) flag to fix runtime errors when running [`--empty`](/docs/build/empty-flag) on SQL with implicit table aliases. When enabled, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries that preserve the alias. This flag is disabled by default.
+
 ### `--limit` flag for `dbt check`
 
 You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check. By default, `dbt check` shows up to 10 rows. Use `--limit -1` to show all violations.
@@ -44,3 +55,10 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
+
+### Experimental features
+#### Test agents with dbt evals <Lifecycle status="Experimental" />
+
+[dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
+
+dbt evals are off by default. To try them, set the `DBT_ENGINE_EXPERIMENTAL_EVALS` environment variable. Refer to [Core concepts](/docs/dbt-ai/dbt-evals/overview?version=2.1#core-concepts) and [Configure dbt evals](/docs/dbt-ai/dbt-evals/config) for more info.
