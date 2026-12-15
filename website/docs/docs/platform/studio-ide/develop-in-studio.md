@@ -148,7 +148,7 @@ Nice job, you're ready to start developing and building models 🎉!
 - **Build, compile, and run projects** &mdash; You can *build*, *compile*, *run*, and *test* dbt projects using the command bar or **Build** button. Use the **Build** button to quickly build, run, or test the model you're working on. The <Constant name="studio_ide" /> will update in real time when you run models, tests, seeds, and operations.
   - If a model or test fails, <Constant name="dbt" /> makes it easy for you to view and download the run logs for your dbt invocations to fix the issue.
   - Use dbt's [rich model selection syntax](/reference/node-selection/syntax) to [run dbt commands](/reference/dbt-commands) directly within <Constant name="dbt" />.
-  - Leverage [environments variables](/docs/build/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
+  - Leverage [environments variables](/docs/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
   - Run [MetricFlow commands](/docs/build/metricflow-commands) to create and manage metrics in your project with the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl).
 
 - **Develop with <Constant name="wizard" />:** [<Constant name="wizard" />](/docs/platform/wizard-platform) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster. 
