@@ -2,7 +2,7 @@
 title: "Project variables"
 description: "Use dbt project variables to configure conditional or reusable logic across models and other resources." 
 id: "project-variables"
-pagination_next: "docs/build/environment-variables"
+pagination_next: "docs/environment-variables"
 availability: all_users
 ---
 
