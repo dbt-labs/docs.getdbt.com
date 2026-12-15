@@ -44,6 +44,7 @@ Follow the [Managed Data Lake Service setup guide for AWS](https://fivetran.com/
 - Provide an S3 bucket in the `us-east-1` region to reduce latency and egress costs.
 - Make sure the bucket name and prefix don't contain any of these characters: `['#', '%', '^', '{', '}', '[', ']', '"', '?', '|', '', ' ']`.
 - After you create the MDLS destination, Fivetran provides the required `External ID` (also known as `group_id`). Pass this along with Fivetran's AWS account (`834469178297`) to the IAM trust policy.
+- Note your destination ID. If you use Lake Compute with Snowflake, you need it to name the catalog integration (`fivetran_catalog_DESTINATION_ID`). Refer to [Create a Snowflake catalog integration for MDLS](/docs/lake-compute/compute-onboarding-snowflake#create-a-snowflake-catalog-integration-for-mdls).
 
 :::
 
