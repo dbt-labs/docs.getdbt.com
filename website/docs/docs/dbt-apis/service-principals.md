@@ -61,6 +61,35 @@ Project admins can't see account service principals, because an account service 
 3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name** and a description.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
+
+    Project scoped service principals can only use these permission sets:
+
+    <Expandable alt_header="Permission sets for project scoped service principals">
+
+    - Admin
+    - Analyst
+    - Analyst Read
+    - Cost Insights Admin
+    - Cost Insights Viewer
+    - Cost Management Admin
+    - Cost Management Viewer
+    - Database Admin
+    - Developer
+    - Fusion Admin
+    - Git Admin
+    - Job Admin
+    - Job Creator
+    - Job Runner
+    - Job Viewer
+    - Metadata Only
+    - Semantic Layer Only
+    - Stakeholder
+    - Team Admin
+
+    </Expandable>
+
+    Project creators can only grant permission sets they hold themselves, so they can't grant Admin or the Cost Insights sets.
+
 6. Click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
@@ -73,39 +102,12 @@ You can also see all project scoped service principals on the **Project scoped**
 
 </Tabs>
 
-Project scoped service principals can only use these permission sets:
-
-<Expandable alt_header="Permission sets for project scoped service principals">
-
-- Admin
-- Analyst
-- Analyst Read
-- Cost Insights Admin
-- Cost Insights Viewer
-- Cost Management Admin
-- Cost Management Viewer
-- Database Admin
-- Developer
-- Fusion Admin
-- Git Admin
-- Job Admin
-- Job Creator
-- Job Runner
-- Job Viewer
-- Metadata Only
-- Semantic Layer Only
-- Stakeholder
-- Team Admin
-
-</Expandable>
-
-Project creators can only grant permission sets they hold themselves, so they can't grant Admin or the Cost Insights sets.
-
 ## Add a service token
 
 1. Open the service principal. The **Service tokens** table shows each token's name, who created it, when it was last used, and when it expires.
 2. Click **Edit**, then **New service token**.
-3. Copy the token and store it somewhere safe.
+3. Enter a name for the token and choose when it expires. Refer to [Set a token expiration](/docs/dbt-apis/service-tokens#set-a-token-expiration) for the options.
+4. Copy the token and store it somewhere safe.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-add-token.png" width="85%" title="A service principal with no service tokens"/>
 
