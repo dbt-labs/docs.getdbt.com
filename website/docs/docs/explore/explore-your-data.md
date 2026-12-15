@@ -36,5 +36,5 @@ Some features are only available on [selected plans](https://www.getdbt.com/pric
 ## Related docs
 
 - [<Constant name="dbt" /> plans and pricing](https://www.getdbt.com/pricing/)
-- [Quickstart guides](/docs/get-started-dbt)
+- [Quickstart guides](/docs/quickstarts)
 - [Reference material](/reference/references-overview)
