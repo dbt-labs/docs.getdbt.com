@@ -55,8 +55,6 @@ models:
 
 ## Definition
 
-<VersionBlock lastVersion="1.99">
-
 By default, dbt State reuses a node even if it was changed outside of dbt since the last run (for example, by a direct change to the table in your warehouse).
 
 `ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.
@@ -67,23 +65,6 @@ By default, dbt State reuses a node even if it was changed outside of dbt since 
 | `true` (default) | dbt State reuses the node and ignores the external change. |
 | `false` | dbt State rebuilds the node instead of reusing it. It also rebuilds if the warehouse timestamp or its own recorded timestamp is unavailable. |
 </SimpleTable>
-
-</VersionBlock>
-
-<VersionBlock firstVersion="2.0">
-
-By default, dbt State forces a rebuild when it detects that a node was changed outside of dbt since the last run (for example, by a direct change to the table in your warehouse).
-
-`ignore_external_modifications` controls what dbt State does when the target table (the table or view a node builds) is changed outside of dbt. dbt State detects those changes by comparing the target table's last-modified timestamp in your warehouse against the timestamp it recorded on the previous run.
-
-<SimpleTable>
-| Value | Behavior |
-|-------|----------|
-| `true` | dbt State reuses a node even if it was modified outside of dbt. |
-| `false` (default) | dbt State rebuilds the node instead of reusing it. It also rebuilds if the warehouse timestamp or its own recorded timestamp is unavailable. |
-</SimpleTable>
-
-</VersionBlock>
 
 With `ignore_external_modifications: true`, dbt State proceeds with cloning even if the clone source was modified since the last run. With `false`, dbt State builds the node instead of cloning it.
 
