@@ -20,7 +20,7 @@ Service principals build on [service account tokens](/docs/dbt-apis/service-toke
 - A service principal can have multiple service tokens, so you can rotate a token without downtime.
 - dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
-## Account vs project service principals
+## Account or project service principals
 
 - **Account scoped**
   - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
