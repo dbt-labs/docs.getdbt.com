@@ -320,6 +320,7 @@ The full list lives in website/release-note-areas.json.
 #### Catalog {#catalog-october-2026}
 
 - **Enhancement:** You can use the new transformation type badge on column cards to see how each column is derived.
+- **Fix:** <Constant name="catalog" /> now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section.. Previously they used to show a raw timestamp.
 
 #### Orchestration and run status {#orchestration-and-run-status-october-2026}
 
