@@ -78,7 +78,7 @@ uv tool install dbt
 
 ## Other adapters
 
-Only `dbt-snowflake`, `dbt-bigquery`, and `dbt-redshift` change. Every other adapter keeps installing <Constant name="core" />.
+Only `dbt-snowflake`, `dbt-bigquery`, and `dbt-redshift` change. Every other adapter continues installing <Constant name="core" />.
 
 - **Databricks and DuckDB** are generally available in dbt v2. To use v2, run `pip install dbt`. The `dbt-databricks` and `dbt-duckdb` packages are the v1 adapters.
 - **Postgres, Spark, Athena, and third-party adapters** install v1. Pin both packages for predictable installs. For example, `pip install dbt-core==VERSION_1 dbt-postgres==ADAPTER_VERSION_1`.
