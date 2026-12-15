@@ -1,5 +1,6 @@
 ---
 title: "Yellowbrick configurations"
+sidebar_label: "Yellowbrick"
 description: "Yellowbrick Configurations: Read this in-depth guide to learn about configurations in dbt."
 id: "yellowbrick-configs"
 ---
