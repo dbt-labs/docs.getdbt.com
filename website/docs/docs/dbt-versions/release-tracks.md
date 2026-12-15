@@ -18,7 +18,7 @@ The release tracks available for your project vary depending on the major versio
 
 <Constant name="dbt_platform" /> has five v2 release tracks available to give you control over stability vs. velocity.
 
-_`v2 Stable` is the default for all new <Constant name="fusion" />-powered projects._
+_`v2 Stable` is the default for all new <Constant name="dbtv2" />-powered projects._
 
 | Release track | Updates | Description | [Plan availability](https://www.getdbt.com/pricing) | API value |
 | ------------- | ------- | ----------- | ----------------- | --------- |
@@ -32,7 +32,7 @@ _`v2 Stable` is the default for all new <Constant name="fusion" />-powered proje
 
 Choosing a release track can depend on a variety of factors. Keep the following in mind when determining which is right for your projects:
 
-- **v2 Stable** (the default for new projects): Choose for the latest generally available minor version, which balances stability and feature access. This is the recommended starting point for most customers migrating to <Constant name="fusion_engine" />.
+- **v2 Stable** (the default for new projects): Choose for the latest generally available minor version, which balances stability and feature access. This is the recommended starting point for most customers migrating to <Constant name="dbtv2" />.
 - **v2 Nightly**: Choose if you want the latest features and are comfortable with a daily release cadence. This track is ideal for teams that want to detect potential breaking changes early or work at the cutting edge of feature development.
 - **v2 Preview**: Choose if you want the most recent features in a release that is mostly - stable. Preview tracks the next minor version before it reaches GA, including behavior change flags, so expect the occasional hiccup of alpha and beta software. It isn't recommended for production.
 - **v2 Extended**: Choose if your team adopts behavior changes more slowly and needs to stay on a previous minor version for a longer period. This track lags v2 Stable by one minor version (once dbt reaches v2.1) and is available for Enterprise and Enterprise+ accounts.
@@ -48,7 +48,7 @@ The **v2 Fallback** release track provides an emergency rollback option for acco
 2. Click the **Revert to Fallback** release track button in the <Constant name="dbt_platform" /> interface. This is not accessible through environment settings.
 3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
 
-Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (<Constant name="fusion" />) / "v1 Compatible" (<Constant name="core" />) once the issue is resolved.
+Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (<Constant name="dbtv2" />) / "v1 Compatible" (<Constant name="core" />) once the issue is resolved.
 <DocCarousel slidesPerView={1}>
 
 <Lightbox src="/img/docs/dbt-versions/rollback.png" width="80%" title="v2 Fallback release track button in dbt platform"/>

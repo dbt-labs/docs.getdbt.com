@@ -4,13 +4,13 @@ id: "require_resource_names_without_plus_prefix"
 sidebar_label: "require resource names without plus prefix"
 ---
 
-:::info <Constant name="fusion" />-only flag
+:::info <Constant name="dbtv2" />-only flag
 
-This behavior change flag is specific to <Constant name="fusion" /> and has no equivalent in <Constant name="core" />.
+This behavior change flag is specific to <Constant name="dbtv2" /> and has no equivalent in <Constant name="core" />.
 
 :::
 
-| require_resource_names_without_plus_prefix | <Constant name="fusion" /> |
+| require_resource_names_without_plus_prefix | <Constant name="dbtv2" /> |
 |-----------------|------------------|
 | Introduced | 2.0.0-preview.208 |
 | Matured (default → `true`) | — |

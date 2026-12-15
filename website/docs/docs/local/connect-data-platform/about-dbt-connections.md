@@ -14,7 +14,7 @@ dbt connects to your data platform to run SQL transformations against your data.
 
 ## Supported dbt v2 data platforms
 
-<Constant name="fusion_engine" /> includes built-in support for:
+<Constant name="dbtv2" /> includes built-in support for:
 
 - [Snowflake](/docs/local/connect-data-platform/snowflake-setup)
 - [Databricks](/docs/local/connect-data-platform/databricks-setup)
@@ -26,7 +26,7 @@ dbt connects to your data platform to run SQL transformations against your data.
 
 <small> _Adapter lifecycle can differ between the <Constant name="dbt_platform" /> and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use._ </small> <br /><br />
 
-<Constant name="fusion" /> uses [ADBC (Arrow Database Connectivity)](https://arrow.apache.org/adbc/) drivers for high-performance connections to these platforms. No separate adapter installation is required.
+<Constant name="dbtv2" /> uses [ADBC (Arrow Database Connectivity)](https://arrow.apache.org/adbc/) drivers for high-performance connections to these platforms. No separate adapter installation is required.
 
 ## Connection profiles
 

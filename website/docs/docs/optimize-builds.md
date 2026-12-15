@@ -12,7 +12,7 @@ By default, dbt rebuilds every selected node on every run &mdash; even if nothin
 
 ## dbt State
 
-[dbt State](/docs/deploy/dbt-state-about) is a service that makes dbt smarter about what to build. It integrates into any dbt deployment &mdash; including self-hosted deployments using <Constant name="fusion_engine" /> or <Constant name="core" /> &mdash; without requiring a recurring <Constant name="dbt_platform" /> subscription.
+[dbt State](/docs/deploy/dbt-state-about) is a service that makes dbt smarter about what to build. It integrates into any dbt deployment &mdash; including self-hosted deployments using <Constant name="dbtv2" /> or <Constant name="core" /> &mdash; without requiring a recurring <Constant name="dbt_platform" /> subscription.
 
 Instead of rebuilding every node on every run, it compares each node's logic and upstream data against the previous run and picks the most efficient path:
 
