@@ -45,22 +45,17 @@
 }
 .frame * { box-sizing: border-box; }
 
-.crumbs {
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.6rem 1rem; border-bottom: 1px solid var(--line);
-  font-size: 0.8rem; font-weight: 500;
-}
-.sep { color: var(--muted); }
-.crumbLast { color: var(--muted); }
 .pill { padding: 0.125rem 0.375rem; border-radius: 6px; color: var(--text); font-size: 0.75rem; font-weight: 500; line-height: 1.2; }
 .pillProd { background: var(--pillProdBg); }
 .pillDev { background: var(--pillDevBg); }
 
 .tryStrip {
-  display: flex; align-items: center; gap: 0.6rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
   padding: 0.55rem 1rem; background: var(--bg2); border-bottom: 1px solid var(--line);
   font-weight: 600;
 }
+.tryText { flex: 1 1 14rem; }
+.simNote { color: var(--muted); font-size: 0.8125rem; font-weight: 400; white-space: nowrap; }
 .badge {
   padding: 0.1rem 0.375rem; border-radius: 6px; background: var(--c-marts); color: var(--tileInk);
   font-size: 0.75rem; font-weight: 500;
@@ -218,12 +213,6 @@
 .trFlag { background: var(--okBg); }
 .tree .trEmpty { margin: 0; padding: 0.25rem 0.4rem; line-height: 1.4; color: var(--muted); font-size: 0.8125rem; }
 @media (prefers-reduced-motion: reduce) { .tree .trRow { transition: none; } }
-
-/* footer link to the real platform */
-.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.6rem 1rem; border-top: 1px solid var(--line); background: var(--bg2); font-size: 0.8125rem; color: var(--muted); }
-.frame a.ctaLink { padding: 0.35rem 0.625rem; border: 1px solid var(--lineStrong); border-radius: 6px; background: var(--bg); color: var(--text); font-weight: 500; text-decoration: none; box-shadow: 0 1px 2px var(--elev); }
-.frame a.ctaLink:hover { background: var(--hover); border-color: var(--lineActive); color: var(--text); text-decoration: none; }
-.frame a.ctaLink:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .lxCanvasSmall { height: 340px; }
 .lxCanvasSmall .lxHint { display: none; }

@@ -144,8 +144,6 @@ export default function LineageExplorer({ graph = 'full' }) {
   return (
     <Frame
       label={small ? 'See the lineage ref builds' : 'Explore your project lineage'}
-      crumb="Lineage"
-      env={small ? 'DEV' : 'PROD'}
       prompt={small ? 'This is the graph you are about to build. Click a model.' : 'Drag to move. Zoom with the buttons. Click a model.'}
     >
       <div className={styles.lxBar}>
