@@ -6,8 +6,6 @@ sidebar_label: "Row access policies"
 tags: ['Snowflake', 'dbt v2', 'dbt v1']
 ---
 
-<VersionBlock firstVersion="1.10">
-
 <span id="setting-row-access-policies"></span>
 
 Configure [row access policies](https://docs.snowflake.com/en/user-guide/security-row-intro) on tables, views, and dynamic tables by using the `row_access_policy` config for models. The policy must already exist in Snowflake before you apply it to the model.
@@ -23,5 +21,3 @@ select ...
 
 ```
 </File>
-
-</VersionBlock>

@@ -6,8 +6,6 @@ sidebar_label: "Table tags"
 tags: ['Snowflake', 'dbt v2', 'dbt v1']
 ---
 
-<VersionBlock firstVersion="1.10">
-
 <span id="configuring-table-tags"></span>
 
 To add tags to tables, views, and dynamic tables, use the `table_tag` config. Note, the tag must already exist in Snowflake before you apply it.
@@ -24,5 +22,3 @@ select ...
 ```
 
 </File>
-
-</VersionBlock>

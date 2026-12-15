@@ -19,6 +19,4 @@ Share any feedback by [opening a GitHub issue](https://github.com/dbt-labs/docs.
 
 <SnowflakeColumn />
 
-For more information on Snowflake Iceberg tables, visit [Snowflake and Apache Iceberg](/docs/build/iceberg/adapters/snowflake-iceberg-support).
-
 <DocCardList />

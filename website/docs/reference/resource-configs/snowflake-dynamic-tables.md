@@ -442,8 +442,6 @@ Learn more about the `WAREHOUSE` parameter in [Snowflake's docs](https://docs.sn
 
 </VersionBlock>
 
-<VersionBlock firstVersion="1.9">
-
 ## Refresh mode
 
 Snowflake allows three options for refresh mode:
@@ -460,8 +458,6 @@ Snowflake allows two options for initialize:
 - **ON_SCHEDULE** &mdash; Refreshes the dynamic table at the next scheduled refresh.
 
 Learn more about `initialize` in [Snowflake's docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-refresh).
-
-</VersionBlock>
 
 <VersionBlock firstVersion="1.11">
 

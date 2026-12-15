@@ -1352,9 +1352,14 @@ const sidebarSettings = {
         "reference/resource-configs/singlestore-configs",
         {
           type: "category",
-          label: "Snowflake configurations",
+          label: "Snowflake",
           link: { type: "doc", id: "reference/resource-configs/snowflake-configs" },
           items: [
+            {
+              type: "doc",
+              id: "docs/build/iceberg/adapters/snowflake-iceberg-support",
+              label: "Snowflake and Apache Iceberg",
+            },
             "reference/resource-configs/snowflake-dynamic-tables",
             "reference/resource-configs/snowflake-interactive-tables",
             "reference/resource-configs/snowflake-semantic-views",
