@@ -435,7 +435,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### Catalog
 
-- **Readable dates in <Constant name="catalog" /> tables**: In <Constant name="catalog" />, **Last executed** on **All models**, and **Freshness checked at** and **Last loaded at** on source tables, now show a readable date and time. These columns used to show a raw timestamp.
+- **Readable dates in <Constant name="catalog" /> tables**: <Constant name="catalog" /> now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section. Previously they used to show a raw timestamp.
 
 ### Behavior change
 
