@@ -8,9 +8,13 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="using-table-partitioning-and-clustering"></span>
 
+Partitioning divides a BigQuery table by a column or expression with a [partition by](https://cloud.google.com/bigquery/docs/data-definition-language#specifying_table_partitioning_options) clause. Set `partition_by` in the model `config()` block when queries on a large table should run with lower latency and cost.
+
+Clustering stores related rows together in the table. Set `cluster_by` in the same `config()` block so those related rows are [colocated](https://cloud.google.com/bigquery/docs/clustered-tables). The examples below use a table or incremental model.
+
 ### Partition clause
 
-BigQuery supports the use of a [partition by](https://cloud.google.com/bigquery/docs/data-definition-language#specifying_table_partitioning_options) clause to easily partition a <Term id="table" /> by a column or expression. This option can help decrease latency and cost when querying large tables. Note that partition pruning [only works](https://cloud.google.com/bigquery/docs/querying-partitioned-tables#use_a_constant_filter_expression) when partitions are filtered using literal values (so selecting partitions using a <Term id="subquery" /> won't improve performance).
+Partition pruning [only works](https://cloud.google.com/bigquery/docs/querying-partitioned-tables#use_a_constant_filter_expression) when partitions are filtered using literal values (so selecting partitions using a <Term id="subquery" /> won't improve performance).
 
 The `partition_by` config can be supplied as a dictionary with the following format:
 
@@ -255,8 +259,6 @@ If your model has `partition_by` configured, you may optionally specify two addi
 </File>
 
 ### Clustering clause
-
-BigQuery tables can be [clustered](https://cloud.google.com/bigquery/docs/clustered-tables) to colocate related data.
 
 Clustering on a single column:
 
