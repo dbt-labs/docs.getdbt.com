@@ -70,7 +70,7 @@ Create an account scoped or project scoped service principal, then give it the p
 
 6. Click **Save**.
 
-<Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Account scoped tab on the Service principals page"/>
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Service principals page"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-account-scoped-service-principal.png" width="85%" title="Create an account scoped service principal"/>
 
