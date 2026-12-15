@@ -22,18 +22,18 @@ Service principals build on [service account tokens](/docs/dbt-apis/service-toke
 
 ## Account vs project service principals
 
-<SimpleTable>
+- **Account scoped**
+  - Access: any permission set, across projects
+  - Who manages it: account admins and owners
+  - Visible to project admins: no
+- **Project scoped**
+  - Access: one project, set when you create it
+  - Who manages it: project admins, project creators, account admins, and owners
+  - Visible to project admins: yes, for their project
 
-| | Account scoped | Project scoped |
-|---|---|---|
-| Access | Any permission set, across projects | One project, set when you create it |
-| Who manages it | Account admins and owners | Project admins, project creators, account admins, and owners |
-| Visible to project admins | No | Yes, for their project |
+You can't change a service principal's scope or project after you create it.
 
-</SimpleTable>
-
-- You can't change a service principal's scope or project after you create it.
-- Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, create a project scoped service principal.
+Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, create a project scoped service principal.
 
 ## Create a service principal
 
