@@ -66,21 +66,13 @@ Project admins can't see account service principals, because an account service 
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
-    - Admin
-    - Analyst
-    - Cost Insights Admin
-    - Cost Insights Viewer
-    - Database Admin
-    - Developer
-    - Git Admin
-    - Job Admin
-    - Job Creator
-    - Job Runner
-    - Job Viewer
-    - Metadata Only
-    - Semantic Layer Only
-    - Stakeholder
-    - Team Admin
+    | Permission set | Permission set | Permission set |
+    |---|---|---|
+    | Admin | Developer | Job Viewer |
+    | Analyst | Git Admin | Metadata Only |
+    | Cost Insights Admin | Job Admin | Semantic Layer Only |
+    | Cost Insights Viewer | Job Creator | Stakeholder |
+    | Database Admin | Job Runner | Team Admin |
 
     </Expandable>
 
