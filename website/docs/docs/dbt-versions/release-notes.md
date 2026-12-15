@@ -224,7 +224,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** Snowflake private keys saved with Windows line endings now decode correctly.
 - **Fix:** More Snowflake functions now run correctly when dbt runs the SQL on your machine, including `ILIKE`, `LIKE ALL`, `INSERT`, `CORR`, `APPROX_PERCENTILE`, `RATIO_TO_REPORT`, and Base64 functions.
 - **Fix:** BigQuery [incremental models](/docs/build/incremental-models) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
-- **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-configs#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+- **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-partitioning-and-clustering#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 - **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](/docs/build/iceberg/adapters/bigquery-iceberg-support#lakehouse-runtime-catalog-lrc) no longer fail to build.
 - **Fix:** Incremental and [snapshot](/docs/build/snapshots) builds no longer overwrite an existing BigQuery table when dbt thinks the table is missing.
 - **Fix:** BigQuery [source freshness](/docs/deploy/source-freshness) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
