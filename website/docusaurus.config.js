@@ -414,7 +414,7 @@ var siteSettings = {
               name: "Getting Started",
               routes: [
                 { route: "/docs/introduction" },
-                { route: "/docs/get-started-dbt" },
+                { route: "/docs/quickstarts" },
                 { route: "/docs/configuration-checklist" },
               ],
             },
