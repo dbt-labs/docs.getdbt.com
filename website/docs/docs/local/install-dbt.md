@@ -22,6 +22,8 @@ Get <Constant name="dbt" /> running on your machine in a few minutes. Installing
 python -m pip install dbt
 ```
 
+Note that if you get a `command not found: python` error, use `python3` instead: `python3 -m pip install dbt`. Some systems only recognize the `python3` command.
+
 To upgrade later, run `python -m pip install --upgrade dbt`.
 
 </TabItem>
