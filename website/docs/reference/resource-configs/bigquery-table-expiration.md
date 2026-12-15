@@ -8,8 +8,7 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="controlling-table-expiration"></span>
 
-By default, dbt-created tables never expire. You can configure certain model(s)
-to expire after a set number of hours by setting `hours_to_expiration`.
+By default, dbt-created tables never expire. Set `hours_to_expiration` in `dbt_project.yml` or in the model config when a table should expire after a set number of hours.
 
 <File name='dbt_project.yml'>
 

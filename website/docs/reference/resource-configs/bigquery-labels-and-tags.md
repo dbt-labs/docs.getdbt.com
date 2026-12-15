@@ -8,11 +8,11 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="labels-and-tags"></span>
 
+Labels and tags add metadata to BigQuery objects that dbt creates.
+
+Set `labels` on the tables and views dbt creates, in the model config or in `dbt_project.yml`. Apply labels to the jobs dbt runs when you want to track query cost, monitor job performance, or organize job history. Set `resource_tags` in the model config or in `dbt_project.yml` when access should depend on a conditional IAM policy. Set `policy_tags` on columns in a property file when a column needs column-level security.
+
 ### Specifying labels
-
-dbt supports the specification of BigQuery labels for the tables and <Term id="view">views</Term> that it creates. These labels can be specified using the `labels` model config.
-
-The `labels` config can be provided in a model config, or in the `dbt_project.yml` file, as shown below.
 
 A model with no `labels` config inherits the labels from `dbt_project.yml`. Labels set in a model config take precedence over labels set in the `dbt_project.yml`. <Constant name="dbt" /> doesn't combine the two sets.
 

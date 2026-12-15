@@ -8,7 +8,7 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="merge-behavior-incremental-models"></span>
 
-The [`incremental_strategy` config](/docs/build/incremental-strategy) controls how dbt builds incremental models. dbt uses a [merge statement](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax) on BigQuery to refresh incremental tables.
+The [`incremental_strategy` config](/docs/build/incremental-strategy) controls how dbt refreshes an incremental model in BigQuery. Set it on the incremental model. dbt uses a [merge statement](https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax) by default.
 
 The `incremental_strategy` config can be set to one of the following values:
 - `merge` (default)

@@ -8,8 +8,7 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="materialized-views"></span>
 
-The BigQuery adapter supports [materialized views](https://cloud.google.com/bigquery/docs/materialized-views-intro)
-with the following configuration parameters:
+A [materialized view](https://cloud.google.com/bigquery/docs/materialized-views-intro) is a BigQuery view the adapter can create and refresh after the base table changes. Set `materialized: materialized_view` in the project file, a property file, or the model config. These configuration parameters control partitioning, clustering, labels, expiration, encryption, and how often the view refreshes:
 
 | Parameter                                                                        | Type                   | Required | Default | Change Monitoring Support |
 |----------------------------------------------------------------------------------|------------------------|----------|---------|---------------------------|

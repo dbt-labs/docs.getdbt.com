@@ -10,7 +10,7 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 The `reservation` config routes dbt-submitted BigQuery jobs to a specific [reservation](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management#flexible).
 
-You can set `reservation` at three levels, from lowest to highest precedence:
+Set `reservation` in `profiles.yml` for every job on a target, in `dbt_project.yml` for a group of models, or in the model `config()` block for one model. A more specific setting overrides a broader one:
 
 1. **Target level** (`profiles.yml`) — applies to all jobs for the target.
 

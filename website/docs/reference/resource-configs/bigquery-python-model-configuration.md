@@ -8,8 +8,11 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="python-model-configuration"></span>
 
-**Submission methods:**
-BigQuery supports a few different mechanisms to submit Python code, each with relative advantages. The `dbt-bigquery` adapter uses BigQuery DataFrames (BigFrames) or Dataproc. This process reads data from BigQuery, computes it either natively with BigQuery DataFrames or Dataproc, and writes the results back to BigQuery.
+BigQuery supports a few different submission methods for Python code, each with relative advantages. The `dbt-bigquery` adapter uses BigQuery DataFrames (BigFrames) or Dataproc. This process reads data from BigQuery, computes it either natively with BigQuery DataFrames or Dataproc, and writes the results back to BigQuery.
+
+Set `submission_method` in `dbt_project.yml` or in the model with `dbt.config()`. Put connection settings such as `compute_region` and `gcs_bucket` in `profiles.yml`.
+
+## Submission methods
 
 <Tabs
   defaultValue="dataframes"

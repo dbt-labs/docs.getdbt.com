@@ -8,10 +8,7 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 
 <span id="authorized-views"></span>
 
-If the `grant_access_to` config is specified for a model materialized as a
-view, dbt will grant the view model access to select from the list of datasets
-provided. Refer to [Authorized views](https://cloud.google.com/bigquery/docs/share-access-views)
-for more details.
+Set `grant_access_to` on a view model, for example in `dbt_project.yml`, when that view should read datasets that the person running the query cannot access directly. dbt grants the view access to select from the datasets you list, and does not give that person full access to those datasets. Refer to [Authorized views](https://cloud.google.com/bigquery/docs/share-access-views) for more details.
 
 <Snippet path="grants-vs-access-to" />
 
