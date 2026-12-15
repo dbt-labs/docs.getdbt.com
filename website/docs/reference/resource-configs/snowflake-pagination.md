@@ -6,8 +6,6 @@ sidebar_label: "Pagination"
 tags: ['Snowflake', 'dbt v2', 'dbt v1']
 ---
 
-<VersionBlock firstVersion="1.9">
-
 <span id="pagination-for-object-results"></span>
 
 By default, when dbt encounters a schema with up to 100,000 objects, it will paginate the results from `show objects` at 10,000 per page for up to 10 pages.
@@ -27,5 +25,3 @@ flags:
   list_relations_page_limit: 100
 
 ```
-
-</VersionBlock>
