@@ -55,6 +55,8 @@ Create an account scoped or project scoped service principal, then give it the p
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
+    <SimpleTable>
+
     | Permission set | Permission set | Permission set |
     |---|---|---|
     | Account Admin | Developer | Project Creator |
@@ -65,6 +67,8 @@ Create an account scoped or project scoped service principal, then give it the p
     | Cost Insights Admin | Job Viewer | Team Admin |
     | Cost Insights Viewer | Metadata Only |  |
     | Database Admin | Notification Manager |  |
+
+    </SimpleTable>
 
     </Expandable>
 
@@ -88,6 +92,8 @@ Create an account scoped or project scoped service principal, then give it the p
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
+    <SimpleTable>
+
     | Permission set | Permission set | Permission set |
     |---|---|---|
     | Admin | Developer | Job Viewer |
@@ -95,6 +101,8 @@ Create an account scoped or project scoped service principal, then give it the p
     | Cost Insights Admin | Job Admin | Semantic Layer Only |
     | Cost Insights Viewer | Job Creator | Stakeholder |
     | Database Admin | Job Runner | Team Admin |
+
+    </SimpleTable>
 
     </Expandable>
 
