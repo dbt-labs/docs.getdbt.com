@@ -98,7 +98,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
 #### dbt platform {#dbt-platform-december-2026}
-- **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
+- **New:** You can now include BigQuery pseudocolumns (specifically `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
 
 ## November 2026
 
