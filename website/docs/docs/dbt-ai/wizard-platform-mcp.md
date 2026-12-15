@@ -11,9 +11,7 @@ availability: platform_usage
 
 # Use MCP servers with <Constant name="wizard" /> in <Constant name="dbt_platform" />
 
-<IntroText>
-Connect Notion, Omni, or Jira Cloud to bring context from the tools you already use into a <Constant name="wizard" /> conversation.
-</IntroText>
+<IntroText>Connect Notion, Omni, or Jira Cloud to bring context from the tools you already use into a <Constant name="wizard" /> conversation.</IntroText>
 
 ## Before you connect
 
