@@ -80,14 +80,14 @@ Types of dbt cloud-based platform related questions our Support team can assist 
 ## dbt Enterprise accounts
 
 Basic assistance with dbt project troubleshooting.
-Help with errors and issues in macros, models, and dbt Labs' packages.
+Help with errors and issues in macros, models, and dbt's packages.
 For strategic advice, best practices, or expansion conversations, consult your Account team.
 
 For customers on a <Constant name="dbt" /> Enterprise-tier plan, we **also** offer basic assistance in troubleshooting issues with your dbt project:
 - **Something isn't working the way I would expect it to...**
     - in a macro I created...
     - in an incremental model I'm building...
-    - in one of dbt Labs' packages like dbt_utils or audit_helper...
+    - in one of dbt's packages like dbt_utils or audit_helper...
 - **I need help understanding and troubleshooting this error...**
     - `Server error: Compilation Error in rpc request (from remote system)
     'dbt_utils' is undefined`

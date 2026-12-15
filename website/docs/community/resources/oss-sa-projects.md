@@ -1,6 +1,6 @@
 # Open source and source-available projects
 
-Looking for a good place to get involved contributing code? dbt Labs supports the following repositories, organized by the language primarily needed for contribution:
+Looking for a good place to get involved contributing code? dbt supports the following repositories, organized by the language primarily needed for contribution:
 
 ## Rust
 
@@ -13,7 +13,7 @@ Looking for a good place to get involved contributing code? dbt Labs supports th
 
 ## dbt
 
-- [dbt Labs' packages](https://hub.getdbt.com/dbt-labs/) - the dbt packages created and supported by dbt Labs. Packages are just dbt projects, so if you know the SQL, Jinja, and YAML necessary to work in dbt, you can contribute to packages.
+- [dbt's packages](https://hub.getdbt.com/dbt-labs/) - the dbt packages created and supported by dbt. Packages are just dbt projects, so if you know the SQL, Jinja, and YAML necessary to work in dbt, you can contribute to packages.
 
 ## YAML and JSON Config
 

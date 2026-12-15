@@ -53,13 +53,13 @@ To use temporary credentials:
 
       When you set the `aws_session_token` in **Extended attributes**, the key is case-sensitive and must be exactly `aws_session_token`.
 
-      For example, you can use an [environment variable](/docs/build/environment-variables) so the token isn't stored in the text box UI:
+      For example, you can use an [environment variable](/docs/environment-variables) so the token isn't stored in the text box UI:
 
       ```yaml
       aws_session_token: '{{ env_var(''DBT_ENV_AWS_SESSION_TOKEN'') }}'
       ```
 
-3. [Assign](/docs/build/environment-variables#setting-environment-variables) `DBT_ENV_AWS_SESSION_TOKEN`:
+3. [Assign](/docs/environment-variables#setting-environment-variables) `DBT_ENV_AWS_SESSION_TOKEN`:
    - For a deployment connection profile, set a value in the **Project default** column. Profile-backed `env_var()` references need a project-scoped value for connection tests.
    - For a development environment, you can assign the variable for that environment.
 
