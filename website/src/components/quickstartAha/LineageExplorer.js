@@ -45,7 +45,7 @@ export default function LineageExplorer({ graph = 'full' }) {
   const visible = useMemo(() => NODES.filter((n) => !ids || ids.has(n.id)), [ids, NODES]);
   const visibleSet = useMemo(() => new Set(visible.map((n) => n.id)), [visible]);
 
-  const fit = useCallback((exact = false) => {
+  const fit = useCallback(() => {
     const el = canvasRef.current;
     if (!el || !visible.length || el.clientWidth === 0) return;
     const xs = visible.map((n) => pos(n).x);
@@ -56,19 +56,19 @@ export default function LineageExplorer({ graph = 'full' }) {
     const w = el.clientWidth, h = el.clientHeight - 60, pad = 36;
     const fitK = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2) / (maxY - minY));
     // Fitting a wide graph into a narrow column makes text unreadable, so start
-    // at a readable zoom and let the reader drag. The fit button shows it all.
-    const k = clamp(exact ? fitK : Math.max(fitK, 0.6), MIN_K, small ? 0.85 : 1.1);
+    // at a readable zoom and let the reader drag or zoom out.
+    const k = clamp(Math.max(fitK, 0.6), MIN_K, small ? 0.85 : 1.1);
     setView({ k, x: (w - (maxX - minX) * k) / 2 - minX * k, y: (h - (maxY - minY) * k) / 2 - minY * k });
   }, [visible, small]);
 
-  useLayoutEffect(() => { fit(false); }, [fit]);
+  useLayoutEffect(() => { fit(); }, [fit]);
 
   // The quickstart pager mounts steps hidden (zero width), so refit whenever
   // the canvas actually gets a size.
   useEffect(() => {
     const el = canvasRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(() => { if (el.clientWidth > 0) fit(false); });
+    const ro = new ResizeObserver(() => { if (el.clientWidth > 0) fit(); });
     ro.observe(el);
     return () => ro.disconnect();
   }, [fit]);
@@ -136,7 +136,6 @@ export default function LineageExplorer({ graph = 'full' }) {
     else if (e.key === '-') zoomCenter(1 / 1.2);
   };
 
-  const reset = () => { setSelector(''); setSelected(null); setLens('Resource type'); };
   const sel = NODES.find((n) => n.id === selected);
   const L = LENSES[lens];
   const cat = (n) => L.of(n);
@@ -147,7 +146,6 @@ export default function LineageExplorer({ graph = 'full' }) {
       prompt={small ? 'This is the graph you are about to build. Click a model.' : 'Drag to move. Zoom with the buttons. Click a model.'}
     >
       <div className={styles.lxBar}>
-        <button type="button" className={styles.lxIcon} onClick={reset} aria-label="Clear selector and reset">✕</button>
         <div className={styles.lxProject}>Docs Account / Jaffle Shop Project</div>
         <div className={styles.lxSearchWrap}>
           <input
@@ -174,7 +172,6 @@ export default function LineageExplorer({ graph = 'full' }) {
             </div>
           )}
         </div>
-        <button type="button" className={styles.lxIcon} onClick={() => fit(true)} aria-label="Fit whole graph">⛶</button>
       </div>
       {error && <p className={styles.errText} role="alert">{error}</p>}
 
