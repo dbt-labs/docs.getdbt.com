@@ -335,6 +335,7 @@ The full list lives in website/release-note-areas.json.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-october-2026}
 
+- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
 - **New:** Admins can now set the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. 
 Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 - **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
