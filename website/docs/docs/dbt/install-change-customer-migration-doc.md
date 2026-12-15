@@ -35,7 +35,7 @@ You don't need to take action or make any updates at this time if:
 
 If you're [affected](#who-needs-to-take-action), take these steps to avoid disruption:
 
-### Pin your dbt version
+### 1. Pin your dbt version
 
 Pin your version in requirements files, CI pipelines, orchestrators, and Docker images. Use an exact version (`==`) or cap below 2 (`<2`).
 
@@ -54,7 +54,9 @@ dbt-snowflake==1.12.4
 
 For example, to stay on v1 with Snowflake, pin both packages, such as `dbt-core==1.12.0` and `dbt-snowflake==1.12.4`.
 
-### Choose your install
+### 2. Choose your install
+
+Use the following table to choose a pip command for a new dbt install or see which version your existing command will install.
 
 | Scenario | Run | You get |
 | --- | --- | --- |
@@ -64,7 +66,7 @@ For example, to stay on v1 with Snowflake, pin both packages, such as `dbt-core=
 
 Use `pip install dbt` for new installs. Refer to [Install dbt](/docs/local/install-dbt) for other install methods.
 
-### Update tool installs
+### 3. Update tool installs
 
 If you install dbt as a tool from an adapter name, install `dbt` instead:
 
