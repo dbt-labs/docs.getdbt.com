@@ -1362,9 +1362,21 @@ unit_tests:
 
 Note the following considerations:
 
+<VersionBlock lastVersion="1.99">
+
 - Only `_FILE_NAME` is supported. Other BigQuery pseudocolumns (such as `_PARTITIONTIME` or `_TABLE_SUFFIX`) are not supported in unit tests.
 - If you omit `_FILE_NAME` from a `given` fixture row, dbt defaults the value to `null`.
 - Because `_FILE_NAME` is a reserved column name in BigQuery, your model must define an alias for it. In `expect` rows, use that alias.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0">
+
+- `_FILE_NAME` and `_TABLE_SUFFIX` are supported in unit test fixture rows. `_PARTITIONTIME` is not supported.
+- If you omit `_FILE_NAME` from a `given` fixture row, dbt defaults the value to `null`.
+- Your model must define an alias for `_FILE_NAME` and `_TABLE_SUFFIX`, because BigQuery does not allow a column name to start with `_FILE_` or `_TABLE_`. In `expect` rows, use that alias.
+
+</VersionBlock>
 
 ### Limitations
 
