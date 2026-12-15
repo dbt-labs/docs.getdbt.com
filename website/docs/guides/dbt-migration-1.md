@@ -207,7 +207,7 @@ To use the [<Constant name="dbt_platform" />'s job scheduler](/docs/deploy/job-s
 1. **<Constant name="dbt" /> version** &mdash; In your environment settings, configure the <Constant name="dbt_platform" /> with the same <Constant name="dbt" /> version.
    - Once your full migration is complete, we recommend upgrading your environments to [release tracks](/docs/dbt-versions/dbt-release-tracks) to always get the latest features and more. You only need to do this once.
 
-2. **Configure your jobs** &mdash; [Create jobs](/docs/deploy/deploy-jobs#create-and-schedule-jobs) for scheduled or event-driven dbt jobs. You can use cron execution, manual, pull requests, or trigger on the completion of another job.
+2. **Configure your jobs** &mdash; [Create jobs](/docs/deploy/deploy-jobs#create-and-schedule-jobs) for scheduled or event-driven dbt jobs. You can use scheduled execution, manual, pull requests, or trigger on the completion of another job.
    - Note that alongside [jobs in the <Constant name="dbt_platform" />](/docs/deploy/jobs), discover other ways to schedule and run your dbt jobs with the help of other tools. Refer to [Integrate with other tools](/docs/deploy/deployment-tools) for more information.
 
 ### Additional configuration
