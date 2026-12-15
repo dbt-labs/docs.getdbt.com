@@ -5,10 +5,10 @@ description: "On February 2, 2027, unpinned installs of dbt-snowflake, dbt-bigqu
 unlisted: true
 ---
 
-On February 2, 2027, as a result of our pip and `uv` namespace updates, two dbt install behaviors change:
+Starting February 2, 2027, `pip` and `uv` will install dbt v2 by default when you install these packages without pinning a version.
 
-- Unpinned installs of `dbt-snowflake`, `dbt-bigquery`, and `dbt-redshift`, with or without `dbt-core`, install the full version of <Constant name="fusion" /> instead of <Constant name="core" />.
-- An unpinned `dbt-core` on its own installs dbt OSS (`dbt-oss`), the Apache 2.0 subset of <Constant name="fusion" />, instead of <Constant name="core" />.
+- If you install `dbt-snowflake`, `dbt-bigquery`, or `dbt-redshift`, with or without `dbt-core`, you’ll get the full version of dbt v2 instead of <Constant name="core" />. It includes all adapters.
+- If you install `dbt-core` on its own, you’ll get dbt OSS (`dbt-oss`), the Apache 2.0–licensed subset of dbt v2.
 
 If you pin your dbt version, nothing changes for you. This is an install change, not a new release. <Constant name="fusion" /> includes every adapter, so these packages no longer need to pull in v1. The packages stay backward compatible, so your existing commands keep working.
 
@@ -87,7 +87,7 @@ Check an adapter's setup page under [Supported data platforms](/docs/supported-d
 
 ## Use the open-source version
 
-If you can only run open source software, run `pip install dbt-oss` for the Apache 2.0 subset of the engine. It has the same foundation as dbt, with a narrower set of capabilities. If you already have dbt installed, uninstall `dbt` and your adapter first. Refer to [Install dbt OSS](/docs/local/install-dbt-v2).
+If you have a strict requirement to use open source software, run `pip install dbt-oss` for the Apache 2.0 subset of the engine. It has the same foundation as dbt, with a narrower set of capabilities. Refer to [Install dbt OSS](/docs/local/install-dbt-v2).
 
 ## Frequently asked questions
 
