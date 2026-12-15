@@ -66,7 +66,7 @@ The self-hosted MCP server provides the best experience for development workflow
 
 The [self-hosted MCP server](/docs/dbt-ai/setup-local-mcp) runs on your machine and requires installing `uvx` (which installs dbt-mcp locally) and then running `uvx dbt-mcp` to start the server. You don't need to clone the repository unless you want to contribute to dbt MCP. The self-hosted MCP server provides:
 - Full access to dbt commands (`dbt run`, `dbt build`, `dbt test`, and more)
-- Support for <Constant name="core" />, <Constant name="platform_cli" />, and <Constant name="fusion_engine" />
+- Support for <Constant name="core" />, <Constant name="platform_cli" />, and <Constant name="dbtv2" />
 - Ability to work with local dbt projects with or without a <Constant name="dbt_platform" /> account
 - Optional integration with <Constant name="dbt_platform" /> APIs for metadata discovery and Semantic Layer access
 
@@ -89,7 +89,7 @@ import MCPCreditUsage from '/snippets/_mcp-credit-usage.md';
 ### Supported tools by MCP server type
 The dbt MCP server has access to many parts of the dbt experience related to development, deployment, and discovery. Here are the categories of tools supported based on what form of the MCP server you connect to as well as detailed information on exact commands or queries available to the LLM.
 
-Self-hosted MCP is required for <Constant name="platform_cli"/> commands, Codegen, and Administrative API; remote MCP supports <Constant name="semantic_layer" />, SQL, Discovery, Administrative API, and <Constant name="fusion" /> tools only.
+Self-hosted MCP is required for <Constant name="platform_cli"/> commands, Codegen, and Administrative API; remote MCP supports <Constant name="semantic_layer" />, SQL, Discovery, Administrative API, and <Constant name="dbtv2" /> tools only.
 
 Note that access to the [dbt APIs](/docs/dbt-apis/overview) is limited depending on your [plan type](https://www.getdbt.com/pricing).
 
@@ -102,7 +102,7 @@ Note that access to the [dbt APIs](/docs/dbt-apis/overview) is limited depending
 | Metadata Discovery| ✅ | ✅ |
 | Administrative API | ✅ | ✅ |
 | Codegen Tools | ✅ | ❌ |
-| <Constant name="fusion" /> Tools | ✅ | ✅ |
+| <Constant name="dbtv2" /> Tools | ✅ | ✅ |
 | Product Docs Tools |  ✅ | ✅ |
 | MCP Server Metadata Tools | ✅ | ✅ |
 </SimpleTable>

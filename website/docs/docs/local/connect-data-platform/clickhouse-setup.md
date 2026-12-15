@@ -19,13 +19,13 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect ClickHouse to <Constant name="fusion" /> <Lifecycle status="beta" />
+# Connect ClickHouse to <Constant name="dbtv2" /> <Lifecycle status="beta" />
 
 import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
 <SetUpPagesV2 meta={frontMatter.meta} />
 
-The ClickHouse adapter for the <Constant name="fusion_engine" /> connects to [ClickHouse](https://clickhouse.com) over HTTP or HTTPS. It supports [ClickHouse Cloud](https://clickhouse.com/cloud) and self-managed ClickHouse.
+The ClickHouse adapter for the <Constant name="dbtv2" /> connects to [ClickHouse](https://clickhouse.com) over HTTP or HTTPS. It supports [ClickHouse Cloud](https://clickhouse.com/cloud) and self-managed ClickHouse.
 
 ## Installing dbt
 
@@ -35,7 +35,7 @@ For connection examples and profile settings, refer to [Connecting to ClickHouse
 
 ## Authentication
 
-<Constant name="fusion" /> authenticates to ClickHouse with a username and password. Set `secure: true` in your profile to connect over HTTPS (default port 8443), or leave it unset to connect over plain HTTP (default port 8123). ClickHouse Cloud requires `secure: true`.
+<Constant name="dbtv2" /> authenticates to ClickHouse with a username and password. Set `secure: true` in your profile to connect over HTTPS (default port 8443), or leave it unset to connect over plain HTTP (default port 8123). ClickHouse Cloud requires `secure: true`.
 
 ## Warehouse permissions
 
@@ -45,7 +45,7 @@ import FusionClickHouseWarehousePerms from '/snippets/_v2-warehouse-permissions-
 
 ## Limitations
 
-The ClickHouse adapter for <Constant name="fusion" /> is in beta. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for <Constant name="core" />, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
+The ClickHouse adapter for <Constant name="dbtv2" /> is in beta. It's at feature parity with version 1.10.3 of the `dbt-clickhouse` adapter for <Constant name="core" />, on ClickHouse Cloud and on self-managed ClickHouse, with a few exceptions:
 
 - The new SQL comprehension features (static analysis and the rest of dbt's SQL intelligence) aren't available yet.
 - Some <Constant name="dbt_platform" /> functionality, like the <Constant name="semantic_layer" />, isn't supported yet.

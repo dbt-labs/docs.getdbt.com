@@ -52,7 +52,7 @@ Runtime Error
 
 <VersionBlock firstVersion="2.0">
 
-<Constant name="fusion" /> resolves relative `--state` paths against the directory you ran dbt from, even when you set `--project-dir`:
+<Constant name="dbtv2" /> resolves relative `--state` paths against the directory you ran dbt from, even when you set `--project-dir`:
 
 ```shell
 # Looks for ./tmp/state/manifest.json, relative to where you ran the command

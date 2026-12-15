@@ -32,7 +32,7 @@ With a few exceptions [^1], you can install adapters from PyPI with `python -m p
 
 <VersionBlock firstVersion="2.0">
 
-Adapters ship with <Constant name="fusion" />. When you [install dbt](/docs/local/install-dbt), the supported data platforms are available with no separate `pip install` for each adapter.
+Adapters ship with <Constant name="dbtv2" />. When you [install dbt](/docs/local/install-dbt), the supported data platforms are available with no separate `pip install` for each adapter.
 
 Refer to [Contribute a dbt v2 adapter](/guides/adapter-creation-v2?step=1) for more information.
 

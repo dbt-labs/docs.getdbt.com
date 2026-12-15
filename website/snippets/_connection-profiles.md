@@ -169,13 +169,13 @@ For more information, check out [using threads](/docs/running-a-dbt-project/usin
 <Tabs>
   <TabItem value="fusion" label="dbt v2">
 
-<Constant name="fusion"/> determines the parent directory for `profiles.yml` using the following precedence:
+<Constant name="dbtv2"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
 2. Project root directory
 3. `~/.dbt/` directory
 
-Note that <Constant name="fusion"/> doesn't currently support the `DBT_ENGINE_PROFILES_DIR` environment variable or setting the `profiles.yml` in the current working directory. 
+Note that <Constant name="dbtv2"/> doesn't currently support the `DBT_ENGINE_PROFILES_DIR` environment variable or setting the `profiles.yml` in the current working directory. 
 
 </TabItem>
 <TabItem value="core" label="dbt v1">
@@ -222,7 +222,7 @@ Setting this environment variable tells <Constant name="core" /> to look for you
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory
 ```
 
-Note: This environment variable isn't supported in <Constant name="fusion"/>.
+Note: This environment variable isn't supported in <Constant name="dbtv2"/>.
 
 ## Advanced: Using environment variables
 
