@@ -42,10 +42,10 @@ Pin your version in requirements files, CI pipelines, orchestrators, and Docker 
 <File name="requirements.txt">
 
 ```txt
-# Pin to v2
+# Pin to v2.x
 dbt==2.1
 
-# Or pin to v1
+# Or pin to v1.x
 dbt-core==1.13
 dbt-snowflake==1.12
 ```
