@@ -119,6 +119,8 @@ No. Pin your version and nothing changes. dbt v1 remains supported, and dbt v2 u
 
 No. Environments in the <Constant name="dbt_platform" /> run on [release tracks](/docs/dbt-versions/dbt-release-tracks). This only changes what an unpinned pip-style install of these packages resolves to.
 
+If you're using a hybrid setup with both <Constant name="dbt_platform" /> and a self-hosted installation of dbt v1, only the local installation could potentially be impacted. 
+
 </Expandable>
 
 <Expandable alt_header="Will this change my existing installs?">
