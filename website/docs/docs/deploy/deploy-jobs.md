@@ -67,7 +67,7 @@ You can create a deploy job and configure it to run on [scheduled days and times
         - **Completes on** &mdash; Select the job run status(es) that will [enqueue](/docs/deploy/job-scheduler#scheduler-queue) the deploy job.  
 
 5. (Optional) Options in the **Advanced settings** section: 
-    - **Environment variables** &mdash; Define [environment variables](/docs/build/environment-variables) to customize the behavior of your project when the deploy job runs.
+    - **Environment variables** &mdash; Define [environment variables](/docs/environment-variables) to customize the behavior of your project when the deploy job runs.
     - **Target name** &mdash; Define the [target name](/docs/build/custom-target-names) to customize the behavior of your project when the deploy job runs. Environment variables and target names are often used interchangeably. 
     - **Run timeout** &mdash; Cancel the deploy job if the run time exceeds the timeout value. 
     - **Compare changes against** &mdash; By default, it’s set to **No deferral**. Select either **Environment** or **This Job** to let <Constant name="dbt" /> know what it should compare the changes against.  

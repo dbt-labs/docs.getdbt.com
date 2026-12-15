@@ -31,7 +31,7 @@ flags:
 
 </File>
 
-You can also set the `DO_NOT_TRACK` environment variable. For more information, refer to [Environment variables](/docs/build/environment-variables).
+You can also set the `DO_NOT_TRACK` environment variable. For more information, refer to [Environment variables](/docs/environment-variables).
 
 `DO_NOT_TRACK=1` is equivalent to `DBT_ENGINE_SEND_ANONYMOUS_USAGE_STATS=False`.
 
