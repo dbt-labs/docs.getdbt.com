@@ -17,7 +17,7 @@ To review actions performed by people in your account, <Constant name="dbt" /> p
 
 You must be an **Account admin**, **Account viewer**, or **Security admin** to access the audit log, and this feature is only available on Enterprise plans.
 
-The audit log also records when [service principals](/docs/dbt-apis/service-principals) and their credentials are created, updated, or deleted, and shows actions they take as the `ACTOR_SERVICE_PRINCIPAL` actor type.
+The audit log also records when [service principals](/docs/dbt-apis/service-principals) and their service tokens are created, changed, or deleted, and shows actions taken by service principals you create as the `ACTOR_SERVICE_PRINCIPAL` actor type. Refer to [service principal events](#service-principals).
 
 The <Constant name="dbt" /> audit log stores all the events that occurred in your account in real time, including:
 
@@ -108,6 +108,17 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 | --------------------- | --------------------- | ------------------------------------------ |
 | Service Token Created | service_token.created | New Service Token was successfully created |
 | Service Token Revoked | service_token.revoked | Service Token was revoked                  |
+
+### Service principals
+
+| Event name                            | Event type                            | Description                                                                 |
+| ------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
+| Service Principal Created             | service_principal.created             | A service principal was created                                             |
+| Service Principal Renamed             | service_principal.renamed             | A service principal was renamed                                             |
+| Service Principal Permissions Changed | service_principal.permissions.changed | The permissions on a service principal changed                              |
+| Service Principal Deleted             | service_principal.deleted             | A service principal was deleted. The event also lists the tokens it revoked |
+| Service Principal Token Issued        | service_principal.token.issued        | A service token was added to a service principal                            |
+| Service Principal Token Revoked       | service_principal.token.revoked       | A service token was revoked                                                 |
 
 ### Group
 

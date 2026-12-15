@@ -13,8 +13,6 @@ availability:
 A service principal is an identity for automated tools, like a CI pipeline or a scheduled script, that call dbt when no person is logged in. The principal decides what the tool can do. Its service tokens are the keys the tool uses to log in. You can revoke a token without losing the permissions behind it.
 </IntroText>
 
-Service principals build on [service account tokens](/docs/dbt-apis/service-tokens). A service account token on its own combines the permissions and the login, so revoking the token removes both.
-
 ## How it works
 
 A service principal owns the permissions, and its service tokens do the logging in. A service principal can't connect to dbt on its own, so you need to create both:
@@ -51,10 +49,14 @@ Create an account scoped or project scoped service principal, then give it the p
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
 2. Click **Service principals**. The **Account scoped** tab lists your account service principals.
 3. Click **Create service principal**.
-4. Enter a **Principal name** and a description.
+4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
 
-    Account scoped service principals can use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    **Environment write access** limits which environment types the permission set can change: **Development**, **Staging**, **Production**, or **General**. It's only available for a few permission sets, like Job Creator.
+
+    <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
+
+    Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -62,14 +64,14 @@ Create an account scoped or project scoped service principal, then give it the p
 
     | Permission set | Permission set | Permission set |
     |---|---|---|
-    | Account Admin | Developer | Project Creator |
-    | Account Viewer | Git Admin | Read-Only |
-    | Admin | Job Admin | Security Admin |
-    | Analyst | Job Creator | Semantic Layer Only |
-    | Billing Admin | Job Runner | Stakeholder |
-    | Cost Insights Admin | Job Viewer | Team Admin |
-    | Cost Insights Viewer | Metadata Only |  |
-    | Database Admin | Notification Manager |  |
+    | Account Admin | Developer | Notification Manager |
+    | Account Viewer | Git Admin | Project Creator |
+    | Admin | Job Admin | Read-Only |
+    | Analyst | Job Creator | Security Admin |
+    | Billing Admin | Job Runner | Semantic Layer Only |
+    | Cost Insights Admin | Job Viewer | Stakeholder |
+    | Cost Insights Viewer | Manage Marketplace Apps | Team Admin |
+    | Database Admin | Metadata Only |  |
 
     </SimpleTable>
 
@@ -88,10 +90,10 @@ Create an account scoped or project scoped service principal, then give it the p
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
 2. Click **Projects** and select the project.
 3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
-4. Enter a **Principal name** and a description.
+4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
 
-    Project scoped service principals can only use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
@@ -109,7 +111,7 @@ Create an account scoped or project scoped service principal, then give it the p
 
     </Expandable>
 
-    Project creators can only grant permission sets they hold themselves, so they can't grant Admin or the Cost Insights sets.
+    Project creators can only grant these permission sets: Analyst, Job Creator, Job Runner, Job Viewer, Metadata Only, Semantic Layer Only, and Stakeholder.
 
 6. Click **Save**.
 
@@ -127,7 +129,7 @@ You can also see all project scoped service principals on the **Project scoped**
 
 Add a service token so your tool can log in as the service principal.
 
-1. Open the service principal. The **Service tokens** table shows each token's name, who created it, when it was last used, and when it expires.
+1. Open the service principal. The **Service tokens** table shows each token's name, when it was last used, and when it expires.
 2. Click **Edit**, then **New service token**.
 3. Enter a name for the token and choose when it expires. Refer to [Set a token expiration](/docs/dbt-apis/service-tokens#set-a-token-expiration) for the options.
 4. Copy the token and store it somewhere safe.
@@ -173,12 +175,12 @@ All of its service tokens become invalid, and anything using them breaks.
 
 ## Managed service principals
 
-Some features, like SCIM and Git webhooks, create their own service principals. You can't see or edit them in the list. They appear in the [audit log](/docs/platform/manage-access/audit-log) as the actor, for example "SCIM".
+A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't see, edit, or delete it. Its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
 
 ## Existing service tokens
 
-TODO: Confirm with the PM whether customers need to do anything. The PRD says existing tokens keep working.
+Your existing service tokens keep working with no changes. dbt already converted their permissions to service principal permissions.
 
 ## Audit log
 
-TODO: List the service principal and token events once engineering confirms the names.
+The [audit log](/docs/platform/manage-access/audit-log#service-principals) records when a service principal is created, renamed, or deleted, when its permissions change, and when a service token is issued or revoked.
