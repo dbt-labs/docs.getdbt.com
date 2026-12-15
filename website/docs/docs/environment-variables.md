@@ -161,6 +161,14 @@ When a variable is set in more than one place, dbt VS Code uses the first match 
 
 Unlike the CLI, values from the `.env` file or the `dbt.environmentVariables` setting override variables set in your shell. For more details, refer to [Configure your local environment](/docs/configure-dbt-extension#set-environment-variables-locally).
 
+<VersionBlock firstVersion="1.12">
+
+### .env files in the Studio IDE {#env-in-studio-ide}
+
+The <Constant name="studio_ide" /> doesn't load your project's `.env` file when you compile or preview, so a variable set only in `.env` has no value there. The <Constant name="studio_ide" /> uploads only an allowlist of project files, which normally doesn't include a `.env` file at your project root. There are two exceptions: <Constant name="dbt" /> uploads the whole project, including `.env`, if any path configuration in your project contains Jinja, and it also uploads a `.env` file inside a model or macro directory.
+
+</VersionBlock>
+
 ## Troubleshooting environment variable changes
 
 dbt detects changes to environment variables used in models, macros, and `dbt_project.yml`. Changes to variables used in some `profiles.yml` credential fields might not invalidate partial parsing. If your project isn't compiling to the values you set, delete the `target/partial_parse.msgpack` file in your dbt project to force dbt to recompile the whole project.
@@ -188,13 +196,9 @@ You can store a [git token for repo cloning](#clone-private-packages) in an envi
 
 The <Constant name="dbt_platform" /> sets built-in environment variables for you. You can't change them in the <Constant name="dbt_platform" />, and the order of precedence on this page doesn't apply to them at the project, environment, or job level.
 
-### Studio IDE details
+The variables are grouped by where they come from: the <Constant name="studio_ide" />, the environment and invocation context, the run, and the Git pull request.
 
-<VersionBlock firstVersion="1.12">
-
-The <Constant name="studio_ide" /> doesn't load your project's `.env` file when you compile or preview, so a variable set only in `.env` has no value there. The <Constant name="studio_ide" /> uploads only an allowlist of project files, which normally doesn't include a `.env` file at your project root. There are two exceptions: <Constant name="dbt" /> uploads the whole project, including `.env`, if any path configuration in your project contains Jinja, and it also uploads a `.env` file inside a model or macro directory.
-
-</VersionBlock>
+### Studio IDE variable
 
 The following environment variable is set automatically for the <Constant name="studio_ide" />:
 
@@ -204,7 +208,7 @@ The following environment variable is set automatically for the <Constant name="
 
 Use this variable to set the Git branch name as a prefix for a [development schema](/docs/build/custom-schemas), for example `{{ env_var('DBT_CLOUD_GIT_BRANCH') }}`.
 
-### dbt platform context
+### Environment and invocation variables {#dbt-platform-context}
 
 <Constant name="dbt_platform" /> sets the following environment variables automatically:
 
@@ -214,7 +218,7 @@ Use this variable to set the Git branch name as a prefix for a [development sche
 - `DBT_CLOUD_INVOCATION_CONTEXT`: The context type in which `dbt` is invoked. The values are `dev`, `staging`, `prod`, or `ci`. Like `DBT_CLOUD_ENVIRONMENT_TYPE`, it isn't set in general deployment environments, except for CI jobs, which always get `ci`.
     - Use `DBT_CLOUD_INVOCATION_CONTEXT` in the `generate_schema_name()` macro to use the default schema only (with the `dbt_cloud_pr_JOB_ID_PR_ID` format) in CI job runs, even if those jobs run in the same environment as production jobs.
 
-### Run details
+### Run variables {#run-variables}
 
 - `DBT_CLOUD_PROJECT_ID`<sup>*</sup>: The ID of the <Constant name="dbt" /> project for this run
 - `DBT_CLOUD_JOB_ID`<sup>*</sup>: The ID of the <Constant name="dbt" /> job for this run
@@ -229,7 +233,7 @@ Use this variable to set the Git branch name as a prefix for a [development sche
 
 <sup>*</sup> When the value isn't empty, <Constant name="dbt" /> also sets a copy of these variables with the `DBT_ENV_CUSTOM_ENV_` prefix, such as `DBT_ENV_CUSTOM_ENV_DBT_CLOUD_RUN_ID`. Like other `DBT_ENV_CUSTOM_ENV_` variables, these copies are recorded in the `env` section of the `metadata` in your artifacts. The other `DBT_CLOUD_*` variables aren't copied.
 
-### Git details
+### Git variables {#git-variables}
 
 <Constant name="dbt_platform" /> sets the following variables for GitHub, GitLab, and Azure DevOps pull request builds triggered by a webhook. It also sets them for runs triggered through the API that pass `non_native_pull_request_id`, so other Git providers, such as Bitbucket, can use them. It never sets them for scheduled, UI-triggered, or merge job runs.
 
