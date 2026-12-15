@@ -78,7 +78,7 @@ As a tip, most command-line tools have a `--help` flag to show available command
 
 :::info
 
-SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="fusion"/> linter is available with the [`dbt lint` command](/reference/commands/lint?version=2.0).
+SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="fusion"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
 
 :::
 
