@@ -80,7 +80,19 @@ pip uninstall dbt
       brew tap dbt-labs/dbt-cli
       brew install dbt
       ```
-      If `brew install dbt` fails with `Refusing to load formula dbt-labs/dbt-cli/dbt from untrusted tap`, your version of Homebrew requires you to trust the tap first. Run `brew trust --formula dbt-labs/dbt-cli/dbt` (or `brew trust dbt-labs/dbt-cli` to trust the whole tap), then run `brew install dbt` again.
+      If `brew install dbt` fails with `Refusing to load formula dbt-labs/dbt-cli/dbt from untrusted tap`, your version of Homebrew requires an explicit trust step first.
+
+      To trust only this formula:
+      ```bash
+      brew trust --formula dbt-labs/dbt-cli/dbt
+      ```
+
+      Alternatively, to trust the whole tap:
+      ```bash
+      brew trust dbt-labs/dbt-cli
+      ```
+
+      Then run `brew install dbt` again.
 
       If you have multiple taps, use `brew install dbt-labs/dbt-cli/dbt`.
 
