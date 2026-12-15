@@ -320,6 +320,7 @@ The full list lives in website/release-note-areas.json.
 #### Catalog {#catalog-october-2026}
 
 - **Enhancement:** You can use the new transformation type badge on column cards to see how each column is derived.
+- **Fix:** <Constant name="catalog" /> now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section.. Previously they used to show a raw timestamp.
 
 #### Orchestration and run status {#orchestration-and-run-status-october-2026}
 
@@ -335,6 +336,7 @@ The full list lives in website/release-note-areas.json.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-october-2026}
 
+- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
 - **New:** Admins can now set the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. 
 Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 - **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
@@ -515,7 +517,7 @@ Two other things moved:
 
 #### Integrations {#integrations-september-2026-pre-dbt-summit}
 
-- **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](/reference/resource-configs/snowflake-configs).
+- **Beta:** The Snowflake adapter now supports the `interactive_table` materialization in beta on dbt v2 and `dbt-snowflake` v1.12+, covering both static and dynamic (auto-refreshing) interactive tables. For more information, see [Interactive tables](/reference/resource-configs/snowflake-interactive-tables).
 
 #### dbt platform {#dbt-platform-september-2026-pre-dbt-summit}
 
@@ -682,8 +684,8 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 - **Enhancement**: We've updated the version switcher on the docs site. The version switcher now just shows v1 and v2. v2 is the current generation of dbt, built on Rust for a faster, richer dev experience; v1 is the Python-based generation of dbt. Refer to [dbt versions](/docs/introduction#dbt-versions) for what's different between v1 and v2.
 - **Enhancement:** [Static analysis](/docs/build/about-static-analysis) now lives with the rest of your build docs and available in v2.
 - **Enhancement:** The Fusion upgrade readiness checklist now sits right next to the [v2 upgrade guide](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2), and the networking and telemetry references moved in [local install](/docs/local/dbt-networking-requirements) and [Reference](/reference/telemetry-observability).
-- **Enhancement:** More adapters are closer to general availability &mdash; Snowflake, BigQuery, Databricks, and Redshift are now in **Preview**, and Spark and DuckDB are in **Beta**. Refer to [Adapter lifecycles](/docs/dbt/dbt-availability?version=2.0#adapter-lifecycle) for the current status of each adapter.
-- **Enhancement:** Simplified and clarified the [Fusion feature tables](/docs/dbt/dbt-availability?version=2.0#what-you-get-with-v2) to make it easier to see what's available and how to get it.
+- **Enhancement:** More adapters are closer to general availability &mdash; Snowflake, BigQuery, Databricks, and Redshift are now in **Preview**, and Spark and DuckDB are in **Beta**. Refer to [Adapter lifecycles](/docs/supported-data-platforms?version=2.0#adapter-lifecycle) for the current status of each adapter.
+- **Enhancement:** Simplified and clarified the [Fusion feature tables](/docs/dbt/supported-features) to make it easier to see what's available and how to get it.
 
 ## June 2026
 
@@ -908,7 +910,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 
 - **Enhancement:** The Analyst permission now has the project-level access to read repositories. Review [Project access for project permissions](/docs/platform/manage-access/enterprise-permissions#project-access-for-project-permissions) for more information.
 - **Enhancement:** After a user accepts an email [invite](/docs/platform/manage-access/invite-users) to access an [SSO-protected](/docs/platform/manage-access/sso-overview) <Constant name="dbt_platform"/> account, the UI now prompts them to log in with SSO to complete the process. This replaces the previous "Joined successfully" message, helping avoid confusion when users accept an invite but do not complete the SSO login flow.
-- **Fix**: The user invite details now show more information in invite status, giving admins visibility into users who accepted an invite to an SSO-protected account but haven't yet logged in using SSO. Previously, these invites were hidden, making it appear as if the user hadn't been invited. 
+- **Fix**: The user invite details now show more information in invite status, giving admins visibility into users who accepted an invite to an SSO-protected account but haven't yet logged in using SSO. Previously, these invites were hidden, making it appear as if the user hadn't been invited.
 The Invites endpoints of the dbt platform Admin v2 API now include these additional statuses:
   - `4` (PENDINGEMAIL_VERIFICATION)
   - `5` (EMAIL_VERIFIED_SSO).
@@ -920,7 +922,7 @@ The Invites endpoints of the dbt platform Admin v2 API now include these additio
 #### Integrations {#integrations-february-2026}
 
 - **Beta**: The `dbt-salesforce` adapter available in the <Constant name="fusion_engine" /> CLI is now in beta. For more information, refer to [Salesforce Data 360 setup](/docs/local/connect-data-platform/salesforce-data-cloud-setup).
-- **New**: The `immutable_where` configuration is now supported for Snowflake dynamic tables. For more information, refer to [Snowflake configurations](/reference/resource-configs/snowflake-configs#immutable-where).
+- **New**: The `immutable_where` configuration is now supported for Snowflake dynamic tables. For more information, refer to [Snowflake configurations](/reference/resource-configs/snowflake-dynamic-tables#immutable-where).
 
 #### dbt v2 {#dbt-v2-february-2026}
 
@@ -965,7 +967,7 @@ The Invites endpoints of the dbt platform Admin v2 API now include these additio
 #### dbt v2 {#dbt-v2-january-2026}
 
 - **Enhancement**: Eligible <Constant name="dbt_platform" /> accounts in the <Constant name="fusion" /> private preview can now use [Exposures](/docs/platform-integrations/downstream-exposures). 
-- **Enhancement**: v2 now automatically reads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal), if one exists. This provides a simple way to manage credentials and configuration without hardcoding them in your `profiles.yml`. The [dbt VS Code extension](/docs/about-dbt-extension) also supports `.env` files and <Term id="lsp" />-powered features. For more information, refer to [Configure environment variables](/docs/local/configure-environment-variables).
+- **Enhancement**: v2 now automatically reads environment variables from a `.env` file in your current working directory (the folder you `cd` into and run dbt commands from in your terminal), if one exists. This provides a simple way to manage credentials and configuration without hardcoding them in your `profiles.yml`. The [dbt VS Code extension](/docs/about-dbt-extension) also supports `.env` files and <Term id="lsp" />-powered features. For more information, refer to [Configure environment variables](/docs/environment-variables#local-environment-variables).
 
 #### dbt platform {#dbt-platform-january-2026}
 

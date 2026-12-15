@@ -413,6 +413,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### APIs, Identity, and Administration
 
+- **Default license changes appear in the audit log**: The [audit log](/docs/platform/manage-access/audit-log) now records changes to the the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
 - **Default license for new users**: Admins can now set the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. Admins should check their settings and update the default as needed. This is available for all single-tenant accounts.
 
 ## October 14, 2026
@@ -432,6 +433,10 @@ Release notes are grouped by date for single-tenant environments.
 #### Insights
 
 - **Dates on Insights charts**: Charts now show dates such as `2026-01` or `2026-01-15` from oldest to newest. Tables keep your query's row order until you sort a column.
+
+#### Catalog
+
+- **Readable dates in <Constant name="catalog" /> tables**: <Constant name="catalog" /> now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section. Previously they used to show a raw timestamp.
 
 ### Behavior change
 
