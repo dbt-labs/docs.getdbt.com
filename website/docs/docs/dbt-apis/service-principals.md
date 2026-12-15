@@ -47,7 +47,7 @@ Project admins can't see account service principals, because an account service 
 4. Enter a **Principal name** and a description.
 5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
 
-    Account scoped service principals can use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets:
+    Account scoped service principals can use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -80,7 +80,7 @@ Project admins can't see account service principals, because an account service 
 4. Enter a **Principal name** and a description.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
 
-    Project scoped service principals can only use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets:
+    Project scoped service principals can only use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
