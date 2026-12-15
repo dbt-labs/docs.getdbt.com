@@ -25,7 +25,7 @@ availability:
 
 <Card
     title="Service principals"
-    body="Give non-human integrations their own identity and permissions, with service tokens you can revoke without losing access settings."
+    body="Give automated tools their own identity and permissions, with service tokens you can revoke without losing the permissions."
     link="/docs/dbt-apis/service-principals"
     icon="dbt-bit"/>
 
