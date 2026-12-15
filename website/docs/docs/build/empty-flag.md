@@ -11,11 +11,42 @@ availability: all_users
 
 :::note
 
-The `--empty` flag is not currently available for Python models. If the flag is used with a Python model, it will be ignored.
+The `--empty` flag is not available for Python models. If you use the flag with a Python model, dbt ignores it.
 
 :::
 
-During dbt development, you might want to validate that your models are semantically correct without the time-consuming cost of building the entire model in the data warehouse. The [`run`](/reference/commands/run), [`build`](/reference/commands/build), [`snapshot`](/reference/commands/snapshot), and [`compile`](/reference/commands/compile) commands support the `--empty` flag. Starting in <Constant name="dbt" /> v1.12, [`seed`](/reference/commands/seed) also supports the `--empty` flag for building schema-only dry runs. The `--empty` flag limits the refs and sources to zero rows. dbt will still execute the model SQL against the target data warehouse but will avoid expensive reads of input data. This validates dependencies and ensures your models will build properly.
+Use the `--empty` flag to validate the <Term id="dml">DML</Term> and <Term id="ddl">DDL</Term> against the warehouse. dbt executes your SQL with zero-row inputs so you can confirm your code runs without the cost of processing actual data. The [`run`](/reference/commands/run), [`build`](/reference/commands/build), [`snapshot`](/reference/commands/snapshot), and [`compile`](/reference/commands/compile) commands support the `--empty` flag. Starting in <Constant name="dbt" /> v1.12, [`seed`](/reference/commands/seed) also supports the `--empty` flag for building schema-only dry runs.
+
+<VersionBlock firstVersion="2.1">
+
+## Implicit table aliases
+
+`--empty` wraps every `ref()`, `source()`, and `{{ this }}` in a subquery that has no name, which drops the table's implicit alias. If your model qualifies columns with the relation name (`orders.order_id`) and no explicit alias follows, the query fails at runtime.
+
+This often happens when you move a query from your warehouse into a model and swap the table name for a `ref()`:
+
+```sql
+select
+  orders.order_id
+from {{ ref('orders') }}
+```
+
+To fix an individual model, write an explicit alias after the `ref()`:
+
+```sql
+select
+  orders.order_id
+from {{ ref('orders') }} as orders
+```
+
+To fix this across your project without editing individual models, enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) behavior flag in `dbt_project.yml`:
+
+```yaml
+flags:
+  use_v2_empty_sql_rewrite: true
+```
+
+</VersionBlock>
 
 ### Examples
 
@@ -32,4 +63,5 @@ dbt run --select path/to/your_model --empty
 ```
 
 dbt will build and execute the SQL, resulting in an empty schema in the data warehouse.
+
 

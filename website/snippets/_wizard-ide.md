@@ -105,6 +105,12 @@ After you run a command, <Constant name="wizard" /> adds an icon and a tooltip t
 
 </Expandable>
 
+### Lineage in chat {#lineage-in-chat}
+
+When <Constant name="wizard" /> looks up lineage, for example when you ask about model dependencies, it shows the result as a lineage graph in the chat.
+
+In the <Constant name="studio_ide" />, <Constant name="wizard" /> reads lineage from your development session. The graph includes models you just created or changed, even before you commit them.
+
 ### Bringing your own skills
 
 You can extend <Constant name="wizard" /> with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. See [Skills](/docs/dbt-ai/wizard-platform-skills) for the full reference, including how to create, structure, and invoke skills.

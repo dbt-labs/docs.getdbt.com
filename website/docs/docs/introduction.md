@@ -1,7 +1,7 @@
 ---
 title: "What is dbt?"
 id: "introduction"
-sidebar_label: "About dbt"
+sidebar_label: "What is dbt?"
 description: "dbt transforms raw warehouse data into trusted data products and brings purpose-built AI to every stage of the analytics development lifecycle."
 pagination_next: null
 pagination_prev: null
@@ -94,5 +94,6 @@ As a dbt user, your main focus will be on writing models (select queries) that r
 - [What is a dbt project?](/docs/build/projects)
 - [Supported features matrix](/docs/dbt/supported-features)
 - [AI and agents](/docs/dbt-ai/about-dbt-ai)
+- [Release notes](/docs/dbt-versions/release-notes)
 - [Licensing](/docs/dbt-licensing)
 - [v2 license agreement](https://www.getdbt.com/dbt-product-license-agreement)
