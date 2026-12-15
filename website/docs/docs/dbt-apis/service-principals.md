@@ -153,7 +153,7 @@ New permissions apply to all of its tokens on the next request. Tokens aren't re
 
 ## Revoke a token or delete a service principal
 
-Revoke a token when you no longer need it or it's been exposed. Or delete the service principal you don't need it anymore.
+Revoke a token when you no longer need it or it's been exposed. Or delete the service principal if you don't need it anymore.
 
 1. Open the service principal and click **Edit**.
 2. Choose what to remove:
