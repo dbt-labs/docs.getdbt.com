@@ -2,7 +2,7 @@
 title: "Service principals"
 id: "service-principals"
 sidebar_label: "Service principals"
-description: "Create service principals to give non-human integrations their own identity, permissions, and tokens in dbt."
+description: "Create service principals to give automated tools their own identity, permissions, and service tokens in dbt."
 availability:
   surface: platform
   access: paid_plan
@@ -10,15 +10,15 @@ availability:
 ---
 
 <IntroText>
-A service principal is an identity for a non-human integration, like a CI pipeline. It holds the permissions, and its service tokens hold the secrets. Revoke a token without losing the permissions behind it.
+A service principal is an identity for automated tools, like a CI pipeline or a scheduled script, that call dbt when no person is logged in. The principal decides what the tool can do. Its service tokens are the keys the tool uses to log in. You can revoke a token without losing the permissions behind it.
 </IntroText>
 
-Service principals gradually replace [service account tokens](/docs/dbt-apis/service-tokens). With a service token alone, revoking the token throws away its permissions too.
+Service principals build on [service account tokens](/docs/dbt-apis/service-tokens). A service account token on its own combines the permissions and the login, so revoking the token removes both.
 
 ## How it works
 
 - A service principal can have multiple service tokens, so you can rotate a token without downtime.
-- Tokens only prove who's calling. dbt checks the service principal's permissions on every request, so permission changes, disabling, and deleting apply on the next request.
+- dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
 ## Account vs project service principals
 
@@ -33,7 +33,7 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 </SimpleTable>
 
 - You can't change a service principal's scope or project after you create it.
-- Project admins can't see account service principals, because a token carries all of the principal's access, which can include Account Admin. If a project needs automation, create a project scoped service principal.
+- Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, create a project scoped service principal.
 
 ## Create a service principal
 
@@ -45,7 +45,7 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 2. Click **Service principals**. The **Account scoped** tab lists your account service principals.
 3. Click **Create service principal**.
 4. Enter a **Principal name** and a description.
-5. Click **Add permission**. Each row is a **Permission set**, a **Project**, and **Environment write access**. Click **Add permission set** to add more rows.
+5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
 6. Click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Account scoped tab on the Service principals page"/>
@@ -60,7 +60,7 @@ Service principals gradually replace [service account tokens](/docs/dbt-apis/ser
 2. Click **Projects** and select the project.
 3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name** and a description.
-5. Click **Add permission** to add permissions.
+5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
 6. Click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
@@ -73,7 +73,31 @@ You can also see all project scoped service principals on the **Project scoped**
 
 </Tabs>
 
-Project scoped service principals can only use these permission sets: Admin, Analyst, Analyst Read, Cost Insights Admin, Cost Insights Viewer, Cost Management Admin, Cost Management Viewer, Database Admin, Developer, Fusion Admin, Git Admin, Job Admin, Job Creator, Job Runner, Job Viewer, Metadata Only, Semantic Layer Only, Stakeholder, and Team Admin.
+Project scoped service principals can only use these permission sets:
+
+<Expandable alt_header="Permission sets for project scoped service principals">
+
+- Admin
+- Analyst
+- Analyst Read
+- Cost Insights Admin
+- Cost Insights Viewer
+- Cost Management Admin
+- Cost Management Viewer
+- Database Admin
+- Developer
+- Fusion Admin
+- Git Admin
+- Job Admin
+- Job Creator
+- Job Runner
+- Job Viewer
+- Metadata Only
+- Semantic Layer Only
+- Stakeholder
+- Team Admin
+
+</Expandable>
 
 Project creators can only grant permission sets they hold themselves, so they can't grant Admin or the Cost Insights sets.
 
