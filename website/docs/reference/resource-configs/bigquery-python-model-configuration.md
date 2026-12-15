@@ -23,7 +23,7 @@ Set `submission_method` in `dbt_project.yml` or in the model with `dbt.config()`
 }>
 <TabItem value="dataframes">
 
-BigQuery DataFrames can execute pandas and scikit-learn. There's no need to manage infrastructure and leverages BigQuery-distributed query engines. It's great for analysts, data scientists, and machine learning engineers who want to manipulate big data using a pandas-like syntax.
+BigQuery DataFrames can execute pandas and scikit-learn. There's no need to manage infrastructure, and it leverages BigQuery-distributed query engines. It's great for analysts, data scientists, and machine learning engineers who want to manipulate big data using a pandas-like syntax.
 
 **Note:** BigQuery DataFrames run on Google Colab's default runtime. If no `default` runtime template is available, the adapter will automatically create one for you and mark it `default` for next time usage (assuming it has the right permissions).
 
@@ -143,18 +143,18 @@ Installation of third-party packages on Dataproc varies depending on whether it'
         target: dev
         outputs:
             dev:
-            type: bigquery
-            method: oauth
-            project: abc-123
-            dataset: my_dataset
-            
-            # for dbt Python models to be run on Dataproc Serverless
-            gcs_bucket: dbt-python
-            dataproc_region: us-central1
-            submission_method: serverless
-            dataproc_batch:
-                runtime_config:
-                    container_image: {HOSTNAME}/{PROJECT_ID}/{IMAGE}:{TAG}
+                type: bigquery
+                method: oauth
+                project: abc-123
+                dataset: my_dataset
+
+                # for dbt Python models to be run on Dataproc Serverless
+                gcs_bucket: dbt-python
+                dataproc_region: us-central1
+                submission_method: serverless
+                dataproc_batch:
+                    runtime_config:
+                        container_image: {HOSTNAME}/{PROJECT_ID}/{IMAGE}:{TAG}
     ```
 
 

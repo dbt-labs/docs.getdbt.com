@@ -35,7 +35,7 @@ select ...
 
 </File>
 
-The `hours_to_expiration` config only applies when the underlying table is first created. It doesn't reset on incremental runs.To work around this, call a macro in your +post-hook that resets the expiration timestamp manually. Update the hours argument to match your hours_to_expiration value.
+The `hours_to_expiration` config only applies when the underlying table is first created. It doesn't reset on incremental runs. To work around this, call a macro in your +post-hook that resets the expiration timestamp manually. Update the hours argument to match your hours_to_expiration value.
 
 **Example macro SQL:**
 
