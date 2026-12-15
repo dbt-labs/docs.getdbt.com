@@ -28,7 +28,7 @@ You don't need to take action or make any updates at this time if:
 - Your installs are pinned to an exact version (`==`) or capped below 2 (`<2`)
 - Your environments are already installed, until you reinstall them or upgrade without a pin. For example, `pip install --upgrade dbt-snowflake` moves an existing environment to <Constant name="fusion" />.
 - You use any other adapter. Other adapters keep installing <Constant name="core" />.
-- You're on the <Constant name="dbt_platform" /> only (not a hybrid setup). Environments there run on [release tracks](/docs/dbt-versions/dbt-release-tracks), not pip installs. 
+- You're on the <Constant name="dbt_platform" /> only (not using a hybrid setup with a local installation of dbt v1). Environments there run on [release tracks](/docs/dbt-versions/dbt-release-tracks), not pip installs. 
 - You use homebrew, winget, or the standalone installer. These install the native `dbt` binary, which doesn't change.
 
 ## Take action
