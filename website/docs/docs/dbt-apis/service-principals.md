@@ -17,10 +17,12 @@ Service principals build on [service account tokens](/docs/dbt-apis/service-toke
 
 ## How it works
 
+A service principal owns the permissions, and its service tokens do the logging in.
+
 - A service principal can have multiple service tokens, so you can rotate a token without downtime.
 - dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
-## Account or project service principals
+Every service principal is either account scoped or project scoped:
 
 - **Account scoped**
   - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
@@ -36,6 +38,8 @@ You can't change a service principal's scope or project after you create it.
 Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, create a project scoped service principal.
 
 ## Create a service principal
+
+Create an account scoped or project scoped service principal, then give it the permission sets it needs.
 
 <Tabs>
 
@@ -110,6 +114,8 @@ You can also see all project scoped service principals on the **Project scoped**
 
 ## Add a service token
 
+Add a service token so your tool can log in as the service principal.
+
 1. Open the service principal. The **Service tokens** table shows each token's name, who created it, when it was last used, and when it expires.
 2. Click **Edit**, then **New service token**.
 3. Enter a name for the token and choose when it expires. Refer to [Set a token expiration](/docs/dbt-apis/service-tokens#set-a-token-expiration) for the options.
@@ -125,6 +131,8 @@ TODO: Add the token dialog fields (name, expiry) once there's a Figma for that s
 
 ## Edit a service principal
 
+Edit a service principal to change its name or permissions.
+
 1. Open the service principal and click **Edit**.
 2. Change the name or permissions.
 3. Click **Save**.
@@ -135,6 +143,8 @@ New permissions apply to all of its tokens on the next request. Tokens aren't re
 
 ## Revoke a token
 
+Revoke a token when you no longer need it or it's been exposed.
+
 1. Open the service principal and click **Edit**.
 2. Click the trash can icon next to the service token.
 3. Click **Save**.
@@ -144,6 +154,8 @@ New permissions apply to all of its tokens on the next request. Tokens aren't re
 The service principal and its other tokens keep working.
 
 ## Delete a service principal
+
+Delete a service principal when nothing needs it anymore.
 
 1. Open the service principal and click **Edit**.
 2. Click **Delete**.
