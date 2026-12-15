@@ -1,5 +1,6 @@
 ---
 title: "Confluent Cloud configurations"
+sidebar_label: "Confluent Cloud"
 id: "confluent-configs"
 description: "Reference for Confluent Cloud-specific dbt model configurations for Apache Flink."
 ---

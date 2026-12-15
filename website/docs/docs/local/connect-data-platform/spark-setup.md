@@ -22,6 +22,10 @@ availability: local_free
 
 # Connect Apache Spark to <Constant name="fusion" /> <Lifecycle status="preview" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 <Constant name="fusion_engine" /> supports Apache Spark, enabling faster compilation and execution for your Spark-based dbt projects. Currently, <Constant name="fusion" /> only supports Apache Spark 3.0.
 
 ## <Constant name="fusion" /> and Spark
@@ -190,14 +194,12 @@ For detailed configuration options, refer to the [Spark configuration](/referenc
 
 # Connect Apache Spark to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/spark-setup?version=2" /> connection also available.
-
 <Snippet path="warehouse-setups-cloud-callout" />
 <Snippet path="dbt-databricks-for-databricks" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/spark-setup?version=2" />
 
 
 If connecting to Databricks via ODBC driver, it requires `pyodbc`. Depending on your system, you can install it separately or via pip. See the [`pyodbc` wiki](https://github.com/mkleehammer/pyodbc/wiki/Install) for OS-specific installation details.

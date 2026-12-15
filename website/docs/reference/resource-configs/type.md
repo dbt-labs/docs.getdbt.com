@@ -51,7 +51,7 @@ A scalar function returns a single value for each row of input. This is the most
 - Data transformation (converting formats, cleaning strings)
 - Custom calculations (complex mathematical operations)
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 functions:
@@ -81,7 +81,7 @@ Aggregate functions are currently supported only for:
 - Calculating totals or averages for groups of data (for example, total sales per customer)
 - Aggregating data over time (for example, daily, monthly, or yearly totals)
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 functions:

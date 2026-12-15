@@ -1,5 +1,8 @@
 
 <ul>
+    {props.v2Url && (
+      <li><strong><Constant name="fusion" /></strong>: <ProductCard text="Compatible" url={props.v2Url} /></li>
+    )}
     <li><strong>Maintained by</strong>: {props.meta.maintained_by}</li>
     <li><strong>Authors</strong>: {props.meta.authors}</li>
     <li><strong>GitHub repo</strong>: <a href={`https://github.com/${props.meta.github_repo}`}>{props.meta.github_repo}</a>   <a href={`https://github.com/${props.meta.github_repo}`}><img src={`https://img.shields.io/github/stars/${props.meta.github_repo}?style=for-the-badge`}/></a></li>

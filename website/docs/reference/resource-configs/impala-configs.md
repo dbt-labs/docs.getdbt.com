@@ -1,5 +1,6 @@
 ---
 title: "Cloudera Impala configurations"
+sidebar_label: "Cloudera Impala"
 description: "Impala Configs - Read this in-depth guide to learn about configurations in dbt."
 id: "impala-configs"
 ---

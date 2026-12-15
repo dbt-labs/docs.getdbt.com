@@ -1,5 +1,6 @@
 ---
 title: "DuckDB configurations"
+sidebar_label: "DuckDB"
 id: "duckdb-configs"
 description: "Reference for DuckDB-specific configurations in dbt-duckdb, including secrets, DuckLake, external files, incremental strategies, and more."
 tags: ['DuckDB']

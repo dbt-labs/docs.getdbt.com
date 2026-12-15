@@ -1,5 +1,6 @@
 ---
 title: "Starburst/Trino configurations"
+sidebar_label: "Starburst/Trino"
 description: "Configure Starburst/Trino-specific settings for dbt models, including cluster requirements and catalog permissions."
 id: "trino-configs"
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Microsoft Fabric Data Warehouse configurations"
+sidebar_label: "Microsoft Fabric Data Warehouse"
 description: "Configure Microsoft Fabric Data Warehouse settings in dbt, including materializations, incremental strategies, and cross-warehouse references."
 id: "fabric-configs"
 ---

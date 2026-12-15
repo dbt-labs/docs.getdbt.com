@@ -1,0 +1,1 @@
+{props.meta.resource_type} support two kinds of configurations: <a href={`#${props.meta.specific_configs.toLowerCase().replace(/ /g, '-')}`}>{props.meta.specific_configs}</a>, which only apply to {props.meta.resource_type.toLowerCase()}, and <a href="#general-configurations">general configurations</a>, which work across most resource types.

@@ -79,7 +79,6 @@ snapshots:
 ```
 </File>
 
-<VersionBlock firstVersion="1.9">
 <File name='snapshots/properties.yml'>
 
 ```yml
@@ -89,7 +88,6 @@ snapshots:
       event_time: my_time_field
 ```
 </File>
-</VersionBlock>
 </TabItem>
 
 <TabItem value="sources" label="Sources">
@@ -124,7 +122,7 @@ dbt uses `event_time` to understand when an event occurred. Configure it in your
 
 ### Usage
 
-`event_time` is required for the [incremental microbatch](/docs/build/incremental-microbatch) strategy<VersionBlock firstVersion="1.10">, the [`--sample` flag](/docs/build/sample-flag),</VersionBlock> and highly recommended for [Advanced CI's compare changes](/docs/deploy/advanced-ci#optimizing-comparisons) in CI/CD workflows, where it ensures the same time-slice of data is correctly compared between your CI and production environments.
+`event_time` is required for the [incremental microbatch](/docs/build/incremental-microbatch) strategy, the [`--sample` flag](/docs/build/sample-flag), and highly recommended for [Advanced CI's compare changes](/docs/deploy/advanced-ci#optimizing-comparisons) in CI/CD workflows, where it ensures the same time-slice of data is correctly compared between your CI and production environments.
 
 ### Best practices
 

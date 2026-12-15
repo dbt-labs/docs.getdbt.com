@@ -1,5 +1,6 @@
 ---
 title: "Upsolver configurations"
+sidebar_label: "Upsolver"
 id: "upsolver-configs"
 description: "Upsolver Configurations - Read this in-depth guide to learn about configurations in dbt."
 ---

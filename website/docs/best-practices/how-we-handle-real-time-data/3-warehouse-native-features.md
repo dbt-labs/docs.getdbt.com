@@ -9,7 +9,7 @@ Modern data warehouses offer native features that can simplify near real-time da
 
 This section covers when to use dynamic tables and materialized views instead of incremental models for near real-time data. 
 
-- [Dynamic tables](/reference/resource-configs/snowflake-configs#dynamic-tables) are a warehouse-specific feature in Snowflake that lets the warehouse keep a table updated for you. You define what the table should look like, and the warehouse keeps the table fresh automatically.
+- [Dynamic tables](/reference/resource-configs/snowflake-dynamic-tables) are a warehouse-specific feature in Snowflake that lets the warehouse keep a table updated for you. You define what the table should look like, and the warehouse keeps the table fresh automatically.
 - [Materialized views](/docs/build/materializations#materialized-view) are a warehouse-specific feature that lets the warehouse save the results of a query so they’re faster to read, and refresh them as the underlying data changes. Note that the exact behavior depends on the warehouse.
 - [Incremental models](/docs/build/incremental-models) are a dbt feature that lets dbt update a table by processing only new data. You tell dbt how new data should be added using your incremental logic SQL, and dbt runs the right SQL when the model is built.
 
@@ -71,7 +71,7 @@ where event_ts >= current_timestamp() - interval '7 days';
 
 #### target_lag config
 
-The [`target_lag` parameter](/reference/resource-configs/snowflake-configs#target-lag) tells the warehouse the maximum acceptable staleness of the dynamic table relative to its sources, and helps determine when the table should be refreshed.
+The [`target_lag` parameter](/reference/resource-configs/snowflake-dynamic-tables#target-lag) tells the warehouse the maximum acceptable staleness of the dynamic table relative to its sources, and helps determine when the table should be refreshed.
 
 For example:
 
@@ -156,7 +156,7 @@ Here are some resources for each warehouse:
 
 #### Snowflake
 
-- [dbt developer docs: Dynamic tables configurations](/reference/resource-configs/snowflake-configs#dynamic-tables)
+- [dbt developer docs: Dynamic tables configurations](/reference/resource-configs/snowflake-dynamic-tables)
 - [Snowflake docs: Dynamic tables intro](https://docs.snowflake.com/en/user-guide/dynamic-tables-intro)
 - [Snowflake blog: Dynamic tables for streaming pipelines](https://www.snowflake.com/en/blog/dynamic-tables-delivering-declarative-streaming-data-pipelines/)
 - [Snowflake docs: Materialized views](https://docs.snowflake.com/en/user-guide/views-materialized)

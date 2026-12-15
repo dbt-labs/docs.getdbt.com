@@ -161,7 +161,7 @@ Patch releases of `dbt-adapters` will _not_ include breaking changes or new feat
 
 #### Versioning and releasing your adapter
 
-dbt Labs strongly recommends you to adopt the following approach when versioning and releasing your plugin. 
+dbt strongly recommends you to adopt the following approach when versioning and releasing your plugin. 
 
 - Declare major version compatibility with `dbt-adapters` and only set a boundary on the minor version if there is some known reason.
 - Do not import or rely on code from `dbt-core`. 
@@ -862,7 +862,7 @@ tests/functional/test_example.py .X                                  [100%]
 
 You can find more ways to run tests, along with a full command reference, in the [pytest usage docs](https://docs.pytest.org/how-to/usage.html).
 
-We've found the `-s` flag (or `--capture=no`) helpful to print logs from the underlying dbt invocations, and to step into an interactive debugger if you've added one. You can also use environment variables to set [global dbt configs](/reference/global-configs/about-global-configs), such as <VersionBlock lastVersion="1.10">`DBT_DEBUG`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_DEBUG`</VersionBlock> (to show debug-level logs).
+We've found the `-s` flag (or `--capture=no`) helpful to print logs from the underlying dbt invocations, and to step into an interactive debugger if you've added one. You can also use environment variables to set [global dbt configs](/reference/global-configs/about-global-configs), such as `DBT_ENGINE_DEBUG` (to show debug-level logs).
 
 ### Testing this adapter
 
@@ -1372,7 +1372,7 @@ We’d recommend _against_ boilerplate announcements and encourage finding a uni
   > With the release of our new dbt adapter, you’ll be able to use dbt to model and transform your data in [name-of-your-org]
 - Particular or unique use cases or functionality unlocked by the adapter.
 - Plans for future / ongoing support / development.
-- The link to the documentation for using the adapter on the dbt Labs docs site.
+- The link to the documentation for using the adapter on the dbt docs site.
 - An announcement blog.
 
 #### Announcing new release versions of existing adapters

@@ -25,6 +25,10 @@ import RedshiftIdentifierCase from '/snippets/_redshift-identifier-case.md';
 
 # Connect Redshift to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 You can configure the Redshift adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
 The Redshift adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
@@ -139,12 +143,10 @@ Find Redshift-specific configuration information in the [Redshift adapter refere
 
 # Connect Redshift to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/redshift-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/redshift-setup?version=2" />
 
 ## Configurations
 

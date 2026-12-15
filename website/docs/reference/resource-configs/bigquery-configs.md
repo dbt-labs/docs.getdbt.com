@@ -1,5 +1,6 @@
 ---
 title: "BigQuery configurations"
+sidebar_label: "BigQuery"
 description: "Reference guide for BigQuery configurations in dbt."
 id: "bigquery-configs"
 tags: ['BigQuery', 'dbt v2', 'dbt v1']

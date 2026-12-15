@@ -23,6 +23,10 @@ availability: local_free
 
 # Connect Databricks to <Constant name="fusion" />
 
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
+
 
 You can configure the Databricks adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
@@ -237,11 +241,9 @@ Find Databricks-specific configuration information in the [Databricks adapter re
 
 # Connect Databricks to <Constant name="core" /> 
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/databricks-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/databricks-setup?version=2" />
 
 
 `dbt-databricks` is the recommended adapter for Databricks. It includes features not available in `dbt-spark`, such as:

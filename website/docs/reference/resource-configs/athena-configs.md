@@ -1,5 +1,6 @@
 ---
 title: "Amazon Athena configurations"
+sidebar_label: "Amazon Athena"
 description: "Reference article for the Amazon Athena adapter for dbt v1 and the dbt platform."
 id: "athena-configs"
 ---

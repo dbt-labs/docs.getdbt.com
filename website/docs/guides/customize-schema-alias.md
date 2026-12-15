@@ -80,7 +80,7 @@ Further, the staging version of `fct_player_stats` should exist in a unique loca
 
 We often leverage the following when customizing these macros:
 
-- In <Constant name="dbt" />, we recommend utilizing [environment variables](/docs/build/environment-variables) to define where the dbt invocation is occurring (dev/stg/prod).
+- In <Constant name="dbt" />, we recommend utilizing [environment variables](/docs/environment-variables) to define where the dbt invocation is occurring (dev/stg/prod).
     - They can be set at the environment level and all jobs will automatically inherit the default values. We'll add Jinja logic (`if/else/endif`) to identify whether the run happens in dev, prod, Ci, and more.
     
 - Or as an alternative to environment variables, you can use `target.name`. For more information, you can refer to [About target variables](/reference/dbt-jinja-functions/target). 
@@ -88,7 +88,7 @@ We often leverage the following when customizing these macros:
 
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/custom-schema-env-var.png" title="Custom schema environmental variables target name." />
 
-To allow the database/schema/object name to depend on the current branch, you can use the out-of-the-box `DBT_CLOUD_GIT_BRANCH` environment variable in <Constant name="dbt" /> [special environment variables](/docs/build/environment-variables#special-environment-variables).
+To allow the database/schema/object name to depend on the current branch, you can use the out-of-the-box `DBT_CLOUD_GIT_BRANCH` environment variable in <Constant name="dbt" /> [special environment variables](/docs/environment-variables#special-environment-variables).
 
 
 ## Example use cases
@@ -507,7 +507,7 @@ It is still possible to get it working in dbt by creating some macros that will 
 ### Assuming context using environment variables rather than `target.name`
 
 
-We prefer to use [environment variables](/docs/build/environment-variables) over `target.name` For a further read, have a look at ([About target variables](/reference/dbt-jinja-functions/target)) to decipher the context of the dbt invocation. 
+We prefer to use [environment variables](/docs/environment-variables) over `target.name` For a further read, have a look at ([About target variables](/reference/dbt-jinja-functions/target)) to decipher the context of the dbt invocation. 
 
 - `target.name` cannot be set at the environment-level. Therefore, every job within the environment must explicitly specify the `target.name` override. If the job does not have the appropriate `target.name` value set, the database/schema/alias may not resolve properly. Alternatively, environment variable values are inherited by the jobs within their corresponding environment. The environment variable values can also be overwritten within the jobs if needed.
 

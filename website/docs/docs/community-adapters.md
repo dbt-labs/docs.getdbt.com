@@ -2,7 +2,7 @@
 title: "Available adapters"
 id: "community-adapters"
 sidebar_label: "Available adapters"
-description: "Find an adapter to connect dbt to your data platform. Adapters are maintained by dbt Labs, partners, and the community."
+description: "Find an adapter to connect dbt to your data platform. Adapters are maintained by dbt, partners, and the community."
 hide_table_of_contents: true
 availability: all_users
 ---
@@ -15,7 +15,7 @@ The Trusted Adapter Program for v1 has ended. All dbt, partner, and community ma
 
 </VersionBlock>
 
-Adapters connect dbt to data platforms. They are maintained by dbt Labs, partners, and community members.
+Adapters connect dbt to data platforms. They are maintained by dbt, partners, and community members.
 
 We welcome [contributions to an existing adapter](/docs/contribute-dbt-adapters#contribute-to-a-pre-existing-adapter). Many adapters are maintained by volunteers, so be kind and help where you can.
 
@@ -33,8 +33,8 @@ To contribute a v2 adapter, refer to [Contribute a dbt v2 adapter](/guides/adapt
 
 Every v2 adapter lives in the [`dbt-labs/dbt`](https://github.com/dbt-labs/dbt) repository and ships in the same dbt binary. Each adapter card shows a designation that tells you who maintains the adapter's warehouse-specific code:
 
-- `first-party`: dbt Labs builds, tests, releases, and maintains the adapter, and triages its issues. dbt downloads the adapter's ADBC driver from the dbt Labs CDN automatically. First-party adapters move through lifecycle stages: alpha, beta, preview, and general availability (GA).
-- `community-maintained`: A community member or the data platform vendor contributes the adapter through pull requests and maintains its warehouse-specific code. dbt Labs reviews and merges those pull requests and maintains the code that all adapters share. Community-maintained adapters don't have a lifecycle stage, so their pages show a `community-maintained` label instead. dbt Labs doesn't guarantee that its CDN hosts their ADBC driver.
+- `first-party`: dbt builds, tests, releases, and maintains the adapter, and triages its issues. dbt downloads the adapter's ADBC driver from the dbt CDN automatically. First-party adapters move through lifecycle stages: alpha, beta, preview, and general availability (GA).
+- `community-maintained`: A community member or the data platform vendor contributes the adapter through pull requests and maintains its warehouse-specific code. dbt reviews and merges those pull requests and maintains the code that all adapters share. Community-maintained adapters don't have a lifecycle stage, so their pages show a `community-maintained` label instead. dbt doesn't guarantee that its CDN hosts their ADBC driver.
 
 A designation doesn't decide whether an adapter is available in the <Constant name="dbt_platform" />. For more details, refer to the [adapter designations FAQ](#adapter-designations-faq).
 
@@ -76,14 +76,14 @@ Each v2 adapter on this page is labeled `first-party` or `community-maintained`.
 
 The difference is who maintains the adapter's warehouse-specific code. Both kinds live in the [`dbt-labs/dbt`](https://github.com/dbt-labs/dbt) repository and ship in the same dbt binary.
 
-- `first-party`: dbt Labs builds, tests, releases, and maintains the adapter, and triages its issues.
-- `community-maintained`: A community member or the data platform vendor contributes the adapter through pull requests and maintains its warehouse-specific code. dbt Labs reviews and merges those pull requests and maintains the code that all adapters share.
+- `first-party`: dbt builds, tests, releases, and maintains the adapter, and triages its issues.
+- `community-maintained`: A community member or the data platform vendor contributes the adapter through pull requests and maintains its warehouse-specific code. dbt reviews and merges those pull requests and maintains the code that all adapters share.
 
 </Expandable>
 
 <Expandable alt_header="Does the designation change how I install an adapter?">
 
-It depends on the designation. The dbt binary doesn't bundle ADBC drivers. For a first-party adapter, dbt downloads the driver from the dbt Labs CDN the first time you run a dbt command, so you don't install it yourself. For a community-maintained adapter, dbt Labs doesn't guarantee that its CDN hosts the driver. Check the adapter's setup guide to find out whether you need to install it yourself.
+It depends on the designation. The dbt binary doesn't bundle ADBC drivers. For a first-party adapter, dbt downloads the driver from the dbt CDN the first time you run a dbt command, so you don't install it yourself. For a community-maintained adapter, dbt doesn't guarantee that its CDN hosts the driver. Check the adapter's setup guide to find out whether you need to install it yourself.
 
 For the network access that driver downloads need, and how to install drivers in a restricted network, refer to [dbt v2 networking requirements](/docs/local/dbt-networking-requirements?version=2#adapter-drivers).
 
@@ -98,7 +98,7 @@ Community-maintained adapters don't have a lifecycle stage. Their pages show a `
 
 <Expandable alt_header="Where do I report a problem with an adapter?">
 
-Open an issue in the [`dbt-labs/dbt` repository](https://github.com/dbt-labs/dbt/issues) for either designation. For a community-maintained adapter, the adapter's maintainers respond to issues about its warehouse-specific behavior, and dbt Labs handles issues in the shared code.
+Open an issue in the [`dbt-labs/dbt` repository](https://github.com/dbt-labs/dbt/issues) for either designation. For a community-maintained adapter, the adapter's maintainers respond to issues about its warehouse-specific behavior, and dbt handles issues in the shared code.
 
 </Expandable>
 
@@ -106,13 +106,13 @@ Open an issue in the [`dbt-labs/dbt` repository](https://github.com/dbt-labs/dbt
 
 The designation doesn't decide availability in the <Constant name="dbt_platform" />. A **Set up in the dbt platform** link on the card shows where to look. Open that page and check which dbt version it supports.
 
-dbt Labs is working toward a future where any v2 adapter, first-party or community-maintained, can be supported in the <Constant name="dbt_platform" />. A v2 adapter with a working ADBC driver is the starting point.
+dbt is working toward a future where any v2 adapter, first-party or community-maintained, can be supported in the <Constant name="dbt_platform" />. A v2 adapter with a working ADBC driver is the starting point.
 
 </Expandable>
 
 <Expandable alt_header="How do I get an adapter into the dbt platform?">
 
-dbt Labs is still defining this process. Today, the path looks like this:
+dbt is still defining this process. Today, the path looks like this:
 
 1. Get an ADBC driver for your data platform. You need a working driver before anything else. Build one yourself, work with a driver specialist such as [Columnar](https://columnar.tech/), or combine both approaches. For where to look first, refer to [Contribute a dbt v2 adapter](/guides/adapter-creation-v2).
 2. Contribute a v2 adapter. Open pull requests against [`dbt-labs/dbt`](https://github.com/dbt-labs/dbt) and get the adapter merged.
@@ -124,7 +124,7 @@ New <Constant name="dbt_platform" /> support is for v2 adapters only. If your ad
 
 <Expandable alt_header="If I contribute a new adapter, which designation does it get?">
 
-A new adapter that you contribute is `community-maintained`. You, or your organization, maintain its warehouse-specific code, and the dbt Labs adapters team reviews your pull requests. To get started, refer to [Contribute a dbt v2 adapter](/guides/adapter-creation-v2).
+A new adapter that you contribute is `community-maintained`. You, or your organization, maintain its warehouse-specific code, and the dbt adapters team reviews your pull requests. To get started, refer to [Contribute a dbt v2 adapter](/guides/adapter-creation-v2).
 
 </Expandable>
 

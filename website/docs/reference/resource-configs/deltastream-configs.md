@@ -1,5 +1,6 @@
 ---
 title: "DeltaStream configurations"
+sidebar_label: "DeltaStream"
 description: "DeltaStream Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "deltastream-configs"
 ---

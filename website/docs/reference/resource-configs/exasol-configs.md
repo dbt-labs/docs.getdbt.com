@@ -1,5 +1,6 @@
 ---
 title: "Exasol configurations"
+sidebar_label: "Exasol"
 description: "Exasol Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "exasol-configs"
 ---

@@ -39,7 +39,7 @@ Read any config back inside your model with `dbt.config.get()`.
 
 <SnowflakePythonParams />
 
-For more details and a more comprehensive list, refer to [Snowflake configurations](/reference/resource-configs/snowflake-configs#additional-parameters).
+For more details and a more comprehensive list, refer to [Snowflake configurations](/reference/resource-configs/snowflake-python-model-configuration#additional-parameters).
 
 </TabItem>
 

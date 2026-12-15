@@ -1,5 +1,6 @@
 ---
 title: "Redshift configurations"
+sidebar_label: "Redshift"
 description: "Redshift Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "redshift-configs"
 tags: ['Redshift', 'dbt v2', 'dbt v1']

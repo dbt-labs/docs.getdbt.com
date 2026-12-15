@@ -1,5 +1,6 @@
 ---
 title: "IBM Netezza configurations"
+sidebar_label: "IBM Netezza"
 description: "Configure IBM Netezza-specific settings for dbt models, including instance requirements and adapter permissions."
 id: "ibm-netezza-config"
 ---

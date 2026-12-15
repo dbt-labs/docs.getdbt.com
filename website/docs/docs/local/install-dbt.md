@@ -22,6 +22,8 @@ Get <Constant name="dbt" /> running on your machine in a few minutes. Installing
 python -m pip install dbt
 ```
 
+Note that if you get a `command not found: python` error, use `python3` instead: `python3 -m pip install dbt`. Some systems only recognize the `python3` command.
+
 To upgrade later, run `python -m pip install --upgrade dbt`.
 
 </TabItem>
@@ -321,7 +323,7 @@ Most command-line tools, including dbt, support a `--help` flag that shows avail
 
 ## Next steps
 
-- Configure [environment variables](/docs/local/configure-environment-variables) to manage credentials.
+- Configure [environment variables](/docs/environment-variables#local-environment-variables) to manage credentials.
 - Configure your [profiles.yml](/docs/local/profiles.yml#location-of-profilesyml) file.
 - Configure your [data platform connection](/docs/local/connect-data-platform/about-dbt-connections).
 - Create your first [dbt project](/docs/build/projects) using the [`dbt init`](/reference/commands/init) command.

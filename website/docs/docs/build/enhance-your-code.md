@@ -11,7 +11,7 @@ availability: all_users
 <Card
     title="Environment variables"
     body="Learn how you can use environment variables to customize the behavior of a dbt project."
-    link="/docs/build/environment-variables"
+    link="/docs/environment-variables"
     icon="dbt-bit"/>
 
 <Card

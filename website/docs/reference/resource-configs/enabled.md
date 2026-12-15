@@ -51,8 +51,6 @@ select ...
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='models/properties.yml'>
 
 ```yaml
@@ -63,8 +61,6 @@ models:
 ```
 
 </File>
-
-</VersionBlock>
 
 </TabItem>
 
@@ -82,8 +78,6 @@ seeds:
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='seeds/properties.yml'>
 
 ```yaml
@@ -94,8 +88,6 @@ seeds:
 ```
 
 </File>
-
-</VersionBlock>
 
 </TabItem>
 
@@ -112,8 +104,6 @@ snapshots:
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='snapshots/properties.yml'>
 
 ```yaml
@@ -125,8 +115,6 @@ snapshots:
 ```
 
 </File>
-
-</VersionBlock>
 
 <File name='snapshots/<filename>.sql'>
 
