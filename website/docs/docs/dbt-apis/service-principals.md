@@ -127,7 +127,6 @@ Add a service token so your tool can log in as the service principal.
 dbt only shows the token once. If you lose it, you need to revoke it and create a new one.
 :::
 
-TODO: Add the token dialog fields (name, expiry) once there's a Figma for that step.
 
 ## Edit a service principal
 
