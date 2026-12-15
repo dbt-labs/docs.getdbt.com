@@ -46,8 +46,8 @@ Pin your version in requirements files, CI pipelines, orchestrators, and Docker 
 dbt==2.1
 
 # Or pin to v1.x
-dbt-core==1.13
-dbt-snowflake==1.12
+dbt-core==1.12.0
+dbt-snowflake==1.12.4
 ```
 
 </File>
@@ -137,7 +137,7 @@ Usually not. `dbt-core` and `dbt-ADAPTER` stay backward compatible. The exceptio
 
 <Expandable alt_header="What happens to an unpinned pip install dbt-core?">
 
-On February 2, 2027, it installs dbt OSS instead of dbt v1. To stay on v1, for example, pin `dbt-core==1.13`.
+On February 2, 2027, it installs dbt OSS instead of dbt v1. To stay on v1, for example, pin `dbt-core==1.12.0`.
 
 </Expandable>
 
