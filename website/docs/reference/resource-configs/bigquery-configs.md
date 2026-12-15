@@ -11,6 +11,7 @@ To-do:
 --->
 
 import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+import BQPseudocolumnUnitTestNote from '/snippets/_bq-pseudocolumn-unit-test-note.md';
 
 <PlatformConfigIntro platform="BigQuery" connectionNote={<><code>reservation</code> can be set in <code>profiles.yml</code>, in <code>dbt_project.yml</code>, or on a model.</>} summary="using project and dataset instead of database and schema, partitioning and clustering, reservations, encryption keys, labels and tags, incremental merge behavior, table expiration, authorized views, materialized views, and Python models." />
 
@@ -1321,13 +1322,11 @@ The BigQuery Python models also have the following additional configuration para
 - [PySpark DataFrame syntax](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.html)
 
 
-## Unit tests in BigQuery
+## Unit tests
 
 ### Pseudocolumns
 
-:::note
-Available with a BigQuery connection in dbt v2 and later, or in <Constant name="dbt_platform" /> ([v1 Latest or any v2 release track](/docs/dbt-versions/dbt-release-tracks)). This will be supported in `dbt-bigquery` in a future release.
-:::
+<BQPseudocolumnUnitTestNote />
 
 Pseudocolumns are queryable columns that don't appear in the information schema. BigQuery [external tables](https://docs.cloud.google.com/bigquery/docs/external-tables) expose a [`_FILE_NAME` pseudocolumn](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) that identifies the source file for each row.
 
