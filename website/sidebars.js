@@ -2,49 +2,16 @@ const sidebarSettings = {
   docs: [
     {
       type: 'html',
-      value: 'About',
+      value: 'Get started',
       className: 'sidebar-title',
     },
     "docs/introduction",
     "docs/dbt/get-started-dbt",
-    "docs/dbt/dbt-availability",
+    "docs/quickstarts",
     "docs/dbt/supported-features",
-    "docs/dbt/dbt-releases",
     {
       type: "category",
-      label: "About the dbt platform",
-      link: { type: "doc", id: "docs/platform/about-platform/dbt-platform-features" },
-      items: [
-        "docs/platform/about-platform/architecture",
-        "docs/platform/about-platform/browsers",
-        "docs/platform/about-platform/login",
-        "docs/platform/about-platform/change-your-dbt-theme",
-        "docs/platform/about-platform/dbt-platform-features",
-        "docs/platform/about-platform/access-regions-ip-addresses",
-        "docs/platform/about-platform/account-url-migration",
-        "docs/platform/about-platform/tenancy",
-      ],
-    }, // About dbt platform directory
-    {
-      type: "category",
-      label: "Supported data platforms",
-      collapsed: true,
-      link: { type: "doc", id: "docs/supported-data-platforms" },
-      items: [
-        "docs/supported-data-platforms",
-        "docs/community-adapters",
-        "docs/contribute-dbt-adapters",
-      ],
-    }, // Supported data platforms directory
-    {
-      type: 'html',
-      value: 'Get started',
-      className: 'sidebar-title',
-    },
-    "docs/get-started-dbt",
-    {
-      type: "category",
-      label: "Get started with dbt",
+      label: "Set up and administer",
       collapsed: true,
       link: { type: "doc", id: "docs/about-setup" },
       items: [
@@ -57,7 +24,24 @@ const sidebarSettings = {
           link: { type: "doc", id: "docs/platform/about-platform-setup" },
           items: [
             "docs/platform/about-platform-setup",
+            "docs/platform/about-platform/dbt-platform-features",
+            "docs/platform/about-platform/login",
+            "docs/platform/about-platform/access-regions-ip-addresses",
+            "docs/platform/about-platform/account-url-migration",
+            "docs/platform/about-platform/architecture",
+            "docs/platform/about-platform/tenancy",
             "docs/platform/account-structure",
+            {
+              type: "category",
+              label: "Supported data platforms",
+              collapsed: true,
+              link: { type: "doc", id: "docs/supported-data-platforms" },
+              items: [
+                "docs/supported-data-platforms",
+                "docs/community-adapters",
+                "docs/contribute-dbt-adapters",
+              ],
+            }, // Supported data platforms directory
             "docs/configuration-checklist",
             "docs/platform/about-profiles",
             "docs/platform/account-settings",
@@ -1128,6 +1112,7 @@ const sidebarSettings = {
         },
       ],
     },
+    "docs/dbt/dbt-releases",
     {
       type: "category",
       label: "dbt release notes",
@@ -1753,6 +1738,7 @@ const sidebarSettings = {
                     "reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails",
                     "reference/global-configs/behavior-flags/source_freshness_run_project_hooks",
                     "reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values",
+                    "reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite",
                     "reference/global-configs/behavior-flags/validate_macro_args",
                   ],
                 },
