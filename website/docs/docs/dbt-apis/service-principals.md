@@ -141,29 +141,23 @@ Edit a service principal to change its name or permissions.
 
 New permissions apply to all of its tokens on the next request. Tokens aren't revoked or reissued, so check them before you add permissions.
 
-## Revoke a token
+## Revoke a token or delete a service principal
 
-Revoke a token when you no longer need it or it's been exposed.
+Revoke a token when you no longer need it or it's been exposed. Delete the service principal when nothing needs it anymore.
 
 1. Open the service principal and click **Edit**.
-2. Click the trash can icon next to the service token.
-3. Click **Save**.
+2. Choose what to remove:
+   - **Revoke a token:** Click the trash can icon next to the service token.
+   - **Delete the service principal:** Click **Delete**, then click **Yes, delete it** in the confirmation.
+3. For a revoked token, click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token or add a new one"/>
 
-The service principal and its other tokens keep working.
-
-## Delete a service principal
-
-Delete a service principal when nothing needs it anymore.
-
-1. Open the service principal and click **Edit**.
-2. Click **Delete**.
-3. In the confirmation, click **Yes, delete it**.
-
 <Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
 
-:::caution You can't undo this
+Revoking a token doesn't affect the service principal or its other tokens.
+
+:::caution You can't undo deleting a service principal
 All of its service tokens become invalid, and anything using them breaks.
 :::
 
