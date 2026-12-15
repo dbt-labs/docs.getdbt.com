@@ -1326,8 +1326,10 @@ The BigQuery Python models also have the following additional configuration para
 ### Pseudocolumns
 
 :::note
-Available with a BigQuery connection in the <Constant name="dbt_platform" /> ["Latest" release track](/docs/dbt-versions/dbt-release-tracks), or dbt v2 and later.
+Available with a BigQuery connection in dbt v2 and later or in <Constant name="dbt_platform" /> ([v1 Latest or any v2 release track](/docs/dbt-versions/dbt-release-tracks)). This will be supported in `dbt-bigquery` in a future release.
 :::
+
+Available with a BigQuery connection in dbt Platform (v1 Latest or any v2 release track) or in dbt v2 and later.
 
 Pseudocolumns are queryable columns that don't appear in the information schema. BigQuery [external tables](https://docs.cloud.google.com/bigquery/docs/external-tables) expose a [`_FILE_NAME` pseudocolumn](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) that identifies the source file for each row.
 
