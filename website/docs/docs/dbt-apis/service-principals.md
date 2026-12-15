@@ -46,6 +46,24 @@ Project admins can't see account service principals, because an account service 
 3. Click **Create service principal**.
 4. Enter a **Principal name** and a description.
 5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
+
+    Account scoped service principals can use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets:
+
+    <Expandable alt_header="Permission sets for account scoped service principals">
+
+    | Permission set | Permission set | Permission set |
+    |---|---|---|
+    | Account Admin | Developer | Project Creator |
+    | Account Viewer | Git Admin | Read-Only |
+    | Admin | Job Admin | Security Admin |
+    | Analyst | Job Creator | Semantic Layer Only |
+    | Billing Admin | Job Runner | Stakeholder |
+    | Cost Insights Admin | Job Viewer | Team Admin |
+    | Cost Insights Viewer | Metadata Only |  |
+    | Database Admin | Notification Manager |  |
+
+    </Expandable>
+
 6. Click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Account scoped tab on the Service principals page"/>
