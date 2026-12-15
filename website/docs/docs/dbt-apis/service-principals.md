@@ -23,7 +23,7 @@ Service principals build on [service account tokens](/docs/dbt-apis/service-toke
 ## Account vs project service principals
 
 - **Account scoped**
-  - Access: any permission set, across projects
+  - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
   - Who manages it: account admins and owners
   - Visible to project admins: no
 - **Project scoped**
@@ -62,20 +62,16 @@ Project admins can't see account service principals, because an account service 
 4. Enter a **Principal name** and a description.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
 
-    Project scoped service principals can only use these permission sets:
+    Project scoped service principals can only use these permission sets. Some only appear if your account has the feature, like the Cost Insights sets:
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
     - Admin
     - Analyst
-    - Analyst Read
     - Cost Insights Admin
     - Cost Insights Viewer
-    - Cost Management Admin
-    - Cost Management Viewer
     - Database Admin
     - Developer
-    - Fusion Admin
     - Git Admin
     - Job Admin
     - Job Creator
