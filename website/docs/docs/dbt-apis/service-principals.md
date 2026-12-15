@@ -17,7 +17,10 @@ Service principals build on [service account tokens](/docs/dbt-apis/service-toke
 
 ## How it works
 
-A service principal owns the permissions, and its service tokens do the logging in.
+A service principal owns the permissions, and its service tokens do the logging in. A service principal can't connect to dbt on its own, so you need both:
+
+1. [Create a service principal](#create-a-service-principal) and choose its permissions.
+2. [Add a service token](#add-a-service-token) to it, then give that token to your tool.
 
 - A service principal can have multiple service tokens, so you can rotate a token without downtime.
 - dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
