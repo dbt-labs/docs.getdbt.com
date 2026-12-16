@@ -84,7 +84,7 @@ VS Code extension features by static analysis configuration:
 - dbt VS Code extension features in this table are available to all users &mdash; what you get depends on your static analysis mode, not your account.
 
 :::tip Supported Snowflake functions
-To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support)
+To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support)
 :::
 
 :::tip CodeLens visibility
