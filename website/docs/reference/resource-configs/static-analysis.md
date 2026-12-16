@@ -10,7 +10,7 @@ sidebar_label: "static_analysis"
 
 :::info
 
-The `static_analysis` config is available in <Constant name="dbtv2"/> only. It isn't available in <Constant name="core" /> and will be ignored. To upgrade to <Constant name="dbtv2"/>, refer to [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt).
+The `static_analysis` config is available in <Constant name="dbtv2"/> only. It isn't available in <Constant name="dbtv1" /> and will be ignored. To upgrade to <Constant name="dbtv2"/>, refer to [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt).
 
 :::
 
@@ -170,7 +170,7 @@ Setting a model to `strict` does not automatically set `strict` for downstream m
 
 The following values are available for `static_analysis`:
 
-- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="core" />, providing a smooth migration experience while still catching most SQL errors. You can incrementally opt-in to stricter analysis over time.
+- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="dbtv1" />, providing a smooth migration experience while still catching most SQL errors. You can incrementally opt-in to stricter analysis over time.
 - `strict`: Statically analyze all SQL before execution begins. Use this for maximum validation guarantees &mdash; nothing runs until the entire project is proven valid.
 - `off`: Skip SQL analysis for this model and its descendants.
 

@@ -239,7 +239,7 @@ Find Databricks-specific configuration information in the [Databricks adapter re
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Databricks to <Constant name="core" /> 
+# Connect Databricks to <Constant name="dbtv1" /> 
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
@@ -254,7 +254,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 ## Connecting to Databricks
 
-To connect to a data platform with <Constant name="core" />, create the appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Databricks SQL Warehouse/cluster. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more info, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml).
+To connect to a data platform with <Constant name="dbtv1" />, create the appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Databricks SQL Warehouse/cluster. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more info, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml).
 
 `dbt-databricks` can connect to Databricks SQL Warehouses and all-purpose clusters. Databricks SQL Warehouses is the recommended way to get started with Databricks.
 
@@ -432,7 +432,7 @@ The following profile fields are optional to set up. They help you configure how
 
 ### Delta Lake
 
-Most <Constant name="core" /> functionality is supported, but some features are only available
+Most <Constant name="dbtv1" /> functionality is supported, but some features are only available
 on Delta Lake.
 
 Delta-only features:

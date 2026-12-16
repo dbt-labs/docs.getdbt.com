@@ -241,7 +241,7 @@ There are some considerations and limitations when using native private packages
 
     - As a workaround, reduce the number of Azure DevOps projects connected to your account, then rerun `dbt deps`. The number of projects you can connect depends on your Azure DevOps organization structure and repo count.
     
-    This limitation doesn't affect local development with <Constant name="core" /> or <Constant name="dbtv2" /> when cloning private packages over SSH.
+    This limitation doesn't affect local development with <Constant name="dbtv1" /> or <Constant name="dbtv2" /> when cloning private packages over SSH.
 
     We're currently working to address this, and if you're running into issues, please contact your dbt Labs account team.
 
@@ -270,7 +270,7 @@ packages:
     provider: "github" # Supported values: "github", "gitlab", "ado"
 ```
 
-<Constant name="core" /> and <Constant name="dbtv2" /> use the `provider` value to construct the correct SSH URL for cloning, based on the provider:
+<Constant name="dbtv1" /> and <Constant name="dbtv2" /> use the `provider` value to construct the correct SSH URL for cloning, based on the provider:
 
 | Provider | SSH URL format |
 | --- | --- |
@@ -278,7 +278,7 @@ packages:
 | `gitlab` | `git@gitlab.com:org/repo.git` |
 | `ado` | `git@ssh.dev.azure.com:v3/org/project/repo` |
 
-<Constant name="core" /> and <Constant name="dbtv2" /> rely on your system's SSH configuration to authenticate and clone the private repository. If `git clone` works on your system for the private package repo, the private package install should work too.
+<Constant name="dbtv1" /> and <Constant name="dbtv2" /> rely on your system's SSH configuration to authenticate and clone the private repository. If `git clone` works on your system for the private package repo, the private package install should work too.
 
 ### SSH key method (CLI only)
 
@@ -307,7 +307,7 @@ If you're using the <Constant name="dbt_platform" />, the SSH key method will no
 
 :::note
 
-[Native private packages](#native-private-packages) is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in <Constant name="core" />, <Constant name="dbtv2" />, and the <Constant name="dbt_platform" />, but requires provisioning a personal access token. It remains the supported path for <Constant name="core" /> users who need HTTPS-based cloning.
+[Native private packages](#native-private-packages) is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in <Constant name="dbtv1" />, <Constant name="dbtv2" />, and the <Constant name="dbt_platform" />, but requires provisioning a personal access token. It remains the supported path for <Constant name="dbtv1" /> users who need HTTPS-based cloning.
 
 :::
 

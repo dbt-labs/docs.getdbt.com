@@ -16,9 +16,9 @@ Usage statistics are fired when dbt is invoked and when models are run. These ev
 
 <VersionBlock lastVersion="1.99">
 
-## <Constant name="core" /> telemetry
+## <Constant name="dbtv1" /> telemetry
 
-<Constant name="core" /> has telemetry enabled by default. For full transparency, you can see all the event definitions in [`tracking.py`](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/tracking.py).
+<Constant name="dbtv1" /> has telemetry enabled by default. For full transparency, you can see all the event definitions in [`tracking.py`](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/tracking.py).
 
 You can opt out of event tracking at any time by adding the following configuration to your `dbt_project.yml` file:
 

@@ -292,12 +292,12 @@ The [<Constant name="dbt" /> CLI](/docs/platform/dbt-cli-installation) allows us
 
 <DetailsToggle alt_header="Can I upgrade Mesh projects to v2 incrementally?">
 
-Yes! You can upgrade select projects to <Constant name="dbtv2" /> while keeping others on <Constant name="core" />.
+Yes! You can upgrade select projects to <Constant name="dbtv2" /> while keeping others on <Constant name="dbtv1" />.
 
-- <Constant name="dbtv2" /> projects can reference public models from <Constant name="core" /> projects
-- <Constant name="core" /> projects can reference public models from <Constant name="dbtv2" /> projects
+- <Constant name="dbtv2" /> projects can reference public models from <Constant name="dbtv1" /> projects
+- <Constant name="dbtv1" /> projects can reference public models from <Constant name="dbtv2" /> projects
 
-This works because dbt Mesh uses a publication artifact (not the manifest) to resolve cross-project references, and this artifact is identical between <Constant name="core" /> and <Constant name="dbtv2" />.
+This works because dbt Mesh uses a publication artifact (not the manifest) to resolve cross-project references, and this artifact is identical between <Constant name="dbtv1" /> and <Constant name="dbtv2" />.
 
 You can upgrade dbt Mesh projects to <Constant name="dbtv2" /> in any order and there's no requirement to start with upstream or downstream projects first.
 

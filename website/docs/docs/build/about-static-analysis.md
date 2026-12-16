@@ -37,13 +37,13 @@ Less strict static analysis also surfaces helpful information to developers as t
 
 <Constant name="dbtv2" /> is unique in that it can statically analyze not just a single model in isolation, but every query from one end of your DAG to the other. Even your database can only validate the query in front of it! Concepts like [information flow theory](https://roundup.getdbt.com/i/156064124/beyond-cll-information-flow-theory-and-metadata-propagation) &mdash; although not incorporated into the dbt platform [yet](https://www.getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine) &mdash; rely on stable inputs and the ability to trace columns DAG-wide.
 
-### Baseline mode: A smooth transition from <Constant name="core" />
+### Baseline mode: A smooth transition from <Constant name="dbtv1" />
 
 <Constant name="dbtv2" /> defaults to `static_analysis: baseline` mode, inspired by similar type-checking and linting tools like [TypeScript's migration approach](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html), [basedpyright's baseline feature](https://docs.basedpyright.com/latest/benefits-over-pyright/baseline/), and [Pydantic's strict/lax modes](https://docs.pydantic.dev/latest/why/#strict-lax).
 
 The philosophy behind the above-mentioned tools and <Constant name="dbtv2" />'s baseline mode is:
 
-- **Smooth transition**: Provide a familiar first-time experience for users coming from <Constant name="core" />.
+- **Smooth transition**: Provide a familiar first-time experience for users coming from <Constant name="dbtv1" />.
 - **Incremental opt-in**: Offer a clear pathway to adopt more <Constant name="dbtv2" /> features over time.
 - **Pragmatic validation**: Catch most SQL errors without requiring a complete project overhaul.
 
@@ -97,7 +97,7 @@ Ultimately, we want everyone developing in strict mode for maximum guarantees. W
 
 In `baseline` mode, all static analysis findings are warnings, not errors &mdash; your project can continue running even when the compiler flags invalid or problematic SQL. This section is a good example of why that design exists.
 
-Previously, with `strict` mode, the system assumed local schemas of your compiled models would be available. In `baseline` mode, we can no longer assume the full local schema is available and complete, so `baseline` uses the remote database as the source of truth &mdash; similar to <Constant name="core"/>.
+Previously, with `strict` mode, the system assumed local schemas of your compiled models would be available. In `baseline` mode, we can no longer assume the full local schema is available and complete, so `baseline` uses the remote database as the source of truth &mdash; similar to <Constant name="dbtv1" />.
 
 The practical result is that the <Constant name="dbtv2" /> compiler may sometimes flag incorrect queries that result from introspective queries that come back empty. If you encounter this, you can:
 
@@ -151,7 +151,7 @@ Setting `static_analysis` to `baseline` mode lets you start using <Constant name
 
 ## Recapping the differences between engines
 
-<Constant name="core_v1" />:
+<Constant name="dbtv1" />:
 
 - Renders and runs models one at a time.
 - Never runs static analysis.
@@ -176,7 +176,7 @@ Models that use custom materializations follow these same rules, with one except
 
 The [`static_analysis`](/reference/resource-configs/static-analysis) config options are:
 
-- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="core" />, providing a smooth migration experience while still catching most SQL errors.
+- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="dbtv1" />, providing a smooth migration experience while still catching most SQL errors.
 - `strict`: Statically analyze all SQL before execution begins. Use this for maximum validation guarantees &mdash; nothing runs until the entire project is proven valid.
 - `off`: Skip SQL analysis on this model and its descendants.
 

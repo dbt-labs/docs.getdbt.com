@@ -19,7 +19,7 @@ Community-supported plugins are works in progress, and you can contribute by tes
 
 <VersionBlock lastVersion="1.99">
 
-### Create a new <Constant name="core_v1" /> adapter
+### Create a new <Constant name="dbtv1" /> adapter
 
 If you see something missing from the lists above and you're interested in developing an integration, read more about adapters and how they're developed in [Build, test, document, and promote adapters](/guides/adapter-creation).
 
