@@ -4,7 +4,7 @@ id: duckdb
 guide_group: 'start'
 guide_platforms: ['DuckDB']
 guide_dbt_versions: ['dbt v1']
-guide_order: 8
+guide_order: 6
 description: "Learn to use dbt v1 using DuckDB."
 hoverSnippet: "Learn to use dbt v1 using DuckDB."
 platform: 'dbt-core'

@@ -4,7 +4,7 @@ description: "Connect dbt to Teradata, then build, test, and schedule your first
 id: "teradata"
 guide_group: 'start'
 guide_platforms: ['Teradata']
-guide_order: 15
+guide_order: 12
 level: 'Beginner'
 icon: 'teradata'
 tags: ['dbt platform', 'Quickstart','Teradata']
