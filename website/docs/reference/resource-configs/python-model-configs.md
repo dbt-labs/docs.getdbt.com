@@ -65,7 +65,7 @@ For more details and a more comprehensive list, refer to [Snowflake configuratio
 </SimpleTable>
 
 
-Not every parameter works with every submission method. For more details and a more comprehensive list, refer to [Databricks configurations](/reference/resource-configs/databricks-configs#python-submission-methods).
+Not every parameter works with every submission method. For more details and a more comprehensive list, refer to [Databricks configurations](/reference/resource-configs/databricks-tables#python-submission-methods).
 
 </TabItem>
 
