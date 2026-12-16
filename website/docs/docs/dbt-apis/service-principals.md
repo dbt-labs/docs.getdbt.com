@@ -22,19 +22,18 @@ A service principal owns the permissions, and its service tokens do the logging 
 1. [Create a service principal](#create-a-service-principal) and choose its permissions.
 2. [Add a service token](#add-a-service-token) to it, then give that token to your tool.
 
-- A service principal can have multiple service tokens, so you can rotate a token without downtime.
-- dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
+Note that a service principal can have multiple service tokens, so you can rotate a token without downtime. dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
 Every service principal is either account scoped or project scoped:
 
 - **Account scoped**
   - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
   - Who manages it: account admins and owners
-  - Visible to project admins: no
+  - Not visible to project admins
 - **Project scoped**
   - Access: one project, set when you create it
   - Who manages it: project admins, project creators, account admins, and owners
-  - Visible to project admins: yes, for their project
+  - Visible to project admins for their project only
 
 You can't change a service principal's scope or project after you create it.
 
@@ -53,12 +52,12 @@ Create an account scoped or project scoped service principal, then give it the p
 3. Click **Create service principal**.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
+  - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) users with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for a few permission sets, including **Job Creator**.
 
-    **Environment write access** limits which environment types the permission set can change: **Development**, **Staging**, **Production**, or **General**. It's only available for a few permission sets, like Job Creator.
 
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
-    Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    - Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -94,8 +93,8 @@ Create an account scoped or project scoped service principal, then give it the p
 3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
+  -  Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
-    Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 

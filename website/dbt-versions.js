@@ -142,6 +142,8 @@ exports.versionedPages = [
   { page: "docs/local/dbt-networking-requirements", firstVersion: "2.0" },
   { page: "docs/build/about-static-analysis", firstVersion: "2.0" },
   { page: "reference/resource-configs/compute", firstVersion: "2.0" },
+  { page: "reference/resource-configs/snowflake-interactive-tables", firstVersion: "1.12" },
+  { page: "reference/resource-configs/snowflake-semantic-views", lastVersion: "1.99" },
   { page: "reference/commands/lint", firstVersion: "2.0" },
   { page: "reference/commands/format", firstVersion: "2.0" },
   { page: "reference/commands/dbt-environment", firstVersion: "2.0" },
