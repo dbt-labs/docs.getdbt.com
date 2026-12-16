@@ -20,7 +20,7 @@ The following table summarizes all endpoints. See each section below for details
 
 ## Adapter drivers {#adapter-drivers}
 
-The <Constant name="fusion" /> binary does _not_ bundle database drivers. Instead, <Constant name="fusion" /> automatically downloads the correct [ADBC](https://arrow.apache.org/adbc/) driver for your data platform the first time you run a dbt command (such as `dbt run`, `dbt debug`, or `dbt compile`). <Constant name="fusion" /> detects which driver you need based on your `profiles.yml` configuration and downloads it from the dbt Labs CDN. <Constant name="fusion" /> distributes all checksums with the binary itself to guarantee authenticity of the downloaded drivers.
+The <Constant name="fusion" /> binary does _not_ bundle database drivers. Instead, <Constant name="fusion" /> automatically downloads the correct [ADBC](https://arrow.apache.org/adbc/) driver for your data platform the first time you run a dbt command (such as `dbt run`, `dbt debug`, or `dbt compile`). <Constant name="fusion" /> detects which driver you need based on your `profiles.yml` configuration and downloads it from the dbt CDN. <Constant name="fusion" /> distributes all checksums with the binary itself to guarantee authenticity of the downloaded drivers.
 
 Adapter driver downloads require outbound HTTPS access to the dbt CDN:
 
@@ -53,7 +53,7 @@ When you assemble a bundle for air-gapped or firewall-restricted machines:
 2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](/docs/dbt-versions/dbt-version-compatibility#verify-binaries-for-manual-and-air-gapped-installs).
 3. Point the dbt VS Code extension at the bundled binary with the `dbt.fusionPath` setting. Refer to [dbt extension settings](/docs/configure-dbt-extension#dbt-extension-settings).
 
-For supported adapters, refer to [v2 requirements](/docs/dbt/supported-features#requirements).
+For supported adapters, refer to [v2 requirements](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters).
 
 ## Telemetry {#telemetry}
 
