@@ -55,7 +55,7 @@ Create an account scoped or project scoped service principal, then give it the p
 
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
-    Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    - Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -91,6 +91,7 @@ Create an account scoped or project scoped service principal, then give it the p
 3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
+  -  Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
