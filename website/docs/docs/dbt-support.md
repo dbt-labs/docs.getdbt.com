@@ -12,7 +12,7 @@ Support for dbt is available to all users through the following channels:
 - [The Community Forum](https://discourse.getdbt.com/).
 - [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
   
-## dbt Core support
+## <Constant name="dbt" /> support
 
 If you're developing on the command line (CLI) and have questions or need some help &mdash; reach out to the helpful dbt community through [the Community Forum](https://discourse.getdbt.com/) or [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
 
@@ -80,14 +80,14 @@ Types of dbt cloud-based platform related questions our Support team can assist 
 ## dbt Enterprise accounts
 
 Basic assistance with dbt project troubleshooting.
-Help with errors and issues in macros, models, and dbt Labs' packages.
+Help with errors and issues in macros, models, and dbt's packages.
 For strategic advice, best practices, or expansion conversations, consult your Account team.
 
 For customers on a <Constant name="dbt" /> Enterprise-tier plan, we **also** offer basic assistance in troubleshooting issues with your dbt project:
 - **Something isn't working the way I would expect it to...**
     - in a macro I created...
     - in an incremental model I'm building...
-    - in one of dbt Labs' packages like dbt_utils or audit_helper...
+    - in one of dbt's packages like dbt_utils or audit_helper...
 - **I need help understanding and troubleshooting this error...**
     - `Server error: Compilation Error in rpc request (from remote system)
     'dbt_utils' is undefined`
@@ -125,8 +125,8 @@ Leave feedback or submit a feature request for <Constant name="dbt" /> or <Const
 
 <Lightbox src="/img/docs/leave-feedback.gif" title="Leave feedback in dbt" />
 
-#### Share feedback or feature request for dbt Core
-- [Create a GitHub issue here](https://github.com/dbt-labs/dbt-core/issues).
+#### Share feedback or feature request for <Constant name="dbt" />
+- [Create a GitHub issue here](https://github.com/dbt-labs/dbt/issues).
 
 ## External help
 

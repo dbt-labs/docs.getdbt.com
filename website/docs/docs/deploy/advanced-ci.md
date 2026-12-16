@@ -40,13 +40,19 @@ dbt reports the comparison differences in:
 - **<Constant name="dbt" />** &mdash; Shows the changes (if any) to the data's primary keys, rows, and columns in the [Compare tab](/docs/deploy/run-visibility#compare-tab) from the [Job run details](/docs/deploy/run-visibility#job-run-details) page. 
 - **The pull request from your <Constant name="git" /> provider** &mdash; Shows a summary of the changes as a <Constant name="git" /> comment.
 
-<Lightbox src="/img/docs/dbt-platform/example-ci-compare-changes-tab.png" width="55%" title="Example of the Compare tab" />
+<DocCarousel slidesPerView={1}>
+
+<Lightbox src="/img/docs/dbt-platform/example-ci-compare-changes-tab.png" width="95%" title="Example of the Compare tab" />
+
+<Lightbox src="/img/docs/dbt-platform/advanced-ci-modified-rows.png" width="95%" title="Example of Modified rows tab which shows you details of the modified rows." />
+
+</DocCarousel>
 
 #### Compare changes in development
 
-You can compare changes locally in development to preview data changes caused by your local edits (for example, added/removed rows or joins) directly in your editor, and without waiting on CI. Compare changes in development is available through the dbt VS Code extension, which is powered by the <Constant name="fusion_engine"/>.
+You can compare changes locally in development to preview data changes caused by your local edits (for example, added/removed rows or joins) directly in your editor, and without waiting on CI. Compare changes in development is available through the dbt VS Code extension, which is powered by <Constant name="dbtv2"/>.
 
-For more details on how to use this feature, see [Compare changes in local development](/docs/fusion/vs-compare-changes).
+For more details on how to use this feature, see [Compare changes in local development](/docs/dbt/vs-compare-changes).
 
 <Expandable alt_header="Differences between compare changes in development and Advanced CI compare changes">
 
@@ -83,7 +89,7 @@ If you access a CI job run that's more than 30 days old, you will not be able to
 
 The compare changes feature uses the same credentials as the CI job, as defined in the CI job’s environment. The <Constant name="dbt" /> administrator must ensure that client CI credentials are appropriately restricted since all customer's account users will be able to view the comparison results and the cached data.
 
-If using dynamic data masking in the data warehouse, the cached data will no longer be dynamically masked in the Advanced CI output, depending on the permissions of the users who view it. dbt Labs recommends limiting user access to unmasked data or considering using synthetic data for the Advanced CI testing functionality.
+If using dynamic data masking in the data warehouse, the cached data will no longer be dynamically masked in the Advanced CI output, depending on the permissions of the users who view it. dbt recommends limiting user access to unmasked data or considering using synthetic data for the Advanced CI testing functionality.
 
 <Lightbox src="/img/docs/deploy/compare-credentials.png" width="60%" title="Example of credentials in the user settings" />
 

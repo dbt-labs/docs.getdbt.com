@@ -57,8 +57,6 @@ models:
 
 <TabItem value="snapshots" label="Snapshots">
 
-<VersionBlock firstVersion="1.9">
-
 For [snapshots](/docs/build/snapshots), configure the `unique_key` in the your `snapshot/filename.yml` file or in your `dbt_project.yml` file.
 
 <File name='snapshots/<filename>.yml'>
@@ -73,8 +71,6 @@ snapshots:
 ```
 
 </File>
-</VersionBlock>
-
 
 <File name='dbt_project.yml'>
 
@@ -95,7 +91,9 @@ A column name or expression that uniquely identifies each record in the inputs o
 * In an incremental model, dbt replaces the old row (like a merge key or upsert).
 * In a snapshot, dbt keeps history, storing multiple rows for that same `unique_key` as it evolves over time.
 
-In <Constant name="dbt" /> **Latest** release track and from dbt v1.9, [snapshots](/docs/build/snapshots) are defined and configured in YAML files within your `snapshots/` directory. You can specify one or multiple `unique_key` values within your snapshot YAML file's `config` key.
+For best practices on choosing incremental models, snapshots, or both for change data capture, refer to [Choosing incremental models or snapshots](/best-practices/how-we-handle-cdc/2-choosing-incremental-or-snapshots).
+
+In <Constant name="dbt" /> **v1 Latest** release track and from dbt v1.9, [snapshots](/docs/build/snapshots) are defined and configured in YAML files within your `snapshots/` directory. You can specify one or multiple `unique_key` values within your snapshot YAML file's `config` key.
 
 :::caution 
 
@@ -142,8 +140,6 @@ select * from ..
 
 In this example, the `id` column is used as a unique key for a snapshot.
 
-<VersionBlock firstVersion="1.9">
-
 <File name="snapshots/orders_snapshot.yml">
 
 ```yaml
@@ -158,8 +154,6 @@ snapshots:
 
 ```
 </File>
-</VersionBlock>
-
 You can also specify configurations in your `dbt_project.yml` file if multiple snapshots share the same `unique_key`:
 <File name='dbt_project.yml'>
 
@@ -174,8 +168,6 @@ snapshots:
 
 </TabItem>
 </Tabs>
-
-<VersionBlock firstVersion="1.9">
 
 ### Use multiple unique keys
 
@@ -225,5 +217,3 @@ snapshots:
 </File>
 </TabItem>
 </Tabs>
-</VersionBlock>
-

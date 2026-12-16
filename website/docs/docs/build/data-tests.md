@@ -20,6 +20,7 @@ import CopilotBeta from '/snippets/_dbt-copilot-avail.md';
 * [Data test properties](/reference/resource-properties/data-tests)
 * [Data test configurations](/reference/data-test-configs)
 * [Test selection examples](/reference/node-selection/test-selection-examples)
+* [Batch tests](/reference/global-configs/batch-tests)
 
 :::important
 
@@ -195,9 +196,23 @@ Completed successfully
 Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 
 ```
-3. Check out the SQL dbt is running by either:
-   * **<Constant name="dbt" />:** checking the Details tab.
-   * **dbt Core:** checking the `target/compiled` directory
+3. To review the SQL dbt ran for each test:
+
+   * **<Constant name="studio_ide" />:**
+     1. After `dbt test` completes, click the `^` icon next to the command bar to open **Invocation history**.
+     2. Select your `dbt test` command, then select the test by name (for example, `unique_order_order_id`).
+     3. Turn on **Debug logs**. The compiled SQL appears in the log output below the test name.
+
+   * **Job runs:**
+     1. From the main menu, go to **Orchestration** → **Runs** and open the run.
+     2. Select the **Invoke dbt** step and turn on **Debug logs**. On <Constant name="fusion_engine" /> jobs, you can also use the **Failure** filter.
+
+   * **<Constant name="core" />:** Open the `target/compiled` directory in your project folder.
+     * Generic tests defined in YAML often land at a path such as `target/compiled/PROJECT_NAME/models/YAML_FILE/TEST_NAME.sql`.
+     * Singular tests often land under `target/compiled/PROJECT_NAME/tests/`.
+     * If dbt reported an error, the terminal output also includes a `compiled code at` line with the file path.
+
+   For data tests, dbt often wraps the compiled SQL in an outer `select` that returns a failure count. To inspect the failing rows, copy the inner query. If a test failed, refer to [Debug failed tests](/faqs/Runs/failed-tests). For more on reviewing SQL, refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs).
 
 
 **Unique test**
@@ -275,13 +290,17 @@ where {{ column_name }} is null
 
 
 ## Running only data tests
-To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="core"/> and <Constant name="fusion"/>):
+To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="core"/> and <Constant name="dbtv2"/>):
 
 ```bash
 dbt test --select "test_type:data"
 ```
 
-In <Constant name="core" /> (v1.9+), you can also use `dbt test --resource-type test`. For more options, refer to [test selection examples](/reference/node-selection/test-selection-examples).
+In <Constant name="dbt" /> (v1.9+), you can also use `dbt test --resource-type test`. For more options, refer to [test selection examples](/reference/node-selection/test-selection-examples).
+
+## Batch your data tests
+
+In <Constant name="dbt" /> v2, you can reduce the number of queries dbt issues for tests by enabling [batch tests](/reference/global-configs/batch-tests). Batching groups `unique` and `not_null` tests that are attached to the same model into one query per test type, and each test still reports its own pass or fail result.
 
 ## Storing data test failures
 
@@ -324,6 +343,79 @@ data_tests:
 
 </File>
 
+
+
+## Tests with and without `arguments`
+
+Some generic data tests need only the test name. Others need extra inputs, which you nest under an `arguments` property (available in v1.10.5 and higher). In v2, nesting test inputs under `arguments` is required. You will get a validation error if you set test inputs as top-level properties next to the test name.
+
+### Without `arguments`
+
+Tests like `unique` and `not_null` don't need extra inputs. For example, `unique` asserts that a column has no duplicate values, and `not_null` asserts that a column has no nulls. dbt already knows the model and column from the YAML context, so you can list the test by name:
+
+<File name='models/schema.yml'>
+
+```yaml
+models:
+  - name: orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+```
+
+</File>
+
+### With `arguments`
+
+Tests like `accepted_values` and `relationships` need extra inputs for the test macro. For example, `accepted_values` asserts that a column's values are in a supplied list, and `relationships` asserts that each value exists in another model (referential integrity). Nest those inputs under `arguments:`:
+
+<File name='models/schema.yml'>
+
+```yaml
+models:
+  - name: orders
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: # available in v1.10.5 and higher. 
+                values: ['placed', 'shipped', 'completed', 'returned']
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: id
+```
+
+</File>
+
+Use `arguments:` for inputs to the test macro (for example, `values`, `to`, and `field`). Use [`config`](/reference/data-test-configs) for framework options such as `severity`, `where`, and `store_failures`.
+
+If you previously set test inputs as top-level properties next to the test name, nest them under `arguments:` instead. For details, refer to [`require_generic_test_arguments_property`](/reference/global-configs/behavior-flags/require_generic_test_arguments_property) and [MissingArgumentsPropertyInGenericTestDeprecation](/reference/deprecations#missingargumentspropertyingenerictestdeprecation).
+
+## Add context to failing rows
+
+Data tests return one row for each failure. The columns in your test's SQL select statement are the columns you see when you debug failures, including when you [store test failures](#storing-data-test-failures).
+
+Built-in tests often return only the failing value. To include more context per failing row, write a [singular data test](#singular-data-tests) (or a [custom generic data test](/best-practices/writing-custom-generic-tests)) that selects the extra columns you want. Building on the `accepted_values` test above, here's a singular test that also captures `customer_id` for context. 
+
+<File name='tests/assert_unexpected_order_status.sql'>
+
+```sql
+select
+    order_id,
+    status,
+    customer_id
+from {{ ref('orders') }}
+where status not in ('placed', 'shipped', 'completed', 'returned')
+```
+
+</File>
+
+When you run `dbt test --store-failures` (or set the [`store_failures`](/reference/resource-configs/store_failures) config), dbt saves those rows so you can query them and inspect every selected column.
 
 ## FAQs
 

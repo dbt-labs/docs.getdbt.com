@@ -20,7 +20,7 @@ In addition to providing a hosted architecture for running dbt across your organ
 <div className="grid--3-col">
 
 <Card
-    title="dbt CLI"
+    title="dbt platform CLI"
     body="Use the CLI for the dbt platform to develop, test, run, and version control dbt projects and commands, directly from the command line."
     link="/docs/platform/dbt-cli-installation"
     icon="dbt-bit"/>
@@ -29,12 +29,6 @@ In addition to providing a hosted architecture for running dbt across your organ
     title="dbt Studio IDE"
     body="The IDE is the easiest and most efficient way to develop dbt models, allowing you to build, test, run, and version control your dbt projects directly from your browser."
     link="/docs/platform/studio-ide/develop-in-studio"
-    icon="dbt-bit"/>
-
-<Card
-    title="dbt Canvas"
-    body="Develop with Canvas, a seamless drag-and-drop experience that helps analysts quickly create and visualize dbt models in dbt."
-    link="/docs/platform/canvas"
     icon="dbt-bit"/>
 
 <Card
@@ -116,12 +110,6 @@ In addition to providing a hosted architecture for running dbt across your organ
     icon="dbt-bit"/>
 
   <Card
-    title="dbt Insights*"
-    body="Learn how to query data and perform exploratory data analysis using dbt Insights."
-    link="/docs/explore/dbt-insights"
-    icon="dbt-bit"/>
-
-  <Card
     title="Cost Insights*"
     body="Track warehouse compute costs and understand the impact of optimizations across your dbt projects and models."
     link="/docs/explore/cost-insights"
@@ -135,5 +123,5 @@ In addition to providing a hosted architecture for running dbt across your organ
 ## Related docs
 
 - [<Constant name="dbt" /> plans and pricing](https://www.getdbt.com/pricing/)
-- [Quickstart guides](/docs/get-started-dbt)
+- [Quickstart guides](/docs/quickstarts)
 - [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio)

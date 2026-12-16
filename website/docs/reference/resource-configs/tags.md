@@ -15,21 +15,18 @@ datatype: string | [string]
     { label: 'Sources', value: 'sources', },
     { label: 'Exposures', value: 'exposures', },
     { label: 'Tests', value: 'tests', },
+    { label: 'Functions', value: 'functions', },
   ]
 }>
 <TabItem value="models">
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 models:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -70,15 +67,11 @@ select ...
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 seeds:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -107,19 +100,13 @@ seeds:
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 snapshots:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
 
-</VersionBlock>
-
 </File>
-
-<VersionBlock firstVersion="1.9">
 
 <File name='snapshots/properties.yml'>
 
@@ -131,8 +118,6 @@ snapshots:
 ```
 
 </File>
-
-</VersionBlock>
 
 <File name='snapshots/<filename>.sql'>
 
@@ -156,15 +141,11 @@ select ...
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 saved-queries:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -185,15 +166,11 @@ saved_queries:
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 sources:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -228,15 +205,11 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 exposures:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -259,15 +232,11 @@ Note that for backwards compatibility, `tags` is supported as a top-level key fo
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yml
 data_tests:
   [<resource-path>](/reference/resource-configs/resource-path):
     +tags: <string> | [<string>]
 ```
-
-</VersionBlock>
 
 </File>
 
@@ -298,6 +267,41 @@ models:
 select ...
 
 {% endtest %}
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="functions">
+
+<File name='dbt_project.yml'>
+
+```yml
+functions:
+  [<resource-path>](/reference/resource-configs/resource-path):
+    [+](/reference/resource-configs/plus-prefix)tags: <string> | [<string>]
+```
+
+</File>
+
+<File name='functions/properties.yml'>
+
+```yaml
+functions:
+  - name: function_name
+    config:
+      tags: <string> | [<string>]
+```
+
+</File>
+
+<File name='functions/<filename>.sql'>
+
+```sql
+{{ config(
+    tags="<string>" | ["<string>"]
+) }}
 ```
 
 </File>

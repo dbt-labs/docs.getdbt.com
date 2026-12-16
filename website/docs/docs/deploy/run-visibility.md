@@ -5,20 +5,27 @@ tags: ["scheduler"]
 availability: platform_login
 ---
 
+import DbtStateExplainTab from '/snippets/_dbt-state-explain-tab.md';
+import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
+
 You can view the history of your runs and the model timing dashboard to help identify where improvements can be made to jobs.
 
 
 ## Run history
 
-The **Run history** dashboard in <Constant name="dbt" /> helps you monitor the health of your dbt project. It provides a detailed overview of all your project's job runs and empowers you with a variety of filters that enable you to focus on specific aspects. You can also use it to review recent runs, find errored runs, and track the progress of runs in progress. You can access it from the top navigation menu by clicking **Deploy** and then **Run history**. 
+The **Run history** dashboard in <Constant name="dbt" /> helps you monitor the health of your dbt project. It provides a detailed overview of all your project's job runs and empowers you with a variety of filters that enable you to focus on specific aspects. You can also use it to review recent runs, find errored runs, and track the progress of runs in progress. You can access it from the top navigation menu by clicking **Orchestration** and then **Runs**.
 
 The dashboard displays your full run history, including job name, status, associated environment, job trigger, commit SHA, schema, and timing info. 
 
 <Constant name="dbt" /> developers can access their run history for the last 365 days through the <Constant name="dbt" /> user interface (UI) and API.
 
-dbt Labs limits self-service retrieval of run history metadata to 365 days to improve <Constant name="dbt" />'s performance.
+dbt limits self-service retrieval of run history metadata to 365 days to improve <Constant name="dbt" />'s performance.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/run-history.png" width="85%" title="Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more."/>
+
+You can debug a failed run with <Constant name="wizard" /> right from **Run history**. Select the **Debug with Wizard** badge on the failed run to start a chat about it. Refer to [Debug job failures](#debug-job-failures).
+
+<Lightbox src="/img/docs/dbt-platform/deployment/run-history-debug-with-wizard.png" width="70%" title="A failed run in Run history with the Debug with Wizard badge highlighted" />
 
 ## Job run details
 
@@ -30,6 +37,14 @@ An example of a completed run with a configuration for a [job completion trigger
 
 <Lightbox src="/img/docs/dbt-platform/deployment/example-job-details.png" width="65%" title="Example of run details" />
 
+You can also debug a failed run with <Constant name="wizard" /> from this page. Select **Debug with Wizard**, or open its menu to debug in Studio. Refer to [Debug job failures](#debug-job-failures).
+
+<Lightbox src="/img/docs/dbt-platform/deployment/run-details-debug-with-wizard.png" width="100%" title="A failed run's details page with the Debug with Wizard button and menu highlighted" />
+
+### Debug job failures
+
+<WizardDebugFailedRuns />
+
 ### Run summary tab
 
 You can view and download in-progress and historical logs for your dbt runs. This makes it easier for you to debug errors more efficiently.
@@ -40,7 +55,7 @@ For in-progress steps, <Constant name="dbt_platform" /> only displays the tail o
 
 <VersionBlock lastVersion="1.99">
 
-When a job on the <Constant name="core" /> engine finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
+When a job on <Constant name="core" /> finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/system-logs.png" width="80%" title="System logs summary" />
 
@@ -54,7 +69,7 @@ To verify the actual count, use the up and down buttons on each status to naviga
 
 <VersionBlock firstVersion="2.0">
 
-When a job on the <Constant name="fusion_engine" /> finishes, selecting a step displays a structured logs view showing the status of each resource. Nodes are classified into the following categories, and you can expand each node to view its log details:
+When a job on <Constant name="dbtv2" /> finishes, selecting a step displays a structured logs view showing the status of each resource. Nodes are classified into the following categories, and you can expand each node to view its log details:
 - **Success**
 - **Reused**
 - **Failed**
@@ -63,9 +78,9 @@ When a job on the <Constant name="fusion_engine" /> finishes, selecting a step d
 - **Skipped**
 - **No-op**
 
-For more information about each status, refer to [Fusion telemetry and observability](/reference/telemetry-observability#node-outcome).
+For more information about each status, refer to [dbt v2 telemetry and observability](/reference/telemetry-observability#node-outcome).
 
-<Lightbox src="/img/docs/dbt-platform/deployment/fusion-logs.png" width="80%" title="Structured logs in Fusion" />
+<Lightbox src="/img/docs/dbt-platform/deployment/v2-logs.png" width="80%" title="Structured logs in v2" />
 
 </VersionBlock>
 
@@ -75,7 +90,7 @@ For more information about each status, refer to [Fusion telemetry and observabi
 - Note that when viewing debug logs, the log output is truncated. To view and export all debug logs for an individual step, click **Download** > **Download all debug logs**.
 
 
-- You can download OpenTelemetry (OTel) logs for <Constant name="fusion" /> job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt.
+- You can download OpenTelemetry (OTel) logs for <Constant name="dbtv2" /> job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt.
 
 To download it, go to the **Run summary** tab in the job, select a step and click **Download** > **Download OTel log** to export a Parquet file
 
@@ -167,6 +182,10 @@ This provides a list of the artifacts generated by the job run. The files are sa
 
 <Lightbox src="/img/docs/dbt-platform/example-artifacts-tab.png" width="85%" title="Example of the Artifacts tab" />
 
+### Explain tab
+
+<DbtStateExplainTab />
+
 ### Compare tab <Lifecycle status="managed,managed_plus" />
 
 The **Compare** tab is shown for [CI job runs](/docs/deploy/ci-jobs) with the **Run compare changes** setting enabled. It displays details about [the changes from the comparison dbt performed](/docs/deploy/advanced-ci#compare-changes) between what's in your production environment and the pull request. To help you better visualize the differences, <Constant name="dbt" /> highlights changes to your models in red (deletions) and green (inserts).
@@ -180,5 +199,11 @@ From the **Modified** section, you can view the following:
 
 To view the dependencies and relationships of the resources in your project more closely, click **View in <Constant name="catalog" />** to launch [<Constant name="catalog" />](/docs/explore/explore-projects). 
 
-<Lightbox src="/img/docs/dbt-platform/example-ci-compare-changes-tab.png" width="85%" title="Example of the Compare tab" />
 
+<DocCarousel slidesPerView={1}>
+
+<Lightbox src="/img/docs/dbt-platform/example-ci-compare-changes-tab.png" width="95%" title="Example of the Compare tab" />
+
+<Lightbox src="/img/docs/dbt-platform/advanced-ci-modified-rows.png" width="95%" title="Example of Modified rows tab which shows you details of the modified rows." />
+
+</DocCarousel>

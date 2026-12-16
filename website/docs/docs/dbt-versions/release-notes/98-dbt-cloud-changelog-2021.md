@@ -17,7 +17,7 @@ Welcome to the 2021 changelog for the <Constant name="dbt" /> application! You c
 
 ## dbt Cloud v1.1.41 (December 8, 2021)
 
-It's one of the best weeks of the year - it's [Coalesce](https://coalesce.getdbt.com/)! We'll have some exciting product announcements to share! Did somebody say [metrics](https://coalesce.getdbt.com/talks/keynote-metric-system/) and [<Constant name="core" /> v1.0](https://coalesce.getdbt.com/talks/dbt-v10-reveal/)?!
+It's one of the best weeks of the year - it's [Coalesce](https://coalesce.getdbt.com/)! We'll have some exciting product announcements to share! Did somebody say [metrics](https://coalesce.getdbt.com/talks/keynote-metric-system/) and [<Constant name="core" />](https://coalesce.getdbt.com/talks/dbt-v10-reveal/)?!
 
 #### New products and features
 
@@ -33,7 +33,7 @@ It's one of the best weeks of the year - it's [Coalesce](https://coalesce.getdbt
 We shipped environment variables in <Constant name="dbt" />. Environment variables create a way to separate code from configuration - allowing you to set config based on context and keep secrets like git tokens securely stored.
 
 #### New products and features
-- You can now add environment variables to your <Constant name="dbt" /> project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in <Constant name="core" />. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/) or [docs](/docs/build/environment-variables).
+- You can now add environment variables to your <Constant name="dbt" /> project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in <Constant name="core" />. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/) or [docs](/docs/environment-variables).
 
 
 ## dbt Cloud v1.1.38 (October 27, 2021)
@@ -372,7 +372,7 @@ Continued stability and quality of life improvements for folks with multiple acc
 - Deleted Info and Logs <Constant name="studio_ide" /> Tabs, logs will now be displayed in Results Tab
 - Removed service token feature flag
 - List Jobs dropdown in alphabetical order
-- List Account and Project dropdowns in alphabetica order
+- List Account and Project dropdowns in alphabetical order
 - Pre-join Job Definition results to speed up scheduler
 - Combine scheduler queries to speedup runtime by about 30%
 

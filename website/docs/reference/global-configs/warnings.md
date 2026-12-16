@@ -22,7 +22,7 @@ Enabling `WARN_ERROR` config or setting the `--warn-error` flag will convert _al
 :::caution Proceed with caution in production environments
 Using the `--warn-error` flag or `--warn-error-options '{"error": "all"}'` will treat _all_ current and future warnings as errors.
 
-This means that if a new warning is introduced in a future version of <Constant name="core" />, your production job may start failing unexpectedly. We recommend proceeding with caution when doing this in production environments, and explicitly listing only the warnings you want to treat as errors in production.
+This means that if a new warning is introduced in a future version of dbt, your production job may start failing unexpectedly. We recommend proceeding with caution when doing this in production environments, and explicitly listing only the warnings you want to treat as errors in production.
 :::
 
 
@@ -35,20 +35,20 @@ In some cases, you may want to convert _all_ warnings to errors. However, when y
 :::
 
 Warnings that should be treated as errors can be specified through the `error` parameter. Warning names can be found in:
-  - [dbt-core's types.py file](https://github.com/dbt-labs/dbt-core/blob/1.latest/core/dbt/events/types.py), where each class name that inherits from `WarnLevel` corresponds to a warning name (e.g. `AdapterDeprecationWarning`, `NoNodesForSelectionCriteria`).
+  - [The types.py file in `dbt-labs/dbt`](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/events/types.py), where each class name that inherits from `WarnLevel` corresponds to a warning name (e.g. `AdapterDeprecationWarning`, `NoNodesForSelectionCriteria`).
   - Using the `--log-format json` flag.
 
 <VersionBlock firstVersion="1.12">
 
-Starting in v1.12, <Constant name="core" /> ignores [Fusion-specific names](https://github.com/dbt-labs/dbt-core/blob/1.12.latest/core/dbt/events/fusion_warn_error_options.py) in `warn_error_options` (for example, `StaticAnalysis` and `PackageParsingCompatibility`) instead of raising an error, and emits a note: `<name> is not being used because it's specific to the dbt Fusion engine.` This lets you share `warn_error_options` configs across <Constant name="core" /> and <Constant name="fusion" />. Genuine typos still raise an error.
+Starting in v1.12, <Constant name="core" /> ignores [dbt v2-specific names](https://github.com/dbt-labs/dbt/blob/1.12.latest/core/dbt/events/fusion_warn_error_options.py) in `warn_error_options` (for example, `StaticAnalysis` and `PackageParsingCompatibility`) instead of raising an error, and emits a note: `<name> is not being used because it's specific to the dbt Fusion engine.` This lets you share `warn_error_options` configs across <Constant name="core" /> and <Constant name="dbtv2" />. Genuine typos still raise an error.
 
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">
 
-In the <Constant name="fusion_engine" />, every warning has both a numeric code (for example, `1092`) and an event name (for example, `NoNodesForSelectionCriteria`). 
+In <Constant name="dbtv2" />, every warning has both a numeric code (for example, `1092`) and an event name (for example, `NoNodesForSelectionCriteria`). 
 
-Runtime messages show both, but `warn_error_options` only accepts the _name_. Use the event name, Fusion-native name, or a supported group (`all`, `*`). Numeric codes aren't accepted and will cause an error. 
+Runtime messages show both, but `warn_error_options` only accepts the _name_. Use the event name, v2-native name, or a supported group (`all`, `*`). Numeric codes aren't accepted and will cause an error. 
 
 To find the name for a code you see in your logs, check out [Supported legacy dbt-Core event name aliases](#supported-legacy-dbt-core-event-name-aliases).
 
@@ -74,7 +74,7 @@ You can choose to:
 - Promote specific warnings to errors using `error` and optionally exclude others from being treated as errors with `--warn-error-options` flag. `warn` tells dbt to continue treating the warnings as warnings.
 - Ignore warnings using `silence` with `--warn-error-options` flag.
 
-In the following example, we're silencing the [`NoNodesForSelectionCriteria` warning](https://github.com/dbt-labs/dbt-core/blob/main/core/dbt/events/types.py#L1227) in the `dbt_project.yml` file by adding it to the `silence` parameter:
+In the following example, we're silencing the [`NoNodesForSelectionCriteria` warning](https://github.com/dbt-labs/dbt/blob/main/core/dbt/events/types.py#L1227) in the `dbt_project.yml` file by adding it to the `silence` parameter:
 
   <File name='dbt_project.yml'>
 
@@ -114,21 +114,9 @@ Some of the examples use `NoNodesForSelectionCriteria`, which is a specific warn
 
 - This promotes only `NoNodesForSelectionCriteria` as an error, using an environment variable:
 
-  <VersionBlock lastVersion="1.10">
-
-  ```text
-  DBT_WARN_ERROR_OPTIONS='{"error": ["NoNodesForSelectionCriteria"]}' dbt run
-  ```
-
-  </VersionBlock>
-
-  <VersionBlock firstVersion="1.11">
-
   ```text
   DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": ["NoNodesForSelectionCriteria"]}' dbt run
   ```
-
-  </VersionBlock>
 
 Values for `error`, `warn`, and/or `silence` should be passed on as arrays. For example, `dbt run --warn-error-options '{"error": "all", "warn": ["NoNodesForSelectionCriteria"]}'` not `dbt run --warn-error-options '{"error": "all", "warn": "NoNodesForSelectionCriteria"}'`.
 
@@ -161,48 +149,34 @@ dbt run --warn-error-options '{"error": "*"}'
 
 ##### using environment variables
 
-<VersionBlock lastVersion="1.10">
-
-```bash 
-WARN_ERROR=true dbt run 
-DBT_WARN_ERROR_OPTIONS='{"error": "all"}' dbt run 
-DBT_WARN_ERROR_OPTIONS='{"error": "*"}' dbt run 
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```bash 
 WARN_ERROR=true dbt run 
 DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": "all"}' dbt run 
 DBT_ENGINE_WARN_ERROR_OPTIONS='{"error": "*"}' dbt run 
 ```
 
-</VersionBlock>
-
   
 :::caution
 Note, using `warn_error_options: error: "all"` will treat all current and future warnings as errors.
 
-This means that if a new warning is introduced in a future version of <Constant name="core" />, your production job may start failing unexpectedly. We recommend proceeding with caution when doing this in production environments, and explicitly listing only the warnings you want to treat as errors in production.
+This means that if a new warning is introduced in a future version of dbt, your production job may start failing unexpectedly. We recommend proceeding with caution when doing this in production environments, and explicitly listing only the warnings you want to treat as errors in production.
 :::
 
 <VersionBlock firstVersion="2.0">
 
-## Fusion behavior and warning codes
+## dbt v2 behavior and warning codes
 
-The <Constant name="fusion_engine" /> fully supports `warn_error_options`. This section describes important differences from <Constant name="core" /> behavior.
+<Constant name="dbtv2" /> fully supports `warn_error_options`. This section describes important differences from <Constant name="core" /> behavior.
 
 Existing dbt-core event names fall into three categories:
 
-- **Supported** Mapped to similar <Constant name="fusion" /> warning and behave approximately the same.
+- **Supported** Mapped to similar <Constant name="dbtv2" /> warning and behave approximately the same.
 - **Won't be supported:** Those that we deliberately decided to not ever support.
 - **Not supported yet:** Parsed, but do nothing yet.
 
-### Warning codes in Fusion
+### Warning codes in <Constant name="dbtv2" />
 
-In <Constant name="fusion" />, every warning has both a numeric code (for example, `1092`) and an event name (for example, `NoNodesForSelectionCriteria`). Warning messages at runtime show both, but `warn_error_options` only accepts the _name_,  never the code:
+In <Constant name="dbtv2" />, every warning has both a numeric code (for example, `1092`) and an event name (for example, `NoNodesForSelectionCriteria`). Warning messages at runtime show both, but `warn_error_options` only accepts the _name_,  never the code:
 
 ```yaml
 flags:
@@ -213,15 +187,15 @@ flags:
       - FreshnessConfigProblem   # by name
 ```
 
-Any value that isn't a supported legacy event name, Fusion-native name, or supported group (`all`, `*`) causes <Constant name="fusion" /> to exit with an error at startup, including numeric codes. For example, `{error: [1092]}` fails, but `{error: [NoNodesForSelectionCriteria]}` works.
+Any value that isn't a supported legacy event name, v2-native name, or supported group (`all`, `*`) causes <Constant name="dbtv2" /> to exit with an error at startup, including numeric codes. For example, `{error: [1092]}` fails, but `{error: [NoNodesForSelectionCriteria]}` works.
 
-Not every valid name appears in the tables on this page. <Constant name="fusion" /> also emits its own warnings (for example, `SemanticModelDeprecated`, code `dbt1157`) that aren't listed here. Use the name shown in the runtime message.
+Not every valid name appears in the tables on this page. <Constant name="dbtv2" /> also emits its own warnings (for example, `SemanticModelDeprecated`, code `dbt1157`) that aren't listed here. Use the name shown in the runtime message.
 
 ### Supported legacy dbt-core event name aliases
 
 When you see a warning code in your logs, use the following table to find the matching event name to put in `warn_error_options`. The code column is only for looking up warnings you see at runtime &mdash; you can't use the code itself in your config:
 
-| Fusion code (runtime only) | dbt-core event name (use this in config) | Description |
+| dbt v2 code (runtime only) | dbt-core event name (use this in config) | Description |
 |---|---|---|
 | 1601 | `NoNodesSelected` | No nodes selected |
 | 1601 | `NothingToDo` | No nodes selected (alias) |
@@ -251,45 +225,45 @@ When you see a warning code in your logs, use the following table to find the ma
 | _no code_ | `RunResultWarning` | A model or test run completed with `warn` status |
 | _no code_ | `RunResultWarningMessage` | The message accompanying a `warn`-status run result |
 
-### Unsupported Core event names
+### Unsupported <Constant name="core" /> event names
 
-Only the legacy names in [Supported legacy dbt-Core event name aliases](#supported-legacy-dbt-core-event-name-aliases) are valid string aliases in <Constant name="fusion" />. There are many other <Constant name="core" /> warning event names; if you put one of those in `warn_error_options`, <Constant name="fusion" /> will throw a warning at startup.
+Only the legacy names in [Supported legacy dbt-Core event name aliases](#supported-legacy-dbt-core-event-name-aliases) are valid string aliases in <Constant name="dbtv2" />. There are many other <Constant name="core" /> warning event names; if you put one of those in `warn_error_options`, <Constant name="dbtv2" /> will throw a warning at startup.
 
-The table below is not a complete list of unsupported names. It only includes <Constant name="core" /> event names that <Constant name="fusion" /> recognizes by name so it can emit a startup warning explaining why the entry has no effect and prompting you to remove it: the underlying <Constant name="core" /> behavior was removed, replaced, or made unconditional in <Constant name="fusion" />. Many other unsupported <Constant name="core" /> names are not listed here; they still warn during startup validation when used in `warn_error_options`.
+The table below is not a complete list of unsupported names. It only includes <Constant name="core" /> event names that <Constant name="dbtv2" /> recognizes by name so it can emit a startup warning explaining why the entry has no effect and prompting you to remove it: the underlying <Constant name="core" /> behavior was removed, replaced, or made unconditional in <Constant name="dbtv2" />. Many other unsupported <Constant name="core" /> names are not listed here; they still warn during startup validation when used in `warn_error_options`.
 
 | dbt-core event name | Message |
 |---|---|
-| `MicrobatchMacroOutsideOfBatchesDeprecation` | Fusion only supports the newer behavior-change flag, where this case is a hard error. |
-| `SeedExceedsLimitSamePath` | This warning comes from partial parsing in dbt Core, which Fusion does not support. |
-| `SeedIncreased` | This warning comes from partial parsing in dbt Core, which Fusion does not support. |
-| `GenerateSchemaNameNullValueDeprecation` | Fusion only supports the newer behavior-change flag, where this case is a hard error. |
-| `GenericSemanticLayerDeprecation` | Fusion already implements the new semantic layer spec, so this legacy warning no longer applies. |
-| `MFCumulativeTypeParamsDeprecation` | Fusion already implements the new semantic layer spec, so this legacy warning no longer applies. |
-| `MFTimespineWithoutYamlConfigurationDeprecation` | Fusion already implements the new semantic layer spec, so this legacy warning no longer applies. |
-| `MetricAttributesRenamed` | Fusion already implements the new semantic layer spec, so this legacy warning no longer applies. |
-| `TimeDimensionsRequireGranularityDeprecation` | Fusion already implements the new semantic layer spec, so this legacy warning no longer applies. |
-| `SourceFreshnessProjectHooksNotRun` | Fusion already uses the newer source freshness behavior, so this legacy warning does not apply. |
-| `SemanticValidationFailure` | Fusion does not support semantic models, so this warning does not apply. |
-| `ValidationWarning` | Fusion already validates allowed YAML keys strictly, so this warning would be redundant. |
-| `PackageMaterializationOverrideDeprecation` | Fusion already enforces the latest behavior, which prevents packages from overriding built-in materializations. |
-| `TestsConfigDeprecation` | Fusion does not surface this warning by default, which matches current dbt Core behavior. |
-| `ProjectFlagsMovedDeprecation` | Fusion already errors on this configuration, which matches newer dbt Core behavior. |
-| `ConfigSourcePathDeprecation` | This is now fully deprecated in Fusion. |
-| `ConfigLogPathDeprecation` | This is now fully deprecated in Fusion. |
-| `ConfigTargetPathDeprecation` | This is now fully deprecated in Fusion. |
-| `ConfigDataPathDeprecation` | This is now fully deprecated in Fusion. |
-| `EnvironmentVariableNamespaceDeprecation` | Fusion reserves the `DBT_ENGINE_` prefix and rejects unknown environment variables that use it. |
-| `UnusedTables` | Fusion does not allow source overrides, so packages must disable a source explicitly instead. |
-| `WrongResourceSchemaFile` | Fusion reports this case under `NoNodeForYamlKey` instead. |
-| `PackageNodeDependsOnRootProjectNode` | Fusion only supports the newer behavior-change flag `require_ref_searches_node_package_before_root`, where this case is a hard error. |
+| `MicrobatchMacroOutsideOfBatchesDeprecation` | <Constant name="dbtv2" /> only supports the newer behavior-change flag, where this case is a hard error. |
+| `SeedExceedsLimitSamePath` | This warning comes from partial parsing in <Constant name="core" />, which <Constant name="dbtv2" /> does not support. |
+| `SeedIncreased` | This warning comes from partial parsing in <Constant name="core" />, which <Constant name="dbtv2" /> does not support. |
+| `GenerateSchemaNameNullValueDeprecation` | <Constant name="dbtv2" /> only supports the newer behavior-change flag, where this case is a hard error. |
+| `GenericSemanticLayerDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
+| `MFCumulativeTypeParamsDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
+| `MFTimespineWithoutYamlConfigurationDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
+| `MetricAttributesRenamed` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
+| `TimeDimensionsRequireGranularityDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
+| `SourceFreshnessProjectHooksNotRun` | <Constant name="dbtv2" /> already uses the newer source freshness behavior, so this legacy warning does not apply. |
+| `SemanticValidationFailure` | <Constant name="dbtv2" /> does not support semantic models, so this warning does not apply. |
+| `ValidationWarning` | <Constant name="dbtv2" /> already validates allowed YAML keys strictly, so this warning would be redundant. |
+| `PackageMaterializationOverrideDeprecation` | <Constant name="dbtv2" /> already enforces the latest behavior, which prevents packages from overriding built-in materializations. |
+| `TestsConfigDeprecation` | <Constant name="dbtv2" /> does not surface this warning by default, which matches current <Constant name="core" /> behavior. |
+| `ProjectFlagsMovedDeprecation` | <Constant name="dbtv2" /> already errors on this configuration, which matches newer <Constant name="core" /> behavior. |
+| `ConfigSourcePathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
+| `ConfigLogPathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
+| `ConfigTargetPathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
+| `ConfigDataPathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
+| `EnvironmentVariableNamespaceDeprecation` | <Constant name="dbtv2" /> reserves the `DBT_ENGINE_` prefix and rejects unknown environment variables that use it. |
+| `UnusedTables` | <Constant name="dbtv2" /> does not allow source overrides, so packages must disable a source explicitly instead. |
+| `WrongResourceSchemaFile` | <Constant name="dbtv2" /> reports this case under `NoNodeForYamlKey` instead. |
+| `PackageNodeDependsOnRootProjectNode` | <Constant name="dbtv2" /> only supports the newer behavior-change flag `require_ref_searches_node_package_before_root`, where this case is a hard error. |
 
-### Warnings that are hard errors in Fusion
+### Warnings that are hard errors in <Constant name="dbtv2" />
 
-Some <Constant name="core" /> warning names correspond to behaviors that <Constant name="fusion" /> enforces unconditionally as parse errors. If you reference these names in `warn_error_options`, <Constant name="fusion" /> emits a startup warning explaining that the entry has no effect. You can carry over your `warn_error_options` config from <Constant name="core" /> without breaking, but these configs do nothing (They will throw a warning as `unsupported` and should be removed from the config):
+Some <Constant name="core" /> warning names correspond to behaviors that <Constant name="dbtv2" /> enforces unconditionally as parse errors. If you reference these names in `warn_error_options`, <Constant name="dbtv2" /> emits a startup warning explaining that the entry has no effect. You can carry over your `warn_error_options` config from <Constant name="core" /> without breaking, but these configs do nothing (They will throw a warning as `unsupported` and should be removed from the config):
 
-| dbt-Core event name | Fusion behavior | Fusion error code |
+| dbt-Core event name | dbt v2 behavior | dbt v2 error code |
 |---|---|---|
-| `DuplicateYAMLKeysDeprecation` | Fusion's YAML parser rejects duplicate keys as hard parse errors | `DuplicateConfigKey` (1059) |
+| `DuplicateYAMLKeysDeprecation` | <Constant name="dbtv2" />'s YAML parser rejects duplicate keys as hard parse errors | `DuplicateConfigKey` (1059) |
 | `CustomKeyInConfigDeprecation` | Unknown config keys are rejected via strict schema validation | `UnusedConfigKey` (1060) |
 | `CustomTopLevelKeyDeprecation` | Unknown top-level schema keys are hard parse errors | `UnusedConfigKey` (1060) |
 | `ResourceNamesWithSpacesDeprecation` | Resource names with spaces are rejected during name validation | `SchemaError` |
@@ -304,17 +278,17 @@ If your project emits static analysis warnings and you use `--warn-error` (which
 
 ### Deprecated `include` and `exclude` keys
 
-The legacy `include` and `exclude` fields for `warn_error_options` were deprecated in dbt Core v1.8 but are still supported in <Constant name="fusion" />. If you use them, <Constant name="fusion" /> emits a `WEOIncludeExcludeDeprecation` warning (code 1086) and ignores the deprecated keys. Migrate to `error`, `warn`, and `silence` instead:
+The legacy `include` and `exclude` fields for `warn_error_options` were deprecated in <Constant name="dbt" /> v1.8 but are still supported in <Constant name="dbtv2" />. If you use them, <Constant name="dbtv2" /> emits a `WEOIncludeExcludeDeprecation` warning (code 1086) and ignores the deprecated keys. Migrate to `error`, `warn`, and `silence` instead:
 
 ```yaml
-# Before (Core ≤1.7)
+# Before (dbt ≤1.7)
 flags:
   warn_error_options:
     include: all
     exclude:
       - NoNodesForSelectionCriteria
 
-# After (Core ≥1.8 and Fusion)
+# After (dbt ≥1.8 and v2)
 flags:
   warn_error_options:
     error: all

@@ -17,22 +17,23 @@ Refer to [Function properties](/reference/function-properties) or [Function conf
 
 ## Prerequisites
 
-* Make sure you're using dbt platform's **Fusion Stable** or **Latest** [release track](/docs/dbt-versions/dbt-release-tracks) or <Constant name="core" /> v1.11+.
+* Make sure you're using dbt platform's **v2 Stable** or **v1 Latest** [release track](/docs/dbt-versions/dbt-release-tracks) or <Constant name="dbt" /> v1.11+.
 * Use one of the following adapters:
 
 	<Tabs>
 	
-	<TabItem value="core" label="dbt Core">
+	<TabItem value="core" label="dbt v1">
 	
 	- BigQuery
 	- Snowflake
 	- Redshift
 	- Postgres
 	- Databricks
+	- [Starburst/Trino](/reference/resource-configs/trino-configs#user-defined-functions) (`dbt-trino` v1.11+)
 	
 	</TabItem>
 	
-	<TabItem value ="fusion" label ="dbt Fusion engine">
+	<TabItem value ="fusion" label ="dbt v2">
 	
 	- BigQuery
 	- Snowflake
@@ -43,16 +44,16 @@ Refer to [Function properties](/reference/function-properties) or [Function conf
 	</Tabs>
 
 :::important UDF support
-JavaScript UDFs are supported in <Constant name="core" /> v1.12+ on Snowflake and BigQuery.
+JavaScript UDFs are supported in <Constant name="dbt" /> v1.12+ on Snowflake and BigQuery.
 
 Additional languages (for example, Java, Scala) aren't currently supported for UDFs.
 
-See the [Limitations](#limitations) section below for the full list of currently supported UDF capabilities.
+Refer to the [Limitations](#limitations) section below for the full list of currently supported UDF capabilities.
 :::
 
 ## Defining UDFs in dbt
 
-You can define SQL, Python, and JavaScript (available in <Constant name="core" /> v1.12+) UDFs in dbt. Python UDFs are supported in Snowflake, BigQuery, and Databricks ([Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/) required). JavaScript UDFs are supported in Snowflake and BigQuery.
+You can define SQL, Python, and JavaScript (available in <Constant name="dbt" /> v1.12+) UDFs in dbt. Python UDFs are supported in Snowflake, BigQuery, and Databricks ([Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/) required). JavaScript UDFs are supported in Snowflake and BigQuery.
 
 Follow these steps to define UDFs in dbt:
 
@@ -71,6 +72,9 @@ Follow these steps to define UDFs in dbt:
 
     # syntax for Redshift and Postgres
     SELECT REGEXP_INSTR(a_string, '^[0-9]+$')
+
+    # syntax for Starburst/Trino
+    CASE WHEN regexp_like(a_string, '^[0-9]+$') THEN 1 ELSE 0 END
 
     ```
 
@@ -120,9 +124,13 @@ Follow these steps to define UDFs in dbt:
     </TabItem>
     </Tabs>
 
-    **Note**: You can specify configs in a config block in the SQL file or in the corresponding properties YAML file in step 2. 
+    **Note**: You can set configs in `dbt_project.yml`, in the corresponding properties YAML file in step 2, or with a `{{ config() }}` block in the function's SQL file. 
 
 2. Specify the function name and define the config, properties, return type, and optional arguments in a corresponding properties YAML file.
+
+    :::note Function configs are set per function
+    In the properties YAML file, put a `config` block on each function under `functions:`. dbt doesn’t support a shared `config` at the `functions:` level. Use YAML anchors and aliases to reuse settings.
+    :::
 
     <Tabs>
     <TabItem value="SQL">
@@ -146,6 +154,8 @@ Follow these steps to define UDFs in dbt:
           data_type: integer        # required
     ```
     </File>
+
+    For Starburst/Trino, set the argument's `data_type` to a valid engine [data type](https://trino.io/docs/current/language/types.html) (such as `varchar` instead of `string`) and omit `default_value`. On Starburst Galaxy, set the database and schema values as `database: galaxy` and `schema: functions`.
 
     </TabItem>
 
@@ -329,6 +339,20 @@ Follow these steps to define UDFs in dbt:
 
     </TabItem>
 
+    <TabItem value="Starburst/Trino">
+
+    ```sql
+    CREATE OR REPLACE FUNCTION galaxy.functions.is_positive_int(a_string VARCHAR)
+    RETURNS INTEGER
+    DETERMINISTIC
+    COMMENT 'My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed).'
+    RETURN CASE WHEN regexp_like(a_string, '^[0-9]+$') THEN 1 ELSE 0 END;
+    ```
+
+    For more information, refer to [Starburst/Trino configurations](/reference/resource-configs/trino-configs#user-defined-functions).
+
+    </TabItem>
+
     </Tabs>
     </TabItem>
 
@@ -429,7 +453,7 @@ Follow these steps to define UDFs in dbt:
 
     When using [`--defer`](/reference/node-selection/defer), `function()` resolves to the existing UDF in the deferred environment (for example, production) if the function is not selected or not yet built in your target environment. This requires a state manifest specified using `--state` or an equivalent environment variable (such as `DBT_ENGINE_STATE`), which dbt uses to determine where to defer. This allows models that depend on UDFs to run successfully in [continuous integration](/docs/deploy/continuous-integration) and development workflows. For more information, refer to [Configure state selection](/reference/node-selection/configure-state).
 
-5. Run `dbt compile` to see how the UDF is referenced. In the following example, the `{{ function('is_positive_int') }}` is replaced by the UDF name `udf_db.udf_schema.is_positive_int`.
+5. Run `dbt compile` to review how the UDF is referenced. In the following example, the `{{ function('is_positive_int') }}` is replaced by the UDF name `udf_db.udf_schema.is_positive_int`.
 
     <File name="models/my_model.sql">
 
@@ -454,7 +478,7 @@ dbt detects all of these changes when using [`state:modified`](/reference/node-s
 
 ### Defining overloaded UDFs
 
-Use the [`overloads`](/reference/resource-properties/overloads) property (available in <Constant name="core" /> v1.12+) to define multiple argument signatures for the same function. This lets you call the same function name with different input types, without creating separate UDFs for each variant. `overloads` is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
+Use the [`overloads`](/reference/resource-properties/overloads) property (available in <Constant name="dbt" /> v1.12+) to define multiple argument signatures for the same function. This lets you call the same function name with different input types, without creating separate UDFs for each variant. `overloads` is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
 
 To define overloaded UDFs:
 
@@ -548,12 +572,12 @@ Use the [`list` command](/reference/commands/list#listing-functions) to list UDF
 
 Use the [`build` command](/reference/commands/build#functions) to select UDFs when building a project: `dbt build --select "resource_type:function"`.
 
-For more information about selecting UDFs, see the examples in [Node selector methods](/reference/node-selection/methods#file).
+For more information about selecting UDFs, refer to the examples in [Node selector methods](/reference/node-selection/methods#file).
 
 ## Limitations
 - UDFs in other languages (for example, Java or Scala) are not yet supported.
 - JavaScript UDFs are supported in Snowflake and BigQuery only. Using JavaScript UDFs on an unsupported adapter raises a parsing error.
-- Python UDFs are supported in Snowflake, BigQuery, and Databricks only (when using <Constant name="core" /> or <Constant name="fusion" />). Other warehouses aren't yet supported for Python UDFs.
+- Python UDFs are supported in Snowflake, BigQuery, and Databricks only (when using <Constant name="core" /> or <Constant name="dbtv2" />). Other warehouses aren't yet supported for Python UDFs.
 - Only <Term id="scalar">scalar</Term> and <Term id="aggregate">aggregate</Term> functions are currently supported. For more information, see [Supported function types](/reference/resource-configs/type#supported-function-types).
 - The `overloads` property is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
 

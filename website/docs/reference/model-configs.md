@@ -3,19 +3,28 @@ title: Model configurations
 description: "Read this guide to understand model configurations in dbt."
 meta:
   resource_type: Models
+  specific_configs: Model-specific configurations
 ---
 
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
+
+<IntroText>
+
+Models are the SQL (or Python) files that transform data in your warehouse. Configs control how dbt builds them, including materialization, schema, and tags. You can set them in `dbt_project.yml`, in a model's properties YAML file, with a `{{ config() }}` block in a SQL model file, or with `dbt.config()` in a Python model file.
+
+</IntroText>
 
 ## Related documentation
 * [Models](/docs/build/models)
 * [`run` command](/reference/commands/run)
 
 ## Available configurations
+
+<ConfigAvailableIntro meta={frontMatter.meta} />
+
 ### Model-specific configurations
 
-<ConfigResource meta={frontMatter.meta}/>
+These configurations apply only to models.
 
 <Tabs
   groupId="config-languages"
@@ -29,20 +38,6 @@ import ConfigGeneral from '/snippets/_config-description-general.md';
 <TabItem value="project-yaml">
 
 <File name='dbt_project.yml'>
-
-<VersionBlock lastVersion="1.9">
-
-```yaml
-models:
-  [<resource-path>](/reference/resource-configs/resource-path):
-    [+](/reference/resource-configs/plus-prefix)[materialized](/reference/resource-configs/materialized): <materialization_name>
-    [+](/reference/resource-configs/plus-prefix)[sql_header](/reference/resource-configs/sql_header): <string>
-    [+](/reference/resource-configs/plus-prefix)[on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail # only for materialized views on supported adapters
-    [+](/reference/resource-configs/plus-prefix)[unique_key](/reference/resource-configs/unique_key): <column_name_or_expression>
-
-```
-
-</VersionBlock>
 
 <VersionBlock firstVersion="1.10" lastVersion="1.11">
 
@@ -81,24 +76,6 @@ models:
 
 <TabItem value="property-yaml">
 
-<VersionBlock lastVersion="1.9">
-
-<File name='models/properties.yml'>
-
-```yaml
-
-models:
-  - name: [<model-name>]
-    config:
-      [materialized](/reference/resource-configs/materialized): <materialization_name>
-      [sql_header](/reference/resource-configs/sql_header): <string>
-      [on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail #only for materialized views on supported adapters
-      [unique_key](/reference/resource-configs/unique_key): <column_name_or_expression>
-
-```
-</File>
-</VersionBlock>
-
 <VersionBlock firstVersion="1.10" lastVersion="1.11">
 
 Note, most model configurations are defined under `config`, while `build_after` is set under `freshness`.
@@ -122,7 +99,7 @@ models:
 </File>
 </VersionBlock>
 
-<VersionBlock firstVersion="1.12">
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
 
 Note, most model configurations are defined under `config`, while `build_after` is set under `freshness`.
 
@@ -146,27 +123,37 @@ models:
 
 </File>
 </VersionBlock>
+
+<VersionBlock firstVersion="2.0">
+
+<File name='models/properties.yml'>
+
+```yaml
+
+models:
+  - name: [<model-name>]
+    config:
+      [materialized](/reference/resource-configs/materialized): <materialization_name>
+      [sql_header](/reference/resource-configs/sql_header): <string>
+      [on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail # only for materialized views on supported adapters
+      [unique_key](/reference/resource-configs/unique_key): <column_name_or_expression>
+      [freshness](/reference/resource-configs/freshness):
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+        build_after: <dict>        # build scheduling — Enterprise only
+      loaded_at_field: updated_at  # or loaded_at_query
+      [on_error](/reference/resource-configs/on_error): skip_children | continue
+      [latest_version_pointer](/reference/resource-configs/latest_version_pointer): <dict>
+```
+
+</File>
+</VersionBlock>
 </TabItem>
 
 
 <TabItem value="config">
 
 <File name='models/<model_name>.sql'>
-
-<VersionBlock lastVersion="1.9">
-
-```sql
-
-{{ config(
-    [materialized](/reference/resource-configs/materialized)="<materialization_name>",
-    [sql_header](/reference/resource-configs/sql_header)="<string>"
-    [on_configuration_change](/reference/resource-configs/on_configuration_change): apply | continue | fail #only for materialized views for supported adapters
-    [unique_key](/reference/resource-configs/unique_key)='column_name_or_expression'
-) }}
-
-```
-
-</VersionBlock>
 
 <VersionBlock firstVersion="1.10" lastVersion="1.11">
 
@@ -209,7 +196,8 @@ models:
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 <Tabs
   groupId="config-languages"
@@ -224,8 +212,6 @@ models:
 <TabItem value="project-yaml">
 
 <File name='dbt_project.yml'>
-
-<VersionBlock firstVersion="1.9">
 
 ```yaml
 models:
@@ -245,7 +231,6 @@ models:
     [+](/reference/resource-configs/plus-prefix)[event_time](/reference/resource-configs/event-time): my_time_field
 
 ```
-</VersionBlock>
 </File>
 
 </TabItem>
@@ -254,8 +239,6 @@ models:
 <TabItem value="property-yaml">
 
 <File name='models/properties.yml'>
-
-<VersionBlock firstVersion="1.9">
 
 ```yaml
 
@@ -277,7 +260,6 @@ models:
       [event_time](/reference/resource-configs/event-time): my_time_field
 ```
 
-</VersionBlock>
 </File>
 
 </TabItem>
@@ -286,8 +268,6 @@ models:
 
 <File name='models/<model_name>.sql'>
 
-
-<VersionBlock firstVersion="1.9">
 
 ```sql
 
@@ -308,8 +288,6 @@ models:
 ) }}
 
 ```
-</VersionBlock>
-
 </File>
 
 </TabItem>
@@ -336,6 +314,8 @@ The most specific configuration always takes precedence. In the project YAML fil
 Model configurations in your root dbt project have _higher_ precedence than configurations in installed packages. This enables you to override the configurations of installed packages, providing more control over your dbt runs. 
 
 ## Example
+
+The following examples show how to configure models by directory in `dbt_project.yml`, on a single model in SQL or YAML, and with model freshness.
 
 ### Configuring directories of models in `dbt_project.yml`
 
@@ -408,7 +388,7 @@ models:
 
 </File>
 
-<VersionBlock firstVersion="1.10">
+<VersionBlock firstVersion="1.10" lastVersion="1.99">
 
 ### Configuring source freshness
 
@@ -419,7 +399,7 @@ Note that for every `freshness` config, you're required to either set values for
 See the following example of a `my_model.yml` file using the `freshness` config:
 
 <File name="models/my_model.yml">
-  
+
 ```yml
 models:
   - name: stg_orders
@@ -430,7 +410,40 @@ models:
           period: minute | hour | day
           updates_on: any | all # optional config
 ```
-  
+
+</File>
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0">
+
+### Configuring model freshness
+
+You can use the `freshness` config in the following ways:
+
+- **Freshness SLA** (`warn_after`, `error_after`): To declare how stale this model's data is allowed to be. dbt evaluates these thresholds when you run [`dbt freshness`](/reference/commands/freshness) and reports `Pass`, `Warn`, or `Error`. Support varies by materialization and measurement method. Refer to the [measurement methods table](/reference/commands/freshness#what-gets-checked) for more information.
+
+- **Build scheduling** (`build_after`): To skip rebuilding a model when upstream data hasn't changed since the last build. Available on dbt platform Enterprise tiers only.
+
+
+<File name="models/my_model.yml">
+
+```yml
+models:
+  - name: stg_orders
+    config:
+      freshness:
+        # Freshness SLA — report warn/error when data is stale
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+        # Build scheduling — Enterprise only
+        build_after:
+          count: 6
+          period: hour
+          updates_on: any  # optional
+      loaded_at_field: updated_at  # or loaded_at_query
+```
+
 </File>
 
 </VersionBlock>

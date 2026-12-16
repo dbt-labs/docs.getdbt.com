@@ -19,6 +19,8 @@ Each pattern includes practical code examples, use cases, and tradeoffs to help 
 
 Anyone can use this guide, but it's primarily for data engineers and architects who want to achieve near real-time data freshness with dbt.
 
+This series is about freshness (minutes, not hours). For guidance on choosing incremental models vs snapshots for change history, refer to [CDC in dbt](/best-practices/how-we-handle-cdc/1-intro).
+
 ## Where does dbt fit?
 
 There are two main ways to use dbt to get near real-time data:
@@ -43,7 +45,7 @@ Specific transformation approaches include:
 - [Incremental models](/docs/build/incremental-models-overview) with merge or append strategies
 - [Microbatch incremental strategy](/docs/build/incremental-microbatch) for large time-series tables
 - Jobs scheduled very frequently (like every 5 minutes)
-- [Dynamic tables](/reference/resource-configs/snowflake-configs#dynamic-tables) or [materialized views](/docs/build/materializations#materialized-view) with short refresh intervals
+- [Dynamic tables](/reference/resource-configs/snowflake-dynamic-tables) or [materialized views](/docs/build/materializations#materialized-view) with short refresh intervals
 
 ## Key recommendations
 

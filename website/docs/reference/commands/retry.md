@@ -40,7 +40,7 @@ Run `dbt retry --help` for the full list of flags available.
 
 <VersionBlock firstVersion="2.0">
 
-The following flags are supported when you run `dbt retry` with the <Constant name="fusion_engine" />:
+The following flags are supported when you run `dbt retry` with <Constant name="dbtv2" />:
 
 | Flag | Input value | Description | Example |
 |------|-------------|-------------|---------|
@@ -55,9 +55,9 @@ The following flags are supported when you run `dbt retry` with the <Constant na
 <br />
 Run `dbt retry --help` for the full list of flags available.
 
-### Fusion node selection
+### dbt v2 node selection
 
-Unlike `dbt retry` with <Constant name="core" />, <Constant name="fusion" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
+Unlike `dbt retry` with <Constant name="core" />, <Constant name="dbtv2" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
 
 #### Examples
 
@@ -76,6 +76,7 @@ dbt retry --exclude package:analytics --selector nightly_models
 Retry works with the following commands:
 
 - [`build`](/reference/commands/build)
+- [`check`](/reference/commands/check)
 - [`compile`](/reference/commands/compile)
 - [`clone`](/reference/commands/clone)
 - [`docs generate`](/reference/commands/cmd-docs#dbt-docs-generate)

@@ -9,16 +9,14 @@ pagination_next: "reference/define-properties"
 
 Depending on the resource type, you can define configurations in a dbt project and also in an installed package by:
 
-<VersionBlock firstVersion="1.9">
-
 1. Using a [`config` property](/reference/resource-properties/config) in a `.yml` file for supported resource directories like `models/`, `snapshots/`, `seeds/`, `analyses`, `tests/`, and more.
 2. From the [`dbt_project.yml` file](dbt_project.yml), under the corresponding resource key (`models:`, `snapshots:`, `data_tests:`, and so on)
-</VersionBlock>
-
 
 ## Config inheritance
 
 The most specific config always takes precedence. This generally follows the order above: an in-file `config()` block --> properties defined in a `.yml` file --> config defined in the project file. 
+
+<Lightbox src="/img/docs/reference/config-precedence-diagram.png" width="85%" alt="A stack of config layers, with the in-file config block on top and installed packages at the bottom." title="The most specific config takes precedence. Anything set closer to the model overrides what is set upstream." />
 
 Note - Generic data tests work a little differently when it comes to specificity. See [test configs](/reference/data-test-configs).
 
@@ -48,7 +46,7 @@ Most configurations are "clobbered"  when applied hierarchically. Whenever a mor
   {owner: "alice", dagster: {asset_key: "my_key"}}
   ```
  
-  `owner` is kept because it appears at only one level. `dagster` appears at both levels, so the more specific value replaces it as a whole — and because the merge never looks inside `dagster`, the nested `automation_condition` is lost.  A deep (recursive) merge would instead combine the nested keys, producing `dagster: {automation_condition: "eager", asset_key: "my_key"}`. `meta` doen't do this &mdash; nested dictionaries are replaced, not merged.
+  `owner` is kept because it appears at only one level. `dagster` appears at both levels, so the more specific value replaces it as a whole — and because the merge never looks inside `dagster`, the nested `automation_condition` is lost.  A deep (recursive) merge would instead combine the nested keys, producing `dagster: {automation_condition: "eager", asset_key: "my_key"}`. `meta` doesn't do this &mdash; nested dictionaries are replaced, not merged.
 
 ### Which config wins across levels
 For clobbering and merging configurations that are inherited from multiple levels, the general rules are:

@@ -31,12 +31,11 @@ function resolveSubProductFromVersion(versionString) {
   return null;
 }
 
-// Default subProduct: first non-beta subProduct across all products
+// Default subProduct: the group-level entry of the first product (for example "v2").
+// The group entry mirrors the newest track but has no `stage`, so new readers get
+// the latest content without the prerelease banner that selecting the specific
+// beta entry (for example "dbt v2.1") shows.
 function getDefaultSubProductName() {
-  for (const product of products) {
-    const sp = product.subProducts.find((s) => !isPrerelease(s));
-    if (sp) return sp.name;
-  }
   return products[0]?.subProducts[0]?.name;
 }
 
@@ -49,6 +48,7 @@ const VersionContext = createContext({
   product: findProductForSubProduct(defaultSubProductName),
   EOLDate: defaultSubProduct?.EOLDate,
   isPrerelease: isPrerelease(defaultSubProduct),
+  stage: defaultSubProduct?.stage || null,
   customDisplay: defaultSubProductName,
   latestStableRelease: defaultSubProduct?.version,
   updateVersion: () => Object,
@@ -62,6 +62,9 @@ export const VersionContextProvider = ({ value = "", children }) => {
 
   // Helper to update URL with the version parameter
   const updateUrlParams = useCallback((newSubProductName) => {
+    // Blog posts aren't versioned content, so never add a version param there
+    if (location.pathname.startsWith('/blog')) return
+
     const url = new URL(window.location.href)
     const sp = findSubProduct(newSubProductName);
 
@@ -70,13 +73,19 @@ export const VersionContextProvider = ({ value = "", children }) => {
     url.searchParams.delete('name')
 
     if (sp?.version) {
-      url.searchParams.set('version', sp.version)
+      // Group-level selections (e.g. "v1") use major version in URL (?version=1)
+      // Specific selections (e.g. "dbt Core v1.12") use full version (?version=1.12)
+      const productName = findProductForSubProduct(newSubProductName);
+      const urlVersion = newSubProductName === productName
+        ? sp.version.split('.')[0]
+        : sp.version;
+      url.searchParams.set('version', urlVersion)
     } else {
       url.searchParams.delete('version')
     }
 
     window.history.replaceState({}, '', url.toString())
-  }, [])
+  }, [location.pathname])
 
   // Resolve a subProduct name from URL search params
   const resolveSubProductFromSearch = useCallback((search) => {
@@ -95,7 +104,19 @@ export const VersionContextProvider = ({ value = "", children }) => {
 
     // Resolve from the version param
     if (versionParam) {
-      // Exact version match
+      // For full version params (e.g. "2.1"), prefer specific entries over group-level
+      // aliases. The group entry mirrors the latest version, so without this check
+      // "?version=2.1" would resolve to "v2" (the group) instead of "dbt v2.1".
+      if (versionParam.includes('.')) {
+        for (const product of products) {
+          const sp = product.subProducts.find(
+            (s) => s.version === versionParam && s.name !== product.name
+          );
+          if (sp) return sp.name;
+        }
+      }
+
+      // Exact version match (handles group entries and non-dotted versions)
       const fromVersion = resolveSubProductFromVersion(versionParam)
       if (fromVersion) return fromVersion
 
@@ -219,12 +240,26 @@ export const VersionContextProvider = ({ value = "", children }) => {
   const currentProductName = findProductForSubProduct(subProductName)
   const latestStableRelease = versions.find((ver) => !ver?.isPrerelease)
 
+  const fullVersion = currentSubProduct?.version || defaultSubProduct?.version;
+  // Undefined until the selection has been resolved on the client. Otherwise
+  // useVersionUrlSync (a child effect, which runs before this provider's mount
+  // effect) would write the default's full version (?version=2.1) into the URL,
+  // and the provider would then resolve to that specific entry instead of the
+  // group-level default.
+  const urlVersion = !subProductName
+    ? undefined
+    : subProductName === currentProductName
+      ? fullVersion?.split('.')[0]
+      : fullVersion;
+
   const context = {
-    version: currentSubProduct?.version || defaultSubProduct?.version,
+    version: fullVersion,
+    urlVersion,
     subProduct: subProductName,
     product: currentProductName,
     EOLDate: currentSubProduct?.EOLDate,
     isPrerelease: isPrerelease(currentSubProduct),
+    stage: currentSubProduct?.stage || null,
     customDisplay: subProductName,
     latestStableRelease: latestStableRelease?.version,
     updateVersion,

@@ -46,7 +46,7 @@ The following tools integrate with the dbt Semantic Layer:
     <Card
       title="Dot"
       link="https://docs.getdot.ai/integrations/semantic-layers/dbt-semantic-layer"
-      body="Enable everyone to analyze data with AI in Slack or Teams."
+      body="Connect Dot to the dbt Semantic Layer to ask questions in Slack, Microsoft Teams, or the web and get answers built on your metrics."
       icon="dot-ai"/>
       <a href="https://docs.getdot.ai/integrations/semantic-layers/dbt-semantic-layer"
       className="external-link"
@@ -59,10 +59,10 @@ The following tools integrate with the dbt Semantic Layer:
   <div className="card-container">
     <Card
       title="Hex"
-      link="https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration"
+      link="https://learn.hex.tech/docs/connect-to-data/integrations/dbt"
       body="Check out how to connect, analyze metrics, collaborate, and discover more data possibilities."
       icon="hex"/>
-      <a href="https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration"
+      <a href="https://learn.hex.tech/docs/connect-to-data/integrations/dbt"
       className="external-link"
       target="_blank"
       rel="noopener noreferrer">
