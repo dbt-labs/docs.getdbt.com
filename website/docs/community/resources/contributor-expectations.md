@@ -76,7 +76,7 @@ In our most critical repositories (such as `dbt-labs/dbt`), our goal is to respo
 **What if you're opening an issue in a different repository?** We have engineering teams dedicated to active maintenance of [`dbt-labs/dbt`](https://github.com/dbt-labs/dbt), home to both v1 and v2. Some things to note about the `dbt-labs/dbt` repo when you're contributing:
 
 - v2 lives on the `main` branch
-- v1 lives on the `latest.1` branch, as well as the component libraries of v1 ([`dbt-common`](https://github.com/dbt-labs/dbt-common) + [`dbt-adapters`](https://github.com/dbt-labs/dbt-adapters) (which also includes the dbt Labs managed adapters). `dbt-adapters` applies to v1 only.
+- v1 lives on the `latest.1` branch, as well as the component libraries of v1 ([`dbt-common`](https://github.com/dbt-labs/dbt-common) + [`dbt-adapters`](https://github.com/dbt-labs/dbt-adapters) (which also includes the dbt-managed adapters). `dbt-adapters` applies to v1 only.
 
 We've open-sourced a number of other software projects over the years, and the majority of them do not have the same activity or maintenance guarantees. Check to see if other recent issues have responses, or when the last commit was added to the `main` branch.
 
@@ -135,8 +135,8 @@ Automation labels new issues with `status:triage` to mark them as awaiting a mai
 
 Both bug fixes and backwards-compatible new features will be included in the [next minor release of <Constant name="core" />](/docs/dbt-versions#how-dbt-v1-uses-semantic-versioning). Fixes for regressions and net-new bugs that were present in the minor version's original release will be backported to versions with [active support](/docs/dbt-versions). Other bug fixes may be backported when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
 
-#### <Constant name="fusion_engine" />
+#### <Constant name="dbtv2" />
 
-<Constant name="fusion_engine" /> is released continuously, and it contains a superset of the code and functionality available in the open source layer. Version numbers for dbt OSS and dbt v2 converge at v2.0.0.
+<Constant name="dbtv2" /> is released continuously, and it contains a superset of the code and functionality available in the open source layer. Version numbers for dbt OSS and dbt v2 converge at v2.0.0.
 
 The major version of our [open source](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) offering is built on the v2 runtime. Contributions to `dbt-core` targeting the v2.x series follow the same principles as v1.x: bug fixes and backwards-compatible features are included in the next available release.

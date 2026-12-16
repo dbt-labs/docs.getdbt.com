@@ -9,7 +9,7 @@ availability: local_all
 
 import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 
-# Wizard Desktop settings <Lifecycle status="beta"/>
+# Wizard Desktop settings <Lifecycle status="public_preview"/>
 
 <IntroText>
 Open **Settings** from the bottom left of the app to change how <Constant name="wizard" /> behaves. Settings are grouped into General, Account, AI providers, Connectors, Appearance, Shortcuts, and version control.
@@ -73,16 +73,22 @@ When you select **Reset app**, it can't be undone which means chat history goes 
 
 ## AI providers
 
-Choose how <Constant name="wizard" /> reaches a model. Come here if you selected **Skip for now** during onboarding, or to switch approaches later. Select **Refresh** to re-check which providers and models are available. If you've connected more than one <Constant name="dbt_platform" /> account, choose which one powers AI models here by clicking **Configure**.
+Choose how <Constant name="wizard" /> reaches a model. Use this section if you selected **Skip for now** during onboarding or want to switch approaches later.
+
+Select **Refresh** to re-check which providers and models are available. If you've connected more than one <Constant name="dbt_platform" /> account, choose which one powers AI models here by clicking **Configure**.
 
 <SimpleTable>
 
 | Option | What it means |
 |---|---|
-| Managed by dbt Labs | No setup. dbt Labs [manages](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) the keys and keeps you on the latest models, and usage is metered against your dbt usage credits. The `dbt` provider shows as **Active** when it's in use |
+| Managed by dbt Labs | No setup. dbt [manages](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) the keys and keeps you on the latest models, and usage is metered against your dbt usage credits. The `dbt` provider shows as **Active** when it's in use |
 | Managed by you | Bring your own key for Amazon Bedrock, Anthropic, Azure OpenAI, Databricks, Google Gemini, OpenAI, or an OpenAI subscription, and more. That provider's API charges apply. Refer to [BYOK in Wizard Desktop](/docs/dbt-ai/wizard-desktop-byok) |
 
 </SimpleTable>
+
+:::note Signed in with a dbt platform account
+If you sign in with a <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop shows only the dbt managed model families your admin enabled for that account. For example, if your admin turns on OpenAI and turns off open weight models, you see OpenAI models but no open weight models. Your admin's settings don't affect providers you add with [BYOK](/docs/dbt-ai/wizard-desktop-byok). To learn how admins configure these settings, refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
+:::
 
 Each provider lists how many of its models are enabled, such as `6/6 models enabled`. Select **Configure** to add credentials and turn individual models on or off. You then pick the model and reasoning effort per chat from the chat composer, not here.
 

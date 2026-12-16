@@ -20,11 +20,15 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Snowflake to <Constant name="fusion" />
+# Connect Snowflake to <Constant name="dbtv2" />
 
-You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
-The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+<SetUpPagesV2 meta={frontMatter.meta} />
+
+You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+
+The Snowflake adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Password 
 - Key pair
 - Single sign-on (SSO)
@@ -53,7 +57,7 @@ The information required for configuring the Snowflake adapter can be found conv
 
 <Lightbox src="/img/v2/connect-adapters/snowflake-account-details.png" width="60%" title="Sample config file in Snowflake." />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -252,11 +256,9 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 # Connect Snowflake to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/snowflake-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta}/>
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/snowflake-setup?version=2" />
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 
@@ -267,8 +269,6 @@ import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 ### User / Password authentication
 
 Snowflake can be configured using basic user/password authentication as shown below.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -335,8 +335,6 @@ my-snowflake-db:
       reuse_connections: True # default: True if client_session_keep_alive is False, otherwise None
 ```
 
-</VersionBlock>
-
 **Note:** To avoid receiving Duo push notifications for every model build, enable [MFA token caching](https://docs.snowflake.com/en/user-guide/security-mfa#label-mfa-token-caching) in your Snowflake warehouse by running `alter account set allow_client_mfa_caching = true;` with the ACCOUNTADMIN role.
 
 ### Key pair authentication
@@ -344,8 +342,6 @@ my-snowflake-db:
 To use key pair authentication, specify the `private_key_path` in your configuration, avoiding the use of a `password`. If needed, you can add a `private_key_passphrase`. **Note**: Unencrypted private keys are accepted, so add a passphrase only if necessary. However, for dbt v1.5 and v1.6, configurations using a private key in PEM format (for example, keys enclosed with BEGIN and END tags) are not supported. In these versions, you must use the `private_key_path` to reference the location of your private key file.
 
 dbt can specify a `private_key` directly as a string instead of a `private_key_path`. This `private_key` string can be in either Base64-encoded DER format, representing the key bytes, or in plain-text PEM format. Refer to [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth) for more info on how they generate the key.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -382,9 +378,9 @@ my-snowflake-db:
 
 </File>
 
-#### <Constant name="fusion_engine" /> key formats
+#### <Constant name="dbtv2" /> key formats
 
-<Constant name="fusion" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="fusion" />. Using older key formats may cause authentication failures.
+<Constant name="dbtv2" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="dbtv2" />. Using older key formats may cause authentication failures.
 
 If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8` error, then your private key is in the wrong format. You have two options:
 
@@ -442,8 +438,6 @@ my-snowflake-db:
 ```
 
 </File>
-
-</VersionBlock>
 
 **Note**: To avoid authentication prompts for every dbt connection (which can result in dozens of SSO tabs opening), enable [connection caching](https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-use#using-connection-caching-to-minimize-the-number-of-prompts-for-authentication-optional) in your Snowflake warehouse by running `alter account set allow_id_token = true;` with the ACCOUNTADMIN role.
 
@@ -587,6 +581,46 @@ However, in the <Constant name="dbt_platform" />, this setting is automatically 
 ### retry_all
 
 The `retry_all` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters any error.
+
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
+
+## Binary values in query results {#binary-values-in-query-results}
+
+This section applies when your macros read `BINARY` columns from the results of [`run_query`](/reference/dbt-jinja-functions/run_query) or a [statement block](/reference/dbt-jinja-functions/statement-blocks).
+
+This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone sets the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
+
+Starting in dbt-snowflake v1.12.5, dbt-snowflake supports a newer major version of the Snowflake Python connector, which dbt-snowflake installs as a dependency. This version changes how `BINARY` values look in your macros when the result format is JSON:
+<SimpleTable>
+| Result format | dbt-snowflake v1.12.4 and earlier | dbt-snowflake v1.12.5 and later |
+| ------------- | ------------------------------- | ----------------------------- |
+| Arrow (default) | `bytearray` | `bytearray` |
+| JSON | `bytes` | `bytearray` |
+</SimpleTable>
+If you use the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
+
+To avoid this, cast the column to text in your SQL query. Do not parse the Python text. Use `to_varchar` with the `HEX` format. The result is the same in all versions of dbt-snowflake and in both result formats:
+
+<File name='macros/get_file_hashes.sql'>
+
+```jinja2
+{% macro get_file_hashes() %}
+  {% set query %}
+    select to_varchar(file_hash, 'HEX') as file_hash
+    from {{ ref('stg_files') }}
+  {% endset %}
+
+  {% set results = run_query(query) %}
+  {% if execute %}
+    {{ return(results.columns[0].values()) }}
+  {% endif %}
+  {{ return([]) }}
+{% endmacro %}
+```
+
+</File>
+
+</VersionBlock>
 
 </VersionBlock>
 
