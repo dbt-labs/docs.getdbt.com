@@ -41,9 +41,9 @@ If you ran `dbt test` locally with <Constant name="core" />:
 
 <TabItem value="local-fusion">
 
-If you ran `dbt test` or `dbt build` locally with <Constant name="fusion" />:
+If you ran `dbt test` or `dbt build` locally with <Constant name="dbtv2" />:
 
-1. In your terminal, locate the failed test in the command output. <Constant name="fusion" /> reports failures like `Failed test unique_my_model_id (models/schema.yml:8:13)` and lists them under **Test Failures**.
+1. In your terminal, locate the failed test in the command output. <Constant name="dbtv2" /> reports failures like `Failed test unique_my_model_id (models/schema.yml:8:13)` and lists them under **Test Failures**.
 2. To preview the failing rows in the terminal, run `dbt show -s` with the test name:
 
    ```text

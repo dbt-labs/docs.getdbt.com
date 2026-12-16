@@ -9,16 +9,16 @@ id: checking-logs
 To review the SQL that dbt runs, find the compiled SQL for the model, test, or other resource you want to inspect.
 
 <Tabs
-  defaultValue="core"
+  defaultValue="dbt v1"
   values={[
-    { label: 'dbt v1', value: 'core' },
-    { label: 'Local dbt v2', value: 'local-fusion' },
-    { label: 'Job runs (dbt v2)', value: 'fusion' },
+    { label: 'dbt v1', value: 'dbt v1' },
+    { label: 'Local dbt v2', value: 'dbt v2' },
+    { label: 'Job runs (dbt v2)', value: 'dbt v2' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
 >
 
-<TabItem value="core">
+<TabItem value="dbt v1">
 
 If you ran a dbt command locally with <Constant name="core" />:
 
@@ -39,7 +39,7 @@ If you ran a dbt command locally with <Constant name="core" />:
 
 <TabItem value="local-fusion">
 
-If you ran a dbt command locally with <Constant name="fusion" />:
+If you ran a dbt command locally with <Constant name="dbtv2" />:
 
 1. Look under `target/compiled/` in your project folder for compiled `select` statements (models, tests, and more). Generic tests often land under a path such as `target/compiled/PROJECT_NAME/target/generic_tests/`.
 2. Look under `target/run/` for the SQL dbt executed to build models and similar resources.
