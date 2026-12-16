@@ -1,6 +1,9 @@
 ---
 title: "Refresh Tableau workbook with extracts after a job finishes"
 id: zapier-refresh-tableau-workbook
+guide_group: 'deploy'
+guide_topics: ['Webhooks']
+guide_order: 10
 description: Use Zapier to trigger a Tableau workbook refresh once a dbt job completes successfully.
 hoverSnippet: Learn how to use Zapier to trigger a Tableau workbook refresh once a dbt job completes successfully.
 # time_to_complete: '30 minutes' commenting out until we test

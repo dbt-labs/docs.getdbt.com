@@ -1,6 +1,9 @@
 ---
 title: Refactoring legacy SQL to dbt
 id: refactoring-legacy-sql
+guide_group: 'migrate'
+guide_topics: ['Migration']
+guide_order: 11
 description: This guide walks through refactoring a long SQL query (perhaps from a stored procedure) into modular dbt data models.
 displayText: Creating new materializations
 hoverSnippet: Learn how to refactoring a long SQL query into modular dbt data models.

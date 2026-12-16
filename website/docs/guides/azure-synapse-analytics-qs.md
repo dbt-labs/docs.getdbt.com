@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Azure Synapse Analytics"
 id: "azure-synapse-analytics"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 6
 level: 'Beginner'
 icon: 'azure-synapse-analytics-2'
 hide_table_of_contents: true

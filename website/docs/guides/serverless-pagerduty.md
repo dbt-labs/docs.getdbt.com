@@ -1,6 +1,9 @@
 ---
 title: "Trigger PagerDuty alarms when dbt jobs fail"
 id: serverless-pagerduty 
+guide_group: 'deploy'
+guide_topics: ['Webhooks']
+guide_order: 7
 description: Use webhooks to configure a serverless app to trigger PagerDuty alarms.
 hoverSnippet: Learn how to configure a serverless app that uses webhooks to trigger PagerDuty alarms.
 # time_to_complete: '30 minutes' commenting out until we test

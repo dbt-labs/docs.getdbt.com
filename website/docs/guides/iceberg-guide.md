@@ -1,6 +1,9 @@
 ---
 title: "Get hands-on with Snowflake Horizon and Apache Iceberg"
 id: "iceberg"
+guide_group: 'platform'
+guide_topics: ['Snowflake']
+guide_order: 5
 time_to_complete: '60 minutes' 
 level: 'Advanced'
 icon: 'zap'

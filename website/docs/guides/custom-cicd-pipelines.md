@@ -1,6 +1,9 @@
 ---
 title: Customizing CI/CD with custom pipelines
 id: custom-cicd-pipelines
+guide_group: 'deploy'
+guide_topics: ['Orchestration and CI']
+guide_order: 2
 description: "Learn the benefits of version-controlled analytics code and custom pipelines in dbt for enhanced code testing and workflow automation during the development process."
 displayText: Learn version-controlled code, custom pipelines, and enhanced code testing.
 hoverSnippet: Learn version-controlled code, custom pipelines, and enhanced code testing.

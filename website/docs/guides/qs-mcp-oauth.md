@@ -1,6 +1,9 @@
 ---
 title: "Connect dbt MCP to dbt platform"
 id: "qs-mcp-oauth"
+guide_group: 'ai'
+guide_topics: ['AI', 'Quickstart']
+guide_order: 3
 level: 'Beginner'
 icon: 'zap'
 hide_table_of_contents: true

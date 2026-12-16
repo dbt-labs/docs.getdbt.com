@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Teradata"
 id: "teradata"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 9
 level: 'Beginner'
 icon: 'teradata'
 tags: ['dbt platform', 'Quickstart','Teradata']

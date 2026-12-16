@@ -1,6 +1,9 @@
 ---
 title: "Leverage dbt to generate analytics and ML-ready pipelines with SQL and Python with Snowflake" 
 id: "dbt-python-snowpark"
+guide_group: 'platform'
+guide_topics: ['Snowflake']
+guide_order: 4
 description: "Leverage dbt to generate analytics and ML-ready pipelines with SQL and Python with Snowflake"
 hoverSnippet: Learn how to leverage dbt to generate analytics and ML-ready pipelines with SQL and Python with Snowflake.
 # time_to_complete: '30 minutes' commenting out until we test

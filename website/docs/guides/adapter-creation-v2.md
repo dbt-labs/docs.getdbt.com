@@ -1,6 +1,9 @@
 ---
 title: "Contribute a dbt v2 adapter"
 id: adapter-creation-v2
+guide_group: 'skills'
+guide_topics: ['Adapters']
+guide_order: 8
 description: "Learn how to contribute a new community adapter to the dbt v2 Rust monorepo, from ADBC driver registration to SQL macros."
 hoverSnippet: "Step-by-step guide to contributing a community adapter to dbt v2, including crate structure, Rust patterns, and Jinja macros."
 icon: 'guides'

@@ -1,6 +1,9 @@
 ---
 title: "dbt v2 package upgrade guide"
 id: "dbt-package-compat"
+guide_group: 'migrate'
+guide_topics: ['dbt v2 upgrade']
+guide_order: 6
 description: "Learn how to upgrade your packages to be compatible with dbt v2."
 intro_text: "Learn how to upgrade your packages to be compatible with dbt v2."
 hoverSnippet: "Learn how to upgrade your packages to be compatible with dbt v2."

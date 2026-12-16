@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt v2"
 id: "dbt"
+guide_group: 'start'
+guide_topics: ['Quickstart']
+guide_order: 10
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'zap'

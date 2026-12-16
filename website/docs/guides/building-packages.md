@@ -1,6 +1,9 @@
 ---
 title: Building dbt packages
 id: building-packages
+guide_group: 'skills'
+guide_topics: ['Advanced modeling']
+guide_order: 6
 description: "When you have dbt code that might help others, you can create a package for dbt using a GitHub repository."
 displayText: Building dbt packages
 hoverSnippet: Learn how to create packages for dbt.

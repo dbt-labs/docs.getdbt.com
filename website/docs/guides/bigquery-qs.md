@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and BigQuery"
 id: "bigquery"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'BigQuery']
+guide_order: 2
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'bigquery'
