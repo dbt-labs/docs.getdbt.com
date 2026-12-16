@@ -27,6 +27,7 @@
 }
 
 .page {
+  scroll-margin-top: var(--ifm-navbar-height);
   display: flex;
   align-items: flex-start;
   gap: 2.5rem;
@@ -92,6 +93,18 @@
   opacity: 0.5;
   cursor: default;
   background: transparent;
+}
+
+.textButton {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--guides-text);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Filter sidebar: a site card with the site's checkbox style. */
@@ -290,10 +303,8 @@
   gap: 0.5rem;
 }
 
-.topicCount {
+.topicNav .textButton {
   margin-right: 0.25rem;
-  font-size: 0.8125rem;
-  color: var(--guides-text-muted);
 }
 
 .arrow {
