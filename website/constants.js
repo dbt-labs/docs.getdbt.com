@@ -9,7 +9,7 @@
 export const CONSTANTS = {
   git: 'Git',
   dbt_platform: 'dbt platform',
-  core: 'dbt v1',
+  dbtv1: 'dbt v1',
   core_v1: 'dbt v1',
   core_v2: 'dbt v2',
   dbtv2: 'dbt v2',

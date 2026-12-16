@@ -12,14 +12,14 @@ level: 'Advanced'
 <div style={{maxWidth: '900px'}}>
 
 :::info
-This guide is for <Constant name="core_v2" />. For <Constant name="core_v1" />, see [Build, test, document, and promote adapters](/guides/adapter-creation).
+This guide is for <Constant name="core_v2" />. For <Constant name="dbtv1" />, see [Build, test, document, and promote adapters](/guides/adapter-creation).
 :::
 
 ## Step 1: Introduction
 
 <Constant name="core_v2" /> adapters work very differently from v1, and it's worth understanding why before diving in.
 
-In <Constant name="core_v1" />, every adapter was a **standalone Python package**, independently maintained by the community. That model didn't scale: maintenance cost grew with every new warehouse added, bugs had to be fixed separately in each package, and shared improvements rarely made it back across the ecosystem.
+In <Constant name="dbtv1" />, every adapter was a **standalone Python package**, independently maintained by the community. That model didn't scale: maintenance cost grew with every new warehouse added, bugs had to be fixed separately in each package, and shared improvements rarely made it back across the ecosystem.
 
 <Constant name="core_v2" /> flips this entirely. Adapters now live **inside a single Rust monorepo**, organized by feature area rather than by warehouse. A fix in the auth module benefits every adapter at once. When you contribute a new adapter, you're extending shared code, not building a whole new package from scratch. In Rust terms: adding arms to *existing* match expressions. The more adapters that exist, the easier each new adapter becomes. Your contribution makes the whole ecosystem better.
 
@@ -33,7 +33,7 @@ The Exasol adapter, contributed by [Marco Nätlitz](https://www.linkedin.com/in/
 
 ### How v1 vs. v2 adapters differ
 
-| Topic | <Constant name="core_v1" /> | <Constant name="core_v2" /> |
+| Topic | <Constant name="dbtv1" /> | <Constant name="core_v2" /> |
 |-------|-------------|-------------|
 | **Package structure** | Separate Python packages (for example, `dbt-snowflake` and `dbt-bigquery`), each inheriting from `dbt-adapters` | Part of the `dbt-labs/dbt` monorepo, contributed as PRs |
 | **Who maintains them** | dbt maintains base adapter and 6 major adapters; others community-maintained independently | dbt maintains the monorepo; community contributes through pull requests |
@@ -152,7 +152,7 @@ No v1 adapter? Skip to [Step 4](#step-4-development-machine-setup). If you're po
 
 <Lightbox src="/img/adapter-guide/adapter-creation-v2-blocks.svg" title="Diagram showing which v1 adapter components map directly to v2 (green), require rethinking (purple), or are absorbed by dbt or the ADBC driver (red)" />
 
-Most community contributors aren't building from scratch, they're porting an adapter they already maintain or use in Python for <Constant name="core_v1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
+Most community contributors aren't building from scratch, they're porting an adapter they already maintain or use in Python for <Constant name="dbtv1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
 
 Before writing any Rust, check a couple of things:
 
@@ -528,7 +528,7 @@ The loader discovers adapter packages by scanning `src/dbt_macro_assets/`. You d
 | File | What to do |
 |------|------------|
 | `dbt_macro_assets/dbt-<warehouse>/dbt_project.yml` | Adapter plugin project definition: `name: dbt_<warehouse>`, `macro-paths: ["macros"]` |
-| `macros/adapters.sql` | <Constant name="core" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
+| `macros/adapters.sql` | <Constant name="dbtv1" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
 
 v2 uses the same `adapter.dispatch()` pattern as v1. Your macros use the `<warehouse>__` prefix to override defaults:
 

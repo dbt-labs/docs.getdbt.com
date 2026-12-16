@@ -32,7 +32,7 @@ Only one `profiles.yml` file is required and it can manage multiple projects and
 </TabItem>
 <TabItem value="core" label="dbt v1">
 
-<Constant name="core"/> searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
+<Constant name="dbtv1"/> searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
 
 1. `--profiles-dir` flag
 2. `DBT_ENGINE_PROFILES_DIR` environment variable
@@ -40,9 +40,9 @@ Only one `profiles.yml` file is required and it can manage multiple projects and
 4. Current working directory
 5. `~/.dbt/` directory (Recommended location)
 
-**Note:** <Constant name="core"/> prefers `DBT_ENGINE_PROFILES_DIR` for the profiles directory, which aligns with the `DBT_ENGINE_*` env var naming in v1.11. Use `DBT_ENGINE_PROFILES_DIR` going forward; `DBT_PROFILES_DIR` remains supported for compatibility.
+**Note:** <Constant name="dbtv1"/> prefers `DBT_ENGINE_PROFILES_DIR` for the profiles directory, which aligns with the `DBT_ENGINE_*` env var naming in v1.11. Use `DBT_ENGINE_PROFILES_DIR` going forward; `DBT_PROFILES_DIR` remains supported for compatibility.
 
-Note: <Constant name="core"/> supports using the `DBT_ENGINE_PROFILES_DIR` environment variable or a `profiles.yml` file in the current working directory. These options aren't currently supported in <Constant name="dbtv2"/>.
+Note: <Constant name="dbtv1"/> supports using the `DBT_ENGINE_PROFILES_DIR` environment variable or a `profiles.yml` file in the current working directory. These options aren't currently supported in <Constant name="dbtv2"/>.
 
 </TabItem>
 </Tabs>
@@ -67,7 +67,7 @@ The easiest way to create and configure a `profiles.yml` file is to execute `dbt
 
 If your project has an existing `profiles.yml` file, running `dbt init` will prompt you to amend or overwrite it. If you select the existing adapter for configuration, dbt will automatically populate the existing values.
 
-You can also manually create the file and add it to the proper location. To configure an adapter manually, copy and paste the fields from the adapter setup instructions for [<Constant name="core" />](/docs/local/connect-data-platform/about-dbt-connections) or [<Constant name="dbtv2" />](/docs/local/profiles.yml) along with the appropriate values for each. 
+You can also manually create the file and add it to the proper location. To configure an adapter manually, copy and paste the fields from the adapter setup instructions for [<Constant name="dbtv1" />](/docs/local/connect-data-platform/about-dbt-connections) or [<Constant name="dbtv2" />](/docs/local/profiles.yml) along with the appropriate values for each. 
 
 ### Example configuration
 

@@ -180,7 +180,7 @@ Note that <Constant name="dbtv2"/> doesn't currently support the `DBT_ENGINE_PRO
 </TabItem>
 <TabItem value="core" label="dbt v1">
 
-<Constant name="core"/> determines the parent directory for `profiles.yml` using the following precedence:
+<Constant name="dbtv1"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
 2. `DBT_ENGINE_PROFILES_DIR` environment variable
@@ -216,7 +216,7 @@ If using this method, the `--profiles-dir` option needs to be provided every tim
 
 ### 2. Use the `DBT_ENGINE_PROFILES_DIR` environment variable to change the default location (dbt v1 only)
 
-Setting this environment variable tells <Constant name="core" /> to look for your `profiles.yml` file in the specified directory instead of the default location. You can specify this by running:
+Setting this environment variable tells <Constant name="dbtv1" /> to look for your `profiles.yml` file in the specified directory instead of the default location. You can specify this by running:
 
 ```
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory

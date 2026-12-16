@@ -198,7 +198,7 @@ Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
 3. Check out the SQL dbt is running by either:
    * **<Constant name="dbt" />:** checking the Details tab.
-   * **<Constant name="core" />:** checking the `target/compiled` directory
+   * **<Constant name="dbtv1" />:** checking the `target/compiled` directory
 
 
 **Unique test**
@@ -276,7 +276,7 @@ where {{ column_name }} is null
 
 
 ## Running only data tests
-To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="core"/> and <Constant name="dbtv2"/>):
+To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="dbtv1" /> and <Constant name="dbtv2"/>):
 
 ```bash
 dbt test --select "test_type:data"

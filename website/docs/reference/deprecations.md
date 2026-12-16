@@ -73,7 +73,7 @@ dbt recommends fixing deprecation warnings rather than silencing them. If you ne
 
 For full configuration options (CLI flag, environment variable, and `dbt_project.yml`), refer to [Warnings](/reference/global-configs/warnings).
 
-To silence all deprecation warnings in <Constant name="core" />:
+To silence all deprecation warnings in <Constant name="dbtv1" />:
 
 ```bash
 dbt test --warn-error-options '{"silence": ["Deprecations"]}'
@@ -87,7 +87,7 @@ You can also silence specific deprecation types by name (for example, `ConfigLog
 
 <VersionBlock firstVersion="2.0">
 
-In <Constant name="dbtv2" />, behavior differs from <Constant name="core" />:
+In <Constant name="dbtv2" />, behavior differs from <Constant name="dbtv1" />:
 
 - The `Deprecations` group may not silence all deprecation-style warnings. Prefer the specific event name from your logs (for example, `SemanticModelDeprecated`).
 - Some deprecated configs are hard errors in <Constant name="dbtv2" /> and cannot be silenced. You must fix them.
@@ -528,7 +528,7 @@ This deprecation type is a catch-all/fallback. dbt attempts to handle all JSON s
 
 #### GenericJSONSchemaValidationDeprecation warning resolution
 
-If you are seeing this warning, unfortunately, there isn't much you can do at this time, but we are continuing to work on reducing instances of this deprecation. If you would like guidance on a specific instance you are seeing, please [contact support](mailto:support@getdbt.com) (available for cloud-based dbt platform customers) or the [community Slack](https://www.getdbt.com/community) (for <Constant name="core" /> users).
+If you are seeing this warning, unfortunately, there isn't much you can do at this time, but we are continuing to work on reducing instances of this deprecation. If you would like guidance on a specific instance you are seeing, please [contact support](mailto:support@getdbt.com) (available for cloud-based dbt platform customers) or the [community Slack](https://www.getdbt.com/community) (for <Constant name="dbtv1" /> users).
 
 ### MFCumulativeTypeParamsDeprecation
 

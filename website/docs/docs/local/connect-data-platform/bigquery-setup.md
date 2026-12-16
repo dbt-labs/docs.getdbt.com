@@ -185,7 +185,7 @@ Find BigQuery-specific configuration information in the [BigQuery adapter refere
 
 <VersionBlock lastVersion="1.99">
 
-# Connect BigQuery to <Constant name="core" />
+# Connect BigQuery to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 

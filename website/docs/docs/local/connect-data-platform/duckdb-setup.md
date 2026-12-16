@@ -43,7 +43,7 @@ For connection examples and shared profile settings, refer to [Connecting to Duc
 
 ### Limitations
 
-Some features available in the `dbt-duckdb` adapter for <Constant name="core" /> are not yet supported.
+Some features available in the `dbt-duckdb` adapter for <Constant name="dbtv1" /> are not yet supported.
 
 Current adapter feature parity work and SQL analysis gaps are tracked in [dbt#14393](https://github.com/dbt-labs/dbt/issues/14393).
 
@@ -55,7 +55,7 @@ Current adapter feature parity work and SQL analysis gaps are tracked in [dbt#14
 
 <VersionBlock lastVersion="1.99">
 
-# Connect DuckDB to <Constant name="core" />
+# Connect DuckDB to <Constant name="dbtv1" />
 
 :::info Community plugin
 
