@@ -27,6 +27,24 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 16, 2026
+
+### Fixes
+
+#### dbt platform
+
+- **Toggle descriptions no longer change the setting**: Clicking the description, or a documentation link in it, no longer turns the setting on or off. Previously, that click used to change System Cross-domain Identity Management (SCIM), dbt State card billing, and email notifications for models.
+
+#### APIs, Identity, and Administration
+
+- **Setting `connection_id` updates every environment**: On the Update Project API, setting `connection_id` also updates the connection for every environment in that project, and for their profiles. If you leave the field out, or send `null`, those connections stay as they are.
+
+#### dbt v2
+
+- **dbt v2 retries a brief download failure during an update**: If a download fails briefly while dbt v2 is updating, dbt tries again and records why each attempt failed.
+
+- **`state:modified` recognizes a changed dispatched macro**: `state:modified` and `state:modified.macros` now select a model when the only change is the `default__` version of a macro that model uses through `adapter.dispatch`. Previously, that change did not select the model.
+
 ## December 9, 2026
 
 ### New
@@ -433,6 +451,10 @@ Release notes are grouped by date for single-tenant environments.
 #### Insights
 
 - **Dates on Insights charts**: Charts now show dates such as `2026-01` or `2026-01-15` from oldest to newest. Tables keep your query's row order until you sort a column.
+
+#### Catalog
+
+- **Readable dates in <Constant name="catalog" /> tables**: <Constant name="catalog" /> now formats timestamps as readable dates and times in the **Last executed** column on the **Models** page and in the **Freshness checked at** and **Last loaded at** columns on the **Sources tables** section. Previously they used to show a raw timestamp.
 
 ### Behavior change
 

@@ -71,7 +71,7 @@ You will need to create an IAM User, generate an [access key](https://docs.aws.a
 
 #### Example Extended Attributes for IAM User on Redshift Serverless
 
-To avoid pasting secrets in extended attributes, leverage [environment variables](/docs/build/environment-variables#handling-secrets):
+To avoid pasting secrets in extended attributes, leverage [environment variables](/docs/environment-variables#handling-secrets):
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -85,7 +85,7 @@ secret_access_key: '{{ env_var(''DBT_ENV_SECRET_ACCESS_KEY'') }}'
 
 </File>
 
-Both `DBT_ENV_ACCESS_KEY_ID` and `DBT_ENV_SECRET_ACCESS_KEY` will need [to be assigned](/docs/build/environment-variables) for every environment leveraging extended attributes as such.
+Both `DBT_ENV_ACCESS_KEY_ID` and `DBT_ENV_SECRET_ACCESS_KEY` will need [to be assigned](/docs/environment-variables) for every environment leveraging extended attributes as such.
 
 ### Connecting using an SSH Tunnel
 

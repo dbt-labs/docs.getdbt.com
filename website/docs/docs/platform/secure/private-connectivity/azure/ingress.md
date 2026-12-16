@@ -18,10 +18,10 @@ import EndpointSteps from '/snippets/_azure-ingress-endpoint-steps.md';
 
 Inbound Azure Private Link lets your services reach a single-tenant <Constant name="dbt_platform" /> instance privately over your access URL, without traffic traversing the public internet. You create a private endpoint in your Azure subscription that connects to the Private Link service <Constant name="dbt" /> publishes in front of your instance, then point your access URL at that endpoint with a private DNS zone.
 
-:::info Single-tenant only, provisioned by dbt Labs
+:::info Single-tenant only, provisioned by dbt
 Ingress Private Link is available only for single-tenant deployments. Multi-tenant ingress isn't currently supported (refer to the [Azure private connectivity matrix](/docs/platform/secure/private-connectivity/azure/azure-overview)).
 
-dbt Labs provisions it for your instance. To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
+dbt provisions it for your instance. To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 
 This guide covers **dual-ingress** instances, where the same access URL works over the public internet and over Private Link. If your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`), your instance is private-only: use [Azure Private Link for private-only single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress-private-only) instead.
 :::
@@ -88,7 +88,7 @@ This approach relies on `<instance_label>` being unique to each single-tenant in
 :::
 
 :::warning Avoid mixing explicit records with the wildcard
-A private DNS zone takes over resolution for its whole name inside the linked virtual network, so every name in the zone must resolve from the zone itself. An explicit record can stop the wildcard from matching names beneath it (for example, a record named `<account_prefix>.metadata` stops `*` from matching other `*.metadata` hostnames). Use the single wildcard record unless dbt Labs advises otherwise.
+A private DNS zone takes over resolution for its whole name inside the linked virtual network, so every name in the zone must resolve from the zone itself. An explicit record can stop the wildcard from matching names beneath it (for example, a record named `<account_prefix>.metadata` stops `*` from matching other `*.metadata` hostnames). Use the single wildcard record unless dbt advises otherwise.
 :::
 
 ### Step 6: (Optional) Configure DNS for on-premises access
