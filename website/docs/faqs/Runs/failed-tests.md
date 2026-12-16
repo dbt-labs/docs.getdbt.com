@@ -23,17 +23,19 @@ To debug a failing test, find the SQL that dbt ran, run it in a query editor, an
 If you ran `dbt test` locally with <Constant name="core" />:
 
 1. In your terminal, locate the failed test in the `dbt test` output.
-2. Find the line that includes `compiled code at` followed by a file path. Generic tests defined in YAML often look like `target/compiled/<project>/models/schema.yml/unique_my_model_id.sql`. Singular tests often look like `target/compiled/<project>/tests/<test_name>.sql`.
+2. Find the line that includes `compiled code at` followed by a file path. Generic tests defined in YAML often look like `target/compiled/PROJECT_NAME/models/schema.yml/unique_my_model_id.sql`. Singular tests often look like `target/compiled/PROJECT_NAME/tests/TEST_NAME.sql`.
 3. Open that file from your project directory, or print its contents with `cat` and the file path.
 4. Copy the SQL from the file.
 5. Paste the SQL into your warehouse query tool and run it to see the records that failed.
 
-```text
-Failure in test unique_my_model_id (models/schema.yml)
-  Got 1 result, configured to fail if != 0
+   The terminal output looks like this:
 
-  compiled code at target/compiled/dbt_test_debug/models/schema.yml/unique_my_model_id.sql
-```
+   ```text
+   Failure in test unique_my_model_id (models/schema.yml)
+     Got 1 result, configured to fail if != 0
+
+     compiled code at target/compiled/dbt_test_debug/models/schema.yml/unique_my_model_id.sql
+   ```
 
 </TabItem>
 
@@ -44,20 +46,22 @@ If you ran `dbt test` or `dbt build` locally with <Constant name="fusion" />:
 1. In your terminal, locate the failed test in the command output. <Constant name="fusion" /> reports failures like `Failed test unique_my_model_id (models/schema.yml:8:13)` and lists them under **Test Failures**.
 2. To preview the failing rows in the terminal, run `dbt show -s` with the test name:
 
-```text
-dbt show -s unique_my_model_id
-```
+   ```text
+   dbt show -s unique_my_model_id
+   ```
 
-3. To inspect or reuse the compiled SQL file, look under `target/compiled/`. Generic tests often land at a path such as `target/compiled/<project>/target/generic_tests/unique_my_model_id.sql`.
+3. To inspect or reuse the compiled SQL file, look under `target/compiled/`. Generic tests often land at a path such as `target/compiled/PROJECT_NAME/target/generic_tests/unique_my_model_id.sql`.
 4. Open that file, or print it with `cat` and the file path. That file is the inner test query (the rows that failed), not the outer count wrapper.
 5. If you prefer a warehouse editor, paste that SQL there and run it.
 
-```text
-Failed test  unique_my_model_id (models/schema.yml:8:13)
+   The terminal output looks like this:
 
-================================ Test Failures =================================
-Test failed (1 failed row(s)): unique_my_model_id
-```
+   ```text
+   Failed test  unique_my_model_id (models/schema.yml:8:13)
+
+   ================================ Test Failures =================================
+   Test failed (1 failed row(s)): unique_my_model_id
+   ```
 
 </TabItem>
 
@@ -70,10 +74,10 @@ If the test failed during a scheduled or deployed job on the <Constant name="fus
 3. In the run steps list, select the **Invoke dbt** step that ran `dbt test`.
 4. Click **Failure** to filter to the failed test.
 5. Click the failed test name to expand its log output.
-6. Turn on the **Debug logs** toggle.
-7. If the log output is truncated, click **Download** → **Download all debug logs**, then search the file for the test name or `select`.
+6. Turn on **Debug logs**.
+7. If the log output is truncated, click **Download**, then **Download all debug logs**, then search the file for the test name or `select`.
 8. Find the compiled test SQL in the log output. dbt often wraps that SQL in an outer `select` that returns a failure count. Copy the inner query (the SQL inside the wrapper), not only the outer count query.
-9. Paste the inner SQL into a query editor and run it to see the records that failed. In the <Constant name="studio_ide" />, create a SQL file, paste the SQL, and click **Preview**.
+9. Paste the inner SQL into a query editor and run it to see the records that failed.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/debug-failed-test-fusion.png" width="90%" title="Find a failed test in dbt v2 job run logs." />
 
@@ -93,7 +97,7 @@ If you ran `dbt test` in the <Constant name="studio_ide" />:
 2. In the invocation list, select the failed `dbt test` run.
 3. Click the **Error** tab to filter to the failed test.
 4. Click the failed test name to expand its log output.
-5. Turn on the **Debug logs** toggle.
+5. Turn on **Debug logs**.
 6. Find the compiled test SQL in the log output. dbt often wraps that SQL in an outer `select` that returns a failure count. Copy the inner query (the SQL inside the wrapper), not only the outer count query.
 7. Create a SQL file in the <Constant name="studio_ide" />, paste the inner SQL, and click **Preview** to see the records that failed.
 
