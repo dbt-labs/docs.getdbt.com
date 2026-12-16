@@ -39,6 +39,18 @@ You can't change a service principal's scope or project after you create it.
 
 Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, [create a project scoped service principal](/docs/dbt-apis/service-principals?scope=project#create-a-service-principal).
 
+## Authenticate as a service principal
+
+A service principal proves who it is with an authentication method. Each method is its own credential, and you can revoke it without touching the principal's permissions.
+
+<SimpleTable>
+
+| Method | How it works |
+| ------ | ------------ |
+| [Service tokens](/docs/dbt-apis/service-tokens) | Your tool sends a token with each request. You can add several tokens to one service principal. |
+
+</SimpleTable>
+
 ## Create a service principal
 
 Create an account scoped or project scoped service principal, then give it the permission sets it needs.
