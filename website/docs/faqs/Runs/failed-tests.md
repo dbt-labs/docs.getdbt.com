@@ -9,16 +9,16 @@ id: failed-tests
 To debug a failing test, find the SQL that dbt ran, run it in a query editor, and inspect the rows that failed.
 
 <Tabs
-  defaultValue="core"
+  defaultValue="dbt-v1"
   values={[
-    { label: 'dbt v1', value: 'core' },
-    { label: 'Local dbt v2', value: 'local-fusion' },
-    { label: 'Job runs (dbt v2)', value: 'fusion' },
+    { label: 'dbt v1', value: 'dbt-v1' },
+    { label: 'Local dbt v2', value: 'local-v2' },
+    { label: 'Job runs (dbt v2)', value: 'dbt-v2' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
 >
 
-<TabItem value="core">
+<TabItem value="dbt-v1">
 
 If you ran `dbt test` locally with <Constant name="core" />:
 
@@ -39,7 +39,7 @@ If you ran `dbt test` locally with <Constant name="core" />:
 
 </TabItem>
 
-<TabItem value="local-fusion">
+<TabItem value="local-v1">
 
 If you ran `dbt test` or `dbt build` locally with <Constant name="dbtv2" />:
 
@@ -65,7 +65,7 @@ If you ran `dbt test` or `dbt build` locally with <Constant name="dbtv2" />:
 
 </TabItem>
 
-<TabItem value="fusion">
+<TabItem value="dbt-v2">
 
 If the test failed during a scheduled or deployed job on the <Constant name="fusion_engine" />:
 
