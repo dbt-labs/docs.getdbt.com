@@ -10,7 +10,7 @@ Starting February 2, 2027, `pip` and `uv` will install dbt v2 by default when yo
 - If you install `dbt-snowflake`, `dbt-bigquery`, or `dbt-redshift`, with or without `dbt-core`, you’ll get the full version of dbt v2 instead of <Constant name="core" />. It includes all adapters.
 - If you install `dbt-core` on its own, you’ll get dbt OSS (`dbt-oss`), the Apache 2.0–licensed subset of dbt v2.
 
-If you pin your dbt version, nothing changes for you. This is an install change, not a new release. <Constant name="fusion" /> includes every adapter, so these packages no longer need to pull in v1. The packages stay backward compatible, so your existing commands keep working.
+If you pin your dbt version, nothing changes for you. This is an install change, not a new release. <Constant name="dbtv2" /> includes every adapter, so these packages no longer need to pull in v1. The packages stay backward compatible, so your existing commands keep working.
 
 ## Who needs to take action
 
@@ -26,7 +26,7 @@ You're affected if you install dbt with pip or `uv` outside the <Constant name="
 You don't need to take action or make any updates at this time if:
 
 - Your installs are pinned to an exact version (`==`) or capped below 2 (`<2`)
-- Your environments are already installed, until you reinstall them or upgrade without a pin. For example, `pip install --upgrade dbt-snowflake` moves an existing environment to <Constant name="fusion" />.
+- Your environments are already installed, until you reinstall them or upgrade without a pin. For example, `pip install --upgrade dbt-snowflake` moves an existing environment to <Constant name="dbtv2" />.
 - You use any other adapter. Other adapters keep installing <Constant name="core" />.
 - You're on the <Constant name="dbt_platform" /> only (not using a hybrid setup with a local installation of dbt v1). Environments there run on [release tracks](/docs/dbt-versions/dbt-release-tracks), not pip installs. 
 - You use homebrew, winget, or the standalone installer. These install the native `dbt` binary, which doesn't change.

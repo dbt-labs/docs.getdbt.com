@@ -71,7 +71,7 @@ dbt does not write drivers. If your warehouse doesn't have an ADBC driver yet, t
 
 For certain adapters (Snowflake, BigQuery, Databricks, Redshift, DuckDB, ClickHouse, Spark, SQL Server), v2 automatically downloads the correct driver binary from the dbt CDN on first use. Users never have to think about it.
 
-Community adapters don't have CDN support. Instead, <Constant name="fusion" /> looks for a shared library by name on the user's system — for example, `libadbc_driver_exasol.dylib` on macOS and `libadbc_driver_exasol.so` on Linux. If the file isn't present, the connection fails at runtime.
+Community adapters don't have CDN support. Instead, <Constant name="dbtv2" /> looks for a shared library by name on the user's system — for example, `libadbc_driver_exasol.dylib` on macOS and `libadbc_driver_exasol.so` on Linux. If the file isn't present, the connection fails at runtime.
 
 This means two things for you as a contributor:
 1. **The driver binary must exist somewhere.** It's a compiled shared library (`.dylib`/`.so`/`.dll`) that implements the ADBC C ABI for your warehouse. Exasol's driver is `exarrow-rs`, a separate Rust crate maintained by Exasol — not part of `dbt` and not in `apache/arrow-adbc`. Your warehouse's driver will likely live in a similar separate repo.
@@ -84,7 +84,7 @@ Check whether a driver already exists for your warehouse:
 - The warehouse vendor's own GitHub org (many vendors publish ADBC drivers independently)
 
 :::note Driver source is flexible — with a security caveat
-<Constant name="fusion" /> loads drivers by shared library name from the system path (for example, `libadbc_driver_exasol.dylib` on macOS) — the source repository is flexible, as long as the binary implements the ADBC C ABI. dbt is working on a driver signing and verification mechanism. Until that ships, users are responsible for trusting the driver binary they install.
+<Constant name="dbtv2" /> loads drivers by shared library name from the system path (for example, `libadbc_driver_exasol.dylib` on macOS) — the source repository is flexible, as long as the binary implements the ADBC C ABI. dbt is working on a driver signing and verification mechanism. Until that ships, users are responsible for trusting the driver binary they install.
 :::
 
 If no driver exists yet, building one is a separate project that comes before the adapter contribution. This is outside the scope of what dbt can help with. [Columnar](https://columnar.tech/) specializes in building ADBC drivers and may be a useful resource if you need help getting a driver built.
@@ -198,7 +198,7 @@ Every missing arm in an exhaustive `match` is a compile error, so the compiler p
 **Watch out for:**
 - **Stale examples and hallucinated file paths** — verify every path and function signature against the current checkout. This guide describes the integration surfaces, but the repository is the source of truth for current interfaces.
 - **Always verify with the type checker** — run `cargo check -p <crate>` after any AI-generated changes.
-- **SQL macro patterns from v1** may not apply cleanly in <Constant name="fusion" />. Compare against the reference `adapters.sql` in `crates/dbt-loader/src/dbt_macro_assets/dbt-exasol/macros/adapters.sql` in [dbt-labs/dbt](https://github.com/dbt-labs/dbt).
+- **SQL macro patterns from v1** may not apply cleanly in <Constant name="dbtv2" />. Compare against the reference `adapters.sql` in `crates/dbt-loader/src/dbt_macro_assets/dbt-exasol/macros/adapters.sql` in [dbt-labs/dbt](https://github.com/dbt-labs/dbt).
 - **Repository-wide rules** — logging, error codes, test runtimes, changelog generation, and macro edits have requirements in `AGENTS.md`. Do not infer those rules from nearby legacy code.
 
 ---
@@ -213,7 +213,7 @@ A key architectural decision in <Constant name="core_v2" /> is the use of **ADBC
 
 In <Constant name="core_v1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
 
-In v2, each warehouse connects through an **ADBC driver** — a pre-compiled binary that handles the wire protocol, authentication handshakes, and connection pooling. Your adapter code never touches any of that. For CDN-supported first-party adapters, <Constant name="fusion" /> downloads this driver automatically on first use. For community adapters, users install it manually — which is why Step 2 covers finding or building a driver.
+In v2, each warehouse connects through an **ADBC driver** — a pre-compiled binary that handles the wire protocol, authentication handshakes, and connection pooling. Your adapter code never touches any of that. For CDN-supported first-party adapters, <Constant name="dbtv2" /> downloads this driver automatically on first use. For community adapters, users install it manually — which is why Step 2 covers finding or building a driver.
 
 ADBC is column-native end-to-end — if your warehouse supports columnar output (for example, Arrow IPC or Arrow Flight SQL), data flows through with zero conversion. This means **you do not need to write connection management code** — that lives in the driver. What you write is the warehouse-specific configuration, authentication, relation naming, macro logic, and catalog introspection that sits above the driver.
 
@@ -650,7 +650,7 @@ Once your adapter is merged and available in a release, document it so users can
 Document the `profiles.yml` configuration for your warehouse — what fields are required, what's optional, and example values. Follow the format of existing adapter setup guides on [docs.getdbt.com](http://docs.getdbt.com).
 
 :::caution Driver installation is critical to document
-Unlike first-party adapters, your users won't get the driver automatically — <Constant name="fusion" /> won't download it for them. Your setup guide must explain where to get the driver binary and how to install it so <Constant name="fusion" /> can find it at runtime. Without this, users will configure a valid profile and still get a connection error. Include the exact library name <Constant name="fusion" /> looks for (for example, `libadbc_driver_<yourwarehouse>.dylib`) and where to put it.
+Unlike first-party adapters, your users won't get the driver automatically — <Constant name="dbtv2" /> won't download it for them. Your setup guide must explain where to get the driver binary and how to install it so <Constant name="dbtv2" /> can find it at runtime. Without this, users will configure a valid profile and still get a connection error. Include the exact library name <Constant name="dbtv2" /> looks for (for example, `libadbc_driver_<yourwarehouse>.dylib`) and where to put it.
 :::
 
 ### General documentation guidelines

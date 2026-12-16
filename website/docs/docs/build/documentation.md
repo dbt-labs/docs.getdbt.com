@@ -89,7 +89,7 @@ dbt Docs v2, built on top of the powerful dbt v2 capabilities, is a sleek, open-
 | Option | What it is | Where you use it | How to generate it |
 |--------|-----------|------------------|--------------------|
 | [**dbt Docs v1**](/docs/build/view-documentation#dbt-docs) | A static site with model lineage, metadata, and documentation that you can host on your own web server (like S3 or Netlify) | <Constant name="core_v1" /> or <Constant name="dbt" /> Developer plans | Run `dbt docs generate`. Refer to [generate docs locally](#generate-docs-locally) for steps |
-| [**dbt <Constant name="catalog" />**](/docs/explore/explore-projects) | A dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. | <Constant name="dbt_platform" /> [Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) | Populated automatically when your jobs run with <Constant name="fusion_engine" />. No extra step required! |
+| [**dbt <Constant name="catalog" />**](/docs/explore/explore-projects) | A dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. | <Constant name="dbt_platform" /> [Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) | Populated automatically when your jobs run with <Constant name="dbtv2" />. No extra step required! |
 
 </SimpleTable>
 
@@ -100,8 +100,8 @@ dbt Docs v2, built on top of the powerful dbt v2 capabilities, is a sleek, open-
 
 | Option | What it is | Where you use it | How to generate it |
 |--------|-----------|------------------|--------------------|
-| [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) | A redesigned, open-source documentation site with Semantic Layer metadata and [column-level lineage](/docs/explore/column-level-lineage) that you can host anywhere | Locally with <Constant name="fusion_engine" />. Not available in <Constant name="dbt_platform" /> | Run `dbt docs generate` locally. Refer to [generate docs locally](#generate-docs-locally) for steps |
-| [**dbt <Constant name="catalog" />**](/docs/explore/explore-projects) | A dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. | <Constant name="dbt_platform" /> [Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) | Populated automatically when your jobs run with <Constant name="fusion_engine" />. No extra step required! |
+| [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) | A redesigned, open-source documentation site with Semantic Layer metadata and [column-level lineage](/docs/explore/column-level-lineage) that you can host anywhere | Locally with <Constant name="dbtv2" />. Not available in <Constant name="dbt_platform" /> | Run `dbt docs generate` locally. Refer to [generate docs locally](#generate-docs-locally) for steps |
+| [**dbt <Constant name="catalog" />**](/docs/explore/explore-projects) | A dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. | <Constant name="dbt_platform" /> [Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) | Populated automatically when your jobs run with <Constant name="dbtv2" />. No extra step required! |
 
 </SimpleTable>
 
@@ -124,7 +124,7 @@ Anyone with a developer or read-only seat can explore your project(s) in <Consta
 
 <VersionBlock firstVersion="2.0">
 
-Using <Constant name="fusion_engine" />, dbt Docs v2 enhances the original v1 static site with a modern, performant catalog. dbt docs generate compiles your project, produces the v2 Parquet artifacts, and writes a static site that the browser queries directly with DuckDB-WASM (WebAssembly), so you don't need a server to view it. 
+Using <Constant name="dbtv2" />, dbt Docs v2 enhances the original v1 static site with a modern, performant catalog. dbt docs generate compiles your project, produces the v2 Parquet artifacts, and writes a static site that the browser queries directly with DuckDB-WASM (WebAssembly), so you don't need a server to view it. 
 
 To generate and serve documentation locally:
 

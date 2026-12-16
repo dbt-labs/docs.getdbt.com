@@ -18,7 +18,7 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect BigQuery to <Constant name="fusion" />
+# Connect BigQuery to <Constant name="dbtv2" />
 
 import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
@@ -26,7 +26,7 @@ import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
 You can configure the BigQuery adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
-The BigQuery adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The BigQuery adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Service account (JSON file)
 - gcloud OAuth
 - Workload Identity Federation (Microsoft Entra)
@@ -37,7 +37,7 @@ import FusionBigQueryWarehousePerms from '/snippets/_v2-warehouse-permissions-bi
 
 <FusionBigQueryWarehousePerms />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 - **Project ID:** The GCP BigQuery project ID
@@ -127,7 +127,7 @@ default:
 
 Workload Identity Federation (WIF) lets you authenticate to BigQuery using credentials issued by an external OAuth identity provider &mdash; currently Microsoft Entra &mdash; without managing a Google service account key file. 
 
-<Constant name="fusion" /> exchanges an Entra-issued token for short-lived Google credentials through a Google Cloud [workload identity pool](https://docs.cloud.google.com/iam/docs/workload-identity-federation#pools).
+<Constant name="dbtv2" /> exchanges an Entra-issued token for short-lived Google credentials through a Google Cloud [workload identity pool](https://docs.cloud.google.com/iam/docs/workload-identity-federation#pools).
 
 Before selecting this method, an administrator must configure a workload identity pool and provider in GCP that trusts your Entra tenant. You'll need the resulting workload pool provider path.
 
@@ -219,7 +219,7 @@ BigQuery targets can be specified using one of four methods:
 For self-hosted dbt installations, we recommend using the OAuth method. If you're scheduling dbt on a server, you should use the service account auth method instead.
 
 :::tip Workload Identity Federation
-WIF authentication (`external-oauth-wif`) is available in [<Constant name="fusion" />](/docs/local/connect-data-platform/bigquery-setup?version=2.0#supported-authentication-types). It's not supported in dbt v1.12 and earlier.
+WIF authentication (`external-oauth-wif`) is available in [<Constant name="dbtv2" />](/docs/local/connect-data-platform/bigquery-setup?version=2.0#supported-authentication-types). It's not supported in dbt v1.12 and earlier.
 :::
 
 BigQuery targets should be set up using the following configuration in your `profiles.yml` file. There are a number of [optional configurations](#optional-configurations) you may specify as well.
