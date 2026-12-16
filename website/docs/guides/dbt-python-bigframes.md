@@ -1,6 +1,9 @@
 ---
 title: "Using BigQuery DataFrames with dbt Python models"
 id: dbt-python-bigframes
+guide_group: 'platform'
+guide_topics: ['BigQuery']
+guide_order: 6
 description: "Use this guide to help you set up dbt with BigQuery DataFrames (BigFrames)."
 sidebar_label: "BigQuery DataFrames and dbt python"
 # time_to_complete: '30 minutes' comment out until test

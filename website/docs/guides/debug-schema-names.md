@@ -1,6 +1,9 @@
 ---
 title: Debug schema names
 id: debug-schema-names
+guide_group: 'skills'
+guide_topics: ['Troubleshooting']
+guide_order: 2
 description: Learn how to debug schema names when models build under unexpected schemas.
 displayText: Debug schema names
 hoverSnippet: Learn how to debug schema names in dbt.

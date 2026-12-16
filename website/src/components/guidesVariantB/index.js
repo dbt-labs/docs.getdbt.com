@@ -8,7 +8,6 @@ import SearchInput from '@site/src/components/searchInput';
 import styles from './styles.module.css';
 import {
   GROUPS,
-  GUIDE_META,
   LEVELS,
   START_TILES,
   TOPICS,
@@ -118,27 +117,32 @@ function GuidesVariantB({ quickstartData }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [openTopics, setOpenTopics] = useState([]);
 
-  // Normalize guide data once: attach group, topics, and sort order from config.
-  const guides = useMemo(
-    () =>
+  // Normalize guide data once. Group, topics, and order come from each
+  // guide's own frontmatter: guide_group, guide_topics, guide_order.
+  const guides = useMemo(() => {
+    const groupKeys = GROUPS.map((group) => group.key);
+    return (
       quickstartData
         // Skip files without an id, like the page's own _config.md.
         .filter(({ data }) => data?.id)
-        .map(({ data }) => {
-          const meta = GUIDE_META[data.id] || {};
-          return {
-            id: data.id,
-            title: data.title,
-            description: data.description || data.hoverSnippet || '',
-            level: data.level || '',
-            group: meta.group || 'other',
-            topics: meta.topics || [],
-            order: meta.order ?? Number.MAX_SAFE_INTEGER,
-          };
-        })
-        .sort((a, b) => a.order - b.order),
-    [quickstartData]
-  );
+        .map(({ data }) => ({
+          id: data.id,
+          title: data.title,
+          description: data.description || data.hoverSnippet || '',
+          level: data.level || '',
+          // A missing or unknown group lands in "More guides".
+          group: groupKeys.includes(data.guide_group) ? data.guide_group : 'other',
+          topics: Array.isArray(data.guide_topics) ? data.guide_topics : [],
+          // No order means last in the group.
+          order: data.guide_order ?? Number.MAX_SAFE_INTEGER,
+        }))
+        .sort(
+          (a, b) =>
+            groupKeys.indexOf(a.group) - groupKeys.indexOf(b.group) ||
+            a.order - b.order
+        )
+    );
+  }, [quickstartData]);
 
   const byId = useMemo(
     () => Object.fromEntries(guides.map((guide) => [guide.id, guide])),
