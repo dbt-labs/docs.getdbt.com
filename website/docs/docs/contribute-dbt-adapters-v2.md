@@ -15,11 +15,11 @@ This guide is a work in progress — synthesized from internal v2 adapter team d
 
 ## Step 1: Introduction
 
-<Constant name="core_v2" /> adapters work very differently from <Constant name="dbtv1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
+<Constant name="dbtv2" /> adapters work very differently from <Constant name="dbtv1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
 
 This guide walks you through contributing a new v2 adapter to `dbt-labs/dbt` as a community member. The [reference section](#reference-file-by-file-implementation-guide) identifies the core integration surfaces a community v2 adapter touches. Exasol, a community contributed v2 adapter, is the example used throughout this guide.
 
-:::info What is <Constant name="core_v2" />?
+:::info What is <Constant name="dbtv2" />?
 dbt v2 is the new Rust-based dbt engine. Adapters in v2 are written in Rust and live inside the `dbt-labs/dbt` monorepo, rather than as standalone Python packages.
 :::
 
@@ -31,7 +31,7 @@ In <Constant name="dbtv1" />, every adapter is:
 - **Dynamically loaded** at runtime through Python's plugin system
 - Built upon vendor-maintained Python SDK connectors/drivers
 
-In <Constant name="core_v2" />, adapters are:
+In <Constant name="dbtv2" />, adapters are:
 - **Part of the `dbt-labs/dbt` monorepo**, contributed as PRs
 - **Written in Rust** (with Jinja SQL macros still used for SQL logic)
 - Connected to warehouses through **ADBC drivers** — a unified driver interface that abstracts away connection management
@@ -209,7 +209,7 @@ Before writing code, it helps to understand the layers you'll be working in.
 
 ### Why ADBC?
 
-A key architectural decision in <Constant name="core_v2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
+A key architectural decision in <Constant name="dbtv2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
 
 In <Constant name="dbtv1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
 

@@ -14,7 +14,7 @@ level: 'Advanced'
 
 :::important <Constant name="dbtv1" />
 
-This guide is for creating adapters for the Python-based <Constant name="dbtv1" />. For adapter creation on the Rust-based <Constant name="core_v2" />, check out our [new guide](/guides/adapter-creation-v2?step=1)
+This guide is for creating adapters for the Python-based <Constant name="dbtv1" />. For adapter creation on the Rust-based <Constant name="dbtv2" />, check out our [new guide](/guides/adapter-creation-v2?step=1)
 
 :::
 
