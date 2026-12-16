@@ -129,9 +129,9 @@ You can then choose whether to retry the command, narrow the request, or take an
 
 ### dbt v2 migration workflow {#fusion-migration-workflow}
 
-import FusionMigrationWorkflow from '/snippets/_v2-migration-workflow.md';
+import V2MigrationWorkflow from '/snippets/_v2-migration-workflow.md';
 
-<FusionMigrationWorkflow />
+<V2MigrationWorkflow />
 
 For more on how to prepare your project for <Constant name="dbtv2" /> and what to do when you hit compatibility errors, see the [dbt v2 readiness checklist](/docs/dbt/dbt-readiness) and the [Upgrade to dbt v2 guides](/guides/prepare-v2-upgrade).
 
