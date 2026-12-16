@@ -9,7 +9,7 @@ id: checking-logs
 To review the SQL that dbt runs, find the compiled SQL for the model, test, or other resource you want to inspect.
 
 <Tabs
-  defaultValue="dbt v1"
+  defaultValue="dbt-v1"
   values={[
     { label: 'dbt v1', value: 'dbt-v1' },
     { label: 'Local dbt v2', value: 'local-v2' },
