@@ -9,6 +9,8 @@ availability:
   minPlan: enterprise
 ---
 
+import ServicePrincipalAuditEvents from '/snippets/_service-principal-audit-events.md';
+
 <IntroText>
 A service principal is an identity for automated tools, like a CI pipeline or a scheduled script, that call dbt when no person is logged in. The principal decides what the tool can do. Its service tokens are the keys the tool uses to log in. You can revoke a token without losing the permissions behind it.
 </IntroText>
@@ -36,13 +38,13 @@ Every service principal is either account scoped or project scoped:
 
 You can't change a service principal's scope or project after you create it.
 
-Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, create a project scoped service principal.
+Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, [create a project scoped service principal](/docs/dbt-apis/service-principals?scope=project#create-a-service-principal).
 
 ## Create a service principal
 
 Create an account scoped or project scoped service principal, then give it the permission sets it needs.
 
-<Tabs>
+<Tabs queryString="scope">
 
 <TabItem value="account" label="Account scoped">
 
@@ -184,3 +186,5 @@ Your existing service tokens keep working with no changes. dbt already converted
 ## Audit log
 
 The [audit log](/docs/platform/manage-access/audit-log#service-principals) records when a service principal is created, renamed, or deleted, when its permissions change, and when a service token is issued or revoked.
+
+<ServicePrincipalAuditEvents />
