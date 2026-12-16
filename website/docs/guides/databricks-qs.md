@@ -5,7 +5,7 @@ id: "databricks"
 guide_group: 'start'
 guide_platforms: ['Databricks']
 guide_dbt_versions: ['dbt v2']
-guide_order: 4
+guide_order: 3
 level: 'Beginner'
 icon: 'databricks'
 hide_table_of_contents: true

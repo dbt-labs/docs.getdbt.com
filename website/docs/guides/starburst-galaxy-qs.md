@@ -4,7 +4,7 @@ description: "Connect dbt to Starburst Galaxy, then build, test, and schedule yo
 id: "starburst-galaxy"
 guide_group: 'start'
 guide_platforms: ['Starburst Galaxy']
-guide_order: 11
+guide_order: 8
 level: 'Beginner'
 icon: 'starburst'
 hide_table_of_contents: true

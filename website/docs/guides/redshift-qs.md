@@ -5,7 +5,7 @@ id: redshift
 guide_group: 'start'
 guide_platforms: ['Redshift']
 guide_dbt_versions: ['dbt v2']
-guide_order: 8
+guide_order: 5
 level: 'Beginner'
 icon: 'redshift'
 hide_table_of_contents: true

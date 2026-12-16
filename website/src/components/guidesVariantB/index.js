@@ -120,14 +120,14 @@ function TopicSection({ section, onViewAll }) {
           {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
         </div>
         <div className={styles.topicNav}>
-          {section.total > ROW_SIZE && (
+          {section.guides.length > ROW_SIZE && (
             <button
               type="button"
               className={styles.textButton}
               onClick={onViewAll}
-              aria-label={`View all ${section.total} ${section.title} guides`}
+              aria-label={`View all ${section.guides.length} ${section.title} guides`}
             >
-              View all {section.total}
+              View all {section.guides.length}
             </button>
           )}
           {canMove && (
@@ -311,17 +311,11 @@ function GuidesVariantB({ quickstartData }) {
     );
   }, [guides, search, levels, topics, platforms, versions]);
 
-  // Topic rows. Guides already shown as quickstart tiles are left out of
-  // their row, so the row isn't a repeat of the tiles above.
-  const tileIds = START_TILES.map((tile) => tile.id);
-  const sections = GROUPS.map((group) => {
-    const inGroup = guides.filter((guide) => guide.group === group.key);
-    return {
-      ...group,
-      total: inGroup.length,
-      guides: inGroup.filter((guide) => !tileIds.includes(guide.id)),
-    };
-  }).filter((section) => section.guides.length > 0);
+  // Topic rows, in each guide's own guide_order.
+  const sections = GROUPS.map((group) => ({
+    ...group,
+    guides: guides.filter((guide) => guide.group === group.key),
+  })).filter((section) => section.guides.length > 0);
 
   // "View all" on a topic row: tick that topic so its guides show as a grid.
   const viewAll = (key) => {
