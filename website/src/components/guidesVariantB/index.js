@@ -3,6 +3,8 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Hero from '@site/src/components/hero';
+import SearchInput from '@site/src/components/searchInput';
 import styles from './styles.module.css';
 import {
   GROUPS,
@@ -15,7 +17,7 @@ import {
 // Variant B of the guides index page (layout experiment).
 // Search and filters on top, then quickstart tiles for new readers and one
 // plain list of links per topic. A search or filter swaps the page for a
-// flat list of matching guides.
+// flat list of matching guides. Filters sit in a sidebar, as on the current page.
 
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
@@ -147,7 +149,6 @@ function GuidesVariantB({ quickstartData }) {
     const urlTopics = readParam(URL_PARAMS.topic).filter((v) => TOPICS.includes(v));
     setLevels(urlLevels);
     setTopics(urlTopics);
-    if (urlLevels.length || urlTopics.length) setFiltersOpen(true);
   }, []);
 
   // Keep the URL in sync with the selected filters.
@@ -219,55 +220,70 @@ function GuidesVariantB({ quickstartData }) {
         <link rel="canonical" href={`${siteConfig.url}/guides`} />
       </Head>
 
+      {/* Same hero and search box as the current guides page. */}
+      <Hero
+        heading={TITLE}
+        subheading={INTRO}
+        showGraphic={false}
+        customStyles={{ marginBottom: 0, minHeight: 0 }}
+        classNames={styles.hero}
+        lightBackground={true}
+      >
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder="Search guides..."
+          classNames={styles.search}
+          aria-label="Search guides"
+        />
+      </Hero>
+
       <div className={`${styles.container} ${styles.page}`}>
-        <header className={styles.hero}>
-          <h1 className={styles.heroTitle}>{TITLE}</h1>
-          <p className={styles.heroIntro}>{INTRO}</p>
-        </header>
-
-        <div className={styles.toolbar}>
-          <label className={styles.search}>
-            <span className={styles.srOnly}>Search guides</span>
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search guides"
-            />
-          </label>
-          <button
-            type="button"
-            className={styles.filtersToggle}
-            aria-expanded={filtersOpen}
-            aria-controls="guides-filters"
-            onClick={() => setFiltersOpen((open) => !open)}
-          >
-            Filters{activeFilters > 0 ? ` (${activeFilters})` : ''}
-          </button>
-          {hasFilters && (
-            <button type="button" className={styles.textButton} onClick={clearAll}>
-              Clear all
+        {/* Filters sit beside the guides. On small screens they fold behind a button. */}
+        <aside className={styles.filters} aria-label="Filters">
+          <div className={styles.filtersHeader}>
+            <h2>Filter by</h2>
+            <button
+              type="button"
+              className={`${styles.button} ${styles.filtersToggle}`}
+              aria-expanded={filtersOpen}
+              aria-controls="guides-filters"
+              onClick={() => setFiltersOpen((open) => !open)}
+            >
+              {filtersOpen ? 'Hide filters' : 'Show filters'}
+              {activeFilters > 0 ? ` (${activeFilters})` : ''}
             </button>
-          )}
-        </div>
+          </div>
+          <div
+            id="guides-filters"
+            className={`${styles.filtersBody} ${filtersOpen ? styles.filtersBodyOpen : ''}`}
+          >
+            <FilterGroup
+              legend="Level"
+              options={LEVELS}
+              selected={levels}
+              counts={counts.level}
+              onToggle={toggle(setLevels)}
+            />
+            <FilterGroup
+              legend="Topic"
+              options={TOPICS}
+              selected={topics}
+              counts={counts.topic}
+              onToggle={toggle(setTopics)}
+            />
+            <button
+              type="button"
+              className={styles.button}
+              onClick={clearAll}
+              disabled={!hasFilters}
+            >
+              Clear all filters
+            </button>
+          </div>
+        </aside>
 
-        <div id="guides-filters" className={styles.filters} hidden={!filtersOpen}>
-          <FilterGroup
-            legend="Level"
-            options={LEVELS}
-            selected={levels}
-            counts={counts.level}
-            onToggle={toggle(setLevels)}
-          />
-          <FilterGroup
-            legend="Topic"
-            options={TOPICS}
-            selected={topics}
-            counts={counts.topic}
-            onToggle={toggle(setTopics)}
-          />
-        </div>
-
+        <div className={styles.main}>
         {hasFilters ? (
           <section aria-labelledby="guides-results">
             <h2 id="guides-results" className={styles.resultCount} aria-live="polite">
@@ -319,6 +335,7 @@ function GuidesVariantB({ quickstartData }) {
             </section>
           </>
         )}
+        </div>
       </div>
     </Layout>
   );
