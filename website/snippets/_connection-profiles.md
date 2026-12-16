@@ -221,7 +221,6 @@ Setting this environment variable tells <Constant name="core" /> to look for you
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory
 ```
 
-</VersionBlock>
 
 ## Advanced: Using environment variables
 
