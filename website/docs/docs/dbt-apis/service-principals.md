@@ -27,11 +27,11 @@ Every service principal is either account scoped or project scoped:
 - **Account scoped**
   - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
   - Who manages it: account admins and owners
-  - Visible to project admins: no
+  - Not visible to project admins
 - **Project scoped**
   - Access: one project, set when you create it
   - Who manages it: project admins, project creators, account admins, and owners
-  - Visible to project admins: yes, for their project
+  - Visible to project admins for their project only
 
 You can't change a service principal's scope or project after you create it.
 
