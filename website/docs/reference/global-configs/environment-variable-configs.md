@@ -17,7 +17,7 @@ dbt run
 
 </File>
 
-For more detailed information, read our [environment variables page](/docs/build/environment-variables).
+For more detailed information, read our [environment variables page](/docs/environment-variables).
 
 ## Config precedence
 

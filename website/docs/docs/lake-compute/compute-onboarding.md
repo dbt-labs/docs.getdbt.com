@@ -162,7 +162,7 @@ lakecompute:
 ```
 
 :::caution Don't put your token in Extended Attributes
-Extended Attributes aren't a safe place for secrets, so never paste the token itself into this field. Reference it with `env_var()`, as shown above, and store the token in a [secret environment variable](/docs/build/environment-variables#handling-secrets) instead.
+Extended Attributes aren't a safe place for secrets, so never paste the token itself into this field. Reference it with `env_var()`, as shown above, and store the token in a [secret environment variable](/docs/environment-variables#handling-secrets) instead.
 :::
 
 Then, in your environment variables, set:
