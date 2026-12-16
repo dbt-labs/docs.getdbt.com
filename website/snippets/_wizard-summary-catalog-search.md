@@ -1,4 +1,4 @@
-Run a keyword search in <Constant name="catalog" /> and open the full results page to see a **<Constant name="wizard"/>** summary above the results. It highlights what the top matches in your search terms and offers **Continue asking about** topic buttons. Click a topic to open <Constant name="wizard" /> with your search context already filled in, so you can keep the conversation going without retyping your question.
+Run a keyword search in <Constant name="catalog" /> and open the full results page to see a **<Constant name="wizard"/>** summary above the results. It highlights what the top matches have in common in your search terms and offers **Continue asking about** topic buttons. Click a topic to open <Constant name="wizard" /> with your search context already filled in, so you can keep the conversation going without retyping your question.
 
 To try it:
 
