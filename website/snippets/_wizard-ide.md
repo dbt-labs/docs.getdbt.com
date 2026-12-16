@@ -83,7 +83,7 @@ When the <Constant name="wizard" /> proposes code changes, you can review them b
 
 <Expandable alt_header="Granting command permissions">
 
-To validate or run models during a session, the agent may request to run dbt commands such as `dbt compile` or `dbt build`. You'll be prompted to approve each request before it executes, unless you're in [**Bypass approvals** mode](/docs/dbt-ai/wizard-ide#agent-modes), which runs commands without asking. For example, the agent might request to run:
+To validate or run models during a session, the agent may request to run dbt commands such as `dbt compile` or `dbt build`. You'll be prompted to approve each request before it executes, unless you're in [**Bypass approvals** mode](/docs/dbt-ai/wizard-ide#agent-modes), which runs commands automatically. For example, the agent might request to run:
 
 ```bash
 dbt compile --select model_name
