@@ -1,5 +1,6 @@
 ---
 title: "Greenplum configurations"
+sidebar_label: "Greenplum"
 description: "Greenplum Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "greenplum-configs"
 ---
