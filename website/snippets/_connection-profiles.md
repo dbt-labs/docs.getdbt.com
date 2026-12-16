@@ -169,7 +169,7 @@ For more information, check out [using threads](/docs/running-a-dbt-project/usin
 <Tabs>
   <TabItem value="fusion" label="dbt v2">
 
-<Constant name="fusion"/> determines the parent directory for `profiles.yml` using the following precedence:
+<Constant name="dbtv2"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
 2. <VersionBlock lastVersion="1.10">`DBT_PROFILES_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROFILES_DIR`</VersionBlock> environment variable
@@ -182,7 +182,7 @@ For more information, check out [using threads](/docs/running-a-dbt-project/usin
 <Constant name="core"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
-2. <VersionBlock lastVersion="1.10">`DBT_PROFILES_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROFILES_DIR`</VersionBlock> environment variable
+2. `DBT_ENGINE_PROFILES_DIR` environment variable
 3. current working directory
 4. `~/.dbt/` directory
 
@@ -213,19 +213,9 @@ $ dbt run --profiles-dir path/to/directory
 
 If using this method, the `--profiles-dir` option needs to be provided every time you run a dbt command.
 
-### 2. Use the <VersionBlock lastVersion="1.10">`DBT_PROFILES_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROFILES_DIR`</VersionBlock> environment variable to change the default location (dbt v1 only)
+### 2. Use the `DBT_ENGINE_PROFILES_DIR` environment variable to change the default location (dbt v1 only)
 
 Setting this environment variable tells <Constant name="core" /> to look for your `profiles.yml` file in the specified directory instead of the default location. You can specify this by running:
-
-<VersionBlock lastVersion="1.10">
-
-```
-$ export DBT_PROFILES_DIR=path/to/directory
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
 
 ```
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory

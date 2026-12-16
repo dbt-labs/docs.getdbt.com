@@ -17,11 +17,11 @@ import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
 
 <IntroText>
 
-<Constant name="fusion_engine" /> [fully comprehends your project's SQL](/blog/the-levels-of-sql-comprehension), enabling advanced capabilities like dialect-aware validation and precise column-level lineage.
+<Constant name="dbtv2" /> [fully comprehends your project's SQL](/blog/the-levels-of-sql-comprehension), enabling advanced capabilities like dialect-aware validation and precise column-level lineage.
 
 It can do this because its compilation step is more comprehensive than that of the <Constant name="dbt" /> v1.x engine. When <Constant name="dbt" /> v1.x referred to _compilation_, it only meant _rendering_ &mdash; converting Jinja-templated strings into a SQL query to send to a database.
 
-<Constant name="fusion_engine" /> can also render Jinja, but then it completes a second phase: _static analysis_, producing and validating a logical plan for every rendered query in the project. This step is the cornerstone of <Constant name="fusion" />'s new capabilities.
+<Constant name="dbtv2" /> can also render Jinja, but then it completes a second phase: _static analysis_, producing and validating a logical plan for every rendered query in the project. This step is the cornerstone of <Constant name="dbtv2" />'s new capabilities.
 
 </IntroText>
 
@@ -33,18 +33,18 @@ The most rigorous static analysis means you can trust that if the analysis succe
 
 Less strict static analysis also surfaces helpful information to developers as they work. There's no free lunch&mdash;what you gain in responsiveness you lose in correctness guarantees.
 
-<Constant name="fusion_engine" /> uses the [`static_analysis`](/reference/resource-configs/static-analysis) config to help you control how it performs static analysis for your models.
+<Constant name="dbtv2" /> uses the [`static_analysis`](/reference/resource-configs/static-analysis) config to help you control how it performs static analysis for your models.
 
-<Constant name="fusion_engine" /> is unique in that it can statically analyze not just a single model in isolation, but every query from one end of your DAG to the other. Even your database can only validate the query in front of it! Concepts like [information flow theory](https://roundup.getdbt.com/i/156064124/beyond-cll-information-flow-theory-and-metadata-propagation) &mdash; although not incorporated into the dbt platform [yet](https://www.getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine) &mdash; rely on stable inputs and the ability to trace columns DAG-wide.
+<Constant name="dbtv2" /> is unique in that it can statically analyze not just a single model in isolation, but every query from one end of your DAG to the other. Even your database can only validate the query in front of it! Concepts like [information flow theory](https://roundup.getdbt.com/i/156064124/beyond-cll-information-flow-theory-and-metadata-propagation) &mdash; although not incorporated into the dbt platform [yet](https://www.getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine) &mdash; rely on stable inputs and the ability to trace columns DAG-wide.
 
 ### Baseline mode: A smooth transition from <Constant name="core" />
 
-<Constant name="fusion_engine" /> defaults to `static_analysis: baseline` mode, inspired by similar type-checking and linting tools like [TypeScript's migration approach](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html), [basedpyright's baseline feature](https://docs.basedpyright.com/latest/benefits-over-pyright/baseline/), and [Pydantic's strict/lax modes](https://docs.pydantic.dev/latest/why/#strict-lax).
+<Constant name="dbtv2" /> defaults to `static_analysis: baseline` mode, inspired by similar type-checking and linting tools like [TypeScript's migration approach](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html), [basedpyright's baseline feature](https://docs.basedpyright.com/latest/benefits-over-pyright/baseline/), and [Pydantic's strict/lax modes](https://docs.pydantic.dev/latest/why/#strict-lax).
 
-The philosophy behind the above-mentioned tools and <Constant name="fusion" />'s baseline mode is:
+The philosophy behind the above-mentioned tools and <Constant name="dbtv2" />'s baseline mode is:
 
 - **Smooth transition**: Provide a familiar first-time experience for users coming from <Constant name="core" />.
-- **Incremental opt-in**: Offer a clear pathway to adopt more <Constant name="fusion" /> features over time.
+- **Incremental opt-in**: Offer a clear pathway to adopt more <Constant name="dbtv2" /> features over time.
 - **Pragmatic validation**: Catch most SQL errors without requiring a complete project overhaul.
 
 Use this style of gradual typing to start with lightweight validation, then incrementally adopt strict guarantees as your project is ready.
@@ -84,7 +84,7 @@ VS Code extension features by static analysis configuration:
 - dbt VS Code extension features in this table are available to all users &mdash; what you get depends on your static analysis mode, not your account.
 
 :::tip Supported Snowflake functions
-To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support)
+To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support)
 :::
 
 :::tip CodeLens visibility
@@ -99,7 +99,7 @@ In `baseline` mode, all static analysis findings are warnings, not errors &mdash
 
 Previously, with `strict` mode, the system assumed local schemas of your compiled models would be available. In `baseline` mode, we can no longer assume the full local schema is available and complete, so `baseline` uses the remote database as the source of truth &mdash; similar to <Constant name="core"/>.
 
-The practical result is that the <Constant name="fusion" /> compiler may sometimes flag incorrect queries that result from introspective queries that come back empty. If you encounter this, you can:
+The practical result is that the <Constant name="dbtv2" /> compiler may sometimes flag incorrect queries that result from introspective queries that come back empty. If you encounter this, you can:
 
 1. Ignore the warning
 2. Build the model locally
@@ -129,7 +129,7 @@ select * from (
 )
 ```
 
-This is invalid SQL. In `baseline` mode, <Constant name="fusion" /> displays a warning so your project can continue running while still alerting you to the issue:
+This is invalid SQL. In `baseline` mode, <Constant name="dbtv2" /> displays a warning so your project can continue running while still alerting you to the issue:
 
 ```bash
 dbt0101: no viable alternative at input '(
@@ -140,14 +140,14 @@ dbt0101: no viable alternative at input '(
 
 #### Migration scenarios
 
-Migrating to <Constant name="fusion" /> can involve more than moving YAML around. Some scenarios that can make migration more involved include:
+Migrating to <Constant name="dbtv2" /> can involve more than moving YAML around. Some scenarios that can make migration more involved include:
 
 1. **Limited access to sources**: You don't have access to all the sources and models of a large dbt project.
 2. **Intricate Jinja workflows**: Your project uses post-hooks and introspection extensively.
-3. **Package compatibility**: Your project depends on packages that aren't yet <Constant name="fusion" />-compatible.
-4. **Unsupported SQL features**: Your models or sources use advanced data types (`STRUCT`, `ARRAY`, `GEOGRAPHY`) or built-in functions (`AI.PREDICT`, `JSON_FLATTEN`, `st_pointfromgeohash`) not yet supported by <Constant name="fusion_engine" />.
+3. **Package compatibility**: Your project depends on packages that aren't yet <Constant name="dbtv2" />-compatible.
+4. **Unsupported SQL features**: Your models or sources use advanced data types (`STRUCT`, `ARRAY`, `GEOGRAPHY`) or built-in functions (`AI.PREDICT`, `JSON_FLATTEN`, `st_pointfromgeohash`) not yet supported by <Constant name="dbtv2" />.
 
-Setting `static_analysis` to `baseline` mode lets you start using <Constant name="fusion" /> immediately while you address these scenarios incrementally. As you resolve compatibility issues, you can opt specific models or your entire project into `strict` mode for maximum validation guarantees.
+Setting `static_analysis` to `baseline` mode lets you start using <Constant name="dbtv2" /> immediately while you address these scenarios incrementally. As you resolve compatibility issues, you can opt specific models or your entire project into `strict` mode for maximum validation guarantees.
 
 ## Recapping the differences between engines
 
@@ -156,11 +156,11 @@ Setting `static_analysis` to `baseline` mode lets you start using <Constant name
 - Renders and runs models one at a time.
 - Never runs static analysis.
 
-<Constant name="fusion_engine" /> (baseline mode &mdash; default):
+<Constant name="dbtv2" /> (baseline mode &mdash; default):
 
 - Statically analyzes all models, catching most SQL errors while providing a familiar migration experience.
 
-<Constant name="fusion_engine" /> (strict mode):
+<Constant name="dbtv2" /> (strict mode):
 
 - Renders and statically analyzes all models before execution begins.
 - Guarantees nothing runs until the entire project is proven valid.
@@ -186,7 +186,7 @@ The best place to configure `static_analysis` is as a config on an individual mo
 
 ### Incrementally adopting strict mode
 
-Once you're comfortable with <Constant name="fusion" /> in baseline mode, you can incrementally opt models or directories into `strict` mode:
+Once you're comfortable with <Constant name="dbtv2" /> in baseline mode, you can incrementally opt models or directories into `strict` mode:
 
 <File name='dbt_project.yml'>
 
@@ -367,7 +367,7 @@ For more information, including CLI examples and an optional environment variabl
 
 ### When should I turn static analysis `off`?
 
-With baseline mode enabled by default, static analysis is less likely to block your runs. You should only disable it if <Constant name="fusion_engine" /> cannot parse SQL that is valid for your database of choice.
+With baseline mode enabled by default, static analysis is less likely to block your runs. You should only disable it if <Constant name="dbtv2" /> cannot parse SQL that is valid for your database of choice.
 
 This is a very rare occurrence. If you encounter this situation, please [open an issue](https://github.com/dbt-labs/dbt/issues) with an example of the failing SQL so we can update our parsers.
 

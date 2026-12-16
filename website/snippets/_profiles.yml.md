@@ -24,7 +24,7 @@ Only one `profiles.yml` file is required and it can manage multiple projects and
 
 <TabItem value="fusion" label="dbt v2">
 
-<Constant name="fusion"/> searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
+<Constant name="dbtv2"/> searches for the parent directory of `profiles.yml` in the following order and uses the first location it finds:
 
 1. `--profiles-dir` flag &mdash; Override for CI/CD or testing.
 2. <VersionBlock lastVersion="1.10">`DBT_PROFILES_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROFILES_DIR`</VersionBlock> environment variable
@@ -84,7 +84,7 @@ The easiest way to create and configure a `profiles.yml` file is to execute `dbt
 
 If your project has an existing `profiles.yml` file, running `dbt init` will prompt you to amend or overwrite it. If you select the existing adapter for configuration, dbt will automatically populate the existing values.
 
-You can also manually create the file and add it to the proper location. To configure an adapter manually, copy and paste the fields from the adapter setup instructions for [<Constant name="core" />](/docs/local/connect-data-platform/about-dbt-connections) or [<Constant name="fusion" />](/docs/local/profiles.yml) along with the appropriate values for each. 
+You can also manually create the file and add it to the proper location. To configure an adapter manually, copy and paste the fields from the adapter setup instructions for [<Constant name="core" />](/docs/local/connect-data-platform/about-dbt-connections) or [<Constant name="dbtv2" />](/docs/local/profiles.yml) along with the appropriate values for each. 
 
 ### Example configuration
 

@@ -276,7 +276,7 @@ where {{ column_name }} is null
 
 
 ## Running only data tests
-To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="core"/> and <Constant name="fusion"/>):
+To run data tests while excluding unit tests, use the `test_type` selector &mdash; this works across all engines (<Constant name="core"/> and <Constant name="dbtv2"/>):
 
 ```bash
 dbt test --select "test_type:data"
