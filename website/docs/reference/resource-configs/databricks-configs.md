@@ -1,9 +1,14 @@
 ---
 title: "Databricks configurations"
+sidebar_label: "Databricks"
 description: "Configure Databricks-specific settings for models in dbt, including file formats, table properties, and materializations."
 id: "databricks-configs"
 tags: ['Databricks', 'dbt v2', 'dbt v1']
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Databricks" connectionNote={<>Compute and <code>query_tags</code> can be set in <code>profiles.yml</code> and on a model.</>} summary="tables, columns, row filters, incremental models, Python models, compute, query tags, file formats, materialized views, streaming tables, and metric views." />
 
 ## Configuring tables
 
@@ -29,9 +34,9 @@ dbt-databricks v1.9 adds support for the `table_format: iceberg` config. Try it 
 | compression   | Set the compression algorithm.                                                                                                                                                                                                                                                                                                           | Optional    | SQL, Python     | `zstd`    |
 | skip_optimize<sup>7</sup>   | Skip the post-materialization `OPTIMIZE` operation for this model while keeping `zorder` / `liquid_clustered_by` / `auto_liquid_cluster` in the table definition. Available since dbt-databricks 1.12.2.                                                                                                                                 | Optional    | SQL, Python     | `skip_optimize: true`    |
 
-<sup>1</sup> `use_uniform` applies to <Constant name="fusion" /> only. `dbt-databricks` doesn't support this config yet &mdash; the adapter logs a warning and ignores the value. In `dbt-databricks`, use the [`use_managed_iceberg`](/reference/global-configs/databricks-changes#use-managed-iceberg) behavior flag instead.
+<sup>1</sup> `use_uniform` applies to <Constant name="dbtv2" /> only. `dbt-databricks` doesn't support this config yet &mdash; the adapter logs a warning and ignores the value. In `dbt-databricks`, use the [`use_managed_iceberg`](/reference/global-configs/databricks-changes#use-managed-iceberg) behavior flag instead.
 
-<sup>2</sup> When `table_format` is `iceberg`, `file_format` must be `delta`. This requirement applies to `dbt-databricks` only. In <Constant name="fusion" />, managed Iceberg tables use `parquet`.
+<sup>2</sup> When `table_format` is `iceberg`, `file_format` must be `delta`. This requirement applies to `dbt-databricks` only. In <Constant name="dbtv2" />, managed Iceberg tables use `parquet`.
 
 <sup>3</sup> When `liquid_clustered_by` is enabled, dbt-databricks issues an `OPTIMIZE` (Liquid Clustering) operation after each run. To disable this behavior, set the variable `DATABRICKS_SKIP_OPTIMIZE=true`, which can be passed into the dbt run command (`dbt run --vars "{'databricks_skip_optimize': true}"`) or set as an environment variable. See [issue #802](https://github.com/databricks/dbt-databricks/issues/802).
 
@@ -235,7 +240,7 @@ If you're using an older runtime:
 - Pin your `dbt-databricks` version to `1.10.x` 
 - Or upgrade to DBR 12.2 LTS or higher
 
-This breaking change affects all incremental strategies: `append`, `insert_overwrite`, `replace_where`, `delete+insert`, and `merge` (via intermediate table creation).
+This breaking change affects `append`, `insert_overwrite`, `delete+insert`, and `merge` (via intermediate table creation). The `replace_where` strategy first added name-based insertion in v1.11.7, but its behavior depends on the adapter version and runtime. See [The `replace_where` strategy](#the-replace_where-strategy).
 
 For more details on v1.11.0 changes, see the [dbt-databricks v1.11.0 changelog](https://github.com/databricks/dbt-databricks/blob/main/CHANGELOG.md).
 
@@ -607,7 +612,13 @@ dbt will run an [atomic `replace where` statement](https://docs.databricks.com/e
 
 :::caution
 
-`replace_where` inserts data into columns in the order provided, rather than by column name.  If you reorder columns and the data is compatible with the existing schema, you may silently insert values into an unexpected column.  If the incoming data is incompatible with the existing schema, you will instead receive an error.
+How `replace_where` matches columns depends on your `dbt-databricks` version and runtime:
+
+- v1.11.6 and earlier: Inserts data by column position.
+- v1.11.7 through v1.12.1: Inserts data by column name on SQL warehouses and Databricks Runtime 12.2 and above. On clusters running Databricks Runtime 12.2 to below 18.0, this fails with a syntax error when `incremental_predicates` are set. Upgrade to v1.12.2 or later.
+- v1.12.2 and later: Inserts data by column name on SQL warehouses and Databricks Runtime 18.0 and above. On older runtimes, inserts data by column position.
+
+When `replace_where` inserts by position, if you reorder columns and the data is compatible with the existing schema, you may silently insert values into an unexpected column. If the incoming data is incompatible with the existing schema, you will instead receive an error.
 
 :::
 

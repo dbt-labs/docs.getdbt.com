@@ -4,11 +4,11 @@ sidebar_label: "version"
 id: "version"
 ---
 
-The `--version` command-line flag returns information about the currently installed version of <Constant name="core" />, the <Constant name="platform_cli" />, or <Constant name="fusion_engine" />. This flag is not supported when invoking dbt in other <Constant name="dbt" /> runtimes (for example, the IDE or scheduled runs).
+The `--version` command-line flag returns information about the currently installed version of <Constant name="core" />, the <Constant name="platform_cli" />, or <Constant name="dbtv2" />. This flag is not supported when invoking dbt in other <Constant name="dbt" /> runtimes (for example, the IDE or scheduled runs).
 
 - **<Constant name="core" />** &mdash; Returns the installed version of <Constant name="core" /> and the versions of all installed adapters.
 - **<Constant name="platform_cli" />** &mdash; Returns the installed version of the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) and, for the other `dbt_version` values, the _latest_ version of the dbt runtime in <Constant name="dbt" />.
-- **<Constant name="fusion_engine" />** &mdash; Returns the installed <Constant name="fusion" /> version. Because the CLI and language server ship in a single binary, they always report the same version. Refer to [Version compatibility](/docs/dbt-versions/dbt-version-compatibility) for how this maps to the dbt VS Code extension.
+- **<Constant name="dbtv2" />** &mdash; Returns the installed <Constant name="dbtv2" /> version. Because the CLI and language server ship in a single binary, they always report the same version. Refer to [Version compatibility](/docs/dbt-versions/dbt-version-compatibility) for how this maps to the dbt VS Code extension.
 
 
 ## Versioning
@@ -43,7 +43,7 @@ Cloud CLI - 0.35.7 (fae78a6f5f6f2d7dff3cab3305fe7f99bd2a36f3 2024-01-18T22:34:52
 
 </File>
 
-<Constant name="fusion_engine" /> example:
+<Constant name="dbtv2" /> example:
 
 ```shell
 $ dbt --version

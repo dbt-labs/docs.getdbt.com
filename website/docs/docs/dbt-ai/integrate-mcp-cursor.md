@@ -17,7 +17,7 @@ After setting up your MCP server, you connect it to Cursor. Log in to Cursor and
 
 Choose your setup based on your workflow:
 - OAuth for <Constant name="dbt_platform" /> connections
-- CLI only if using <Constant name="core" /> or <Constant name="fusion_engine" /> locally. 
+- CLI only if using <Constant name="core" /> or <Constant name="dbtv2" /> locally. 
 - Configure environment variables if you're using them in your <Constant name="dbt_platform" /> account.
 
 ### OAuth or CLI
@@ -28,12 +28,12 @@ Click one of the following application links with Cursor open to automatically c
 
 <TabItem value="CLI only (dbt v1 and dbt v2)">
 
-Self-hosted configuration for users who only want to use dbt commands with <Constant name="core" /> or <Constant name="fusion_engine" /> (no <Constant name="dbt_platform" /> features).
+Self-hosted configuration for users who only want to use dbt commands with <Constant name="core" /> or <Constant name="dbtv2" /> (no <Constant name="dbt_platform" /> features).
 
-[Add <Constant name="core" /> or <Constant name="fusion" /> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
+[Add <Constant name="core" /> or <Constant name="dbtv2" /> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
 
 After clicking:
-1. Update <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> with the full path to your dbt project (the folder containing `dbt_project.yml`).
+1. Update `DBT_ENGINE_PROJECT_DIR` with the full path to your dbt project (the folder containing `dbt_project.yml`).
 2. Update `DBT_PATH` with the full path to your dbt executable:
    - macOS/Linux: Run `which dbt` in Terminal.
    - Windows: Run `where dbt` in Command Prompt or PowerShell.
@@ -54,7 +54,7 @@ AI features are enabled by default. Admins can [turn them off or back on anytime
 
 After clicking:
 1. Replace `<your-dbt-host-with-custom-subdomain>` with your actual host (for example, `abc123.us1.dbt.com`).
-2. (For <Constant name="dbt_platform" /> + CLI) Update <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> and `DBT_PATH` as described above.
+2. (For <Constant name="dbt_platform" /> + CLI) Update `DBT_ENGINE_PROJECT_DIR` and `DBT_PATH` as described above.
 3. Save the configuration.
 
 </TabItem>
@@ -85,7 +85,7 @@ Then update `env-file-path` with the absolute path to your `.env` file (for exam
 
 Remote MCP supports **OAuth** or **token-based** headers.
 
-- _Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts._
+- _Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts._
 - For either method, the MCP URL is `https://<Access URL>/api/ai/v1/mcp`. You can find the URL in <Constant name="dbt_platform"/> under **Account settings** &rarr; **Access URLs** &rarr; **MCP Endpoint URL**.
 - <MCPRemoteReadOnlyCredentials />
 

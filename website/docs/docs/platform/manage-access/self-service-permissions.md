@@ -61,6 +61,7 @@ The following tables outline the access that users have if they are assigned a D
 | Account-level permission| Owner | Member | Read-only license|  IT license  |
 |:------------------------|:-----:|:------:|:----------------:|:------------:|
 | Account settings        |   W   |   W    |         -        |       W      |
+| [AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider) |   W   |   W    |         -        |       R      |
 | Billing                 |   W   |   -    |         -        |       W      |
 | Invitations             |   W   |   W    |         -        |       W      |
 | Licenses                |   W   |   R    |         -        |       W      |
