@@ -3,17 +3,26 @@ title: Function configurations
 description: "Read this guide to learn about using function configurations in dbt."
 meta:
   resource_type: Functions
+  specific_configs: Function-specific configurations
 ---
 
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
 <VersionCallout version="1.11" /> 
 
+<IntroText>
+
+Functions (user-defined functions, or UDFs) let you define SQL or Python logic once in your dbt project and call it from other queries. Configs control where they are built and how they are selected, including schema, database, alias, and tags. You can set them in `dbt_project.yml`, in a function's properties YAML file, or with a `{{ config() }}` block in the function's SQL file.
+
+</IntroText>
+
 ## Available configurations
+
+<ConfigAvailableIntro meta={frontMatter.meta} />
+
 ### Function-specific configurations
 
-<ConfigResource meta={frontMatter.meta} />
+These configurations apply only to functions.
 
 <Tabs
   groupId="config-languages"
@@ -100,7 +109,8 @@ functions:
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 :::note Database, schema, and alias configuration
 Functions support `database`, `schema`, and `alias` configurations just like models. These determine where the function is created in your warehouse. The function will use the standard dbt configuration precedence (specific config > project config > target profile defaults).
@@ -193,6 +203,9 @@ Function configurations, like model configurations, are applied hierarchically. 
 Functions respect the same name-generation macros as models: [`generate_database_name`](/docs/build/custom-databases), [`generate_schema_name`](/docs/build/custom-schemas#how-does-dbt-generate-a-models-schema-name), and [`generate_alias_name`](/docs/build/custom-aliases).
 
 ### Examples
+
+The following examples show how to apply the `schema` config to all functions, to functions in your project only, to a single function, and with a `{{ config() }}` block in the function SQL file.
+
 #### Apply the `schema` configuration to all functions
 To apply a configuration to all functions, including those in any installed [packages](/docs/build/packages), nest the configuration directly under the `functions` key:
 
@@ -253,6 +266,8 @@ functions:
 ```
 
 </File>
+
+#### Apply a config in the function SQL file
 
 You can also set configs with a `{{ config() }}` block at the top of the function's SQL file:
 

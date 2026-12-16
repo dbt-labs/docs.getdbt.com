@@ -5,7 +5,7 @@ The dbt extension &mdash; available for [VS Code and Cursor](https://marketplace
 
 :::note
 
-This is the only official dbt Labs VS Code extension. Other extensions _can_ work alongside the dbt VS Code extension, but they aren't tested or supported by dbt Labs.
+This is the only official dbt VS Code extension. Other extensions _can_ work alongside the dbt VS Code extension, but they aren't tested or supported by dbt.
 
 :::
 
@@ -60,7 +60,7 @@ You're ready to use the dbt extension. Next, you can:
 - Follow the [getting started](#getting-started) workflow to finish setup.
 - [Upgrade your project to dbt v2](/docs/upgrade-to-dbt-extension) if you're migrating from v1.
 - [Sign in](/docs/sign-in-dbt-extension) to a <Constant name="dbt_platform" /> account if you want to use the extension's <Constant name="dbt_platform" /> capabilities, such as the **Catalog** tab.
-- Review the [limitations and unsupported features](/docs/dbt/supported-features#limitations).
+- Review the [limitations and unsupported features](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations).
 
 <Expandable alt_header="Install dbt v2 from the command line, if you haven't already.">
 
