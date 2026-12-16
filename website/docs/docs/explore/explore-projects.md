@@ -10,7 +10,8 @@ availability:
   access: paid_plan
   minPlan: starter
 ---
- 
+
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
 
 # Discover data with Catalog
 
@@ -217,6 +218,12 @@ Under the **Models** option, you can filter on model properties (access or mater
 <Constant name="catalog" /> builds on the functionality of the old navigation and introduces exciting new capabilities to enhance your experience. For more information, refer to [Global navigation](/docs/explore/global-navigation).
 
 </Expandable>
+
+### Wizard summary <Lifecycle status="preview" /> {#wizard-summary}
+
+<WizardSummaryCatalogSearch />
+
+For more information about <Constant name="wizard" />, refer to [About dbt Wizard in dbt platform](/docs/platform/wizard-platform#wizard-summary-in-catalog).
 
 ### Example of keyword search
 
