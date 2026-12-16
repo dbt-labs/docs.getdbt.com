@@ -29,7 +29,7 @@ To enable dbt State:
     pip install dbt-state
     ```
 
-- **<Constant name="core_v2" />**:
+- **<Constant name="dbtv2" />**:
 
     ```bash
     cd path/to/your/project

@@ -234,7 +234,7 @@ sources:
 ```
 
 This is not supported in <Constant name="dbtv1" />, because the two engines use different Jinja contexts when rendering YAML:
-- <Constant name="core_v2" /> registers project macros before rendering, so they're available to Jinja in the YAML.
+- <Constant name="dbtv2" /> registers project macros before rendering, so they're available to Jinja in the YAML.
 - In <Constant name="dbtv1" />, YAML files are rendered using a separate, restricted context that doesn't include project macros &mdash; only built-in Jinja functions like `env_var()` and `doc()`.
 
 For more information, refer to [Jinja support by file type](/reference/jinja-file-support).
@@ -633,7 +633,7 @@ In addition, accessing the `meta` dictionary itself (rather than a specific key)
 | Engine | `config.get('meta', default={})` |
 |--------|-----------------------------------|
 | <Constant name="dbtv1" /> | Does not work. |
-| <Constant name="core_v2" /> | Returns the full `meta` dictionary. |
+| <Constant name="dbtv2" /> | Returns the full `meta` dictionary. |
 </SimpleTable>
 
 To access custom configurations stored under `meta`, use the explicit methods:
