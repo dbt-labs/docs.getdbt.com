@@ -49,7 +49,7 @@ dbt defines `catalogs` in a single top-level file, `catalogs.yml`, that lives in
 
 <VersionBlock firstVersion="2.0">
 
-dbt defines `catalogs` in a single top-level file, `catalogs.yml`, that lives in the root of your project directory. We first introduced `catalogs.yml` in <Constant name="dbt" /> v1.10, and <Constant name="dbt" /> v1.12 added a new simpler spec (recommended). In <Constant name="fusion" />, the new spec is the default. To keep using the old spec, set `use_catalogs_v2: false` under `flags:` in `dbt_project.yml`.
+dbt defines `catalogs` in a single top-level file, `catalogs.yml`, that lives in the root of your project directory. We first introduced `catalogs.yml` in <Constant name="dbt" /> v1.10, and <Constant name="dbt" /> v1.12 added a new simpler spec (recommended). In <Constant name="dbtv2" />, the new spec is the default. To keep using the old spec, set `use_catalogs_v2: false` under `flags:` in `dbt_project.yml`.
 
 </VersionBlock>
 

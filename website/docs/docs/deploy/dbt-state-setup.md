@@ -11,13 +11,13 @@ import LagToleranceRecommendationsTip from '/snippets/_lag-tolerance-recommendat
 
 # Setting up dbt State
 
-This page walks you through setting up dbt State across <Constant name="core" />, <Constant name="fusion" />, and <Constant name="dbt_platform" />.
+This page walks you through setting up dbt State across <Constant name="core" />, <Constant name="dbtv2" />, and <Constant name="dbt_platform" />.
 
 ## Prerequisites
 
 Before you set up dbt State, make sure you have:
 
-- **A supported dbt version**: dbt State is natively available in <Constant name="dbt_platform" />, <Constant name="fusion_engine" />, and dbt v1.13. It's also available as a plugin for dbt v1.9–1.12.
+- **A supported dbt version**: dbt State is natively available in <Constant name="dbt_platform" />, <Constant name="dbtv2" />, and dbt v1.13. It's also available as a plugin for dbt v1.9–1.12.
 - **A supported data platform**: Snowflake, Databricks, BigQuery, or Redshift. More warehouses are on the roadmap.
 - **A dbt account**: dbt State uses your dbt account for authentication, even if you're running dbt locally or in a non-interactive environment like CI/CD pipelines or an external orchestrator. Refer to [About dbt State](/docs/deploy/dbt-state-about#signing-up-for-dbt-state) for sign-up details, and [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage) for pricing details.
 

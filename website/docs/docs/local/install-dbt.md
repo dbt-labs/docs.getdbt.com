@@ -10,7 +10,7 @@ import AboutFusion from '/snippets/_about-v2.md';
 
 <VersionBlock firstVersion="2.0">
 
-Get <Constant name="dbt" /> running on your machine in a few minutes. Installing dbt gives you <Constant name="fusion" /> by default: the current, free-to-use experience for v2. Choose your preferred installation method:
+Get <Constant name="dbt" /> running on your machine in a few minutes. Installing dbt gives you <Constant name="dbtv2" /> by default: the current, free-to-use experience for v2. Choose your preferred installation method:
 
 ## Install dbt
 
@@ -110,11 +110,11 @@ Common issues and resolutions:
     Yes. To test a new install without affecting your existing workflows, use a separate environment or virtual machine.
   </Expandable>
 - <Expandable alt_header="Can I download the Apache 2.0 runtime only?">
-    Yes if you need to use the Apache 2.0 runtime, you can [install open source dbt v2](/docs/local/install-dbt-v2), the open-source project behind <Constant name="fusion" />.
+    Yes if you need to use the Apache 2.0 runtime, you can [install open source dbt v2](/docs/local/install-dbt-v2), the open-source project behind <Constant name="dbtv2" />.
   </Expandable>
 - <Expandable alt_header="How do I uninstall a curl (install.sh) install?">
 
-  These steps apply only if you installed <Constant name="fusion" /> with the curl (`install.sh`) script. If you used pip, Homebrew, or winget, remove <Constant name="dbt" /> with that tool instead (for example, `pip uninstall dbt` or `brew uninstall dbt`).
+  These steps apply only if you installed <Constant name="dbtv2" /> with the curl (`install.sh`) script. If you used pip, Homebrew, or winget, remove <Constant name="dbt" /> with that tool instead (for example, `pip uninstall dbt` or `brew uninstall dbt`).
 
   1. **Uninstall dbt.** Run the built-in uninstall command to clear cached files and state. This also removes the binary for you:
 
@@ -146,7 +146,7 @@ Common issues and resolutions:
 <VersionBlock lastVersion="1.99">
 
 :::tip Want faster dbt?
-Upgrade to v2 to get <Constant name="fusion" /> &mdash; up to 30x faster performance, <Term id="lsp" /> features like autocomplete and inline errors, and more. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
+Upgrade to v2 to get <Constant name="dbtv2" /> &mdash; up to 30x faster performance, <Term id="lsp" /> features like autocomplete and inline errors, and more. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 :::
 
 ## Install <Constant name="core_v1" /> CLI

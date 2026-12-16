@@ -14,7 +14,7 @@ You set an environment variable outside your project, then read it in your proje
 You can use environment variables in both the <Constant name="dbt_platform" /> and local development:
 
 - **[<Constant name="dbt_platform" />](#env-vars-in-dbt-platform):** Set values at the project, environment, or job level, or set a personal override that applies only to your own work in the <Constant name="studio_ide" />.
-- **[Local development](#local-environment-variables):** Set values in your shell or in a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="fusion" /> or v1.12 or later. 
+- **[Local development](#local-environment-variables):** Set values in your shell or in a `.env` file, which works with the <Constant name="dbt" /> CLI and the dbt VS Code extension. Loading a `.env` file requires <Constant name="dbtv2" /> or v1.12 or later. 
 
 ## Environment variables in the dbt platform {#env-vars-in-dbt-platform}
 
@@ -82,11 +82,11 @@ If you change the value of an environment variable mid-session in the <Constant 
 
 :::info Add `.env` to your `.gitignore` file
 
-Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. In <Constant name="fusion"/> and v1.12 or later, the `dbt init` command includes `.env` in the generated `.gitignore` file. Earlier versions of v1 don't.
+Add `.env` to your `.gitignore` file to prevent sensitive credentials from being committed to version control. In <Constant name="dbtv2"/> and v1.12 or later, the `dbt init` command includes `.env` in the generated `.gitignore` file. Earlier versions of v1 don't.
 
 :::
 
-<Constant name="fusion"/> and v1.12 or later automatically load environment variables from a `.env` file. This helps you manage credentials and settings without hardcoding them in your `profiles.yml` or exposing them in your shell history. Earlier versions of v1 don't load `.env` files, so set variables in your shell profile (such as `~/.zshrc` or `~/.bashrc`) instead. The dbt VS Code extension has its own settings for environment variables and reads `.env` files differently from the CLI. Refer to [VS Code extension behavior](#vs-code-extension-behavior).
+<Constant name="dbtv2"/> and v1.12 or later automatically load environment variables from a `.env` file. This helps you manage credentials and settings without hardcoding them in your `profiles.yml` or exposing them in your shell history. Earlier versions of v1 don't load `.env` files, so set variables in your shell profile (such as `~/.zshrc` or `~/.bashrc`) instead. The dbt VS Code extension has its own settings for environment variables and reads `.env` files differently from the CLI. Refer to [VS Code extension behavior](#vs-code-extension-behavior).
 
 ### Using a `.env` file
 
@@ -125,10 +125,10 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
 
 Place your `.env` file in the project root and run dbt commands from that location.
 
-- <Constant name="fusion"/> loads the file _only_ from your current working directory and never searches parent directories. If you run commands from a different directory, dbt doesn't find a `.env` file in your project root.
+- <Constant name="dbtv2"/> loads the file _only_ from your current working directory and never searches parent directories. If you run commands from a different directory, dbt doesn't find a `.env` file in your project root.
 - v1.12 and later search for the file starting in your current working directory and then walk up through its parent directories.
 
-The `--project-dir` flag and the `DBT_PROJECT_DIR` and `DBT_ENGINE_PROJECT_DIR` environment variables don't change where dbt looks for `.env`. <Constant name="fusion"/> loads `.env` before it parses CLI options, so a `.env` file can itself set `DBT_PROJECT_DIR` or `DBT_ENGINE_PROJECT_DIR`. From v1.11, `DBT_ENGINE_PROJECT_DIR` is the preferred name, and `DBT_PROJECT_DIR` still works.
+The `--project-dir` flag and the `DBT_PROJECT_DIR` and `DBT_ENGINE_PROJECT_DIR` environment variables don't change where dbt looks for `.env`. <Constant name="dbtv2"/> loads `.env` before it parses CLI options, so a `.env` file can itself set `DBT_PROJECT_DIR` or `DBT_ENGINE_PROJECT_DIR`. From v1.11, `DBT_ENGINE_PROJECT_DIR` is the preferred name, and `DBT_PROJECT_DIR` still works.
 
 ### Local order of precedence
 
@@ -143,7 +143,7 @@ In the CLI, variables set in your shell always override values from the `.env` f
 
 dbt v1 and v2 handle the following cases differently:
 
-| Behavior | <Constant name="fusion"/> | v1.12 or later |
+| Behavior | <Constant name="dbtv2"/> | v1.12 or later |
 | --- | --- | --- |
 | Duplicate keys | The first definition wins. | The last definition wins. |
 | Syntax errors | dbt silently stops reading the file at the error, so variables after it aren't loaded. | dbt logs a warning that it couldn't parse the line and keeps loading later lines. |
@@ -180,7 +180,7 @@ In local development, keep secrets in your shell or in a `.env` file that you ex
 <Constant name="dbt_platform" /> encrypts the values of all custom environment variables at rest using an encryption key (for example, AWS KMS when your deployment is hosted on AWS). For values that are secret or otherwise sensitive, prefix the key with `DBT_ENV_SECRET_` for additional protection:
 
 - The UI and API mask the value.
-- <Constant name="dbt" /> scrubs the value from logs and error messages. In <Constant name="fusion" />, the value appears as `*****` everywhere.
+- <Constant name="dbt" /> scrubs the value from logs and error messages. In <Constant name="dbtv2" />, the value appears as `*****` everywhere.
 - dbt never records the value in artifacts.
 - You can only use the variable in `profiles.yml` and `packages.yml`. Using it in any other context returns an error. Refer to [`env_var`](/reference/dbt-jinja-functions/env_var) for details.
 

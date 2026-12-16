@@ -1,10 +1,10 @@
 import FusionDWH from '/snippets/_v2-dwh.md';
 
-Learn more about installing <Constant name="fusion" /> locally, along with important prerequisites, step-by-step installation instructions, troubleshooting common issues, and configuration guidance.
+Learn more about installing <Constant name="dbtv2" /> locally, along with important prerequisites, step-by-step installation instructions, troubleshooting common issues, and configuration guidance.
 
 ## Prerequisites
 
-Before installing <Constant name="fusion" />, ensure that you:
+Before installing <Constant name="dbtv2" />, ensure that you:
 
 - Have administrative privileges to install software on your local machine.
 - Are comfortable using a command-line interface (Terminal on macOS/Linux, PowerShell on Windows).

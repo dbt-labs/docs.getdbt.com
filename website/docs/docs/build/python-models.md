@@ -7,7 +7,7 @@ availability: all_users
 
 Note that only specific data platforms support `dbt-py` models. Check the [platform configuration pages](/reference/resource-configs) to confirm if Python models are supported. 
 
-Python models for Snowflake, BigQuery, and Databricks are supported in [<Constant name="fusion" />](/docs/introduction). Please refer to the [supported features](/docs/dbt/supported-features) page to learn more about <Constant name="fusion" />.
+Python models for Snowflake, BigQuery, and Databricks are supported in [<Constant name="dbtv2" />](/docs/introduction). Please refer to the [supported features](/docs/dbt/supported-features) page to learn more about <Constant name="dbtv2" />.
 
 We encourage you to:
 - Read [the original discussion](https://github.com/dbt-labs/dbt/discussions/5261) that proposed this feature.
@@ -68,7 +68,7 @@ models:
 <!--- TODO: how to make this image preview bigger? --->
 <Lightbox src="/img/docs/building-a-dbt-project/building-models/python-models/python-model-dag.png" title="SQL + Python, together at last" style="width:200%"/>
 
-The prerequisites for dbt Python models include using an adapter for a data platform that supports a fully featured Python runtime when using <Constant name="core" /> or <Constant name="fusion" /> engine. In a dbt Python model, all Python code is executed remotely on the platform. None of it is run by dbt locally. We believe in clearly separating _model definition_ from _model execution_. In this and many other ways, you'll find that dbt's approach to Python models mirrors its longstanding approach to modeling data in SQL.
+The prerequisites for dbt Python models include using an adapter for a data platform that supports a fully featured Python runtime when using <Constant name="core" /> or <Constant name="dbtv2" /> engine. In a dbt Python model, all Python code is executed remotely on the platform. None of it is run by dbt locally. We believe in clearly separating _model definition_ from _model execution_. In this and many other ways, you'll find that dbt's approach to Python models mirrors its longstanding approach to modeling data in SQL.
 
 We've written this guide assuming that you have some familiarity with dbt. If you've never before written a dbt model, we encourage you to start by first reading [dbt Models](/docs/build/models). Throughout, we'll be drawing connections between Python models and SQL models, as well as making clear their differences.
 

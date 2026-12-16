@@ -13,9 +13,9 @@ v2 ships in two distributions. Install dbt v2 for the full, recommended experien
 
 If you're using the <Constant name="dbt_platform" /> (including the <Constant name="platform_cli"/>), you don't need to manage dbt versions yourself. [Release tracks](/docs/dbt-versions/dbt-release-tracks) automatically keep you up to date and provide early access to new features.
 
-## <Constant name="fusion_engine" /> versioning
+## <Constant name="dbtv2" /> versioning
 
-<Constant name="fusion_engine"/> uses semantic versioning starting with version 2.0. To install or update <Constant name="fusion"/>, see [Install dbt](/docs/local/install-dbt?version=2).
+<Constant name="dbtv2"/> uses semantic versioning starting with version 2.0. To install or update <Constant name="dbtv2"/>, see [Install dbt](/docs/local/install-dbt?version=2).
 
 ### Latest release
 
@@ -26,7 +26,7 @@ If you're using the <Constant name="dbt_platform" /> (including the <Constant na
 
 ### Semantic versioning
 
-<Constant name="fusion" /> follows [semantic versioning](https://semver.org/):
+<Constant name="dbtv2" /> follows [semantic versioning](https://semver.org/):
 
 - **Major versions** (for example, v2 to v3) may include breaking changes. Deprecated functionality will stop working.
 - **Minor versions** (for example, v2.0 to v2.1) add features and are backwards compatible. They will not break project code that relies on documented functionality. Any deliberate behavior change ships behind a [behavior change flag](/reference/global-configs/behavior-changes), and we give advanced notice before the default flag value flips.
@@ -77,13 +77,13 @@ For example, suppose a fix is first released in a prerelease of a minor version.
 
 import V2ReleaseChannels from '/snippets/_v2-release-channels.md';
 
-<Constant name="fusion" /> is distributed through release channels:
+<Constant name="dbtv2" /> is distributed through release channels:
 
 <V2ReleaseChannels />
 
 Run `dbt system update` to get the latest stable release, or specify a channel with `dbt system update --version preview`.
 
-For current versions and release history, see [<Constant name="fusion"/> releases](/docs/dbt/dbt-releases).
+For current versions and release history, see [<Constant name="dbtv2"/> releases](/docs/dbt/dbt-releases).
 
 ### Checking your version
 
@@ -96,9 +96,9 @@ dbt v2 2.0.0
 
 ### Further reading
 
-- [Install <Constant name="fusion"/>](/docs/local/install-dbt?version=2): Install or update <Constant name="fusion_engine" />.
-- [<Constant name="fusion"/> releases](/docs/dbt/dbt-releases): View current versions and release history.
-- [Get started with <Constant name="fusion"/>](/docs/dbt/get-started-dbt): Learn about <Constant name="fusion" /> features and migration.
+- [Install <Constant name="dbtv2"/>](/docs/local/install-dbt?version=2): Install or update <Constant name="dbtv2" />.
+- [<Constant name="dbtv2"/> releases](/docs/dbt/dbt-releases): View current versions and release history.
+- [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt): Learn about <Constant name="dbtv2" /> features and migration.
 
 ## <Constant name="core" /> versioning
 
@@ -163,7 +163,7 @@ On <Constant name="legacy_deprecation_date" />, <Constant name="dbt" /> versions
 
 :::
 
-Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [<Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version), [<Constant name="fusion" />](/docs/local/install-dbt?version=2), or [<Constant name="core" />](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
+Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [<Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version), [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2), or [<Constant name="core" />](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
 
 ## Current version support
 

@@ -19,7 +19,7 @@ Use [<Constant name="dbt_platform" /> job scheduler](/docs/deploy/job-scheduler)
 
 <VersionBlock firstVersion="2.0">
 
-:::warning <Constant name="fusion" /> not supported for this beta
+:::warning <Constant name="dbtv2" /> not supported for this beta
 
 Orchestrating downstream exposures _isn’t_ available when your deployments use [**v2 Stable**](/docs/dbt-versions/dbt-release-tracks). Supported jobs must use [**v1 Latest**](/docs/dbt-versions/dbt-release-tracks) with the <Constant name="core" /> engine.
 

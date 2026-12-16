@@ -6,25 +6,25 @@ sidebar_label: "Upgrade to dbt v2"
 availability: local_all
 ---
 
-# Upgrade to <Constant name="fusion" />
+# Upgrade to <Constant name="dbtv2" />
 
-After [installing the dbt VS Code extension](/docs/install-dbt-extension), use the **Get started** panel to upgrade your project to <Constant name="fusion_engine" /> if you haven't already done so.
+After [installing the dbt VS Code extension](/docs/install-dbt-extension), use the **Get started** panel to upgrade your project to <Constant name="dbtv2" /> if you haven't already done so.
 
 :::note
 
-If you are already running <Constant name="fusion_engine" />, you must be on version `2.0.0-beta.66` or higher to use the upgrade tool.
+If you are already running <Constant name="dbtv2" />, you must be on version `2.0.0-beta.66` or higher to use the upgrade tool.
 
 :::
 
-The dbt extension provides two ways to upgrade your project to <Constant name="fusion" /> from the **Get started** panel:
+The dbt extension provides two ways to upgrade your project to <Constant name="dbtv2" /> from the **Get started** panel:
 
-- [**Agentic migration**:](#agentic-migration) Runs the <Constant name="core" />-to-<Constant name="fusion" /> migration with AI agents. Select this option in the **Check dbt v2 compatibility** step. Requires AI agents.
+- [**Agentic migration**:](#agentic-migration) Runs the <Constant name="core" />-to-<Constant name="dbtv2" /> migration with AI agents. Select this option in the **Check dbt v2 compatibility** step. Requires AI agents.
 - [**Manual CLI onboarding**:](#manual-cli-onboarding) Walks you through the upgrade in your terminal. Use this if you prefer the CLI or don't use AI agents.
 
 ## Agentic migration
 
 1. Select **Start with an agent** from the **Check dbt v2 compatibility** step.
-2. The extension installs the **Migrate <Constant name="core" /> to <Constant name="fusion" />** agent skill to your editor's skill folder, then opens your AI chat with a migration prompt.
+2. The extension installs the **Migrate <Constant name="core" /> to <Constant name="dbtv2" />** agent skill to your editor's skill folder, then opens your AI chat with a migration prompt.
 3. Click **Install & open chat** to continue. The chat opens with the migration prompt already loaded, so you can run it directly from the editor. No CLI commands are required.
 
 ## Manual CLI onboarding
@@ -40,11 +40,11 @@ You can start manual onboarding in either of the following ways:
 
 - From the **Get started** panel, select **Start manually in CLI** in the **Check dbt v2 compatibility** step.
 - Follow the prompts in the upgrade assistant to complete the upgrade.
-- Run ` dbtf compile` to verify your project is ready for <Constant name="fusion" />.
+- Run ` dbtf compile` to verify your project is ready for <Constant name="dbtv2" />.
 
 <Lightbox src="/img/docs/extension/v2-onboarding-complete.png" width="70%" title="The message received when you have completed upgrading your project to v2." />
 
-Once the upgrade is completed, you're ready to dive into all the features that <Constant name="fusion_engine" /> has to offer!
+Once the upgrade is completed, you're ready to dive into all the features that <Constant name="dbtv2" /> has to offer!
 
 Next, [sign in](/docs/sign-in-dbt-extension) to a <Constant name="dbt_platform" /> account if you want to use the extension's <Constant name="dbt_platform" /> capabilities.
 
@@ -77,7 +77,7 @@ If a `profiles.yml` file exists, the tool validates that your project is configu
 
 <Expandable alt_header="Ready to run dbt parse?">
 
-The tool parses your dbt project to check compatibility with <Constant name="fusion" />.
+The tool parses your dbt project to check compatibility with <Constant name="dbtv2" />.
   - If parsing fails, the tool can run [dbt-autofix](https://github.com/dbt-labs/dbt-autofix?tab=readme-ov-file#installation) to help resolve errors.
   - If you skip dbt-autofix, you can run it later or manually fix errors. The upgrade tool can't continue until parsing errors are resolved.
 
@@ -85,7 +85,7 @@ The tool parses your dbt project to check compatibility with <Constant name="fus
 
 <Expandable alt_header="Ready to run dbt compile with static analysis off?">
 
-After parsing succeeds, the tool compiles your project without static analysis. This mimics <Constant name="core" /> behavior by rendering Jinja into SQL while temporarily disabling <Constant name="fusion" />'s advanced SQL comprehension.
+After parsing succeeds, the tool compiles your project without static analysis. This mimics <Constant name="core" /> behavior by rendering Jinja into SQL while temporarily disabling <Constant name="dbtv2" />'s advanced SQL comprehension.
 
 </Expandable>
 
@@ -97,13 +97,13 @@ After parsing succeeds, the tool compiles your project without static analysis. 
 
 <Expandable alt_header="Ready to run dbt compile?">
 
-The tool compiles your project with full <Constant name="fusion" /> static analysis. This checks that your SQL code is valid in the context of your warehouse's tables and columns.
+The tool compiles your project with full <Constant name="dbtv2" /> static analysis. This checks that your SQL code is valid in the context of your warehouse's tables and columns.
 
     <Lightbox src="/img/docs/extension/v2-onboarding-complete.png" width="70%" title="The message received when you have completed upgrading your project to v2." />
 
 </Expandable>
 
-Once the upgrade is completed, you're ready to dive into all the features that <Constant name="fusion_engine" /> has to offer!
+Once the upgrade is completed, you're ready to dive into all the features that <Constant name="dbtv2" /> has to offer!
 
 Next, [sign in](/docs/sign-in-dbt-extension) to a <Constant name="dbt_platform" /> account if you want to use the extension's <Constant name="dbt_platform" /> capabilities.
 
@@ -112,7 +112,7 @@ Next, [sign in](/docs/sign-in-dbt-extension) to a <Constant name="dbt_platform" 
 
 ## Next steps
 
-Once you've upgraded your project to <Constant name="fusion" />, you can:
+Once you've upgraded your project to <Constant name="dbtv2" />, you can:
 
 - [Sign in](/docs/sign-in-dbt-extension) to a <Constant name="dbt_platform" /> account if you want to use the extension's <Constant name="dbt_platform" /> capabilities, such as the **Catalog** tab.
 - [Configure your local environment](/docs/configure-dbt-extension) to mirror your <Constant name="dbt_platform" /> environment and [set environment variables](/docs/configure-dbt-extension#configure-environment-variables) required by your project.
