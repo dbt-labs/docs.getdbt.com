@@ -50,8 +50,8 @@ Create an account scoped or project scoped service principal, then give it the p
 3. Click **Create service principal**.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
+  - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) users with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for a few permission sets, including **Job Creator**.
 
-    **Environment write access** limits which environment types the permission set can change: **Development**, **Staging**, **Production**, or **General**. It's only available for a few permission sets, like Job Creator.
 
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
