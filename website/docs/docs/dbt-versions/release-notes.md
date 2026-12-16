@@ -90,6 +90,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt v2 {#dbt-v2-december-2026}
 
+- **New:** In dbt v2.1, you can set [`external_libraries`](/reference/resource-configs/external_libraries) on a BigQuery JavaScript user-defined function so BigQuery loads libraries from Cloud Storage when it creates the function.
 - `dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 - **Enhancement:** You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit) to control how many violation rows are shown per check.
 - **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.

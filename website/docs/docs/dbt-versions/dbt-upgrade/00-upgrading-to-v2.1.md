@@ -56,6 +56,10 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
 
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
+### External libraries for BigQuery JavaScript UDFs
+
+In dbt v2.1, you can set [`external_libraries`](/reference/resource-configs/external_libraries) on a BigQuery JavaScript user-defined function. Set it to one `gs://` URI, or a list of URIs, for the JavaScript libraries BigQuery loads when it creates the function.
+
 ### Experimental features
 #### Test agents with dbt evals <Lifecycle status="Experimental" />
 

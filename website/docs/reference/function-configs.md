@@ -45,6 +45,7 @@ functions:
     [+](/reference/resource-configs/plus-prefix)[runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
     [+](/reference/resource-configs/plus-prefix)[entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
     [+](/reference/resource-configs/plus-prefix)[packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+    [+](/reference/resource-configs/plus-prefix)[external_libraries](/reference/resource-configs/external_libraries): [<string>] # optional, BigQuery JavaScript UDFs only, available in v2.1+
     [+](/reference/resource-configs/plus-prefix)snowflake:
       [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
 
@@ -69,6 +70,7 @@ functions:
       [runtime_version](/reference/resource-configs/runtime-version): <string> # required for Python UDFs
       [entry_point](/reference/resource-configs/entry-point): <string> # required for Python UDFs
       [packages](/reference/resource-configs/packages): [<string>] # optional, Python UDFs only
+      [external_libraries](/reference/resource-configs/external_libraries): [<string>] # optional, BigQuery JavaScript UDFs only, available in v2.1+
       snowflake:
         [quote_args](/reference/resource-configs/quote_args): true | false # optional, JavaScript UDFs on Snowflake only, available in 1.12+
       # standard configs that apply to functions
