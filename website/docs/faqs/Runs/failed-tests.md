@@ -39,7 +39,7 @@ If you ran `dbt test` locally with <Constant name="core" />:
 
 </TabItem>
 
-<TabItem value="local-v1">
+<TabItem value="local-v2">
 
 If you ran `dbt test` or `dbt build` locally with <Constant name="dbtv2" />:
 
