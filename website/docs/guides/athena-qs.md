@@ -4,7 +4,7 @@ description: "Connect dbt to Amazon Athena, then build, test, and schedule your 
 id: "athena"
 guide_group: 'start'
 guide_platforms: ['Amazon Athena']
-guide_order: 9
+guide_order: 6
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'athena'

@@ -4,7 +4,7 @@ description: "Connect dbt to Microsoft Fabric, then build, test, and schedule yo
 id: "microsoft-fabric"
 guide_group: 'start'
 guide_platforms: ['Microsoft Fabric']
-guide_order: 7
+guide_order: 4
 level: 'Beginner'
 icon: 'fabric'
 hide_table_of_contents: true

@@ -30,9 +30,8 @@ export const PLATFORMS = ['Snowflake', 'Databricks', 'BigQuery', 'Redshift', 'Mi
 export const VERSIONS = ['dbt v1', 'dbt v2'];
 
 // The quickstarts shown as tiles above the topic rows. New readers start on
-// dbt v2 or on dbt platform, so those come first. A guide listed here is left
-// out of its topic row so it doesn't show twice. It still shows in "View all"
-// and in search and filter results.
+// dbt v2 or on dbt platform, so those come first. These guides also show in
+// their topic row.
 export const START_TILES = [
   { id: 'dbt', name: 'dbt v2', note: 'Local, with VS Code' },
   { id: 'snowflake', name: 'Snowflake', note: 'On dbt platform' },
