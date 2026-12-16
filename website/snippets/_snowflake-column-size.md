@@ -19,7 +19,7 @@ dbt ls -s config.materialized:incremental,config.on_schema_change:sync_all_colum
 
     - **<Constant name="core" />**: `dbt-snowflake` v1.10.6 or later. For upgrade instructions, refer to [Upgrade adapters](/docs/local/install-dbt) in the <Constant name="core" /> installation instructions.
     - **<Constant name="dbt_platform" />**: Any release track (**v1 Latest**, **v1 Compatible**, **v1 Extended**, or **v1 Fallback**).
-    - **<Constant name="fusion_engine" />**: v2.0.0.
+    - **<Constant name="dbtv2" />**: v2.0.0.
 
     This ensures your incremental models can safely handle schema changes while maintaining required collation settings.
 </Expandable>

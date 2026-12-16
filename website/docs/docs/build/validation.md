@@ -17,7 +17,7 @@ The code that handles validation [can be found here](https://github.com/dbt-labs
 
 You can run validations from the <Constant name="dbt_platform" /> or the command line with the following [MetricFlow commands](/docs/build/metricflow-commands). In <Constant name="dbt" />, you need user credentials configured in your account settings to run `dbt sl validate` in the IDE or CLI, and deployment credentials to run it in CI.
 
-- For <Constant name="fusion" /> and dbt users in the <Constant name="platform_cli" /> or locally with a valid [`dbt_cloud.yml`](/reference/dbt_cloud.yml):
+- For <Constant name="dbtv2" /> and dbt users in the <Constant name="platform_cli" /> or locally with a valid [`dbt_cloud.yml`](/reference/dbt_cloud.yml):
 
   ```bash
   dbt sl validate
@@ -41,7 +41,7 @@ Validation behavior and availability differ depending on your environment and se
 
 | Environment | Who can use | Parsing | Semantic syntax | Data platform | How to run |
 | --- | --- | --- | --- | --- | --- |
-| <Constant name="fusion_engine"/>  | <Constant name="dbt_platform"/> users for full <Constant name="semantic_layer" /> features | ✅ | ✅ * | ✅ | - Parsing validations run automatically while generating the semantic manifest. <br></br> - When running in development, semantic syntax validations run automatically on <Constant name="dbt_platform"/> if [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is configured. If not, run manually using `mf validate-configs`. <br></br> - Data platform validations don't run automatically for <Constant name="fusion" />. You must run `dbt sl validate` to run data platform validations.|
+| <Constant name="dbtv2"/>  | <Constant name="dbt_platform"/> users for full <Constant name="semantic_layer" /> features | ✅ | ✅ * | ✅ | - Parsing validations run automatically while generating the semantic manifest. <br></br> - When running in development, semantic syntax validations run automatically on <Constant name="dbt_platform"/> if [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is configured. If not, run manually using `mf validate-configs`. <br></br> - Data platform validations don't run automatically for <Constant name="dbtv2" />. You must run `dbt sl validate` to run data platform validations.|
 | <Constant name="platform_cli"/>  | <Constant name="dbt_platform"/>  users | ✅ | ✅ | ✅ | Run any <Constant name="platform_cli"/>  command; validations execute automatically except data platform validations. You must run `dbt sl validate` to run data platform validations.|
 | <Constant name="core"/>  | Open source users | ✅ | ✅ | ❌ | Use <Constant name="core"/>  for parsing/builds. Run additional validation manually with the MetricFlow CLI. |
 | MetricFlow CLI | Open source users | ✅ | ✅ | ✅ | Run `mf validate-configs` locally to validate and test metrics. |

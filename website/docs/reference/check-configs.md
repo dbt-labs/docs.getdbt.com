@@ -5,7 +5,16 @@ availability:
   engine: v2
 meta:
   resource_type: Checks
+  specific_configs: Check-specific configurations
 ---
+
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
+
+<IntroText>
+
+Checks are SQL queries that assert standards about your project metadata before warehouse work runs. Configs control severity, whether a check is enabled, and how `--select` filters results (`selection_filter_on`). You can set them in `dbt_project.yml`, in a check's properties YAML file, or with a `{{ config() }}` block in the check's SQL file.
+
+</IntroText>
 
 ## Related documentation
 - [Checks](/docs/build/checks)
@@ -13,6 +22,12 @@ meta:
 - [`dbt check` command](/reference/commands/check)
 
 ## Available configurations
+
+<ConfigAvailableIntro meta={frontMatter.meta} />
+
+### Check-specific configurations
+
+These configurations apply only to checks.
 
 <Tabs
   groupId="config-languages"
@@ -32,8 +47,74 @@ meta:
 checks:
   [<resource-path>](/reference/resource-configs/resource-path):
     [+](/reference/resource-configs/plus-prefix)[severity](/reference/resource-configs/severity): error | warn
-    [+](/reference/resource-configs/plus-prefix)[enabled](/reference/resource-configs/enabled): true | false
     [+](/reference/resource-configs/plus-prefix)[selection_filter_on](/reference/resource-configs/selection-filter-on): column_name | [column_names] | none
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="property-yaml">
+
+<File name='checks/_checks.yml'>
+
+```yaml
+version: 2
+
+checks:
+  - name: check-name
+    config:
+      [severity](/reference/resource-configs/severity): error | warn
+      [selection_filter_on](/reference/resource-configs/selection-filter-on): column_name | [column_names] | none
+```
+
+</File>
+
+</TabItem>
+
+<TabItem value="config">
+
+<File name='checks/<check_name>.sql'>
+
+```sql
+{{ config(
+    severity = "error" | "warn",
+    selection_filter_on = "column_name" | ["column_names"] | "none"
+) }}
+
+select ...
+from {{ info_schema('models') }}
+where ...
+```
+
+</File>
+
+</TabItem>
+
+</Tabs>
+
+### General configurations
+
+General configurations apply across multiple resource types.
+
+<Tabs
+  groupId="config-languages"
+  defaultValue="project-yaml"
+  values={[
+    { label: 'Project YAML file', value: 'project-yaml', },
+    { label: 'Properties YAML file', value: 'property-yaml', },
+    { label: 'SQL config', value: 'config', },
+  ]
+}>
+
+<TabItem value="project-yaml">
+
+<File name='dbt_project.yml'>
+
+```yaml
+checks:
+  [<resource-path>](/reference/resource-configs/resource-path):
+    [+](/reference/resource-configs/plus-prefix)[enabled](/reference/resource-configs/enabled): true | false
     [+](/reference/resource-configs/plus-prefix)[tags](/reference/resource-configs/tags): string | [string]
     [+](/reference/resource-configs/plus-prefix)[meta](/reference/resource-configs/meta): {dictionary}
 ```
@@ -52,9 +133,7 @@ version: 2
 checks:
   - name: check-name
     config:
-      [severity](/reference/resource-configs/severity): error | warn
       [enabled](/reference/resource-configs/enabled): true | false
-      [selection_filter_on](/reference/resource-configs/selection-filter-on): column_name | [column_names] | none
       [tags](/reference/resource-configs/tags): string | [string]
       [meta](/reference/resource-configs/meta): {dictionary}
 ```
@@ -69,9 +148,7 @@ checks:
 
 ```sql
 {{ config(
-    severity = "error" | "warn",
     enabled = true | false,
-    selection_filter_on = "column_name" | ["column_names"] | "none",
     tags = ["string"],
     meta = {"key": "value"}
 ) }}
@@ -89,7 +166,7 @@ where ...
 
 ## Examples
 
-The following examples show common ways to configure checks.
+The following examples show how to set `severity: warn` and how to use `selection_filter_on` so `--select` scopes check results.
 
 ### Warn on check failure
 

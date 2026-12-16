@@ -60,12 +60,13 @@ This table outlines which month of the **v1 Latest** release track in <Constant 
 | [allow_jinja_file_extensions](/reference/global-configs/behavior-flags/allow_jinja_file_extensions) | 2026.5 | - | 1.12.0 | - | - |
 | [latest_version_pointer_enabled_by_default](/reference/global-configs/behavior-flags/latest_version_pointer_enabled_by_default) | 2026.5 | - | 1.12.0 | - | - |
 
-### Introduced in <Constant name="fusion" /> {#introduced-in-dbt-v2}
+### Introduced in <Constant name="dbtv2" /> {#introduced-in-dbt-v2}
 
-The following flags are specific to <Constant name="fusion" /> and have no equivalent in <Constant name="core" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
+The following flags are specific to <Constant name="dbtv2" /> and have no equivalent in <Constant name="core" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
 
 | Flag | Adapter | Default | Introduced | Becomes default |
 |---|---|---|---|---|
+| [use_v2_empty_sql_rewrite](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) | Snowflake, BigQuery, Databricks, Redshift, Apache Spark, DuckDB | `false` | 2.1.0b1 | Not yet set |
 | [require_resource_names_without_plus_prefix](/reference/global-configs/behavior-flags/require_resource_names_without_plus_prefix) | All | `false` | 2.0.0-preview.208 | Not yet set |
 | [use_catalogs_v2](/docs/build/iceberg/catalogs-yml?version=2#new-spec-recommended) | All | `true` | 2.0.0-preview.174 | 2.0.0 |
 | bigquery_noop_alter_relation_comment | BigQuery | `false` | 2.0.0-preview.124 | Not yet set |

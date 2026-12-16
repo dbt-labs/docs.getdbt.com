@@ -9,7 +9,7 @@ availability: local_all
 
 import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 
-# <Constant name="wizard" /> config reference <Lifecycle status="beta"/>
+# <Constant name="wizard" /> config reference <Lifecycle status="public_preview"/>
 
 <IntroText>
 
@@ -87,7 +87,7 @@ You can view more by running `wizard config --help`.
 
 #### AI model and API
 
-New <Constant name="wizard"/> CLI installs use dbt Labs-managed models out of the box. Refer to [Configure BYOK](/docs/dbt-ai/wizard-byok) to use a different provider.
+New <Constant name="wizard"/> CLI installs use dbt-managed models out of the box. Refer to [Configure BYOK](/docs/dbt-ai/wizard-byok) to use a different provider.
 
 <SimpleTable>
 

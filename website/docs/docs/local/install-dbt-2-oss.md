@@ -72,14 +72,14 @@ You can then use `dbto <command>` (or your chosen alias) instead of `dbt <comman
 
 ## What's not included
 
-The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="fusion" />, which adds the following on top of the open source layer:
+The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="dbtv2" />, which adds the following on top of the open source layer:
 
 - SQL comprehension and static analysis
 - <Term id="lsp" /> features (autocomplete, hover info, inline errors)
 - `dbt lint` and error diagnostics
 - dbt VS Code extension integration
 
-For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/dbt-availability).
+For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/supported-features).
 
 ## Contributing
 

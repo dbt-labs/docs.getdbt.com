@@ -12,7 +12,7 @@ availability:
 # About hybrid projects
 
 <IntroText>
-With hybrid projects, your organization can integrate local or externally deployed <Constant name="core" /> and <Constant name="fusion" /> workflows with the <Constant name="dbt_platform" /> by automatically uploading [artifacts](/reference/artifacts/dbt-artifacts) to the platform.
+With hybrid projects, your organization can integrate local or externally deployed <Constant name="core" /> and <Constant name="dbtv2" /> workflows with the <Constant name="dbt_platform" /> by automatically uploading [artifacts](/reference/artifacts/dbt-artifacts) to the platform.
 </IntroText>
 
 :::tip Available in public preview
@@ -24,7 +24,7 @@ You can upload artifacts such as [run_results.json](/reference/artifacts/run-res
 - Collaborate across projects by visualizing and using [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to models in hybrid projects.
 - View models and assets in [<Constant name="catalog" />](/docs/explore/explore-projects). To view <Constant name="catalog" />, you must have a [read-only seat](/docs/platform/manage-access/seats-and-users).
 
-Hybrid projects can also upload [semantic_manifest.json](/reference/artifacts/sl-manifest). In <Constant name="fusion" />, hybrid projects upload the artifact when the run generates it using the [latest Semantic Layer specification](/docs/build/latest-metrics-spec). In <Constant name="core" />, you can upload the semantic manifest from versions 1.11.16 and later, 1.12.6 and later, and 1.13.0b1 and later.
+Hybrid projects can also upload [semantic_manifest.json](/reference/artifacts/sl-manifest). In <Constant name="dbtv2" />, hybrid projects upload the artifact when the run generates it using the [latest Semantic Layer specification](/docs/build/latest-metrics-spec). In <Constant name="core" />, you can upload the semantic manifest from versions 1.11.16 and later, 1.12.6 and later, and 1.13.0b1 and later.
 
 ## Prerequisites
 
