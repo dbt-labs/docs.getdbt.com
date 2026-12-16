@@ -2,6 +2,7 @@
 title: "Add Exposures to your DAG"
 sidebar_label: "Exposures"
 id: "exposures"
+availability: all_users
 ---
 
 Exposures make it possible to define and describe a downstream use of your dbt project, such as in a dashboard, application, or data science pipeline. By defining exposures, you can then:
@@ -10,7 +11,7 @@ Exposures make it possible to define and describe a downstream use of your dbt p
 
 Exposures can be defined in two ways:
 - Manual &mdash; Declared [explicitly](/docs/build/exposures#declaring-an-exposure) in your project’s YAML files.
-- Automatic &mdash;  <Constant name="dbt" /> [creates and visualizes downstream exposures](/docs/cloud-integrations/downstream-exposures) automatically for supported integrations, removing the need for manual YAML definitions. These downstream exposures are stored in dbt’s metadata system, appear in [<Constant name="catalog" />](/docs/explore/explore-projects), and behave like manual exposures. However, they don’t exist in YAML files.
+- Automatic &mdash;  <Constant name="dbt" /> [creates and visualizes downstream exposures](/docs/platform-integrations/downstream-exposures) automatically for supported integrations, removing the need for manual YAML definitions. These downstream exposures are stored in dbt’s metadata system, appear in [<Constant name="catalog" />](/docs/explore/explore-projects), and behave like manual exposures. However, they don’t exist in YAML files.
 
 ### Declaring an exposure
 
@@ -82,8 +83,13 @@ dbt test -s +exposure:weekly_jaffle_report
 
 When we generate the [<Constant name="catalog" /> site](/docs/explore/explore-projects), you'll see the exposure appear:
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/docs/building-a-dbt-project/dbt-explorer-exposures.png" title="Exposures has a dedicated section, under the project name in dbt Catalog, which lists each exposure in your project."/>
+
 <Lightbox src="/img/docs/building-a-dbt-project/dag-exposures.png" title="Exposures appear as nodes in the dbt Catalog DAG. It displays an orange 'EXP' indicator within the node. "/>
+
+</DocCarousel>
 
 ## Related docs
 

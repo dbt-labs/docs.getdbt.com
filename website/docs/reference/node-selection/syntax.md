@@ -139,7 +139,7 @@ dbt run --select "selector:staging,tag:nightly"
 
 </Tabs>
 
-As your selection logic gets more complex, and becomes unwieldly to type out as command-line arguments, consider using a [yaml selector](/reference/node-selection/yaml-selectors).
+As your selection logic gets more complex, and becomes unwieldy to type out as command-line arguments, consider using a [yaml selector](/reference/node-selection/yaml-selectors).
 
 <VersionBlock lastVersion="1.11">
 You can use a predefined definition with the `--selector` flag. Note that when you're using `--selector`, dbt ignores `--select` and `--exclude`.
@@ -163,6 +163,3 @@ dbt ls --select "source_status:fresher+" # Shows sources updated since the last 
 dbt ls --select state:modified+ # Displays nodes modified in comparison to a previous state.
 dbt ls --select "result:<status>+" state:modified+ --state ./<dbt-artifact-path> # Lists nodes that match certain [result statuses](/reference/node-selection/syntax#the-result-status) and are modified.
 ```
-
-<Snippet path="discourse-help-feed-header" />
-<DiscourseHelpFeed tags="node-selection"/>

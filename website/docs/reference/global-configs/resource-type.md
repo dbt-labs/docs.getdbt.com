@@ -4,11 +4,22 @@ id: "resource-type"
 sidebar: "resource type"
 ---
 
-<VersionBlock firstVersion="1.9">
+The `--resource-type` and `--exclude-resource-type` flags include or exclude resource types from the `dbt build`, `dbt clone`, `dbt test`, and `dbt list` commands.
 
-The `--resource-type` and `--exclude-resource-type` flags include or exclude resource types from the `dbt build`, `dbt test`, `dbt clone`, and `dbt list` commands.
+<Expandable alt_header="Filtering test types with dbt test">
 
-</VersionBlock>
+Use the `test_type` selector to filter test types with `dbt test` &mdash; it works across all engines:
+
+- `dbt test --select test_type:unit` &mdash; runs only unit tests
+- `dbt test --select test_type:data` &mdash; runs only data tests
+
+If you're using dbt v1.9+, you can also use `--resource-type`:
+
+- `dbt test --resource-type unit_test` &mdash; runs only unit tests
+- `dbt test --resource-type test` &mdash; runs only data tests
+
+For more examples, see [test selection examples](/reference/node-selection/test-selection-examples).
+</Expandable>
 
 This means the flags enable you to specify which types of resources to include or exclude when running the commands, instead of targeting specific resources.
 
@@ -17,23 +28,6 @@ The `--exclude-resource-type` flag is only available in dbt version 1.8 and high
 :::
 
 The available resource types are:
-
-<VersionBlock lastVersion="1.10">
-
-- [`analysis`](/docs/build/analyses)
-- [`exposure`](/docs/build/exposures)
-- [`metric`](/docs/build/build-metrics-intro)
-- [`model`](/docs/build/models)
-- [`saved_query`](/docs/build/saved-queries)
-- [`seed`](/docs/build/seeds)
-- [`semantic_model`](/docs/build/semantic-models)
-- [`snapshot`](/docs/build/snapshots)
-- [`source`](/docs/build/sources)
-- [`test`](/docs/build/data-tests)
-- [`unit_test`](/docs/build/unit-tests)
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11"> 
 
 - [`analysis`](/docs/build/analyses)
 - [`exposure`](/docs/build/exposures)
@@ -47,8 +41,6 @@ The available resource types are:
 - [`source`](/docs/build/sources)
 - [`test`](/docs/build/data-tests)
 - [`unit_test`](/docs/build/unit-tests)
-</VersionBlock>
-
 
 ## Positive vs negative filters
 
@@ -120,21 +112,18 @@ dbt build --resource-type test
 
 </File>
 
-<VersionBlock firstVersion="1.9">
+### Include only data tests during testing
 
-### Include all data tests during testing
-
-Use the following command to only include data tests when running tests:
+To run only data tests (excluding unit tests) when using `dbt test`, use the `test_type` selector:
 
 <File name='Usage'>
 
 ```text
-dbt test --resource-type test
+dbt test --select test_type:data -- dbt v1 and dbt v2
+dbt test --resource-type test -- dbt v1 only
 ```
 
 </File>
-
-</VersionBlock>
 
 </Expandable>
 <Expandable alt_header="Exclude resource types">
@@ -163,19 +152,17 @@ dbt build --exclude-resource-type unit_test
 
 </File>
 
-<VersionBlock firstVersion="1.9">
+### Exclude unit tests during testing
 
-### Exclude all unit tests during testing
-
-Use the following command to exclude unit tests when running tests:
+To exclude unit tests when using `dbt test`, use the `test_type` selector to run only data tests:
 
 <File name='Usage'>
 
 ```text
-dbt test --exclude-resource-type unit_test
+dbt test --select test_type:data -- dbt v1 and dbt v2
+dbt test --exclude-resource-type unit_test -- dbt v1 only
 ```
 
 </File>
 
-</VersionBlock>
 </Expandable>

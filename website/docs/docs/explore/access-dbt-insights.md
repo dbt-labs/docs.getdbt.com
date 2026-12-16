@@ -4,9 +4,17 @@ description: "Learn how to access the dbt Insights interface and run queries"
 sidebar_label: "Access and run queries"
 tags: [dbt Insights]
 image: /img/docs/dbt-insights/insights-chart.jpg
+availability:
+  surface: platform
+  access: paid_plan
+  minPlan: enterprise
 ---
 
-# Access the dbt Insights interface <Lifecycle status="managed,managed_plus" />
+import InsightsLifecycle from '/snippets/_insights-lifecycle.md';
+
+# Access the dbt Insights interface <Lifecycle status="eol" />
+
+<InsightsLifecycle/>
 
 <IntroText>
 Learn how to access <Constant name="insights" />, run queries, and view results.
@@ -19,15 +27,13 @@ Learn how to access <Constant name="insights" />, run queries, and view results.
 - View the results of the query and its details using the **Data** or **Details** tabs
 - Create a visualization of your query results using the **Chart** tab
 - View the history of queries and their statuses (like Success, Error, Pending) using the **Query history** tab
-- Use <Constant name="copilot" /> to generate or edit SQL queries using natural language prompts
-- Integrate with [<Constant name="copilot" />](/docs/cloud/dbt-copilot), [<Constant name="catalog" />](/docs/explore/explore-projects), [<Constant name="studio_ide" />](/docs/cloud/studio-ide/develop-in-studio), and [<Constant name="canvas" />](/docs/cloud/canvas) to provide a seamless experience for data exploration, AI-assisted writing, and collaboration
 
 ## Access the dbt Insights interface
 
 Before accessing <Constant name="insights" />, ensure that the [prerequisites](/docs/explore/dbt-insights#prerequisites) are met.
 
 1. To access <Constant name="insights" />, select the **Insights** option in the navigation sidebar.
-2. If your [developer credentials](/docs/cloud/studio-ide/develop-in-studio#get-started-with-the-cloud-ide) aren’t set up, <Constant name="insights" /> will prompt you to set them up. The ability to query data is subject to warehouse provider permissions according to your developer credentials.
+2. If your [user credentials](/docs/platform/studio-ide/develop-in-studio#get-started-with-the-studio-ide) aren’t set up, <Constant name="insights" /> will prompt you to set them up. The ability to query data is subject to warehouse provider permissions according to your user credentials.
 3. Once your credentials are set up, you can write, run, and edit SQL queries in the <Constant name="insights" /> editor for existing models in your project. 
 
 ## Run queries
@@ -69,36 +75,6 @@ Let's use an example to illustrate how to run queries in <Constant name="insight
     order by 1
     ```
 
-### Use dbt Copilot 
-To make things easier, [use <Constant name="copilot" />](/docs/cloud/use-dbt-copilot#build-queries) to save time and explore other ways to analyze the data. <Constant name="copilot" /> can help you quickly update the query or generate a new one based on your prompt.
-
-1. Click the **<Constant name="copilot" />** icon in the Query console sidebar.
-2. In the dropdown menu above the <Constant name="copilot" /> prompt box, select **Generate SQL**.
-3. Enter your prompt in natural language and ask for a yearly breakdown of unique customers and total revenue.
-4. Click **↑** to submit your prompt.
-4. <Constant name="copilot" /> responds with:
-   - A summary of the query
-   - An explanation of the logic
-   - The SQL it generated
-   - Options to **Add** or **Replace** the existing query with the generated SQL
-5. Review the output and click **Replace** to use the <Constant name="copilot" />-generated SQL in your editor.
-6. Click **Run** to preview the results.
-
-<Lightbox src="/img/docs/dbt-insights/insights-copilot.png" width="60%" title="dbt Insights with dbt Copilot" />
-
-From here, you can:
-- Continue building or modifying the query using <Constant name="copilot" />.
-- Explore the [results](#view-results) in the **Data** tab.
-- [View metadata and query details](#view-details) in the **Details** tab.
-- [Visualize results](#chart-results) in the **Chart** tab.
-- Check the [**Query history**](#query-history) for status and past runs.
-- Use [**<Constant name="catalog" />**](#use-dbt-explorer) to explore model lineage and context.
-- If you want to save the query, you can click **Save Insight** in the [query console menu](/docs/explore/navigate-dbt-insights#query-console-menu) to save it for future reference.
-
-:::tip Want to turn a query into a model?
-You can access the [<Constant name="studio_ide" />](/docs/cloud/studio-ide/develop-in-studio) or [<Constant name="canvas" />](/docs/cloud/canvas) from the [Query console menu](/docs/explore/navigate-dbt-insights#query-console-menu) to promote your SQL into a reusable dbt model &mdash; all within <Constant name="dbt" />!
-:::
-
 ### View results
 
 Using the same example, you can perform some exploratory data analysis by running the query and:
@@ -110,7 +86,7 @@ Using the same example, you can perform some exploratory data analysis by runnin
 
 ### View details
 View the details of the query by clicking on the **Details** tab:
-- **Query metadata** &mdash; <Constant name="copilot" />-generated title and description, the supplied SQL, and corresponding compiled SQL.
+- **Query metadata** &mdash; The title and description, the supplied SQL, and corresponding compiled SQL.
 - **Connection details** &mdash; Relevant data platform connection information.
 - **Query details** &mdash; Query duration, status, column count, row count.
 
@@ -144,7 +120,7 @@ This integrated view allows you and your users to maintain your query workflow, 
 - Same search capabilities as <Constant name="catalog" />
 - Allows users to narrow down displayed objects by type
 - Hyperlink from SQL code `ref` to the corresponding <Constant name="catalog" /> page
-- View assets in more detail by opening with the full <Constant name="catalog" /> experience or open them in <Constant name="copilot" />.
+- View assets in more detail by opening with the full <Constant name="catalog" /> experience.
 
 To access <Constant name="catalog" />, click on the **<Constant name="catalog" />** icon in the [Query console sidebar menu](/docs/explore/navigate-dbt-insights#query-console-sidebar-menu).
 
@@ -156,7 +132,7 @@ Set the compilation environment to control how Jinja functions are rendered. Thi
 - Supports "typed" environments marked as `Production`, `Staging`, and/or `Development`.
 - Enables you to run <Constant name="semantic_layer" />. queries against staging environments (development environments not supported).
 - Still uses the individual user credentials, so users must have appropriate access to query `PROD` and `STG`. 
-- Changing the environment changes context for the <Constant name="catalog" /> view in <Constant name="insights" />, as well as the environment context during the handoff to <Constant name="catalog" /> and <Constant name="canvas" />. For example, switching to `Staging` in <Constant name="insights" /> and selecting **View in Catalog** will open the `Staging` view in <Constant name="catalog" />. 
+- Changing the environment changes context for the <Constant name="catalog" /> view in <Constant name="insights" />, as well as the environment context during the handoff to <Constant name="catalog" />. For example, switching to `Staging` in <Constant name="insights" /> and selecting **View in Catalog** will open the `Staging` view in <Constant name="catalog" />. 
 
 <Lightbox src="/img/docs/dbt-insights/insights-jinja-environment.png" width="90%" title="Set the environment for your Jinja context" />
 
@@ -173,7 +149,7 @@ Insights offers a robust save feature for quickly finding the queries you use mo
 
 
 ## Considerations 
-- <Constant name="insights" /> uses your development credentials to query. You have the ability to query against any object in your data warehouse that is accessible using your development credentials. 
+- <Constant name="insights" /> uses your user credentials to query. You have the ability to query against any object in your data warehouse that is accessible using your user credentials configured in **Account settings**. 
 - Every Jinja function uses [`defer --favor-state`](/reference/node-selection/defer) to resolve Jinja.
 
 <!-- this can move to another page -->

@@ -1,32 +1,60 @@
 ---
-title: "dbt AI and intelligence"
+title: "About AI and dbt"
 id: "about-dbt-ai"
-description: "Learn about dbt AI and intelligence"
-sidebar_label: "dbt AI and intelligence"
+description: "Learn about AI-powered features and agents in dbt that help you build, manage, and consume governed data at scale."
+sidebar_label: "About AI and dbt"
 hide_table_of_contents: true
 tags: [AI, Intelligence]
+availability: all_users
 ---
 
-# About dbt AI and intelligence
-
 <IntroText>
-dbt AI and intelligence is a suite of features that helps you use AI to accelerate your data analytics and intelligence workflows.
+Analytics engineering requires more than code generation &mdash; it requires understanding your data, how it connects, and what breaks when something changes. dbt brings purpose-built AI to that workflow, grounded in your project's lineage, tests, contracts, and metric definitions.
 </IntroText>
 
-Whether you're generating code, tests, and documentation with inline AI assistance, delegating complex workflows to autonomous agents, or building your own custom agents with MCP &mdash; dbt has you covered.
+import CopilotWizardDifferences from '/snippets/_copilot-wizard-diff.md';
 
-<div className="grid--2-col">
+<CopilotWizardDifferences/>
 
-<Card
-    title="dbt Copilot"
-    body="dbt's AI experience — bringing inline code assistance and autonomous agents (like the Developer agent) together across your analytics development lifecycle."
-    link="/docs/cloud/dbt-copilot-overview"
-    icon="dbt-copilot"/>
+## Explore dbt Wizard and AI
+
+<div style={{maxWidth: '1200px'}} className="grid--3-col">
 
 <Card
-    title="dbt MCP"
-    body="Build your own custom agents and copilots with the local or remote dbt MCP server."
-    link="/docs/dbt-ai/about-mcp"
-    icon="dbt-copilot"/>
+    title="About dbt Wizard"
+    body="Purpose-built AI for governed data development in dbt platform, Desktop, and CLI."
+    link="/docs/platform/wizard-overview"
+    icon="wizard"/>    
+
+<Card
+    title="dbt Wizard in dbt platform"
+    body="AI is on by default in your dbt platform account. Use dbt Wizard for governed dbt data development."
+    link="/docs/platform/wizard-platform"
+    icon="wizard"/>
+
+<Card
+    title="Wizard Desktop"
+    body="A native app for data authors and analysts. View rich data visualizations, data diffs, lineage, and more to get to your results faster than ever before."
+    link="/docs/dbt-ai/wizard-desktop"
+    icon="wizard"/>
+
+<Card
+    title="dbt Wizard CLI"
+    body="Install the dbt Wizard CLI and start a terminal session."
+    link="/docs/dbt-ai/wizard-cli"
+    icon="wizard"/>
 
 </div>
+
+## Explore the dbt MCP server
+
+<div style={{maxWidth: '1200px'}} className="grid--2-col">
+
+<Card
+    title="dbt MCP server"
+    body="Bring dbt structured context into any MCP-compatible AI tool."
+    link="/docs/dbt-ai/about-mcp"
+    icon="integration"/>
+
+</div>
+

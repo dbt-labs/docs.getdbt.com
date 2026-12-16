@@ -1,7 +1,13 @@
 ---
 title: "Microsoft SQL Server configurations"
+sidebar_label: "Microsoft SQL Server"
+description: "Configure Microsoft SQL Server-specific settings for dbt models, including supported materializations and T-SQL considerations."
 id: "mssql-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Microsoft SQL Server" summary="materializations, seeds, snapshots, indexes, and grants." />
 
 ## Materializations
 

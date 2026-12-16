@@ -1,5 +1,7 @@
 ---
 title: "Microsoft Azure Synapse DWH configurations"
+sidebar_label: "Microsoft Azure Synapse DWH"
+description: "Configure index and distribution settings for Microsoft Azure Synapse data warehouse tables in dbt."
 id: "azuresynapse-configs"
 ---
 

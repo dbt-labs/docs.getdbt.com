@@ -6,25 +6,25 @@ The following tools integrate with the dbt Semantic Layer:
 
 <Card
     title="Power BI"
-    link="/docs/cloud-integrations/semantic-layer/power-bi"
+    link="/docs/platform-integrations/semantic-layer/power-bi"
     body="Use reports to query the dbt Semantic Layer with Power BI and produce dashboards with trusted data."
     icon="pbi"/>
 
  <Card
     title="Tableau"
-    link="/docs/cloud-integrations/semantic-layer/tableau"
+    link="/docs/platform-integrations/semantic-layer/tableau"
     body="Learn how to connect to Tableau for querying metrics and collaborating with your team."
     icon="tableau-software"/>
   
   <Card
     title="Google Sheets"
-    link="/docs/cloud-integrations/semantic-layer/gsheets"
+    link="/docs/platform-integrations/semantic-layer/gsheets"
     body="Discover how to connect to Google Sheets for querying metrics and collaborating with your team."
     icon="google-sheets-logo-icon"/>
 
   <Card
     title="Microsoft Excel"
-    link="/docs/cloud-integrations/semantic-layer/excel"
+    link="/docs/platform-integrations/semantic-layer/excel"
     body="Connect to Microsoft Excel to query metrics and collaborate with your team. Available for Excel Desktop or Excel Online."
     icon="excel"/>
 
@@ -46,7 +46,7 @@ The following tools integrate with the dbt Semantic Layer:
     <Card
       title="Dot"
       link="https://docs.getdot.ai/integrations/semantic-layers/dbt-semantic-layer"
-      body="Enable everyone to analyze data with AI in Slack or Teams."
+      body="Connect Dot to the dbt Semantic Layer to ask questions in Slack, Microsoft Teams, or the web and get answers built on your metrics."
       icon="dot-ai"/>
       <a href="https://docs.getdot.ai/integrations/semantic-layers/dbt-semantic-layer"
       className="external-link"
@@ -59,10 +59,10 @@ The following tools integrate with the dbt Semantic Layer:
   <div className="card-container">
     <Card
       title="Hex"
-      link="https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration"
+      link="https://learn.hex.tech/docs/connect-to-data/integrations/dbt"
       body="Check out how to connect, analyze metrics, collaborate, and discover more data possibilities."
       icon="hex"/>
-      <a href="https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration#dbt-semantic-layer-integration"
+      <a href="https://learn.hex.tech/docs/connect-to-data/integrations/dbt"
       className="external-link"
       target="_blank"
       rel="noopener noreferrer">
@@ -143,4 +143,4 @@ The following tools integrate with the dbt Semantic Layer:
 
 </div><br />
 
-Before you connect to these tools, you'll need to first [set up the dbt Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) and [generate a service token](/docs/dbt-cloud-apis/service-tokens) to create **Semantic Layer Only** and **Metadata Only** permissions.
+Before you connect to these tools, you'll need to first [set up the dbt Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) and [generate a service token](/docs/dbt-apis/service-tokens) to create **Semantic Layer Only** and **Metadata Only** permissions.

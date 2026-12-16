@@ -4,9 +4,8 @@ id: metricflow-time-spine
 description: "MetricFlow expects a default time spine table called metricflow_time_spine"
 sidebar_label: "MetricFlow time spine"
 tags: [Metrics, Semantic Layer]
+availability: all_users
 ---
-<VersionBlock firstVersion="1.9">
-
 
 It's common in analytics engineering to have a date dimension or "time spine" table as a base table for different types of time-based joins and aggregations. The structure of this table is typically a base column of daily or hourly dates, with additional columns for other time grains, like fiscal quarters, defined based on the base column. You can join other tables to the time spine on the base column to calculate metrics like revenue at a point in time, or to aggregate to a specific time grain.
 
@@ -65,7 +64,6 @@ MetricFlow supports granularities ranging from milliseconds to years. Refer to t
 To create a time spine table from scratch, you can do so by adding the following code to your dbt project. 
 This example creates a time spine at an hourly grain and a daily grain: `time_spine_hourly` and `time_spine_daily`.
 
-<VersionBlock firstVersion="1.9">
 <File name="models/_models.yml">
   
 ```yaml
@@ -91,14 +89,12 @@ This example creates a time spine at an hourly grain and a daily grain: `time_sp
         granularity: day # set granularity at column-level for standard_granularity_column
 ```
 </File>
-</VersionBlock>
-
 - This example configuration shows a time spine model called  `time_spine_hourly` and `time_spine_daily`. It sets the time spine configurations under the `time_spine` key. 
 - The `standard_granularity_column` is the column that maps to one of our [standard granularities](/docs/build/dimensions?dimension=time_gran). This column must be set under the `columns` key and should have a grain that is finer or equal to any custom granularity columns defined in the same model.
   - It needs to reference a column defined under the `columns` key, in this case, `date_hour` and `date_day`, respectively.
   - It sets the granularity at the column-level using the `granularity` key, in this case, `hour` and `day`, respectively. 
 - MetricFlow will use the `standard_granularity_column` as the join key when joining the time spine table to another source table.
-- [The `custom_granularities` field](#custom-calendar), (available in <Constant name="dbt" /> Latest and dbt Core v1.9 and higher) lets you specify non-standard time periods like `fiscal_year` or `retail_month` that your organization may use.
+- [The `custom_granularities` field](#custom-calendar), (available in <Constant name="dbt" /> Latest and <Constant name="dbt" /> v1.9 and higher) lets you specify non-standard time periods like `fiscal_year` or `retail_month` that your organization may use.
   - The `column_name` field must reference a column that exists in the same model.
 
 For an example project, refer to our [Jaffle shop](https://github.com/dbt-labs/jaffle-sl-template/blob/main/models/marts/_models.yml) example.
@@ -311,17 +307,13 @@ and date_hour < dateadd(day, 30, current_timestamp())
 </File>
 
 
-</VersionBlock>
 
-
-## Custom calendar <Lifecycle status="Preview"/>
+## Custom calendar <Lifecycle status="public_preview"/>
 
 :::tip
 Check out our mini guide on [how to create a time spine table](/guides/mf-time-spine) to get started!
 :::
 
-
-<VersionBlock firstVersion="1.9">
 
 Custom date transformations can be complex, and organizations often have unique needs that can’t be easily generalized. Creating a custom calendar model allows you to define these transformations in SQL, offering more flexibility than native transformations in MetricFlow. This approach lets you map custom columns back to MetricFlow granularities, ensuring consistency while giving you control over the transformations.
 
@@ -365,8 +357,6 @@ models:
 
 #### Coming soon
 Note that features like calculating offsets and period-over-period will be supported soon!
-
-</VersionBlock>
 
 
 ## Related docs

@@ -3,10 +3,15 @@ title: Data test configurations
 description: "Read this guide to learn about using data test configurations in dbt."
 meta:
   resource_type: Data tests
+  specific_configs: Data test-specific configurations
 ---
-import ConfigResource from '/snippets/_config-description-resource.md';
-import ConfigGeneral from '/snippets/_config-description-general.md';
+import ConfigAvailableIntro from '/snippets/_config-available-intro.md';
 
+<IntroText>
+
+Data tests are SQL assertions that check the quality of your data. Configs control severity, failure storage, and which rows a test runs on. You can set them in `dbt_project.yml`, in properties YAML (common for generic tests), or with a `{{ config() }}` block in the test's SQL file (typical for singular tests).
+
+</IntroText>
 
 ## Related documentation
 
@@ -21,11 +26,11 @@ Data test configs are applied hierarchically, in the order of specificity outlin
 
 ## Available configurations
 
-Click the link on each configuration option to read more about what it can do.
+<ConfigAvailableIntro meta={frontMatter.meta} />
 
 ### Data test-specific configurations
 
-<ConfigResource meta={frontMatter.meta} />
+These configurations apply only to data tests.
 
 <Tabs
   groupId="config-languages"
@@ -121,7 +126,7 @@ data_tests:
 
 This configuration mechanism is supported for specific instances of generic tests only. To configure a specific singular test, you should use the `config()` macro in its SQL definition.
 
-Starting in <Constant name="core" /> v1.12, you can set [`sql_header`](/reference/resource-configs/sql_header) in the `config` of a generic data test at the model or column level of your `properties.yml`. Enable the [`require_sql_header_in_test_configs`](/reference/global-configs/behavior-changes#sql_header-in-test-configs) flag to use `config.sql_header` in your data tests.
+Starting in <Constant name="dbt" /> v1.12, you can set [`sql_header`](/reference/resource-configs/sql_header) in the `config` of a generic data test at the model or column level of your `properties.yml`. Enable the [`require_sql_header_in_test_configs`](/reference/global-configs/behavior-flags/require_sql_header_in_test_configs) flag to use `config.sql_header` in your data tests.
 
 
 </TabItem>
@@ -131,7 +136,8 @@ Starting in <Constant name="core" /> v1.12, you can set [`sql_header`](/referenc
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
+
 
 <Tabs
   groupId="config-languages"
@@ -229,6 +235,8 @@ This configuration mechanism is supported for specific instances of generic data
 
 ### Examples
 
+The following examples show how to tag a test, set severity defaults, disable package tests, use custom configs, and add descriptions.
+
 #### Add a tag to one test
 
 If a specific instance of a generic data test:
@@ -312,7 +320,7 @@ Given the config, the data test runs on a different Snowflake virtual warehouse 
 
 #### Add a description to generic and singular tests
 
-Starting from dbt v1.9 (also available to <Constant name="dbt" /> [release tracks](/docs/dbt-versions/cloud-release-tracks)), you can add [descriptions](/reference/resource-properties/data-tests#description) to both generic and singular tests.
+Starting from dbt v1.9 (also available to <Constant name="dbt" /> [release tracks](/docs/dbt-versions/dbt-release-tracks)), you can add [descriptions](/reference/resource-properties/data-tests#description) to both generic and singular tests.
 
 For a generic test, add the description in line with the existing YAML:
 
@@ -354,7 +362,7 @@ For more information refer to [Add a description to a data test](/reference/reso
 
 #### Set `sql_header` in a generic data test
 
-When the [`require_sql_header_in_test_configs`](/reference/global-configs/behavior-changes#sql_header-in-data-tests) flag is enabled, you can set [`sql_header`](/reference/resource-configs/sql_header) in the `config` of a generic data test so that the specified SQL runs before the test executes (for example, to set session parameters or add a comment):
+When the [`require_sql_header_in_test_configs`](/reference/global-configs/behavior-flags/require_sql_header_in_test_configs) flag is enabled, you can set [`sql_header`](/reference/resource-configs/sql_header) in the `config` of a generic data test so that the specified SQL runs before the test executes (for example, to set session parameters or add a comment):
 
 <File name="models/properties.yml">
 
