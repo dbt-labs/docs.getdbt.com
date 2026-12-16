@@ -12,13 +12,13 @@ To review the SQL that dbt runs, find the compiled SQL for the model, test, or o
   defaultValue="dbt v1"
   values={[
     { label: 'dbt v1', value: 'dbt-v1' },
-    { label: 'Local dbt v2', value: 'dbt-v2' },
+    { label: 'Local dbt v2', value: 'local-v2' },
     { label: 'Job runs (dbt v2)', value: 'jobs-dbt-v2' },
     { label: 'Studio IDE', value: 'platform-ide' },
   ]}
 >
 
-<TabItem value="dbt v1">
+<TabItem value="dbt-v1">
 
 If you ran a dbt command locally with <Constant name="core" />:
 
@@ -37,7 +37,7 @@ If you ran a dbt command locally with <Constant name="core" />:
 
 </TabItem>
 
-<TabItem value="local-fusion">
+<TabItem value="local-v2">
 
 If you ran a dbt command locally with <Constant name="dbtv2" />:
 
@@ -48,7 +48,7 @@ If you ran a dbt command locally with <Constant name="dbtv2" />:
 
 </TabItem>
 
-<TabItem value="fusion">
+<TabItem value="jobs-dbt-v2">
 
 If the command ran during a scheduled or deployed job on the <Constant name="fusion_engine" />:
 
