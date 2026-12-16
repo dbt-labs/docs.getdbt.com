@@ -5,6 +5,9 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Hero from '@site/src/components/hero';
 import SearchInput from '@site/src/components/searchInput';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y } from 'swiper/modules';
+import 'swiper/css';
 import styles from './styles.module.css';
 import {
   GROUPS,
@@ -15,14 +18,11 @@ import {
 
 // Variant B of the guides index page (layout experiment).
 // Search on top, then quickstart tiles for new readers and one row of small
-// guide cards per topic. A search or filter shows the matching guides as the
-// same cards. Filters sit in a sidebar, as on the current page.
+// guide cards per topic that swipes sideways. A search or filter shows the
+// matching guides as the same cards in a grid. Filters sit in a sidebar, as on the current page.
 
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
-
-// How many cards a topic shows before "View all": one row.
-const PREVIEW_COUNT = 3;
 
 const URL_PARAMS = { level: 'level', topic: 'topic' };
 
@@ -57,28 +57,31 @@ function FilterGroup({ legend, options, selected, counts, onToggle }) {
 // so a guide looks the same wherever it shows up.
 function GuideCard({ guide, band }) {
   return (
-    <li>
-      <Link
-        to={`/guides/${guide.id}`}
-        className={styles.card}
-        data-guides-band={band}
-      >
-        <span className={styles.cardTitle}>{guide.title}</span>
-        {guide.description && (
-          <span className={styles.cardText}>{guide.description}</span>
-        )}
-        {guide.level && <span className={styles.level}>{guide.level}</span>}
-      </Link>
-    </li>
+    <Link
+      to={`/guides/${guide.id}`}
+      className={styles.card}
+      data-guides-band={band}
+    >
+      <span className={styles.cardTitle}>{guide.title}</span>
+      {guide.description && (
+        <span className={styles.cardText}>{guide.description}</span>
+      )}
+      {guide.level && <span className={styles.level}>{guide.level}</span>}
+    </Link>
   );
 }
 
-// One topic: a heading and a row of guide cards.
-// Long topics show the first row, with a button to show the rest.
-function TopicSection({ section, expanded, onToggle }) {
-  const long = section.guides.length > PREVIEW_COUNT;
-  const visible =
-    long && !expanded ? section.guides.slice(0, PREVIEW_COUNT) : section.guides;
+// One topic: a heading and one row of guide cards. Topics with more cards
+// than fit swipe sideways, or move with the arrow buttons, so the page stays
+// short. Uses Swiper, like the site's other carousels.
+function TopicSection({ section }) {
+  const [swiper, setSwiper] = useState(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+
+  const syncEdges = (instance) =>
+    setEdges({ start: instance.isBeginning, end: instance.isEnd });
+
+  const canMove = !(edges.start && edges.end);
 
   return (
     <div className={styles.topic} id={`guides-topic-${section.key}`}>
@@ -87,22 +90,61 @@ function TopicSection({ section, expanded, onToggle }) {
           <h3>{section.title}</h3>
           {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
         </div>
-        {long && (
-          <button
-            type="button"
-            className={styles.textButton}
-            aria-expanded={expanded}
-            onClick={onToggle}
-          >
-            {expanded ? 'Show fewer' : `View all ${section.guides.length}`}
-          </button>
-        )}
+        <div className={styles.topicNav}>
+          <span className={styles.topicCount}>
+            {section.guides.length} guides
+          </span>
+          {canMove && (
+            <>
+              <button
+                type="button"
+                className={styles.arrow}
+                aria-label={`Previous ${section.title} guides`}
+                disabled={edges.start}
+                onClick={() => swiper?.slidePrev()}
+              >
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button
+                type="button"
+                className={styles.arrow}
+                aria-label={`Next ${section.title} guides`}
+                disabled={edges.end}
+                onClick={() => swiper?.slideNext()}
+              >
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </>
+          )}
+        </div>
       </div>
-      <ul className={styles.cards}>
-        {visible.map((guide) => (
-          <GuideCard key={guide.id} guide={guide} band="all" />
+      <Swiper
+        className={styles.row}
+        modules={[A11y]}
+        spaceBetween={12}
+        // A sliver of the next card shows on small screens as a hint to swipe.
+        slidesPerView={1.15}
+        breakpoints={{
+          640: { slidesPerView: 2.15, slidesPerGroup: 2 },
+          997: { slidesPerView: 3, slidesPerGroup: 3 },
+        }}
+        onSwiper={(instance) => {
+          setSwiper(instance);
+          syncEdges(instance);
+        }}
+        onSlideChange={syncEdges}
+        onReachBeginning={syncEdges}
+        onReachEnd={syncEdges}
+        onFromEdge={syncEdges}
+        onBreakpoint={syncEdges}
+        onResize={syncEdges}
+      >
+        {section.guides.map((guide) => (
+          <SwiperSlide key={guide.id} className={styles.slide}>
+            <GuideCard guide={guide} band="all" />
+          </SwiperSlide>
         ))}
-      </ul>
+      </Swiper>
     </div>
   );
 }
@@ -115,7 +157,6 @@ function GuidesVariantB({ quickstartData }) {
   const [levels, setLevels] = useState([]);
   const [topics, setTopics] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [openTopics, setOpenTopics] = useState([]);
 
   // Normalize guide data once. Group, topics, and order come from each
   // guide's own frontmatter: guide_group, guide_topics, guide_order.
@@ -300,7 +341,9 @@ function GuidesVariantB({ quickstartData }) {
             ) : (
               <ul className={styles.cards}>
                 {shown.map((guide) => (
-                  <GuideCard key={guide.id} guide={guide} band="results" />
+                  <li key={guide.id}>
+                    <GuideCard guide={guide} band="results" />
+                  </li>
                 ))}
               </ul>
             )}
@@ -330,12 +373,7 @@ function GuidesVariantB({ quickstartData }) {
               </h2>
               <div className={styles.topics}>
                 {sections.map((section) => (
-                  <TopicSection
-                    key={section.key}
-                    section={section}
-                    expanded={openTopics.includes(section.key)}
-                    onToggle={() => toggle(setOpenTopics)(section.key)}
-                  />
+                  <TopicSection key={section.key} section={section} />
                 ))}
               </div>
             </section>

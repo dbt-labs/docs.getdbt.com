@@ -94,18 +94,6 @@
   background: transparent;
 }
 
-.textButton {
-  min-height: 36px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--guides-text);
-  font-family: var(--ifm-font-family-base);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* Filter sidebar: a site card with the site's checkbox style. */
 
 .filters,
@@ -295,8 +283,54 @@
   margin-bottom: 0.75rem;
 }
 
-.topicHeader .textButton {
+.topicNav {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topicCount {
+  margin-right: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--guides-text-muted);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--guides-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--guides-text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.arrow:hover {
+  background: var(--guides-hover);
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
+/* The swiping row. Slides stretch so cards in a row share one height. */
+.row {
+  width: 100%;
+}
+
+.slide {
+  display: flex;
+  height: auto;
 }
 
 .topic h3 {
