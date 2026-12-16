@@ -66,7 +66,7 @@ The <Constant name="wizard" /> panel contains:
 
 <WizardAgentModes />
 
-<Lightbox src="/img/docs/dbt-platform/wizard-modes.png" width="60%" title="The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals." />
+<Lightbox src="/img/docs/dbt-platform/wizard-agent-modes.png" width="60%" title="The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals." />
 
 </Expandable>
 
