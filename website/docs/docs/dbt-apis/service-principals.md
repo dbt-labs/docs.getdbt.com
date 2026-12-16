@@ -93,7 +93,6 @@ Create an account scoped or project scoped service principal, then give it the p
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
   -  Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
-    Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has Cost Insights, and Semantic Layer Only only appears if your account has the <Constant name="semantic_layer" />. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
