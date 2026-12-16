@@ -56,12 +56,6 @@ For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases)
 Most of the workflows in [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) apply here too &mdash; the prompts work the same in <Constant name="studio_ide" /> and the <Constant name="wizard" /> home tab.
 :::
 
-## Wizard summary in Catalog <Lifecycle status="preview" /> {#wizard-summary-in-catalog}
-
-<WizardSummaryCatalogSearch />
-
-For search filters and other Catalog search features, refer to [Discover data with Catalog](/docs/explore/explore-projects#search-resources).
-
 ## Supported AI providers
 
 <WizardSupportedProviders />
@@ -94,6 +88,12 @@ If <Constant name="wizard" /> isn't available, confirm that your plan is eligibl
 ## Debug job failures {#debug-job-failures}
 
 <WizardDebugFailedRuns />
+
+## Wizard summary in Catalog <Lifecycle status="preview" /> {#wizard-summary-in-catalog}
+
+<WizardSummaryCatalogSearch />
+
+For search filters and other Catalog search features, refer to [Discover data with Catalog](/docs/explore/explore-projects#search-resources).
 
 ## Trial and usage credits
 
