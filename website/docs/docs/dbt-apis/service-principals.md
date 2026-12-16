@@ -20,8 +20,7 @@ A service principal owns the permissions, and its service tokens do the logging 
 1. [Create a service principal](#create-a-service-principal) and choose its permissions.
 2. [Add a service token](#add-a-service-token) to it, then give that token to your tool.
 
-- A service principal can have multiple service tokens, so you can rotate a token without downtime.
-- dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
+Note that a service principal can have multiple service tokens, so you can rotate a token without downtime. dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
 Every service principal is either account scoped or project scoped:
 
