@@ -19,7 +19,7 @@ export const TOPICS = ['Quickstart', 'AI', 'Migration', 'dbt v2 upgrade', 'Orche
 
 
 // The six most-visited quickstarts. Every other quickstart shows in the
-// "Get started" row, so this list only changes if the top six change.
+// "Get started" list, so this list only changes if the top six change.
 export const START_TILES = [
   { id: 'dbt', name: 'dbt v2', note: 'Quickstart' },
   { id: 'snowflake', name: 'Snowflake', note: 'Quickstart' },

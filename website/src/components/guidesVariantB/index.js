@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -13,11 +13,15 @@ import {
 } from './config';
 
 // Variant B of the guides index page (layout experiment).
-// Three bands: start (top quickstarts), jump to a topic (built from the groups),
-// and browse by topic (filters, search, and one swipeable row of cards per topic).
+// Search and filters on top, then quickstart tiles for new readers and one
+// plain list of links per topic. A search or filter swaps the page for a
+// flat list of matching guides.
 
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
+
+// How many links a topic shows before "View all".
+const PREVIEW_COUNT = 5;
 
 const URL_PARAMS = { level: 'level', topic: 'topic' };
 
@@ -31,125 +35,72 @@ function FilterGroup({ legend, options, selected, counts, onToggle }) {
   return (
     <fieldset className={styles.filterGroup}>
       <legend className={styles.filterLegend}>{legend}</legend>
-      {options.map((option) => (
-        <label key={option} className={styles.filterOption}>
-          <input
-            type="checkbox"
-            checked={selected.includes(option)}
-            onChange={() => onToggle(option)}
-          />
-          <span className={styles.filterName}>{option}</span>
-          <span className={styles.filterCount}>{counts[option] || 0}</span>
-        </label>
-      ))}
+      <div className={styles.filterOptions}>
+        {options.map((option) => (
+          <label key={option} className={styles.filterOption}>
+            <input
+              type="checkbox"
+              checked={selected.includes(option)}
+              onChange={() => onToggle(option)}
+            />
+            <span className={styles.filterName}>{option}</span>
+            <span className={styles.filterCount}>{counts[option] || 0}</span>
+          </label>
+        ))}
+      </div>
     </fieldset>
   );
 }
 
-function GuideCard({ guide }) {
-  return (
-    <Link to={`/guides/${guide.id}`} className={styles.card} data-guides-band="all">
-      <span className={styles.cardMeta}>
-        {guide.level && <span className={styles.level}>{guide.level}</span>}
-        {guide.topics[0] && <span className={styles.cardTopic}>{guide.topics[0]}</span>}
-      </span>
-      <span className={styles.cardTitle}>{guide.title}</span>
-      {guide.description && (
-        <span className={styles.cardDescription}>{guide.description}</span>
-      )}
-      <span className={styles.cardCta} aria-hidden="true">
-        Open guide →
-      </span>
-    </Link>
-  );
-}
-
-// One topic: a row of cards you can swipe, scroll, or page with the arrows.
-// "See all" opens the row into a grid so nothing stays hidden behind the swipe.
-function TopicRow({ section, expanded, forced, onToggle }) {
-  const trackRef = useRef(null);
-  const [edges, setEdges] = useState({ prev: false, next: false });
-
-  const measure = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const max = track.scrollWidth - track.clientWidth;
-    setEdges({ prev: track.scrollLeft > 4, next: track.scrollLeft < max - 4 });
-  }, []);
-
-  useEffect(() => {
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [measure, expanded, section.guides.length]);
-
-  const page = (direction) => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollBy({ left: direction * track.clientWidth * 0.9, behavior: 'smooth' });
-  };
-
-  const scrollable = !expanded && (edges.prev || edges.next);
+// One topic: a heading and a plain list of guide links.
+// Long topics show the first few links, with a button to show the rest.
+function TopicList({ section, expanded, onToggle }) {
+  const long = section.guides.length > PREVIEW_COUNT;
+  const visible =
+    long && !expanded ? section.guides.slice(0, PREVIEW_COUNT) : section.guides;
 
   return (
-    <div className={styles.section} id={`guides-topic-${section.key}`}>
-      <div className={styles.sectionHeader}>
-        <div>
-          <h3>
-            {section.title}{' '}
-            <span className={styles.sectionCount}>({section.guides.length})</span>
-          </h3>
-          {section.blurb && <p>{section.blurb}</p>}
-        </div>
-        <div className={styles.sectionControls}>
-          {!forced && (scrollable || expanded) && (
-            <button
-              type="button"
-              className={styles.seeAll}
-              aria-expanded={expanded}
-              onClick={onToggle}
-            >
-              {expanded ? 'Show less' : `See all ${section.guides.length}`}
-            </button>
-          )}
-          {scrollable && (
-            <>
-              <button
-                type="button"
-                className={styles.arrow}
-                aria-label={`Previous guides in ${section.title}`}
-                disabled={!edges.prev}
-                onClick={() => page(-1)}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className={styles.arrow}
-                aria-label={`Next guides in ${section.title}`}
-                disabled={!edges.next}
-                onClick={() => page(1)}
-              >
-                →
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-      <ul
-        ref={trackRef}
-        className={expanded ? styles.cardGrid : styles.cardTrack}
-        onScroll={measure}
-        tabIndex={expanded ? undefined : 0}
-        aria-label={`${section.title} guides`}
-      >
-        {section.guides.map((guide) => (
+    <div className={styles.topic} id={`guides-topic-${section.key}`}>
+      <h3>{section.title}</h3>
+      {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
+      <ul className={styles.topicLinks}>
+        {visible.map((guide) => (
           <li key={guide.id}>
-            <GuideCard guide={guide} />
+            <Link to={`/guides/${guide.id}`} data-guides-band="all">
+              {guide.title}
+            </Link>
           </li>
         ))}
       </ul>
+      {long && (
+        <button
+          type="button"
+          className={styles.textButton}
+          aria-expanded={expanded}
+          onClick={onToggle}
+        >
+          {expanded ? 'Show fewer' : `View all ${section.guides.length}`}
+        </button>
+      )}
     </div>
+  );
+}
+
+// A search or filter result: title, description, level, and topic on one row.
+function ResultRow({ guide }) {
+  return (
+    <li className={styles.result}>
+      <div className={styles.resultMain}>
+        <Link to={`/guides/${guide.id}`} data-guides-band="results">
+          {guide.title}
+        </Link>
+        {guide.description && <p>{guide.description}</p>}
+      </div>
+      <div className={styles.resultMeta}>
+        {guide.level && <span className={styles.level}>{guide.level}</span>}
+        {guide.topics[0] && <span>{guide.topics[0]}</span>}
+      </div>
+    </li>
   );
 }
 
@@ -192,8 +143,11 @@ function GuidesVariantB({ quickstartData }) {
 
   // Read filters from the URL on load so filtered views can be shared.
   useEffect(() => {
-    setLevels(readParam(URL_PARAMS.level).filter((v) => LEVELS.includes(v)));
-    setTopics(readParam(URL_PARAMS.topic).filter((v) => TOPICS.includes(v)));
+    const urlLevels = readParam(URL_PARAMS.level).filter((v) => LEVELS.includes(v));
+    const urlTopics = readParam(URL_PARAMS.topic).filter((v) => TOPICS.includes(v));
+    setLevels(urlLevels);
+    setTopics(urlTopics);
+    if (urlLevels.length || urlTopics.length) setFiltersOpen(true);
   }, []);
 
   // Keep the URL in sync with the selected filters.
@@ -235,7 +189,7 @@ function GuidesVariantB({ quickstartData }) {
 
   const sections = GROUPS.map((group) => ({
     ...group,
-    guides: shown.filter((guide) => guide.group === group.key),
+    guides: guides.filter((guide) => guide.group === group.key),
   })).filter((section) => section.guides.length > 0);
 
   const toggle = (setter) => (value) =>
@@ -251,7 +205,8 @@ function GuidesVariantB({ quickstartData }) {
     setTopics([]);
   };
 
-  const hasFilters = Boolean(search.trim()) || levels.length > 0 || topics.length > 0;
+  const activeFilters = levels.length + topics.length;
+  const hasFilters = Boolean(search.trim()) || activeFilters > 0;
 
   return (
     <Layout>
@@ -264,137 +219,106 @@ function GuidesVariantB({ quickstartData }) {
         <link rel="canonical" href={`${siteConfig.url}/guides`} />
       </Head>
 
-      <header className={styles.hero}>
-        <div className={styles.container}>
+      <div className={`${styles.container} ${styles.page}`}>
+        <header className={styles.hero}>
           <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroIntro}>{INTRO}</p>
+        </header>
+
+        <div className={styles.toolbar}>
+          <label className={styles.search}>
+            <span className={styles.srOnly}>Search guides</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search guides"
+            />
+          </label>
+          <button
+            type="button"
+            className={styles.filtersToggle}
+            aria-expanded={filtersOpen}
+            aria-controls="guides-filters"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            Filters{activeFilters > 0 ? ` (${activeFilters})` : ''}
+          </button>
+          {hasFilters && (
+            <button type="button" className={styles.textButton} onClick={clearAll}>
+              Clear all
+            </button>
+          )}
         </div>
-      </header>
 
-      <div className={`${styles.container} ${styles.bands}`}>
-        <section className={styles.startBand} aria-labelledby="guides-start">
-          <div className={styles.bandHeader}>
-            <h2 id="guides-start">New to dbt? Pick a quickstart</h2>
-            <p>Each one takes you from zero to a working dbt project.</p>
-          </div>
-          <div className={styles.tiles}>
-            {START_TILES.filter((tile) => byId[tile.id]).map((tile) => (
-              <Link
-                key={tile.id}
-                to={`/guides/${tile.id}`}
-                className={styles.tile}
-                data-guides-band="start"
-              >
-                <span className={styles.tileName}>{tile.name}</span>
-                <span className={styles.tileNote}>{tile.note}</span>
-              </Link>
-            ))}
-          </div>
-          <p className={styles.startExtras}>
-            <a href="#guides-topic-start">
-              See all {guides.filter((guide) => guide.group === 'start').length} quickstarts
-            </a>
-          </p>
-        </section>
+        <div id="guides-filters" className={styles.filters} hidden={!filtersOpen}>
+          <FilterGroup
+            legend="Level"
+            options={LEVELS}
+            selected={levels}
+            counts={counts.level}
+            onToggle={toggle(setLevels)}
+          />
+          <FilterGroup
+            legend="Topic"
+            options={TOPICS}
+            selected={topics}
+            counts={counts.topic}
+            onToggle={toggle(setTopics)}
+          />
+        </div>
 
-        <section aria-labelledby="guides-next">
-          <div className={styles.bandHeader}>
-            <h2 id="guides-next">Finished a quickstart? Jump to a topic</h2>
-          </div>
-          <nav className={styles.jump} aria-label="Jump to a topic">
-            {sections.map((section) => (
-              <a
-                key={section.key}
-                href={`#guides-topic-${section.key}`}
-                className={styles.jumpChip}
-              >
-                {section.title}
-                <span className={styles.jumpCount}>{section.guides.length}</span>
-              </a>
-            ))}
-          </nav>
-        </section>
-
-        <section aria-labelledby="guides-all" className={styles.browseBand}>
-          <div className={styles.bandHeader}>
-            <h2 id="guides-all">Browse by topic</h2>
-            <p>Swipe a row, or filter and search across all guides.</p>
-          </div>
-
-          <div className={styles.browse}>
-            <aside className={styles.filters} aria-label="Filters">
-              <div className={styles.filtersHeader}>
-                <button
-                  type="button"
-                  className={styles.filtersToggle}
-                  aria-expanded={filtersOpen}
-                  onClick={() => setFiltersOpen((open) => !open)}
-                >
-                  Filter by
-                  <span aria-hidden="true">{filtersOpen ? ' −' : ' +'}</span>
-                </button>
-                <button
-                  type="button"
-                  className={styles.clearButton}
-                  onClick={clearAll}
-                  disabled={!hasFilters}
-                >
-                  Clear all
-                </button>
+        {hasFilters ? (
+          <section aria-labelledby="guides-results">
+            <h2 id="guides-results" className={styles.resultCount} aria-live="polite">
+              Showing {shown.length} of {guides.length} guides
+            </h2>
+            {shown.length === 0 ? (
+              <p>No guides match. Clear a filter or try a different search.</p>
+            ) : (
+              <ul className={styles.results}>
+                {shown.map((guide) => (
+                  <ResultRow key={guide.id} guide={guide} />
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : (
+          <>
+            <section className={styles.startBand} aria-labelledby="guides-start">
+              <h2 id="guides-start">New to dbt? Pick a quickstart</h2>
+              <div className={styles.tiles}>
+                {START_TILES.filter((tile) => byId[tile.id]).map((tile) => (
+                  <Link
+                    key={tile.id}
+                    to={`/guides/${tile.id}`}
+                    className={styles.tile}
+                    data-guides-band="start"
+                  >
+                    <span className={styles.tileName}>{tile.name}</span>
+                    <span className={styles.tileNote}>{tile.note}</span>
+                  </Link>
+                ))}
               </div>
-              <div
-                className={`${styles.filtersBody} ${filtersOpen ? styles.filtersBodyOpen : ''}`}
-              >
-                <FilterGroup
-                  legend="Level"
-                  options={LEVELS}
-                  selected={levels}
-                  counts={counts.level}
-                  onToggle={toggle(setLevels)}
-                />
-                <FilterGroup
-                  legend="Topic"
-                  options={TOPICS}
-                  selected={topics}
-                  counts={counts.topic}
-                  onToggle={toggle(setTopics)}
-                />
-              </div>
-            </aside>
+            </section>
 
-            <div className={styles.results}>
-              <div className={styles.resultsBar}>
-                <label className={styles.search}>
-                  <span>Search guides</span>
-                  <input
-                    type="search"
-                    value={search}
-                    onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Search by title or description"
+            <section aria-labelledby="guides-topics">
+              <h2 id="guides-topics" className={styles.topicsHeading}>
+                Browse by topic
+              </h2>
+              <div className={styles.topics}>
+                {sections.map((section) => (
+                  <TopicList
+                    key={section.key}
+                    section={section}
+                    expanded={openTopics.includes(section.key)}
+                    onToggle={() => toggle(setOpenTopics)(section.key)}
                   />
-                </label>
-                <p className={styles.resultCount} aria-live="polite">
-                  Showing {shown.length} of {guides.length} guides
-                </p>
+                ))}
               </div>
-
-              {shown.length === 0 && (
-                <p>No guides match. Clear a filter or try a different search.</p>
-              )}
-
-              {/* With a search or filter on, rows open into grids so every match shows. */}
-              {sections.map((section) => (
-                <TopicRow
-                  key={section.key}
-                  section={section}
-                  forced={hasFilters}
-                  expanded={hasFilters || openTopics.includes(section.key)}
-                  onToggle={() => toggle(setOpenTopics)(section.key)}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
+            </section>
+          </>
+        )}
       </div>
     </Layout>
   );
