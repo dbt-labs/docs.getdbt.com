@@ -1,8 +1,9 @@
 ---
 title: "Hybrid development with dbt platform and dbt v2"
+description: "Keep dbt platform and local dbt v2 development in sync: credentials, environment variables, and versions."
 id: "dbt-platform-local-workflow"
 guide_group: 'migrate'
-guide_topics: ['dbt v2 upgrade']
+guide_dbt_versions: ['dbt v2']
 guide_order: 7
 level: 'Beginner'
 icon: 'zap'

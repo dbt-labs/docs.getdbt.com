@@ -1,8 +1,9 @@
 ---
 title: "Quickstart for dbt and Azure Synapse Analytics"
+description: "Connect dbt to Azure Synapse Analytics, then build, test, and schedule your first models."
 id: "azure-synapse-analytics"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
+guide_platforms: ['Azure Synapse']
 guide_order: 6
 level: 'Beginner'
 icon: 'azure-synapse-analytics-2'

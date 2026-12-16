@@ -12,8 +12,9 @@ import styles from './styles.module.css';
 import {
   GROUPS,
   LEVELS,
+  PLATFORMS,
   START_TILES,
-  TOPICS,
+  VERSIONS,
 } from './config';
 
 // Variant B of the guides index page (layout experiment).
@@ -24,7 +25,12 @@ import {
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
 
-const URL_PARAMS = { level: 'level', topic: 'topic' };
+const URL_PARAMS = {
+  level: 'level',
+  topic: 'topic',
+  platform: 'platform',
+  version: 'dbt',
+};
 
 const readParam = (key) => {
   if (typeof window === 'undefined') return [];
@@ -37,15 +43,15 @@ function FilterGroup({ legend, options, selected, counts, onToggle }) {
     <fieldset className={styles.filterGroup}>
       <legend className={styles.filterLegend}>{legend}</legend>
       <div className={styles.filterOptions}>
-        {options.map((option) => (
-          <label key={option} className={styles.filterOption}>
+        {options.map(({ value, label }) => (
+          <label key={value} className={styles.filterOption}>
             <input
               type="checkbox"
-              checked={selected.includes(option)}
-              onChange={() => onToggle(option)}
+              checked={selected.includes(value)}
+              onChange={() => onToggle(value)}
             />
-            <span className={styles.filterName}>{option}</span>
-            <span className={styles.filterCount}>{counts[option] || 0}</span>
+            <span className={styles.filterName}>{label}</span>
+            <span className={styles.filterCount}>{counts[value] || 0}</span>
           </label>
         ))}
       </div>
@@ -156,10 +162,13 @@ function GuidesVariantB({ quickstartData }) {
   const [search, setSearch] = useState('');
   const [levels, setLevels] = useState([]);
   const [topics, setTopics] = useState([]);
+  const [platforms, setPlatforms] = useState([]);
+  const [versions, setVersions] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Normalize guide data once. Group, topics, and order come from each
-  // guide's own frontmatter: guide_group, guide_topics, guide_order.
+  // guide's own frontmatter: guide_group, guide_platforms,
+  // guide_dbt_versions, guide_order.
   const guides = useMemo(() => {
     const groupKeys = GROUPS.map((group) => group.key);
     return (
@@ -173,7 +182,10 @@ function GuidesVariantB({ quickstartData }) {
           level: data.level || '',
           // A missing or unknown group lands in "More guides".
           group: groupKeys.includes(data.guide_group) ? data.guide_group : 'other',
-          topics: Array.isArray(data.guide_topics) ? data.guide_topics : [],
+          platforms: Array.isArray(data.guide_platforms) ? data.guide_platforms : [],
+          versions: Array.isArray(data.guide_dbt_versions)
+            ? data.guide_dbt_versions
+            : [],
           // No order means last in the group.
           order: data.guide_order ?? Number.MAX_SAFE_INTEGER,
         }))
@@ -190,50 +202,84 @@ function GuidesVariantB({ quickstartData }) {
     [guides]
   );
 
+  const counts = useMemo(() => {
+    const tally = { level: {}, topic: {}, platform: {}, version: {} };
+    const add = (bucket, value) => {
+      bucket[value] = (bucket[value] || 0) + 1;
+    };
+    guides.forEach((guide) => {
+      add(tally.level, guide.level);
+      add(tally.topic, guide.group);
+      guide.platforms.forEach((value) => add(tally.platform, value));
+      guide.versions.forEach((value) => add(tally.version, value));
+    });
+    return tally;
+  }, [guides]);
+
+  // Filter options. Only options with at least one guide show.
+  const options = useMemo(() => {
+    const plain = (values, bucket) =>
+      values
+        .filter((value) => bucket[value])
+        .map((value) => ({ value, label: value }));
+    const extraPlatforms = Object.keys(counts.platform)
+      .filter((value) => !PLATFORMS.includes(value))
+      .sort();
+    return {
+      level: plain(LEVELS, counts.level),
+      // The Topic filter uses the same groups as the rows on the page.
+      topic: GROUPS.filter((group) => counts.topic[group.key]).map((group) => ({
+        value: group.key,
+        label: group.title,
+      })),
+      platform: plain([...PLATFORMS, ...extraPlatforms], counts.platform),
+      version: plain(VERSIONS, counts.version),
+    };
+  }, [counts]);
+
   // Read filters from the URL on load so filtered views can be shared.
   useEffect(() => {
-    const urlLevels = readParam(URL_PARAMS.level).filter((v) => LEVELS.includes(v));
-    const urlTopics = readParam(URL_PARAMS.topic).filter((v) => TOPICS.includes(v));
-    setLevels(urlLevels);
-    setTopics(urlTopics);
+    const read = (key) => {
+      const allowed = options[key].map((option) => option.value);
+      return readParam(URL_PARAMS[key]).filter((value) => allowed.includes(value));
+    };
+    setLevels(read('level'));
+    setTopics(read('topic'));
+    setPlatforms(read('platform'));
+    setVersions(read('version'));
+    // Runs once on load.
   }, []);
 
   // Keep the URL in sync with the selected filters.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    params.delete(URL_PARAMS.level);
-    params.delete(URL_PARAMS.topic);
-    if (levels.length) params.set(URL_PARAMS.level, levels.join(','));
-    if (topics.length) params.set(URL_PARAMS.topic, topics.join(','));
+    const selected = { level: levels, topic: topics, platform: platforms, version: versions };
+    Object.entries(URL_PARAMS).forEach(([key, param]) => {
+      params.delete(param);
+      if (selected[key].length) params.set(param, selected[key].join(','));
+    });
     const query = params.toString();
     const next = `${window.location.pathname}${query ? `?${query}` : ''}`;
     if (next !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState({}, '', next);
     }
-  }, [levels, topics]);
+  }, [levels, topics, platforms, versions]);
 
-  const counts = useMemo(() => {
-    const level = {};
-    const topic = {};
-    guides.forEach((guide) => {
-      level[guide.level] = (level[guide.level] || 0) + 1;
-      guide.topics.forEach((t) => {
-        topic[t] = (topic[t] || 0) + 1;
-      });
-    });
-    return { level, topic };
-  }, [guides]);
-
+  // A guide shows when it matches every filter that has a box ticked.
   const shown = useMemo(() => {
     const term = search.trim().toLowerCase();
+    const matches = (selected, values) =>
+      selected.length === 0 || values.some((value) => selected.includes(value));
     return guides.filter(
       (guide) =>
         (!term ||
           `${guide.title} ${guide.description}`.toLowerCase().includes(term)) &&
-        (levels.length === 0 || levels.includes(guide.level)) &&
-        (topics.length === 0 || guide.topics.some((t) => topics.includes(t)))
+        matches(levels, [guide.level]) &&
+        matches(topics, [guide.group]) &&
+        matches(platforms, guide.platforms) &&
+        matches(versions, guide.versions)
     );
-  }, [guides, search, levels, topics]);
+  }, [guides, search, levels, topics, platforms, versions]);
 
   const sections = GROUPS.map((group) => ({
     ...group,
@@ -251,9 +297,12 @@ function GuidesVariantB({ quickstartData }) {
     setSearch('');
     setLevels([]);
     setTopics([]);
+    setPlatforms([]);
+    setVersions([]);
   };
 
-  const activeFilters = levels.length + topics.length;
+  const activeFilters =
+    levels.length + topics.length + platforms.length + versions.length;
   const hasFilters = Boolean(search.trim()) || activeFilters > 0;
 
   return (
@@ -307,17 +356,31 @@ function GuidesVariantB({ quickstartData }) {
           >
             <FilterGroup
               legend="Level"
-              options={LEVELS}
+              options={options.level}
               selected={levels}
               counts={counts.level}
               onToggle={toggle(setLevels)}
             />
             <FilterGroup
               legend="Topic"
-              options={TOPICS}
+              options={options.topic}
               selected={topics}
               counts={counts.topic}
               onToggle={toggle(setTopics)}
+            />
+            <FilterGroup
+              legend="Data platform"
+              options={options.platform}
+              selected={platforms}
+              counts={counts.platform}
+              onToggle={toggle(setPlatforms)}
+            />
+            <FilterGroup
+              legend="dbt version"
+              options={options.version}
+              selected={versions}
+              counts={counts.version}
+              onToggle={toggle(setVersions)}
             />
             <button
               type="button"

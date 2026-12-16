@@ -2,7 +2,8 @@
 title: Build a data lakehouse with dbt v1 and Dremio Cloud
 id: build-dremio-lakehouse
 guide_group: 'platform'
-guide_topics: ['Other data platforms']
+guide_platforms: ['Dremio']
+guide_dbt_versions: ['dbt v1']
 guide_order: 7
 description:  Learn how to build a data lakehouse with dbt v1 and Dremio Cloud.
 displayText: Build a data lakehouse with dbt v1 and Dremio Cloud

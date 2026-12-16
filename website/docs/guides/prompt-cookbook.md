@@ -3,7 +3,6 @@ title: How to use prompts for dbt Wizard
 description: A cookbook of prompts and real-world examples to use dbt Wizard efficiently.
 id: prompt-cookbook
 guide_group: 'ai'
-guide_topics: ['AI']
 guide_order: 1
 icon: 'dbt-copilot'
 hide_table_of_contents: true

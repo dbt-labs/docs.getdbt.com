@@ -2,7 +2,6 @@
 title: "Quickstart for the dbt Semantic Layer"
 id: sl-qs
 guide_group: 'semantic'
-guide_topics: ['Semantic Layer', 'Quickstart']
 guide_order: 1
 description: "Use this guide to build and define metrics, set up the dbt Semantic Layer, and query them using Google Sheets."
 sidebar_label: "Quickstart for the dbt Semantic Layer"

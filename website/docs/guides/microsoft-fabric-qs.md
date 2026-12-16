@@ -1,8 +1,9 @@
 ---
 title: "Quickstart for dbt and Microsoft Fabric"
+description: "Connect dbt to Microsoft Fabric, then build, test, and schedule your first models."
 id: "microsoft-fabric"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
+guide_platforms: ['Microsoft Fabric']
 guide_order: 5
 level: 'Beginner'
 icon: 'fabric'
