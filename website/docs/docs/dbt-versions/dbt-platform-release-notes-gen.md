@@ -29,6 +29,12 @@ Release notes are grouped by date for single-tenant environments.
 
 ## December 16, 2026
 
+### New
+
+#### dbt v2
+
+- **External libraries for BigQuery JavaScript user-defined functions**: In dbt v2.1, you can set [`external_libraries`](/reference/resource-configs/external_libraries) on a BigQuery JavaScript user-defined function so BigQuery loads libraries from Cloud Storage when it creates the function.
+
 ### Fixes
 
 #### dbt platform

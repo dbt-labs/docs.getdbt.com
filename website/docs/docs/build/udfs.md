@@ -245,6 +245,34 @@ Follow these steps to define UDFs in dbt:
           data_type: integer                     # required
     ```
     </File>
+
+    <VersionBlock firstVersion="2.1">
+
+    On BigQuery, you can load JavaScript libraries from Cloud Storage with the optional [`external_libraries`](/reference/resource-configs/external_libraries) config. Set it to one `gs://` URI, or a list of URIs. dbt adds those files to the `CREATE FUNCTION` statement, and BigQuery loads them when it creates the function.
+
+    This config applies to JavaScript UDFs on BigQuery. If you set it on a function that is not JavaScript, dbt warns and ignores it. On other adapters, dbt accepts the key and does not apply it.
+
+    The following example sets `external_libraries` so BigQuery loads a JavaScript file from Cloud Storage when it creates the function.
+
+    <File name='functions/FUNCTION_NAME.yml'>
+
+    ```yml
+    functions:
+      - name: FUNCTION_NAME                      # required. Replace FUNCTION_NAME with your function name.
+        config:
+          external_libraries:                    # optional, BigQuery JavaScript UDFs only, available in v2.1+
+            - gs://YOUR_BUCKET/LIBRARY_FILE.js   # Replace YOUR_BUCKET and LIBRARY_FILE with the Cloud Storage bucket and JavaScript file.
+        arguments:                               # optional
+          - name: a_string                       # required if arguments is specified
+            data_type: string                    # required if arguments is specified
+          - name: b_string                       # required if arguments is specified
+            data_type: string                    # required if arguments is specified
+        returns:                                 # required
+          data_type: float64                     # required
+    ```
+    </File>
+
+    </VersionBlock>
     </TabItem>
     </Tabs>
 
