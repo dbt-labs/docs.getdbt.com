@@ -15,15 +15,15 @@ import {
 } from './config';
 
 // Variant B of the guides index page (layout experiment).
-// Search and filters on top, then quickstart tiles for new readers and one
-// plain list of links per topic. A search or filter swaps the page for a
-// flat list of matching guides. Filters sit in a sidebar, as on the current page.
+// Search on top, then quickstart tiles for new readers and one row of small
+// guide cards per topic. A search or filter shows the matching guides as the
+// same cards. Filters sit in a sidebar, as on the current page.
 
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
 
-// How many links a topic shows before "View all".
-const PREVIEW_COUNT = 5;
+// How many cards a topic shows before "View all": one row.
+const PREVIEW_COUNT = 3;
 
 const URL_PARAMS = { level: 'level', topic: 'topic' };
 
@@ -54,55 +54,57 @@ function FilterGroup({ legend, options, selected, counts, onToggle }) {
   );
 }
 
-// One topic: a heading and a plain list of guide links.
-// Long topics show the first few links, with a button to show the rest.
-function TopicList({ section, expanded, onToggle }) {
+// One guide as a small card. Topics and search or filter results both use it,
+// so a guide looks the same wherever it shows up.
+function GuideCard({ guide, band }) {
+  return (
+    <li>
+      <Link
+        to={`/guides/${guide.id}`}
+        className={styles.card}
+        data-guides-band={band}
+      >
+        <span className={styles.cardTitle}>{guide.title}</span>
+        {guide.description && (
+          <span className={styles.cardText}>{guide.description}</span>
+        )}
+        {guide.level && <span className={styles.level}>{guide.level}</span>}
+      </Link>
+    </li>
+  );
+}
+
+// One topic: a heading and a row of guide cards.
+// Long topics show the first row, with a button to show the rest.
+function TopicSection({ section, expanded, onToggle }) {
   const long = section.guides.length > PREVIEW_COUNT;
   const visible =
     long && !expanded ? section.guides.slice(0, PREVIEW_COUNT) : section.guides;
 
   return (
     <div className={styles.topic} id={`guides-topic-${section.key}`}>
-      <h3>{section.title}</h3>
-      {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
-      <ul className={styles.topicLinks}>
+      <div className={styles.topicHeader}>
+        <div>
+          <h3>{section.title}</h3>
+          {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
+        </div>
+        {long && (
+          <button
+            type="button"
+            className={styles.textButton}
+            aria-expanded={expanded}
+            onClick={onToggle}
+          >
+            {expanded ? 'Show fewer' : `View all ${section.guides.length}`}
+          </button>
+        )}
+      </div>
+      <ul className={styles.cards}>
         {visible.map((guide) => (
-          <li key={guide.id}>
-            <Link to={`/guides/${guide.id}`} data-guides-band="all">
-              {guide.title}
-            </Link>
-          </li>
+          <GuideCard key={guide.id} guide={guide} band="all" />
         ))}
       </ul>
-      {long && (
-        <button
-          type="button"
-          className={styles.textButton}
-          aria-expanded={expanded}
-          onClick={onToggle}
-        >
-          {expanded ? 'Show fewer' : `View all ${section.guides.length}`}
-        </button>
-      )}
     </div>
-  );
-}
-
-// A search or filter result: title, description, level, and topic on one row.
-function ResultRow({ guide }) {
-  return (
-    <li className={styles.result}>
-      <div className={styles.resultMain}>
-        <Link to={`/guides/${guide.id}`} data-guides-band="results">
-          {guide.title}
-        </Link>
-        {guide.description && <p>{guide.description}</p>}
-      </div>
-      <div className={styles.resultMeta}>
-        {guide.level && <span className={styles.level}>{guide.level}</span>}
-        {guide.topics[0] && <span>{guide.topics[0]}</span>}
-      </div>
-    </li>
   );
 }
 
@@ -292,9 +294,9 @@ function GuidesVariantB({ quickstartData }) {
             {shown.length === 0 ? (
               <p>No guides match. Clear a filter or try a different search.</p>
             ) : (
-              <ul className={styles.results}>
+              <ul className={styles.cards}>
                 {shown.map((guide) => (
-                  <ResultRow key={guide.id} guide={guide} />
+                  <GuideCard key={guide.id} guide={guide} band="results" />
                 ))}
               </ul>
             )}
@@ -324,7 +326,7 @@ function GuidesVariantB({ quickstartData }) {
               </h2>
               <div className={styles.topics}>
                 {sections.map((section) => (
-                  <TopicList
+                  <TopicSection
                     key={section.key}
                     section={section}
                     expanded={openTopics.includes(section.key)}
