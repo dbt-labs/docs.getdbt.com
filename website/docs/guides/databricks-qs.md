@@ -1,8 +1,10 @@
 ---
 title: "Quickstart for dbt and Databricks"
+description: "Connect dbt to Databricks, then build, test, and schedule your first models."
 id: "databricks"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Databricks']
+guide_platforms: ['Databricks']
+guide_dbt_versions: ['dbt v2']
 guide_order: 3
 level: 'Beginner'
 icon: 'databricks'

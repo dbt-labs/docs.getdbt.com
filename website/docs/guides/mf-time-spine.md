@@ -1,8 +1,8 @@
 ---
 title: "Quickstart with MetricFlow time spine"
+description: "Set up a time spine so MetricFlow can join and aggregate metrics over time."
 id: "mf-time-spine"
 guide_group: 'semantic'
-guide_topics: ['Semantic Layer', 'Quickstart']
 guide_order: 2
 level: 'Intermediate'
 icon: 'guides'

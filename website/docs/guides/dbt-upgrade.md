@@ -1,8 +1,9 @@
 ---
 title: "Upgrade to dbt v2 part 2: Making the move"
+description: "Move your environments to dbt v2 once your project is ready."
 id: "upgrade-to-v2"
 guide_group: 'migrate'
-guide_topics: ['dbt v2 upgrade']
+guide_dbt_versions: ['dbt v2']
 guide_order: 5
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Intermediate'

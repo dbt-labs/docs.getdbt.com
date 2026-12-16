@@ -1,8 +1,8 @@
 ---
 title: "Run dbt MCP locally"
+description: "Connect the dbt MCP server to a local dbt project so your AI assistant can run dbt commands."
 id: "qs-mcp-local"
 guide_group: 'ai'
-guide_topics: ['AI', 'Quickstart']
 guide_order: 2
 level: 'Beginner'
 icon: 'zap'

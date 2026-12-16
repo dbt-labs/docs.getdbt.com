@@ -2,7 +2,6 @@
 title: "Quickstart for dbt from a manual install"
 id: manual-install
 guide_group: 'start'
-guide_topics: ['Quickstart']
 guide_order: 12
 description: "Connecting your warehouse to dbt using the CLI."
 level: 'Beginner'

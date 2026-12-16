@@ -1,8 +1,8 @@
 ---
 title: "Quickstart with dbt Mesh"
+description: "Set up two connected projects and share models between them with dbt Mesh."
 id: "mesh-qs"
 guide_group: 'semantic'
-guide_topics: ['Quickstart']
 guide_order: 4
 level: 'Intermediate'
 icon: 'guides'

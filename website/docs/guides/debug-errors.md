@@ -2,7 +2,6 @@
 title: "Debug errors"
 id: "debug-errors"
 guide_group: 'skills'
-guide_topics: ['Troubleshooting']
 guide_order: 1
 description: Learn about errors and the art of debugging them.
 displayText: Debugging errors

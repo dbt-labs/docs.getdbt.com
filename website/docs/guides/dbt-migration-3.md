@@ -2,7 +2,6 @@
 title: 'Move to the dbt platform: Optimization tips'
 id: dbt-migration-3
 guide_group: 'migrate'
-guide_topics: ['Migration']
 guide_order: 3
 description: "Use this guide to learn how to optimize your dbt experience and get answers to common questions."
 hoverSnippet: "Use this guide to learn how to optimize your dbt experience and get answers to common questions."

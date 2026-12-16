@@ -1,8 +1,8 @@
 ---
 title: Airflow and dbt
+description: "Trigger dbt jobs from Airflow and keep orchestration in one place."
 id: airflow-and-dbt-cloud
 guide_group: 'deploy'
-guide_topics: ['Orchestration and CI']
 guide_order: 3
 # time_to_complete: '30 minutes' commenting out until we test
 icon: 'guides'

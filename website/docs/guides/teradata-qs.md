@@ -1,8 +1,9 @@
 ---
 title: "Quickstart for dbt and Teradata"
+description: "Connect dbt to Teradata, then build, test, and schedule your first models."
 id: "teradata"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
+guide_platforms: ['Teradata']
 guide_order: 9
 level: 'Beginner'
 icon: 'teradata'

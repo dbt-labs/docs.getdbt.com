@@ -2,7 +2,6 @@
 title: "Create Datadog events from dbt results"
 id: serverless-datadog
 guide_group: 'deploy'
-guide_topics: ['Webhooks']
 guide_order: 8
 description: Configure a serverless app to add dbt events to Datadog logs.
 hoverSnippet: Learn how to configure a serverless app to add dbt events to Datadog logs.
