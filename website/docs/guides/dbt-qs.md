@@ -4,7 +4,7 @@ description: "Go from zero to a running dbt project with dbt v2 and the dbt VS C
 id: "dbt"
 guide_group: 'start'
 guide_dbt_versions: ['dbt v2']
-guide_order: 10
+guide_order: 1
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'zap'

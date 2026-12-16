@@ -5,7 +5,7 @@ id: "snowflake"
 guide_group: 'start'
 guide_platforms: ['Snowflake']
 guide_dbt_versions: ['dbt v2']
-guide_order: 1
+guide_order: 2
 level: 'Beginner'
 icon: 'snowflake'
 tags: ['dbt platform','Quickstart','Snowflake']

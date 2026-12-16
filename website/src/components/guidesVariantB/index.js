@@ -120,14 +120,14 @@ function TopicSection({ section, onViewAll }) {
           {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
         </div>
         <div className={styles.topicNav}>
-          {section.guides.length > ROW_SIZE && (
+          {section.total > ROW_SIZE && (
             <button
               type="button"
               className={styles.textButton}
               onClick={onViewAll}
-              aria-label={`View all ${section.guides.length} ${section.title} guides`}
+              aria-label={`View all ${section.total} ${section.title} guides`}
             >
-              View all {section.guides.length}
+              View all {section.total}
             </button>
           )}
           {canMove && (
@@ -311,17 +311,15 @@ function GuidesVariantB({ quickstartData }) {
     );
   }, [guides, search, levels, topics, platforms, versions]);
 
-  // Topic rows. Guides already shown as quickstart tiles go to the end of
-  // their row, so the first cards aren't a repeat of the tiles above.
+  // Topic rows. Guides already shown as quickstart tiles are left out of
+  // their row, so the row isn't a repeat of the tiles above.
   const tileIds = START_TILES.map((tile) => tile.id);
   const sections = GROUPS.map((group) => {
     const inGroup = guides.filter((guide) => guide.group === group.key);
     return {
       ...group,
-      guides: [
-        ...inGroup.filter((guide) => !tileIds.includes(guide.id)),
-        ...inGroup.filter((guide) => tileIds.includes(guide.id)),
-      ],
+      total: inGroup.length,
+      guides: inGroup.filter((guide) => !tileIds.includes(guide.id)),
     };
   }).filter((section) => section.guides.length > 0);
 

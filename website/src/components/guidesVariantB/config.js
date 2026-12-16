@@ -29,13 +29,14 @@ export const PLATFORMS = ['Snowflake', 'Databricks', 'BigQuery', 'Redshift', 'Mi
 
 export const VERSIONS = ['dbt v1', 'dbt v2'];
 
-// The six most-visited quickstarts. Every other quickstart shows in the
-// "Get started" list, so this list only changes if the top six change.
+// The most popular quickstarts, shown as tiles above the topic rows. A guide
+// listed here is left out of its topic row so it doesn't show twice. It still
+// shows in "View all" and in search and filter results.
 export const START_TILES = [
   { id: 'dbt', name: 'dbt v2', note: 'Quickstart' },
   { id: 'snowflake', name: 'Snowflake', note: 'Quickstart' },
   { id: 'bigquery', name: 'BigQuery', note: 'Quickstart' },
   { id: 'databricks', name: 'Databricks', note: 'Quickstart' },
-  { id: 'microsoft-fabric', name: 'Microsoft Fabric', note: 'Quickstart' },
+  { id: 'dbt-charts', name: 'dbt Charts', note: 'Quickstart' },
   { id: 'duckdb', name: 'DuckDB', note: 'Get up and running quickly locally' },
 ];
