@@ -25,6 +25,9 @@ import {
 const TITLE = 'Guides';
 const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
 
+// Cards that fit in one topic row on a wide screen.
+const ROW_SIZE = 3;
+
 const URL_PARAMS = {
   level: 'level',
   topic: 'topic',
@@ -38,12 +41,22 @@ const readParam = (key) => {
   return value ? value.split(',').filter(Boolean) : [];
 };
 
-function FilterGroup({ legend, options, selected, counts, onToggle }) {
+// One group of checkboxes. With `limit`, only the first few options show until
+// the reader asks for more, so a long list doesn't crowd the sidebar.
+function FilterGroup({ legend, options, selected, counts, onToggle, limit }) {
+  const [expanded, setExpanded] = useState(false);
+  const extra = limit ? options.length - limit : 0;
+  // Never hide a ticked box.
+  const hiddenSelected =
+    extra > 0 && options.slice(limit).some(({ value }) => selected.includes(value));
+  const showAll = extra <= 0 || expanded || hiddenSelected;
+  const visible = showAll ? options : options.slice(0, limit);
+
   return (
     <fieldset className={styles.filterGroup}>
       <legend className={styles.filterLegend}>{legend}</legend>
       <div className={styles.filterOptions}>
-        {options.map(({ value, label }) => (
+        {visible.map(({ value, label }) => (
           <label key={value} className={styles.filterOption}>
             <input
               type="checkbox"
@@ -55,6 +68,16 @@ function FilterGroup({ legend, options, selected, counts, onToggle }) {
           </label>
         ))}
       </div>
+      {extra > 0 && !hiddenSelected && (
+        <button
+          type="button"
+          className={styles.textButton}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          {expanded ? 'Show fewer' : `Show ${extra} more`}
+        </button>
+      )}
     </fieldset>
   );
 }
@@ -80,7 +103,7 @@ function GuideCard({ guide, band }) {
 // One topic: a heading and one row of guide cards. Topics with more cards
 // than fit swipe sideways, or move with the arrow buttons, so the page stays
 // short. Uses Swiper, like the site's other carousels.
-function TopicSection({ section }) {
+function TopicSection({ section, onViewAll }) {
   const [swiper, setSwiper] = useState(null);
   const [edges, setEdges] = useState({ start: true, end: true });
 
@@ -97,9 +120,16 @@ function TopicSection({ section }) {
           {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
         </div>
         <div className={styles.topicNav}>
-          <span className={styles.topicCount}>
-            {section.guides.length} guides
-          </span>
+          {section.guides.length > ROW_SIZE && (
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={onViewAll}
+              aria-label={`View all ${section.guides.length} ${section.title} guides`}
+            >
+              View all {section.guides.length}
+            </button>
+          )}
           {canMove && (
             <>
               <button
@@ -132,7 +162,7 @@ function TopicSection({ section }) {
         slidesPerView={1.15}
         breakpoints={{
           640: { slidesPerView: 2.15, slidesPerGroup: 2 },
-          997: { slidesPerView: 3, slidesPerGroup: 3 },
+          997: { slidesPerView: ROW_SIZE, slidesPerGroup: ROW_SIZE },
         }}
         onSwiper={(instance) => {
           setSwiper(instance);
@@ -281,10 +311,27 @@ function GuidesVariantB({ quickstartData }) {
     );
   }, [guides, search, levels, topics, platforms, versions]);
 
-  const sections = GROUPS.map((group) => ({
-    ...group,
-    guides: guides.filter((guide) => guide.group === group.key),
-  })).filter((section) => section.guides.length > 0);
+  // Topic rows. Guides already shown as quickstart tiles go to the end of
+  // their row, so the first cards aren't a repeat of the tiles above.
+  const tileIds = START_TILES.map((tile) => tile.id);
+  const sections = GROUPS.map((group) => {
+    const inGroup = guides.filter((guide) => guide.group === group.key);
+    return {
+      ...group,
+      guides: [
+        ...inGroup.filter((guide) => !tileIds.includes(guide.id)),
+        ...inGroup.filter((guide) => tileIds.includes(guide.id)),
+      ],
+    };
+  }).filter((section) => section.guides.length > 0);
+
+  // "View all" on a topic row: tick that topic so its guides show as a grid.
+  const viewAll = (key) => {
+    setTopics([key]);
+    document
+      .getElementById('guides-page')
+      ?.scrollIntoView({ block: 'start' });
+  };
 
   const toggle = (setter) => (value) =>
     setter((current) =>
@@ -334,7 +381,7 @@ function GuidesVariantB({ quickstartData }) {
         />
       </Hero>
 
-      <div className={`${styles.container} ${styles.page}`}>
+      <div id="guides-page" className={`${styles.container} ${styles.page}`}>
         {/* Filters sit beside the guides. On small screens they fold behind a button. */}
         <aside className={styles.filters} aria-label="Filters">
           <div className={styles.filtersHeader}>
@@ -369,18 +416,19 @@ function GuidesVariantB({ quickstartData }) {
               onToggle={toggle(setTopics)}
             />
             <FilterGroup
-              legend="Data platform"
-              options={options.platform}
-              selected={platforms}
-              counts={counts.platform}
-              onToggle={toggle(setPlatforms)}
-            />
-            <FilterGroup
               legend="dbt version"
               options={options.version}
               selected={versions}
               counts={counts.version}
               onToggle={toggle(setVersions)}
+            />
+            <FilterGroup
+              legend="Data platform"
+              options={options.platform}
+              selected={platforms}
+              counts={counts.platform}
+              onToggle={toggle(setPlatforms)}
+              limit={3}
             />
             <button
               type="button"
@@ -436,7 +484,11 @@ function GuidesVariantB({ quickstartData }) {
               </h2>
               <div className={styles.topics}>
                 {sections.map((section) => (
-                  <TopicSection key={section.key} section={section} />
+                  <TopicSection
+                    key={section.key}
+                    section={section}
+                    onViewAll={() => viewAll(section.key)}
+                  />
                 ))}
               </div>
             </section>

@@ -37,5 +37,5 @@ export const START_TILES = [
   { id: 'bigquery', name: 'BigQuery', note: 'Quickstart' },
   { id: 'databricks', name: 'Databricks', note: 'Quickstart' },
   { id: 'microsoft-fabric', name: 'Microsoft Fabric', note: 'Quickstart' },
-  { id: 'duckdb', name: 'DuckDB', note: 'No warehouse needed' },
+  { id: 'duckdb', name: 'DuckDB', note: 'Get up and running quickly locally' },
 ];
