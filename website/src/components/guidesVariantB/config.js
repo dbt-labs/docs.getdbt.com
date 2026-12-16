@@ -29,14 +29,15 @@ export const PLATFORMS = ['Snowflake', 'Databricks', 'BigQuery', 'Redshift', 'Mi
 
 export const VERSIONS = ['dbt v1', 'dbt v2'];
 
-// The most popular quickstarts, shown as tiles above the topic rows. A guide
-// listed here is left out of its topic row so it doesn't show twice. It still
-// shows in "View all" and in search and filter results.
+// The quickstarts shown as tiles above the topic rows. New readers start on
+// dbt v2 or on dbt platform, so those come first. A guide listed here is left
+// out of its topic row so it doesn't show twice. It still shows in "View all"
+// and in search and filter results.
 export const START_TILES = [
-  { id: 'dbt', name: 'dbt v2', note: 'Quickstart' },
-  { id: 'snowflake', name: 'Snowflake', note: 'Quickstart' },
-  { id: 'bigquery', name: 'BigQuery', note: 'Quickstart' },
-  { id: 'databricks', name: 'Databricks', note: 'Quickstart' },
+  { id: 'dbt', name: 'dbt v2', note: 'Local, with VS Code' },
+  { id: 'snowflake', name: 'Snowflake', note: 'On dbt platform' },
+  { id: 'bigquery', name: 'BigQuery', note: 'On dbt platform' },
+  { id: 'databricks', name: 'Databricks', note: 'On dbt platform' },
   { id: 'dbt-charts', name: 'dbt Charts', note: 'Quickstart' },
   { id: 'duckdb', name: 'DuckDB', note: 'Get up and running quickly locally' },
 ];
