@@ -4,7 +4,7 @@ description: "Connect dbt to Azure Synapse Analytics, then build, test, and sche
 id: "azure-synapse-analytics"
 guide_group: 'start'
 guide_platforms: ['Azure Synapse']
-guide_order: 6
+guide_order: 13
 level: 'Beginner'
 icon: 'azure-synapse-analytics-2'
 hide_table_of_contents: true

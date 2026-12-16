@@ -2,7 +2,7 @@
 title: "Clone the Jaffle Shop sample project"
 id: clone-jaffle-shop
 guide_group: 'start'
-guide_order: 14
+guide_order: 10
 description: "Clone the Jaffle Shop sample dbt project from GitHub or GitLab."
 displayText: Clone the Jaffle Shop sample project
 hoverSnippet: "Get the Jaffle Shop sample dbt project on your machine using Git."

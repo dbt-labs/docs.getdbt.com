@@ -2,7 +2,7 @@
 title: "Getting started with the terminal"
 id: terminal-guide
 guide_group: 'start'
-guide_order: 15
+guide_order: 12
 description: "A short intro to the terminal for dbt users — learn how to open it, navigate folders, and run your first dbt commands."
 displayText: Getting started with the terminal
 hoverSnippet: "New to the terminal? Learn the basics you need to work with dbt from the command line."
