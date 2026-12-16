@@ -128,7 +128,7 @@ snapshots:
 ## Definition
 A SQL statement (or list of SQL statements) to be run before or after a model, seed, or snapshot is built.
 
-Pre- and post-hooks can also call macros that return SQL statements. If your macro depends on values available only at execution time, such as using model configurations or `ref()` calls to other resources as inputs, you will need to [wrap your macro call in an extra set of curly braces](/best-practices/dont-nest-your-curlies#an-exception).
+Pre- and post-hooks can also call macros that return SQL statements. If your macro depends on values available only at execution time, such as using model configurations or `ref()` calls to other resources as inputs, you will need to [wrap your macro call in an extra set of curly braces](/best-practices/dont-nest-your-curlies#an-exception). For examples, refer to [How hooks are rendered](#how-hooks-are-rendered).
 
 ### Why would I use hooks?
 
@@ -190,6 +190,89 @@ If multiple instances of any hooks are defined, dbt will run each hook using the
 2. Hooks defined within the model itself will be run after hooks defined in `dbt_project.yml`.
 3. Hooks within a given context will be run in the order in which they are defined.
 
+### How hooks are rendered {#how-hooks-are-rendered}
+
+Hooks look like regular Jinja, but dbt renders them in two passes:
+
+- **While dbt parses your project:** Anything _outside_ the hook string's quotes is evaluated now and locked in. dbt also does a practice run of the hook string itself, so it can spot `ref()` and `source()` calls and build those resources first. During this pass, `execute` is `False`, `run_query()` returns `None`, and `ref()` doesn't point to real tables yet. dbt throws away the practice run's output.
+- **Right before the hook runs:** dbt renders the hook string again, for real, and runs the SQL it produces.
+
+That gives you two rules:
+
+1. **Keep your Jinja inside the quotes.** Think of the quotes as a "do not open until run time" label. This is the one place where [curlies inside curlies](/best-practices/dont-nest-your-curlies#an-exception) are fine. The same applies to hooks in `dbt_project.yml` and properties YAML files.
+2. **Wrap database queries in `{% if execute %}`.** Without it, `run_query()` returns `None` during the practice run, and dbt fails to parse your project.
+
+#### Reference another model or source
+
+Put `ref()` or `source()` inside the hook string:
+
+```sql
+{{ config(
+    post_hook="insert into {{ ref('audit_log') }} select '{{ this }}', current_timestamp"
+) }}
+```
+
+dbt records `audit_log` as a dependency, so it's built before this model. If you build the string outside the quotes instead, for example `post_hook="insert into " ~ ref('audit_log')`, the `ref()` resolves during parsing and might point to the wrong table.
+
+#### Check the model's materialization
+
+`{{ this.type }}` is usually empty (`None`) inside a hook, because dbt doesn't look up the relation type before running hooks. Use `config.get('materialized')` instead:
+
+```sql
+{{ config(
+    materialized='table',
+    post_hook="{% if config.get('materialized') == 'table' %}analyze {{ this }}{% endif %}"
+) }}
+```
+
+If the condition is false, the hook renders to an empty string, and dbt skips it.
+
+#### Call a macro
+
+Wrap the macro call in curly braces _and_ quotes, so it runs when the hook runs:
+
+<File name='models/my_model.sql'>
+
+```sql
+-- depends_on: {{ ref('audit_log') }}
+{{ config(
+    post_hook="{{ log_row_count() }}"
+) }}
+
+select ...
+```
+
+</File>
+
+<File name='macros/log_row_count.sql'>
+
+```sql
+{% macro log_row_count() %}
+  {% if execute %}
+    {% set row_count = run_query('select count(*) from ' ~ this).columns[0].values()[0] %}
+    insert into {{ ref('audit_log') }} select '{{ this }}', {{ row_count }}
+  {% endif %}
+{% endmacro %}
+```
+
+</File>
+
+Because the `ref()` sits inside `{% if execute %}`, the practice run never reaches it, so dbt can't detect the dependency on its own. The `-- depends_on:` comment at the top of the model tells dbt about it. If you leave it out, dbt stops with an error that suggests adding it.
+
+If you drop the quotes, as in `post_hook=log_row_count()`, the macro runs while dbt parses your project, when `execute` is `False`. The hook then runs whatever SQL the macro produced at that point, which is often nothing at all, or SQL that points to the wrong table.
+
+#### Set and use a variable
+
+Put the `{% set %}` inside the hook string too, along with the `{% if execute %}` guard if the value comes from a query:
+
+```sql
+-- depends_on: {{ ref('audit_log') }}
+{{ config(
+    post_hook="{% if execute %}{% set row_count = run_query('select count(*) from ' ~ this).columns[0].values()[0] %}insert into {{ ref('audit_log') }} select '{{ this }}', {{ row_count }}{% endif %}"
+) }}
+```
+
+A variable you set outside the quotes is evaluated during parsing, so its value is locked in before the model runs. Once hook logic gets this long, it's usually easier to read as a macro, like the [macro example](#call-a-macro).
 
 ### Transaction behavior
 If you're using an adapter that uses transactions (namely Postgres or Redshift), it's worth noting that by default hooks are executed inside of the same transaction as your model being created.
