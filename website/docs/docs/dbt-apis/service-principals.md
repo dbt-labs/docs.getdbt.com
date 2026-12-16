@@ -6,7 +6,7 @@ description: "Create service principals to give automated tools their own identi
 availability:
   surface: platform
   access: paid_plan
-  minPlan: enterprise
+  minPlan: starter
 ---
 
 import ServicePrincipalAuditEvents from '/snippets/_service-principal-audit-events.md';
