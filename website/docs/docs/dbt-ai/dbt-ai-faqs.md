@@ -161,9 +161,9 @@ To find related models, <Constant name="wizard" /> creates embeddings of your pr
 
 </Expandable>
 
-<Expandable alt_header="Is my data used by Fivetran to train AI models?">
+<Expandable alt_header="Is my data used by dbt to train AI models?">
 
-No. Fivetran does not use customer content processed by <Constant name="wizard" /> &mdash; including warehouse query results, prompts, or conversation history &mdash; for AI model training. Our terms with AI providers prevent training on the provider side as well.
+No. dbt does not use customer content processed by <Constant name="wizard" /> &mdash; including warehouse query results, prompts, or conversation history &mdash; for AI model training. Our terms with AI providers prevent training on the provider side as well.
 
 </Expandable>
 
