@@ -5,7 +5,7 @@ description: "Use the --static-analysis flag to override model-level static_anal
 sidebar: "Static analysis"
 ---
 
-Use the `--static-analysis` flag to override model-level `static_analysis` behavior for a single run. This flag applies to <Constant name="fusion_engine" /> only; it is ignored by <Constant name="core" />.
+Use the `--static-analysis` flag to override model-level `static_analysis` behavior for a single run. This flag applies to <Constant name="dbtv2" /> only; it is ignored by <Constant name="core" />.
 
 Values:
 
@@ -13,7 +13,7 @@ Values:
 - `strict`: Statically analyze all SQL before execution begins. Provides maximum validation guarantees &mdash; nothing runs until the entire project is proven valid.
 - `off`: Disable static analysis for all models in the run.
 
-If not set, <Constant name="fusion" /> defaults to `baseline` mode, which provides a smooth transition from <Constant name="core" /> while still catching most SQL errors. See [Configuring `static_analysis`](/docs/build/about-static-analysis#configuring-static_analysis) for more information on incrementally opting in to stricter analysis.
+If not set, <Constant name="dbtv2" /> defaults to `baseline` mode, which provides a smooth transition from <Constant name="core" /> while still catching most SQL errors. See [Configuring `static_analysis`](/docs/build/about-static-analysis#configuring-static_analysis) for more information on incrementally opting in to stricter analysis.
 
 <File name='Usage'>
 

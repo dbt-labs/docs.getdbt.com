@@ -10,13 +10,13 @@ sidebar_label: "static_analysis"
 
 :::info
 
-The `static_analysis` config is available in <Constant name="fusion_engine"/> only. It isn't available in <Constant name="core" /> and will be ignored. To upgrade to <Constant name="fusion"/>, refer to [Get started with <Constant name="fusion"/>](/docs/dbt/get-started-dbt).
+The `static_analysis` config is available in <Constant name="dbtv2"/> only. It isn't available in <Constant name="core" /> and will be ignored. To upgrade to <Constant name="dbtv2"/>, refer to [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt).
 
 :::
 
-The `static_analysis` config sets how <Constant name="fusion_engine" /> validates SQL before execution—using `strict` analysis, a `baseline` that balances checks with compatibility, or `off` to skip analysis when needed. You can find supported configuration locations for each resource type.
+The `static_analysis` config sets how <Constant name="dbtv2" /> validates SQL before execution—using `strict` analysis, a `baseline` that balances checks with compatibility, or `off` to skip analysis when needed. You can find supported configuration locations for each resource type.
 
-To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support). For BigQuery, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
+To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support). For BigQuery, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
 
 <Tabs>
 
@@ -164,7 +164,7 @@ unit_tests:
 
 You can configure `static_analysis` for [models](/docs/build/sql-models), [data tests](/docs/build/data-tests), [unit tests](/docs/build/unit-tests), [seeds](/docs/build/seeds), and [snapshots](/docs/build/snapshots).
 
-You can configure if and when <Constant name="fusion_engine" /> performs static SQL analysis for a model. Configure the `static_analysis` config in your project YAML file (`dbt_project.yml`), model properties YAML file, or in a SQL config block in your model file. Refer to [Principles of static analysis](/docs/build/about-static-analysis?version=1.12#principles-of-static-analysis) for more information on the different modes of static analysis.
+You can configure if and when <Constant name="dbtv2" /> performs static SQL analysis for a model. Configure the `static_analysis` config in your project YAML file (`dbt_project.yml`), model properties YAML file, or in a SQL config block in your model file. Refer to [Principles of static analysis](/docs/build/about-static-analysis?version=1.12#principles-of-static-analysis) for more information on the different modes of static analysis.
 
 Setting a model to `strict` does not automatically set `strict` for downstream models; they keep the project default unless you configure them explicitly. For more information and examples, refer to [strict mode inheritance](/docs/build/about-static-analysis#strict-mode-inheritance).
 
@@ -176,9 +176,9 @@ The following values are available for `static_analysis`:
 
 ### User-defined functions (UDFs) in `strict` mode
 
-When `static_analysis: strict` is in effect, <Constant name="fusion_engine" /> parses `CREATE FUNCTION` statements from [`sql_header`](/reference/resource-configs/sql_header) and from [`on-run-start`](/reference/project-configs/on-run-start-on-run-end) project hooks, registers those UDFs in the compiler registry, and makes them available during strict static compilation. The `baseline` and `off` modes don't perform this UDF registration for static analysis.
+When `static_analysis: strict` is in effect, <Constant name="dbtv2" /> parses `CREATE FUNCTION` statements from [`sql_header`](/reference/resource-configs/sql_header) and from [`on-run-start`](/reference/project-configs/on-run-start-on-run-end) project hooks, registers those UDFs in the compiler registry, and makes them available during strict static compilation. The `baseline` and `off` modes don't perform this UDF registration for static analysis.
 
-A model’s `sql_header` can include multiple statements. <Constant name="fusion" /> registers UDFs from `CREATE FUNCTION` statements and ignores other statements for this step.
+A model’s `sql_header` can include multiple statements. <Constant name="dbtv2" /> registers UDFs from `CREATE FUNCTION` statements and ignores other statements for this step.
 
 If strict analysis still cannot resolve a UDF, set [`static_analysis: off`](/reference/resource-configs/static-analysis#disable-static-analysis-in-sql-for-a-model-using-a-custom-udf) on the affected models.
 
@@ -215,7 +215,7 @@ Refer to the v2 concepts page for deeper discussion and visuals: [New concepts](
 
 Models that use a [custom materialization](/guides/create-new-materializations) follow the same `static_analysis` rules as any other model, whether you give the materialization a new name or reuse a built-in one like `table` or `incremental`. Downstream models follow the usual [cascading rules](#how-static-analysis-modes-cascade).
 
-If a custom materialization adds, renames, or retypes columns, <Constant name="fusion" /> can't predict those changes from the model's SQL. This mainly affects `strict`, which needs accurate upstream schemas. If you use `strict`, set `static_analysis: off` on the models that use that materialization.
+If a custom materialization adds, renames, or retypes columns, <Constant name="dbtv2" /> can't predict those changes from the model's SQL. This mainly affects `strict`, which needs accurate upstream schemas. If you use `strict`, set `static_analysis: off` on the models that use that materialization.
 
 Because `off` cascades, every downstream model also loses static analysis and the features that depend on it, such as column-level lineage and type checking. To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
 

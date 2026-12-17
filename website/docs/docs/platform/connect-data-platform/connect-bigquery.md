@@ -10,7 +10,7 @@ availability:
 
 # Connect BigQuery <ProductCard text="dbt v2 compatible" />
 
-To see which BigQuery functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
+To see which BigQuery functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
 
 ## Required permissions
 
@@ -18,7 +18,7 @@ import BigQueryPerms from '/snippets/_bigquery-permissions.md';
 
 <BigQueryPerms />
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionBigQueryWarehousePerms from '/snippets/_v2-warehouse-permissions-bigquery.md';
 
@@ -87,7 +87,7 @@ The OAuth auth method permits <Constant name="dbt" /> to run queries on behalf o
 
 As an end user, if your organization has set up BigQuery OAuth, you can link a project with your personal BigQuery account in your Profile in <Constant name="dbt" />.
 
-### BigQuery Workload Identity Federation <Lifecycle status="managed, preview" />
+### BigQuery Workload Identity Federation <Lifecycle status="managed" />
 
 :::note
 
@@ -247,7 +247,7 @@ For a project, you will first create an environment variable to store the secret
 
 1. **New environment variable**
 
-    - Create a new _secret_ [environment variable](/docs/build/environment-variables#handling-secrets) to handle the private key: `DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY`
+    - Create a new _secret_ [environment variable](/docs/environment-variables#handling-secrets) to handle the private key: `DBT_ENV_SECRET_PROJECTXXX_PRIVATE_KEY`
     - Fill in the private key value according the environment
 
     To automate your deployment, use the following [admin API request](/dbt-cloud/api-v3#/operations/Create%20Projects%20Environment%20Variables%20Bulk), with `XXXXX` your account number, `YYYYY` your project number, `ZZZZZ` your [API token](/docs/dbt-apis/authentication):

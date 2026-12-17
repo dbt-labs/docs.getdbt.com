@@ -2,7 +2,7 @@
 title: "Quickstart for the dbt Semantic Layer"
 id: sl-qs
 description: "Use this guide to build and define metrics, set up the dbt Semantic Layer, and query them using Google Sheets."
-sidebar_label: "Quickstart with the dbt Semantic Layer"
+sidebar_label: "Quickstart for the dbt Semantic Layer"
 meta:
   api_name: dbt Semantic Layer APIs
 icon: 'guides'
@@ -84,7 +84,7 @@ You can also complete the [Quickstart for <Constant name="dbt" /> and Snowflake]
 
 ### Connect dbt to Snowflake
 
-There are two ways to connect <Constant name="dbt" /> to Snowflake. The first option is Partner Connect, which provides a streamlined setup to create your <Constant name="dbt" /> account from within your new Snowflake trial account. The second option is to create your <Constant name="dbt" /> account separately and build the Snowflake connection yourself (connect manually). If you want to get started quickly, dbt Labs recommends using Partner Connect. If you want to customize your setup from the very beginning and gain familiarity with the <Constant name="dbt" /> setup flow, dbt Labs recommends connecting manually.
+There are two ways to connect <Constant name="dbt" /> to Snowflake. The first option is Partner Connect, which provides a streamlined setup to create your <Constant name="dbt" /> account from within your new Snowflake trial account. The second option is to create your <Constant name="dbt" /> account separately and build the Snowflake connection yourself (connect manually). If you want to get started quickly, dbt recommends using Partner Connect. If you want to customize your setup from the very beginning and gain familiarity with the <Constant name="dbt" /> setup flow, dbt recommends connecting manually.
 
 <Tabs>
 <TabItem value="partner-connect" label="Use Partner Connect" default>

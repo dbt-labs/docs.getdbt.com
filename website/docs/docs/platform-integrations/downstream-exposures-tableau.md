@@ -104,7 +104,7 @@ import ViewExposures from '/snippets/_auto-exposures-view.md';
 
 <ViewExposures/>
 
-## Orchestrate exposures <Lifecycle status="beta,managed,managed_plus"/>
+## Orchestrate exposures <Lifecycle status="managed,managed_plus"/>
 
 [Orchestrate exposures](/docs/platform-integrations/orchestrate-exposures) using the dbt [Cloud job scheduler](/docs/deploy/job-scheduler) to proactively refresh the underlying data sources (extracts) that power your Tableau Workbooks.
 

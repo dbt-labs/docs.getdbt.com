@@ -27,7 +27,7 @@ This section clarifies where you can use [Jinja](/docs/build/jinja-macros), nest
 
 <VersionBlock firstVersion="2.0">
 
-- You can use Jinja in almost every YAML file in dbt, including `dependencies.yml` on the <Constant name="fusion_engine" />. If your project must also run on <Constant name="core" />, use `packages.yml` for Jinja-based package specs instead to maintain backwards compatibility.
+- You can use Jinja in almost every YAML file in dbt, including `dependencies.yml` on the <Constant name="dbtv2" />. If your project must also run on <Constant name="core" />, use `packages.yml` for Jinja-based package specs instead to maintain backwards compatibility.
 
 </VersionBlock>
 

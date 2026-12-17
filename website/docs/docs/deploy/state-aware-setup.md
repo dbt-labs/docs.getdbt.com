@@ -11,7 +11,7 @@ availability:
   minPlan: enterprise
 ---
 
-# Setting up state-aware orchestration <Lifecycle status="private_preview" />
+# Setting up state-aware orchestration
 
 <IntroText>
 
@@ -32,7 +32,7 @@ import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
 To use state-aware orchestration, make sure you meet these prerequisites:
 
 - You must have a <Constant name="dbt" /> [Enterprise and Enterprise+ accounts](https://www.getdbt.com/signup/) and a [Developer seat license](/docs/platform/manage-access/seats-and-users).
-- You have updated the environment that will run state-aware orchestration to <Constant name="fusion_engine" />. For more information, refer to [Upgrading to <Constant name="fusion_engine" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
+- You have updated the environment that will run state-aware orchestration to <Constant name="dbtv2" />. For more information, refer to [Upgrading to <Constant name="dbtv2" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 - Your account must have access to state-aware orchestration. Contact your account manager to request access.
 - You must have a dbt project connected to a [data platform](/docs/platform/connect-data-platform/about-connections).
 - You must have [access permission](/docs/platform/manage-access/about-user-access) to view, create, modify, or run jobs.
@@ -48,7 +48,7 @@ State-aware orchestration is available for SQL models only. Python models are no
 
 ## Default settings
 
-Once your account has access to state-aware orchestration, any new deploy job you create in a <Constant name="fusion" /> environment is automatically state-aware. Without additional configuration, the job only builds models when code has changed or new data exists in a source.
+Once your account has access to state-aware orchestration, any new deploy job you create in a <Constant name="dbtv2" /> environment is automatically state-aware. Without additional configuration, the job only builds models when code has changed or new data exists in a source.
 
 ## Create a job
 
@@ -78,7 +78,7 @@ To create a state-aware job:
         - **Completes on**: Select the job run status(es) that will [enqueue](/docs/deploy/job-scheduler#scheduler-queue) the deploy job.  
 
 6. (Optional) Options in the **Advanced settings** section: 
-    - **Environment variables**: Define [environment variables](/docs/build/environment-variables) to customize the behavior of your project when the deploy job runs.
+    - **Environment variables**: Define [environment variables](/docs/environment-variables) to customize the behavior of your project when the deploy job runs.
     - **Target name**: Define the [target name](/docs/build/custom-target-names) to customize the behavior of your project when the deploy job runs. Environment variables and target names are often used interchangeably. 
     - **Run timeout**: Cancel the deploy job if the run time exceeds the timeout value. 
     - **Compare changes against**: By default, it’s set to **No deferral**. Select either **Environment** or **This Job** to let <Constant name="dbt" /> know what it should compare the changes against. 

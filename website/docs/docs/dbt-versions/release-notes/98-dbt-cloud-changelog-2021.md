@@ -33,7 +33,7 @@ It's one of the best weeks of the year - it's [Coalesce](https://coalesce.getdbt
 We shipped environment variables in <Constant name="dbt" />. Environment variables create a way to separate code from configuration - allowing you to set config based on context and keep secrets like git tokens securely stored.
 
 #### New products and features
-- You can now add environment variables to your <Constant name="dbt" /> project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in <Constant name="core" />. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/) or [docs](/docs/build/environment-variables).
+- You can now add environment variables to your <Constant name="dbt" /> project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in <Constant name="core" />. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/) or [docs](/docs/environment-variables).
 
 
 ## dbt Cloud v1.1.38 (October 27, 2021)

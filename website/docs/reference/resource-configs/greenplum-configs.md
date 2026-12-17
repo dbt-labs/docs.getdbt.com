@@ -1,8 +1,13 @@
 ---
 title: "Greenplum configurations"
+sidebar_label: "Greenplum"
 description: "Greenplum Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "greenplum-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Greenplum" summary="distribution, column orientation, compression, append-only tables, and partitions." />
 
 ## Performance Optimizations
     

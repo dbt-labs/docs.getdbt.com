@@ -14,7 +14,7 @@ import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 import WizardCliDbtCliSupport from '/snippets/_wizard-cli-dbt-cli-support.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
 
-# Use <Constant name="wizard" /> locally <Lifecycle status="beta"/>
+# Use <Constant name="wizard" /> locally <Lifecycle status="public_preview"/>
 
 <IntroText>
 Install <Constant name="wizard" /> locally and start an agentic dbt development session from your terminal. 
@@ -38,8 +38,8 @@ Install <Constant name="wizard" /> locally and start an agentic dbt development 
 
 <VersionBlock lastVersion="1.99">
 
-:::tip Upgrade to <Constant name="fusion_engine" />
-On <Constant name="fusion_engine"/> (version 2.0 and later), start <Constant name="wizard"/> with `wizard` and use `wizard COMMAND_NAME` for CLI commands.
+:::tip Upgrade to <Constant name="dbtv2" />
+On <Constant name="dbtv2"/> (version 2.0 and later), start <Constant name="wizard"/> with `wizard` and use `wizard COMMAND_NAME` for CLI commands.
 :::
 
 </VersionBlock>

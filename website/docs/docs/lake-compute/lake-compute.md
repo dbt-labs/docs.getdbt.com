@@ -19,7 +19,7 @@ Lake Compute is a hosted, serverless compute engine for running dbt models, powe
 
 Lake Compute supports two execution models:
 
-- **As a "sidecar" alongside your existing data warehouse, such as Snowflake or Databricks:**
+- **As a "sidecar" alongside your existing supported data warehouse:**
  Start small by moving some models to Lake Compute and keeping the rest in your primary warehouse. You choose the execution engine model by model, and you can move more models over time.
 - **As the primary compute adapter, along with an Iceberg catalog, such as Fivetran MDLS:** 
 Adopt completely by running all of your models on Lake Compute.
@@ -46,9 +46,8 @@ After you complete setup, you need a dbt project running on **dbt v2**. You also
 The currently supported data warehouses are:
 - Snowflake
 - BigQuery
-- Databricks
 
-In "sidecar" execution, Lake Compute runs alongside your warehouse, reading from and writing/propagating back to the warehouse’s managed Iceberg catalog (Snowflake Horizon or Databricks Unity).
+In "sidecar" execution, Lake Compute runs alongside your warehouse, reading from and writing/propagating back to the warehouse’s managed Iceberg catalog (Snowflake Horizon or Databricks Unity) or, for BigQuery, publishing results to BigQuery as Iceberg tables through a BigLake connection.
 
 ### Required permissions
 
@@ -63,7 +62,7 @@ Depending on your data warehouse, you may also need to:
 - Configure key-pair or other required programmatic authentication
 - Allow Lake Compute egress if your warehouse account enforces network policies
 
-For Snowflake, some setup steps require `ACCOUNTADMIN` or equivalent delegated privileges, such as `NETWORK_ADMIN` for network policy changes. Always refer to the [latest setup guide](/docs/lake-compute/compute-onboarding), which may have changed since you initially set up Lake Compute.
+For Snowflake, some setup steps require `ACCOUNTADMIN` or equivalent delegated privileges, such as `NETWORK_ADMIN` for network policy changes. Always refer to the [latest setup guide](/docs/lake-compute/compute-onboarding-snowflake), which may have changed since you initially set up Lake Compute.
 
 ### Required environment variable
 
@@ -94,6 +93,7 @@ The following are not supported or are intentionally limited during public previ
 - Automatic SQL dialect translation.
 - Distributed or multi-node execution.
 - Large two-sided joins and other workloads that require distributed processing.
+- Azure storage. GCS storage is supported only for [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery).
 - Azure regions and storage.
 
 Additional capabilities and regions may be introduced over time, but roadmap items and dates are not commitments.
@@ -122,4 +122,6 @@ Not yet supported:
 ## Related docs
 
 - [Lake Compute setup](/docs/lake-compute/compute-onboarding)
+- [Lake Compute with Snowflake](/docs/lake-compute/compute-onboarding-snowflake)
+- [Lake Compute with BigQuery](/docs/lake-compute/compute-onboarding-bigquery)
 - [Lake Compute FAQs](/docs/lake-compute/compute-faq)

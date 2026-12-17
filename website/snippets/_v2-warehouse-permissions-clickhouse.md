@@ -1,4 +1,4 @@
-The ClickHouse user that the <Constant name="fusion_engine" /> connects as must be able to run dbt workloads in the target database and read the system tables used for introspection.
+The ClickHouse user that the <Constant name="dbtv2" /> connects as must be able to run dbt workloads in the target database and read the system tables used for introspection.
 
 ### Required ClickHouse objects
 
@@ -6,7 +6,7 @@ Before connecting, these objects must exist or be accessible:
 
 | Object | Purpose |
 | --- | --- |
-| Service (ClickHouse Cloud) or server (self-managed, single node) | Compute resource |
+| Service (ClickHouse Cloud) or server (self-managed) | Compute resource |
 | Database | Target database. ClickHouse has no separate schema level, so the dbt `schema` maps to a database |
 | User | Database user for authentication |
 
@@ -26,7 +26,7 @@ The following permissions are required for fundamental dbt features:
 
 ### Metadata operations
 
-<Constant name="fusion" /> reads these ClickHouse system tables:
+<Constant name="dbtv2" /> reads these ClickHouse system tables:
 
 | System table | Purpose |
 | --- | --- |

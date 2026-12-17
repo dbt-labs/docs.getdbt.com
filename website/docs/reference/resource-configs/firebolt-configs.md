@@ -1,9 +1,13 @@
 ---
 title: "Firebolt configurations"
+sidebar_label: "Firebolt"
 description: "Configure Firebolt-specific settings for dbt models, including quote_columns and other adapter options."
 id: "firebolt-configs"
 ---
 
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Firebolt" summary="fact and dimension tables, aggregating indexes, external tables, incremental models, and seeds." />
 
 ## Setting `quote_columns`
 

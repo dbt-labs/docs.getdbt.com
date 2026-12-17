@@ -7,9 +7,9 @@ intro_text: "Deprecations are about features in your project code (models, confi
 
 Deprecated functionality still works in the v1.10 release but is no longer supported and will be removed in a future version. Deprecations currently show as warnings but don't prevent runs and other commands (unless you've configured [warnings as errors](/reference/global-configs/warnings)), but will cause errors after upgrading if not addressed. 
 
-Not the same as [behavior change flags](/reference/global-configs/behavior-changes) (which are opt-in/out flags in your `dbt_project.yml` file) or [deprecated CLI flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) (which are command-line flags being removed in <Constant name="fusion" />). See the [Changes overview](/reference/changes-overview) for a quick comparison.
+Not the same as [behavior change flags](/reference/global-configs/behavior-changes) (which are opt-in/out flags in your `dbt_project.yml` file) or [deprecated CLI flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) (which are command-line flags being removed in <Constant name="dbtv2" />). See the [Changes overview](/reference/changes-overview) for a quick comparison.
 
-Upgrading to [<Constant name="fusion" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2)? You must resolve all deprecations listed on this page before upgrading.
+Upgrading to [<Constant name="dbtv2" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2)? You must resolve all deprecations listed on this page before upgrading.
 
 :::
 
@@ -31,11 +31,11 @@ The `--no-partial-parse` flag ensures that even deprecations only picked up duri
 
 <VersionBlock firstVersion="2.0">
 
-:::note <Constant name="fusion" /> and `dbt parse`
+:::note <Constant name="dbtv2" /> and `dbt parse`
 
-When you use <Constant name="fusion_engine" />, omit `--no-partial-parse` from the command above. That flag is deprecated in <Constant name="fusion" /> and may log deprecation warning `dbt1700`. Run `dbt parse --show-all-deprecations` without `--no-partial-parse`.
+When you use <Constant name="dbtv2" />, omit `--no-partial-parse` from the command above. That flag is deprecated in <Constant name="dbtv2" /> and may log deprecation warning `dbt1700`. Run `dbt parse --show-all-deprecations` without `--no-partial-parse`.
 
-For more information, refer to [Deprecated flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to <Constant name="fusion_engine" />.
+For more information, refer to [Deprecated flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to <Constant name="dbtv2" />.
 
 :::
 
@@ -69,7 +69,7 @@ You can run this script directly from [<Constant name="studio_ide"/>](/docs/plat
 
 ### Silence deprecation warnings
 
-dbt Labs recommends fixing deprecation warnings rather than silencing them. If you need to temporarily reduce noise in logs, use `--warn-error-options` with the `silence` parameter. This works with any dbt command, including `dbt test` and `dbt parse`.
+dbt recommends fixing deprecation warnings rather than silencing them. If you need to temporarily reduce noise in logs, use `--warn-error-options` with the `silence` parameter. This works with any dbt command, including `dbt test` and `dbt parse`.
 
 For full configuration options (CLI flag, environment variable, and `dbt_project.yml`), refer to [Warnings](/reference/global-configs/warnings).
 
@@ -87,12 +87,12 @@ You can also silence specific deprecation types by name (for example, `ConfigLog
 
 <VersionBlock firstVersion="2.0">
 
-In <Constant name="fusion" />, behavior differs from <Constant name="core" />:
+In <Constant name="dbtv2" />, behavior differs from <Constant name="core" />:
 
 - The `Deprecations` group may not silence all deprecation-style warnings. Prefer the specific event name from your logs (for example, `SemanticModelDeprecated`).
-- Some deprecated configs are hard errors in <Constant name="fusion" /> and cannot be silenced. You must fix them.
+- Some deprecated configs are hard errors in <Constant name="dbtv2" /> and cannot be silenced. You must fix them.
 
-For more information about how <Constant name="fusion" /> handles `warn_error_options`, supported names, and hard-error cases, refer to [<Constant name="fusion" /> behavior and warning codes](/reference/global-configs/warnings#dbt-v2-behavior-and-warning-codes).
+For more information about how <Constant name="dbtv2" /> handles `warn_error_options`, supported names, and hard-error cases, refer to [<Constant name="dbtv2" /> behavior and warning codes](/reference/global-configs/warnings#dbt-v2-behavior-and-warning-codes).
 
 </VersionBlock>
 
@@ -180,20 +180,6 @@ Example:
 
 <File name='CLI'>
 
-<VersionBlock lastVersion="1.10">
-
-```bash
-23:39:18  [WARNING]: Deprecated functionality
-The `log-path` config in `dbt_project.yml` has been deprecated and will no
-longer be supported in a future version of dbt-core. If you wish to write dbt
-logs to a custom directory, please use the --log-path CLI flag or DBT_LOG_PATH
-env var instead.
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```bash
 23:39:18  [WARNING]: Deprecated functionality
 The `log-path` config in `dbt_project.yml` has been deprecated and will no
@@ -202,13 +188,11 @@ logs to a custom directory, please use the --log-path CLI flag or DBT_ENGINE_LOG
 env var instead.
 ```
 
-</VersionBlock>
-
 </File>
 
 #### ConfigLogPathDeprecation warning resolution
 
-Remove `log-path` from your `dbt_project.yml` and specify it via either the CLI flag `--log-path` or environment variable <VersionBlock lastVersion="1.10">`DBT_LOG_PATH`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_LOG_PATH`</VersionBlock> [as documented here](/reference/global-configs/logs#log-and-target-paths).
+Remove `log-path` from your `dbt_project.yml` and specify it via either the CLI flag `--log-path` or environment variable `DBT_ENGINE_LOG_PATH` [as documented here](/reference/global-configs/logs#log-and-target-paths).
 
 
 ### ConfigSourcePathDeprecation
@@ -238,20 +222,6 @@ Example:
 
 <File name='CLI'>
 
-<VersionBlock lastVersion="1.10">
-
-```bash
-23:22:01  [WARNING]: Deprecated functionality
-The `target-path` config in `dbt_project.yml` has been deprecated and will no
-longer be supported in a future version of dbt-core. If you wish to write dbt
-artifacts to a custom directory, please use the --target-path CLI flag or
-DBT_TARGET_PATH env var instead.
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```bash
 23:22:01  [WARNING]: Deprecated functionality
 The `target-path` config in `dbt_project.yml` has been deprecated and will no
@@ -260,13 +230,11 @@ artifacts to a custom directory, please use the --target-path CLI flag or
 DBT_ENGINE_TARGET_PATH env var instead.
 ```
 
-</VersionBlock>
-
 </File>
 
 #### ConfigTargetPathDeprecation warning resolution
 
-Remove `target-path` from your `dbt_project.yml` and specify it via either the CLI flag `--target-path` or environment variable <VersionBlock lastVersion="1.10">[`DBT_TARGET_PATH`](/reference/global-configs/logs#log-and-target-paths)</VersionBlock><VersionBlock firstVersion="1.11">[`DBT_ENGINE_TARGET_PATH`](/reference/global-configs/logs#log-and-target-paths)</VersionBlock>.
+Remove `target-path` from your `dbt_project.yml` and specify it via either the CLI flag `--target-path` or environment variable [`DBT_ENGINE_TARGET_PATH`](/reference/global-configs/logs#log-and-target-paths).
 
 ### CustomKeyInConfigDeprecation
 
@@ -299,7 +267,7 @@ This warning is displayed when you specify a config that dbt does not recognize 
 
 Previously, when you could define any additional fields directly under `config`, it could lead to collisions between pre-existing user-defined configurations and official configurations of the dbt framework. 
 
-As of dbt v1.10 and in <Constant name="fusion_engine" />, top-level config keys will be reserved for official configurations of the dbt framework.
+As of dbt v1.10 and in <Constant name="dbtv2" />, top-level config keys will be reserved for official configurations of the dbt framework.
 
 import DeprecationWarnings4 from '/snippets/_deprecation-warnings.md';
 
@@ -725,7 +693,7 @@ models:
 
 ### ModelParamUsageDeprecation
 
-The `--models` / `--model` / `-m` flag was renamed to `--select` / `--s` way back in dbt v0.21 (Oct 2021). Silently skipping this flag means ignoring your command's selection criteria, which could mean building your entire DAG when you only meant to select a small subset. For this reason, the `--models` / `--model` / `-m` flag will raise a warning in dbt v1.10, and an error in <Constant name="fusion" />. Please update your job definitions accordingly.
+The `--models` / `--model` / `-m` flag was renamed to `--select` / `--s` way back in dbt v0.21 (Oct 2021). Silently skipping this flag means ignoring your command's selection criteria, which could mean building your entire DAG when you only meant to select a small subset. For this reason, the `--models` / `--model` / `-m` flag will raise a warning in dbt v1.10, and an error in <Constant name="dbtv2" />. Please update your job definitions accordingly.
 
 #### ModelParamUsageDeprecation warning resolution
 

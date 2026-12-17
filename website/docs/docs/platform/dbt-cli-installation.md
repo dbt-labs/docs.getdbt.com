@@ -15,7 +15,7 @@ The <Constant name="dbt_platform" /> natively supports developing using a comman
 
 :::note CLI compatibility
 
-The <Constant name="platform_cli" /> is a <Constant name="dbt_platform" /> tool available to users on any [plan](https://www.getdbt.com/pricing). It is intended for use only with the <Constant name="dbt_platform" /> and may conflict with self-hosted installations of the <Constant name="core" /> or <Constant name="fusion_engine" /> CLIs. Refer to the [FAQs](#faqs) for more information.
+The <Constant name="platform_cli" /> is a <Constant name="dbt_platform" /> tool available to users on any [plan](https://www.getdbt.com/pricing). It is intended for use only with the <Constant name="dbt_platform" /> and may conflict with self-hosted installations of the <Constant name="core" /> or <Constant name="dbtv2" /> CLIs. Refer to the [FAQs](#faqs) for more information.
 
 :::
 
@@ -36,8 +36,8 @@ The <Constant name="platform_cli" /> is available in all [deployment regions](/d
 
 Refer to the [FAQs](#faqs) for more information about managing multiple <Constant name="platform_cli" /> tools and creating an alias.
 
-:::tip Using the <Constant name="dbt_platform"/> CLI for hybrid development with <Constant name="fusion"/>?
-See the [Hybrid development with <Constant name="dbt_platform"/> and <Constant name="fusion"/>](/guides/dbt-platform-local-workflow) guide to keep credentials, environment variables, and <Constant name="fusion"/> versions in sync across your local CLI and the <Constant name="dbt_platform"/>.
+:::tip Using the <Constant name="dbt_platform"/> CLI for hybrid development with <Constant name="dbtv2"/>?
+See the [Hybrid development with <Constant name="dbt_platform"/> and <Constant name="dbtv2"/>](/guides/dbt-platform-local-workflow) guide to keep credentials, environment variables, and <Constant name="dbtv2"/> versions in sync across your local CLI and the <Constant name="dbt_platform"/>.
 :::
 
 

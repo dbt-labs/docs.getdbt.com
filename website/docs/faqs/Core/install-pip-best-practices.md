@@ -6,7 +6,7 @@ id: install-pip-best-practices.md
 ---
 
 :::info
-<Constant name="fusion_engine" /> is a next-generation, Rust-based engine that powers dbt development across the platform and local tooling. See [<Constant name="fusion_engine" />](/docs/introduction) for more information.
+<Constant name="dbtv2" /> is a next-generation, Rust-based engine that powers dbt development across the platform and local tooling. See [<Constant name="dbtv2" />](/docs/introduction) for more information.
 :::
 
 ## Best practices

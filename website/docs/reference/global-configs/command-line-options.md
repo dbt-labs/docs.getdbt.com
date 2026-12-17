@@ -4,7 +4,7 @@ id: "command-line-options"
 sidebar: "Command line options"
 ---
 
-For consistency, command-line interface (CLI) flags should come right after the `dbt` prefix and its subcommands. This includes "global" flags (supported for all commands). For the full list of global CLI options for <Constant name="core" /> or <Constant name="fusion_engine" /> (depending on your [selected docs version](/docs/dbt-versions)), refer to [Available flags](/reference/global-configs/about-global-configs#available-flags). When set, CLI flags override [environment variables](/reference/global-configs/environment-variable-configs) and [project flags](/reference/global-configs/project-flags).
+For consistency, command-line interface (CLI) flags should come right after the `dbt` prefix and its subcommands. This includes "global" flags (supported for all commands). For the full list of global CLI options for <Constant name="core" /> or <Constant name="dbtv2" /> (depending on your [selected docs version](/docs/dbt-versions)), refer to [Available flags](/reference/global-configs/about-global-configs#available-flags). When set, CLI flags override [environment variables](/reference/global-configs/environment-variable-configs) and [project flags](/reference/global-configs/project-flags).
 
 For example, instead of using:
 
@@ -18,7 +18,7 @@ You should use:
 dbt run --no-populate-cache
 ```
 
-Historically, passing flags (such as "global flags") _before_ the subcommand is a legacy functionality that dbt Labs can remove at any time. We do not support using the same flag before and after the subcommand. 
+Historically, passing flags (such as "global flags") _before_ the subcommand is a legacy functionality that dbt can remove at any time. We do not support using the same flag before and after the subcommand. 
 
 ## Using boolean and non-boolean flags
 

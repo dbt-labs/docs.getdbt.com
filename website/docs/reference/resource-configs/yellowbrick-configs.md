@@ -1,8 +1,13 @@
 ---
 title: "Yellowbrick configurations"
+sidebar_label: "Yellowbrick"
 description: "Yellowbrick Configurations: Read this in-depth guide to learn about configurations in dbt."
 id: "yellowbrick-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Yellowbrick" summary="incremental strategies, distribution and sort keys, and cross-database materializations." />
 
 ## Incremental materialization strategies
 

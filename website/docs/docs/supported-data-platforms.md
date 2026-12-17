@@ -12,7 +12,7 @@ import FusionLifecycle from '/snippets/_v2-lifecycle.md';
 
 dbt connects to and runs SQL against your database, warehouse, lake, or query engine. These SQL-speaking platforms are collectively referred to as _data platforms_. dbt connects with data platforms by using a dedicated adapter plugin for each. Plugins are built as Python modules that <Constant name="core" /> discovers if they are installed on your system. Refer to the [Build, test, document, and promote adapters](/guides/adapter-creation) guide for details.
 
-Adapters are maintained by dbt Labs, partners, and community members. Refer to [available adapters](/docs/community-adapters) for the combined list.
+Adapters are maintained by dbt, partners, and community members. Refer to [available adapters](/docs/community-adapters) for the combined list.
 
 ### Install an adapter
 
@@ -32,7 +32,7 @@ With a few exceptions [^1], you can install adapters from PyPI with `python -m p
 
 <VersionBlock firstVersion="2.0">
 
-Adapters ship with <Constant name="fusion" />. When you [install dbt](/docs/local/install-dbt), the supported data platforms are available with no separate `pip install` for each adapter.
+Adapters ship with <Constant name="dbtv2" />. When you [install dbt](/docs/local/install-dbt), the supported data platforms are available with no separate `pip install` for each adapter.
 
 Refer to [Contribute a dbt v2 adapter](/guides/adapter-creation-v2?step=1) for more information.
 

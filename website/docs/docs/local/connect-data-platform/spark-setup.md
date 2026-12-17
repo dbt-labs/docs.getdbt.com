@@ -20,18 +20,22 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Apache Spark to <Constant name="fusion" /> <Lifecycle status="beta" />
+# Connect Apache Spark to <Constant name="dbtv2" /> <Lifecycle status="preview" />
 
-<Constant name="fusion_engine" /> supports Apache Spark, enabling faster compilation and execution for your Spark-based dbt projects. Currently, <Constant name="fusion" /> only supports Apache Spark 3.0.
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
-## <Constant name="fusion" /> and Spark
+<SetUpPagesV2 meta={frontMatter.meta} />
 
-<Constant name="fusion" /> uses the Databricks SQL dialect for [static analysis](/docs/build/about-static-analysis#principles-of-static-analysis) when working with Spark. Databricks SQL is a superset of Spark SQL, so your SQL is validated with Databricks semantics. This provides comprehensive error checking and SQL comprehension features. A dedicated Spark SQL dialect for static analysis is planned for a future release.
+<Constant name="dbtv2" /> supports Apache Spark, enabling faster compilation and execution for your Spark-based dbt projects. Currently, <Constant name="dbtv2" /> only supports Apache Spark 3.0.
+
+## <Constant name="dbtv2" /> and Spark
+
+<Constant name="dbtv2" /> uses the Databricks SQL dialect for [static analysis](/docs/build/about-static-analysis#principles-of-static-analysis) when working with Spark. Databricks SQL is a superset of Spark SQL, so your SQL is validated with Databricks semantics. This provides comprehensive error checking and SQL comprehension features. A dedicated Spark SQL dialect for static analysis is planned for a future release.
 
 
 ## Authentication
 
-The Spark adapter in <Constant name="fusion" /> supports:
+The Spark adapter in <Constant name="dbtv2" /> supports:
 
 - Thrift
   - Simple Authentication and Security Layer (SASL) PLAIN
@@ -41,7 +45,7 @@ The Spark adapter in <Constant name="fusion" /> supports:
   - When deployed on Amazon Web Services (AWS): AWS Signature Version 4
     - Supports authentication using single sign-on, service accounts, or user tokens
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Configure your Spark connection in `profiles.yml`:
 
@@ -72,7 +76,7 @@ your_profile_name:
 | `auth` | Yes | Authentication method. | `SASL PLAIN`, `NOSASL`, `AWS_SIGV4`  |
 | `schema` | Yes | The database or schema name where dbt will create and query objects. | `analytics` |
 | `host` | Yes | Hostname of the Spark cluster or Databricks workspace. | `yourorg.sparkhost.com` |
-| `platform_hint` | No | Hints to <Constant name="fusion" /> which Spark platform you use. <Constant name="fusion" /> uses this to validate required `server_side_parameters`. Accepted values: `aws_emr_serverless`, `aws_emr_eks`. If omitted, <Constant name="fusion" /> assumes a generic Spark cluster. | `aws_emr_serverless` |
+| `platform_hint` | No | Hints to <Constant name="dbtv2" /> which Spark platform you use. <Constant name="dbtv2" /> uses this to validate required `server_side_parameters`. Accepted values: `aws_emr_serverless`, `aws_emr_eks`. If omitted, <Constant name="dbtv2" /> assumes a generic Spark cluster. | `aws_emr_serverless` |
 | `server_side_parameters` | No | Spark session parameters passed to the cluster. <br/><br/>Required keys when using `platform_hint`:<br/>- For `aws_emr_serverless`, use `emr-serverless.session.executionRoleArn`.<br/>- For `aws_emr_eks`, use `spark.kubernetes.namespace`.<br/><br/>When using `method: livy`, you can set `livy.server.session.ttl` to configure how long a session can remain idle before it is terminated. | Refer to [example profiles](#example-profiles). |
 
 ### Example profiles
@@ -190,14 +194,12 @@ For detailed configuration options, refer to the [Spark configuration](/referenc
 
 # Connect Apache Spark to <Constant name="core" />
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/spark-setup?version=2" /> connection also available.
-
 <Snippet path="warehouse-setups-cloud-callout" />
 <Snippet path="dbt-databricks-for-databricks" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/spark-setup?version=2" />
 
 
 If connecting to Databricks via ODBC driver, it requires `pyodbc`. Depending on your system, you can install it separately or via pip. See the [`pyodbc` wiki](https://github.com/mkleehammer/pyodbc/wiki/Install) for OS-specific installation details.

@@ -12,7 +12,7 @@ Without these, dbt can miss existing tables or fail on some lookups. Predefined 
 
 </VersionBlock>
 
-For BigQuery with <Constant name="fusion_engine" />, users also need:
+For BigQuery with <Constant name="dbtv2" />, users also need:
 - BigQuery Read Session User (for Storage Read API access)
 
 To use the [Query History](/docs/explore/model-query-history#bigquery-model-query-history) feature, add:

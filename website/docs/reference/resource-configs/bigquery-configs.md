@@ -1,5 +1,6 @@
 ---
 title: "BigQuery configurations"
+sidebar_label: "BigQuery"
 description: "Reference guide for BigQuery configurations in dbt."
 id: "bigquery-configs"
 tags: ['BigQuery', 'dbt v2', 'dbt v1']
@@ -9,6 +10,10 @@ tags: ['BigQuery', 'dbt v2', 'dbt v1']
 To-do:
 - use the reference doc structure for this article/split into separate articles
 --->
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="BigQuery" connectionNote={<><code>reservation</code> can be set in <code>profiles.yml</code>, in <code>dbt_project.yml</code>, or on a model.</>} summary="using project and dataset instead of database and schema, partitioning and clustering, reservations, encryption keys, labels and tags, incremental merge behavior, table expiration, authorized views, materialized views, and Python models." />
 
 ## Use `project` and `dataset` in configurations
 
@@ -1278,7 +1283,7 @@ The BigQuery Python models also have the following additional configuration para
 | `enable_list_inference` | `<boolean>` | no       | `True`    | `True`, `False`  |
 | `intermediate_format`   | `<string>`  | no       | `parquet` | `parquet`, `orc` |
 | `submission_method`     | `<string>`  | no       | ``        | `serverless`, `bigframes`, `cluster` |
-| `notebook_template_id`  | `<integer>` | no       | ``        | `<NOTEBOOK RUNTIME TEMPLATE_ID>` |
+| `notebook_template_id`  | `<string>`  | no       | ``        | `<NOTEBOOK RUNTIME TEMPLATE_ID>` |
 | `compute_region`        | `<string>`  | no       | ``        | `<COMPUTE_REGION>` |
 | `gcs_bucket`            | `<string>`  | no       | ``        | `<GCS_BUCKET>` |
 | `packages`              | `<string>`  | no       | ``        | `['numpy<=1.1.1', 'pandas', 'mlflow']` (`bigframes` only) |

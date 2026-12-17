@@ -152,6 +152,13 @@ Checks run with `dbt check` and `dbt build`.
 | `dbt build` | Runs all enabled checks before models compile. A failing check stops the run before any model is compiled or executed. Warn failures are reported and the build continues. Use `--skip-checks` to bypass. |
 </SimpleTable>
 
+By default, `dbt check` shows up to 10 violation rows per check. Use the [`--limit` flag](/reference/commands/check#--limit) to control how many violation rows are shown. You can pass `-1` to show all violations. If you run multiple checks, the limit applies to each one.
+
+```shell
+dbt check --limit 50     # show up to 50 violations per check
+dbt check --limit -1     # show all violations
+```
+
 ## Skipping checks on build
 
 To skip all checks, pass the [`--skip-checks` flag](/reference/commands/build?version=2#the---skip-checks-flag) to `dbt build`.

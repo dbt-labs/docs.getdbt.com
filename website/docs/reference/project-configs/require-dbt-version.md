@@ -20,7 +20,7 @@ You can use `require-dbt-version` to restrict your project to only work with a r
 When you set this configuration:
 - If you have installed packages from the [dbt Packages hub](https://hub.getdbt.com/) that specify a `require_dbt_version` that doesn't match, running dbt commands will result in an error. 
 - It helps package maintainers (such as [dbt-utils](https://github.com/dbt-labs/dbt-utils)) ensure that users' dbt version is compatible with the package. 
-- It signals [compatibility with <Constant name="fusion_engine"/>](#dbt-v2-compatibility) (`2.0.0` and higher).
+- It signals [compatibility with <Constant name="dbtv2"/>](#dbt-v2-compatibility) (`2.0.0` and higher).
 - It might also help your whole team remain synchronized on the same version of dbt for local development, to avoid compatibility issues from changed behavior.
 
 You should pin to a major release. See [pin to a range](#pin-to-a-range) for more details. If this configuration isn't specified, no version check will occur.
@@ -49,23 +49,23 @@ require-dbt-version: ">= 1.0.0" # Don't put whitespace after the equality signs
 We recommend [defining both lower and upper bounds](#pin-to-a-range), such as `">=1.0.0,<3.0.0"`, to ensure stability across releases.  We don't recommend having an unbounded `require-dbt-version` (for example, `">=1.0.0"`). Without an upper limit, a project may break when dbt releases a new major version. 
 
 ## dbt v2 compatibility
-The `require-dbt-version` also signals whether a project or package supports the [<Constant name="fusion_engine"/>](/docs/introduction) (`2.0.0` and higher).
+The `require-dbt-version` also signals whether a project or package supports the [<Constant name="dbtv2"/>](/docs/introduction) (`2.0.0` and higher).
 
-- If it excludes `2.0.0`, <Constant name="fusion"/> will warn today and error in a future release, matching <Constant name="core"/> behavior.
+- If it excludes `2.0.0`, <Constant name="dbtv2"/> will warn today and error in a future release, matching <Constant name="core"/> behavior.
 - You can [bypass version checks](#disabling-version-checks) with `--no-version-check`. 
 
 Refer to [pin to a range](#pin-to-a-range) for more info on how to define a version range.
 
 <Expandable alt_header="Use dbt-autofix to update dbt projects and packages">
 
-[`dbt-autofix` tool](https://github.com/dbt-labs/dbt-autofix) automatically scans your dbt project for deprecated configurations and updates them to align with the latest best practices and prepare for <Constant name="fusion"/> migration. 
+[`dbt-autofix` tool](https://github.com/dbt-labs/dbt-autofix) automatically scans your dbt project for deprecated configurations and updates them to align with the latest best practices and prepare for <Constant name="dbtv2"/> migration. 
 
 When it runs, `dbt-autofix` will:
 - Check your `packages.yml` to determine which packages it can automatically upgrade.
-- Look for packages that list `require-dbt-version: 2.0.0` or higher (indicating <Constant name="fusion"/> support).
-- Upgrade those packages to the lowest version that supports <Constant name="fusion"/>.
+- Look for packages that list `require-dbt-version: 2.0.0` or higher (indicating <Constant name="dbtv2"/> support).
+- Upgrade those packages to the lowest version that supports <Constant name="dbtv2"/>.
 
-This ensures that `dbt-autofix` only updates packages that are confirmed to work with <Constant name="fusion"/> and avoids updating packages that are known to be incompatible with <Constant name="fusion"/>.
+This ensures that `dbt-autofix` only updates packages that are confirmed to work with <Constant name="dbtv2"/> and avoids updating packages that are known to be incompatible with <Constant name="dbtv2"/>.
 
 </Expandable>
 
@@ -95,7 +95,7 @@ Remember, having an unbounded upper limit isn't recommended. Instead, check out 
 ### Pin to a range
 Use a comma separated list for an upper and lower bound. You can define a version range either as a YAML list (using square brackets) or as a comma-delimited string &mdash; both forms are valid and work.
 
-To signal compatibility with <Constant name="fusion_engine"/>, include `2.0.0` or higher in your version range. Both of the following formats are valid:
+To signal compatibility with <Constant name="dbtv2"/>, include `2.0.0` or higher in your version range. Both of the following formats are valid:
 
 <File name='dbt_project.yml'>
 
@@ -108,7 +108,7 @@ require-dbt-version: ">=1.10.0,<3.0.0"
 ```
 </File>
 
-If your range excludes 2.0.0 (for example, `>=1.6.0,<2.0.0`), <Constant name="fusion"/> will show a warning now and error in a future release. You can [bypass version checks](#disabling-version-checks) with `--no-version-check`.
+If your range excludes 2.0.0 (for example, `>=1.6.0,<2.0.0`), <Constant name="dbtv2"/> will show a warning now and error in a future release. You can [bypass version checks](#disabling-version-checks) with `--no-version-check`.
 
  ### Require a specific dbt version
 

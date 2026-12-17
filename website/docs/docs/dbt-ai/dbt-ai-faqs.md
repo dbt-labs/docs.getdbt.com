@@ -83,7 +83,7 @@ Refer to [Wizard Desktop](/docs/dbt-ai/wizard-desktop) for installation and setu
 
 **In the CLI**:
 
-<Constant name="wizard" /> CLI uses dbt Labs-managed models (OpenAI, Anthropic, or open weight models), billed through dbt's spend-limit billing. You can also bring your own API key or credentials for a supported provider using [BYOK](/docs/dbt-ai/wizard-byok): OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, or Snowflake Cortex (preview). BYOK is a good backup option if you want to manage AI costs directly &mdash; token costs are billed directly by whichever provider you choose. Install and configure the CLI on your local machine.
+<Constant name="wizard" /> CLI uses dbt-managed models (OpenAI, Anthropic, or open weight models), billed through dbt's spend-limit billing. You can also bring your own API key or credentials for a supported provider using [BYOK](/docs/dbt-ai/wizard-byok): OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, or Snowflake Cortex (preview). BYOK is a good backup option if you want to manage AI costs directly &mdash; token costs are billed directly by whichever provider you choose. Install and configure the CLI on your local machine.
 
 Refer to [Wizard in the CLI](/docs/platform/wizard-overview#wizard-in-the-cli-) for more information.
 
@@ -100,16 +100,16 @@ Yes, <Constant name="wizard" /> is deployed everywhere, including [multi-tenant 
 <Expandable alt_header="What data/code is used to train the AI model supporting dbt Wizard?">
 
 
-<Constant name="wizard" /> is supported by dbt Labs-managed models (OpenAI, Anthropic, or open weight models), or by several third-party pre-trained AI models at your discretion (BYOK OpenAI, BYOK Anthropic, BYOK Azure AI Foundry, and so on). When using <Term id="managed" /> OpenAI, our agreement with OpenAI prohibits OpenAI from retaining your data persistently. Refer to our [dbt Labs AI principles page](https://www.getdbt.com/legal/ai-principles) for more information.
+<Constant name="wizard" /> is supported by dbt-managed models (OpenAI, Anthropic, or open weight models), or by several third-party pre-trained AI models at your discretion (BYOK OpenAI, BYOK Anthropic, BYOK Azure AI Foundry, and so on). When using <Term id="managed" /> OpenAI, our agreement with OpenAI prohibits OpenAI from retaining your data persistently. Refer to our [dbt Labs AI principles page](https://www.getdbt.com/legal/ai-principles) for more information.
 
 
 </Expandable>
 
 <Expandable alt_header="Which AI model providers does dbt Wizard use?">
 
-In the <Constant name="dbt_platform" />, <Constant name="wizard" /> uses a managed OpenAI model by default. dbt Labs also offers managed open weight models. On any plan, you can also [bring your own provider keys](/docs/platform/wizard-byok-platform) for OpenAI, Anthropic, or Azure AI Foundry.
+In the <Constant name="dbt_platform" />, <Constant name="wizard" /> uses a managed OpenAI model by default. dbt also offers managed open weight models. On any plan, you can also [bring your own provider keys](/docs/platform/wizard-byok-platform) for OpenAI, Anthropic, or Azure AI Foundry.
 
-The [<Constant name="wizard"/> CLI](/docs/dbt-ai/wizard-cli) supports the same dbt Labs-managed models, or OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, and Snowflake Cortex (preview) in bring-your-own-key mode. Refer to [Configure BYOK](/docs/dbt-ai/wizard-byok) and [Supported AI providers](/docs/dbt-ai/pricing-billing/overview#supported-ai-providers) for more information.
+The [<Constant name="wizard"/> CLI](/docs/dbt-ai/wizard-cli) supports the same dbt-managed models, or OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, and Snowflake Cortex (preview) in bring-your-own-key mode. Refer to [Configure BYOK](/docs/dbt-ai/wizard-byok) and [Supported AI providers](/docs/dbt-ai/pricing-billing/overview#supported-ai-providers) for more information.
 
 For how model choice affects cost, which models draw from your consumption pool, and how BYOK billing works, refer to [<Constant name="wizard" /> billing and access FAQs](/docs/dbt-ai/wizard-billing-faqs).
 
@@ -119,7 +119,7 @@ Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard
 
 <Expandable alt_header="Do we support BYOK (bring your own key) at the project level?">
 
-In <Constant name="dbt_platform" />, the <Constant name="wizard"/> BYOK option is currently an account-only configuration. However, there may be a future where we make this configurable on a project-level. BYOK is a good option if you want to manage AI costs directly, rather than using a dbt Labs-managed model.
+In <Constant name="dbt_platform" />, the <Constant name="wizard"/> BYOK option is currently an account-only configuration. However, there may be a future where we make this configurable on a project-level. BYOK is a good option if you want to manage AI costs directly, rather than using a dbt-managed model.
 
 <Constant name="wizard" /> CLI supports BYOK locally for OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, and Snowflake Cortex (preview). 
 

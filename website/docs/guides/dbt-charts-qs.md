@@ -27,7 +27,7 @@ This guide uses the [`fusion-jaffle-shop`](https://github.com/matthewshaver/jaff
 
 ### Prerequisites
 
-- You have [dbt v1.12+ installed](/docs/local/install-dbt?version=2). This guide assumes <Constant name="fusion" />.
+- You have [dbt v1.12+ installed](/docs/local/install-dbt?version=2). This guide assumes <Constant name="dbtv2" />.
   - If you're using v2, you must install the v1 adapter for your dbt Charts project to load in your browser. You don't have to do any additional configuration. For example, if you're using Snowflake, run `pip install dbt-snowflake` before installing dbt Charts. As development on dbt Charts continues, this prerequisite will eventually be removed.
 - You have [Git](https://git-scm.com/downloads) and basic familiarity with the command line and YAML.
 - You have [Python](https://www.python.org/downloads/) 3.9 or later and a package manager such as [uv](https://docs.astral.sh/uv/) or `pip`, to install the `dct` tool.

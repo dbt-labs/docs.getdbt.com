@@ -13,10 +13,11 @@ Once you've caught up on everything [dbt has to offer](/docs/introduction), star
 
 <div className="grid--3-col">
 
+
 <Card
-    title="Install dbt"
-    body="Install dbt from your command line."
-    link="/docs/local/install-dbt"
+    title="Sign up for the dbt platform"
+    body="Create a dbt platform account to access dbt platform-based capabilities."
+    link="https://www.getdbt.com/signup"
     icon="dbt-bit"/>
 
 <Card
@@ -26,11 +27,10 @@ Once you've caught up on everything [dbt has to offer](/docs/introduction), star
     icon="dbt-bit"/>
 
 <Card
-    title="Sign up for the dbt platform"
-    body="Create a dbt platform account to access dbt platform-based capabilities."
-    link="https://www.getdbt.com/signup"
+    title="Install dbt"
+    body="Install dbt from your command line."
+    link="/docs/local/install-dbt"
     icon="dbt-bit"/>
-
 </div>
 
 ### Already using dbt? Start here
@@ -52,9 +52,9 @@ Upgrade your existing projects to v2 and learn about the tools available to you 
     icon="dbt-bit" />
 
 <Card
-    title="Hybrid dbt platform and local workflows"
-    body="Learn how to keep credentials, environment variables, and dbt versions in sync between dbt platform and local development."
-    link="/guides/dbt-platform-local-workflow"
+    title="Release notes"
+    body="See what's new and what's changed in dbt, including new features, enhancements, and fixes."
+    link="/docs/dbt-versions/release-notes"
     icon="dbt-bit" />
 
 </div>

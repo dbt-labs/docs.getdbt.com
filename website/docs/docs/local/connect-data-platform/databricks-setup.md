@@ -21,18 +21,22 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Databricks to <Constant name="fusion" />
+# Connect Databricks to <Constant name="dbtv2" />
+
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
 
 
 You can configure the Databricks adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
-The Databricks adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The Databricks adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Personal access token (for individual users)
 - Service Principal token (for service users)
 - OAuth
 - OAuth token federation using OIDC
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionDatabricksWarehousePerms from '/snippets/_v2-warehouse-permissions-databricks.md';
 
@@ -40,13 +44,13 @@ import FusionDatabricksWarehousePerms from '/snippets/_v2-warehouse-permissions-
 
 ## Databricks configuration details
 
-The <Constant name="fusion_engine" /> `dbt-databricks` adapter is the only supported connection method for Databricks.
+The <Constant name="dbtv2" /> `dbt-databricks` adapter is the only supported connection method for Databricks.
 
 `dbt-databricks` can connect to Databricks SQL Warehouses. These warehouses are the recommended way to get started with Databricks.
 
 Refer to the [Databricks docs](https://docs.databricks.com/dev-tools/dbt.html#) for more info on how to obtain the credentials for configuring your profile.
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -237,11 +241,9 @@ Find Databricks-specific configuration information in the [Databricks adapter re
 
 # Connect Databricks to <Constant name="core" /> 
 
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/databricks-setup?version=2" /> connection also available.
-
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/databricks-setup?version=2" />
 
 
 `dbt-databricks` is the recommended adapter for Databricks. It includes features not available in `dbt-spark`, such as:

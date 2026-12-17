@@ -75,7 +75,7 @@ The <Constant name="studio_ide" /> comes with **CodeGenCodeLens**, a powerful fe
 
 ### dbt YAML validation
 
-The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="fusion_engine" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="core" />.
+The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="dbtv2" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="core" />.
 
 If a warning looks wrong but <Constant name="dbt" /> commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec).
 
@@ -86,7 +86,7 @@ If a warning looks wrong but <Constant name="dbt" /> commands succeed, trust you
 With <Constant name="wizard" />, you can:
 
 - **Build and refactor models:** Describe what you want to create or change, then review the proposed diff before any files are updated.
-- **Validate changes as you work:** Compile changes with <Constant name="fusion_engine" /> and run them against your warehouse to catch issues early.
+- **Validate changes as you work:** Compile changes with <Constant name="dbtv2" /> and run them against your warehouse to catch issues early.
 - **Understand downstream impact:** See affected models, tests, and metrics _before_ making changes.
 - **Generate YAML resources:** Create documentation, tests, semantic models, and metrics from the Studio IDE console.
 
@@ -148,7 +148,7 @@ Nice job, you're ready to start developing and building models 🎉!
 - **Build, compile, and run projects** &mdash; You can *build*, *compile*, *run*, and *test* dbt projects using the command bar or **Build** button. Use the **Build** button to quickly build, run, or test the model you're working on. The <Constant name="studio_ide" /> will update in real time when you run models, tests, seeds, and operations.
   - If a model or test fails, <Constant name="dbt" /> makes it easy for you to view and download the run logs for your dbt invocations to fix the issue.
   - Use dbt's [rich model selection syntax](/reference/node-selection/syntax) to [run dbt commands](/reference/dbt-commands) directly within <Constant name="dbt" />.
-  - Leverage [environments variables](/docs/build/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
+  - Leverage [environments variables](/docs/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
   - Run [MetricFlow commands](/docs/build/metricflow-commands) to create and manage metrics in your project with the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl).
 
 - **Develop with <Constant name="wizard" />:** [<Constant name="wizard" />](/docs/platform/wizard-platform) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster. 

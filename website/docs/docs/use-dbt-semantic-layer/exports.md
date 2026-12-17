@@ -60,7 +60,7 @@ Before you're able to run exports in development or production, you'll need to m
 
 There are two ways to run an export:
   
-- [Run exports in development](#exports-in-development) to test the output before production. In <Constant name="studio_ide" /> or any environment on <Constant name="fusion_engine" />, run `dbt build` instead &mdash; enable the [environment variable](#set-environment-variable) first. In the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) outside <Constant name="fusion" />, run `dbt sl export` or `dbt sl export-all`.
+- [Run exports in development](#exports-in-development) to test the output before production. In <Constant name="studio_ide" /> or any environment on <Constant name="dbtv2" />, run `dbt build` instead &mdash; enable the [environment variable](#set-environment-variable) first. In the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) outside <Constant name="dbtv2" />, run `dbt sl export` or `dbt sl export-all`.
 - [Run exports in production](#exports-in-production) using the [<Constant name="dbt" /> job scheduler](/docs/deploy/job-scheduler) to write these queries within your data platform.
 
 ## Exports in development
@@ -69,7 +69,7 @@ You can run an export in your development environment if you want to test its ou
 
 This section explains the different commands and options available to run exports in development.
 
-If your environment runs on <Constant name="fusion_engine" /> (including <Constant name="studio_ide" />), use `dbt build` instead of the following commands. Check out [Run exports](#run-exports) for details.
+If your environment runs on <Constant name="dbtv2" /> (including <Constant name="studio_ide" />), use `dbt build` instead of the following commands. Check out [Run exports](#run-exports) for details.
 
 - Use the [`dbt sl export` command](#exports-for-single-saved-query) to test and generate exports in your development environment for a singular saved query. You can also use the `--select` flag to specify particular exports from a saved query.
 
@@ -77,7 +77,7 @@ If your environment runs on <Constant name="fusion_engine" /> (including <Consta
 
 ### Exports for single saved query
 
-These commands apply when you're using the <Constant name="platform_cli" /> outside <Constant name="studio_ide" /> or <Constant name="fusion_engine" />. If your environment runs on <Constant name="fusion" />, use `dbt build` instead. For more info, check out [Run exports](#run-exports).
+These commands apply when you're using the <Constant name="platform_cli" /> outside <Constant name="studio_ide" /> or <Constant name="dbtv2" />. If your environment runs on <Constant name="dbtv2" />, use `dbt build` instead. For more info, check out [Run exports](#run-exports).
 
 Use the following command to run exports in the <Constant name="platform_cli" />:
 
@@ -175,11 +175,11 @@ Exports use the default credentials of the production environment. To enable exp
 
 1. Click **Deploy** in the top navigation bar and choose **Environments**.
 2. Select **Environment variables**.
-3. [Set the environment variable](/docs/build/environment-variables#setting-and-overriding-environment-variables) key to <VersionBlock lastVersion="1.10">`DBT_EXPORT_SAVED_QUERIES`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_EXPORT_SAVED_QUERIES`</VersionBlock> and the environment variable's value to `TRUE`.
+3. [Set the environment variable](/docs/environment-variables#setting-and-overriding-environment-variables) key to `DBT_ENGINE_EXPORT_SAVED_QUERIES` and the environment variable's value to `TRUE`.
 
 Doing this ensures saved queries and exports are included in your dbt build job. For example, running `dbt build -s sq_name` runs the equivalent of `dbt sl export --saved-query sq_name` in the <Constant name="dbt" /> Job scheduler.
 
-If exports aren't needed, you can set the value(s) to `FALSE` (<VersionBlock lastVersion="1.10">`DBT_EXPORT_SAVED_QUERIES=FALSE`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_EXPORT_SAVED_QUERIES=FALSE`</VersionBlock>).
+If exports aren't needed, you can set the value(s) to `FALSE` (`DBT_ENGINE_EXPORT_SAVED_QUERIES=FALSE`).
 
 <Lightbox src="/img/docs/dbt-platform/semantic-layer/env-var-dbt-exports.png" width="90%" title="Add an environment variable to run exports in your production run." />
 
@@ -188,7 +188,7 @@ When you run a build job, any saved queries downstream of the dbt models in that
 
 ### Create and execute exports
 
-1. Create a [deploy job](/docs/deploy/deploy-jobs) and ensure the <VersionBlock lastVersion="1.10">`DBT_EXPORT_SAVED_QUERIES=TRUE`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_EXPORT_SAVED_QUERIES=TRUE`</VersionBlock> environment variable is set, as described in [Set environment variable](#set-environment-variable).
+1. Create a [deploy job](/docs/deploy/deploy-jobs) and ensure the `DBT_ENGINE_EXPORT_SAVED_QUERIES=TRUE` environment variable is set, as described in [Set environment variable](#set-environment-variable).
    - This enables you to run any export that needs to be refreshed after a model is built.
    - Use the [selector syntax](/reference/node-selection/syntax) `--select` or `-s` option in your build command to specify a particular dbt model or saved query to run. For example, to run all saved queries downstream of the `orders` semantic model, use the following command:
     ```bash
@@ -209,7 +209,7 @@ Yes, this is possible. However, the difference would be the name, schema, and ma
 <DetailsToggle alt_header="How do I run all exports for a saved query?">
 
 - In production runs, you can build the saved query by calling it directly in the build command, or you build a model and any exports downstream of that model.
-- In development, run all exports by running `dbt sl export --saved-query sq_name`. If your environment runs on <Constant name="fusion_engine" /> (including <Constant name="studio_ide" />), run `dbt build` instead.
+- In development, run all exports by running `dbt sl export --saved-query sq_name`. If your environment runs on <Constant name="dbtv2" /> (including <Constant name="studio_ide" />), run `dbt build` instead.
 
 </DetailsToggle>
 

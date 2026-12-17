@@ -14,7 +14,7 @@ level: 'Advanced'
 
 ## Introduction
 
-To fit your tool within the world of the <Constant name="semantic_layer" />, dbt Labs offers some best practice recommendations for how to expose metrics and allow users to interact with them seamlessly.
+To fit your tool within the world of the <Constant name="semantic_layer" />, dbt offers some best practice recommendations for how to expose metrics and allow users to interact with them seamlessly.
 
 This is an evolving guide that is meant to provide recommendations based on our experience. If you have any feedback, we'd love to hear it!
 
