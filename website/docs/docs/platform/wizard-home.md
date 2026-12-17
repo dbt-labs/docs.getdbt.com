@@ -57,12 +57,6 @@ Use <Constant name="wizard" /> in the home tab to:
 - **Ask questions of production data**: Use [Explore mode](#agent-modes) to query governed metrics and models in plain language, and see the SQL or metric definition behind every answer. This is the main surface for [read-only users](/docs/platform/wizard-read-only-users).
 - **Choose your model**: Select the dbt <Term id="managed" /> model you'd like to work with from the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
 
-:::tip Best practices for using dbt Wizard
-Refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows &mdash; including [debugging a failed job](/best-practices/how-to-use-wizard/wizard-5-debug-failed-job), which applies directly to the home tab.
-:::
-
-## When to use the home tab or Studio IDE
-
 The home tab and <Constant name="studio_ide" /> support different parts of the development workflow:
 
 <SimpleTable>
@@ -77,6 +71,10 @@ The home tab and <Constant name="studio_ide" /> support different parts of the d
 </SimpleTable>
 
 For most development workflows, you can move between the two surfaces freely. Use the home tab to investigate and generate, and drop into <Constant name="studio_ide" /> when you need direct control.
+
+:::tip Best practices for using dbt Wizard
+Refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows &mdash; including [debugging a failed job](/best-practices/how-to-use-wizard/wizard-5-debug-failed-job), which applies directly to the home tab.
+:::
 
 ## Use dbt Wizard in the home tab
 
