@@ -5,7 +5,7 @@ import WizardModelPicker from '/snippets/_wizard-model-picker.md';
 import WizardBackgroundChats from '/snippets/_wizard-background-chats.md';
 import V2MigrationWorkflow from '/snippets/_v2-migration-workflow.md';
 
-## Use dbt Wizard {#using-dbt-wizard}
+## Use dbt Wizard in Studio {#using-dbt-wizard}
 
 Use the <Constant name="wizard" /> panel to generate resources with quick actions, or use the agent to build and refactor models end-to-end with natural language prompts.
 
@@ -106,6 +106,8 @@ In the <Constant name="studio_ide" />, the answer and its visualization appear i
 <Lightbox src="/img/docs/dbt-platform/wizard-ide-explore-viz.png" width="100%" title="Explore mode in the Studio IDE, showing a chart and Chart/Table/SQL toggles in the dbt Wizard panel." />
 
 ## Common workflows
+
+Here are some common tasks you can do with <Constant name="wizard" />.
 
 ### Debug job failures
 
