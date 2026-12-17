@@ -312,7 +312,7 @@ Once hook logic gets this long, it's usually easier to read as a macro, like the
 
 A variable you set outside the quotes doesn't carry over into the hook string. If you set `{% set audit_table = ref('audit_log') %}` above `config()`, you get one of two results:
 
-- **You use the variable by name inside the quotes**, as in `post_hook="insert into {{ audit_table }} ..."`. The hook can't see the variable when it runs, so it renders as empty. dbt doesn't raise an error.
+- **You use the variable by name inside the quotes**, as in `post_hook="insert into {{ audit_table }} ..."`. The hook can't see the variable when it runs, so it renders as empty and leaves a gap in your SQL. dbt doesn't warn you about the missing variable.
 - **You join the variable's value into the hook string**, as in `post_hook="insert into " ~ audit_table ~ " ..."`. The value is locked in during parsing, the same as [building the string outside the quotes](#reference-another-model-or-source).
 
 To keep part of a hook in a variable, store the Jinja as a string, and join that string into the hook:
