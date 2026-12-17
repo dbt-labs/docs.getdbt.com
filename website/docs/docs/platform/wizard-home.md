@@ -115,7 +115,9 @@ In the home tab, click **Open** on a result to view the visualization in the rig
 
 ## Common workflows
 
-Here are some common tasks you can do with <Constant name="wizard" />.
+Here are some common tasks you can do with <Constant name="wizard" />:
+
+- [Debug job failures](#debug-job-failures): Find out why a job run failed and how to fix it.
 
 ### Debug job failures {#debug-job-failures}
 

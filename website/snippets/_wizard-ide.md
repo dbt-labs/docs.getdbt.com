@@ -107,7 +107,13 @@ In the <Constant name="studio_ide" />, the answer and its visualization appear i
 
 ## Common workflows
 
-Here are some common tasks you can do with <Constant name="wizard" />.
+Here are some common tasks you can do with <Constant name="wizard" />:
+
+- [Debug job failures](#debug-job-failures): Find out why a job run failed and how to fix it.
+- [Lineage in chat](#lineage-in-chat): See model dependencies as a lineage graph in the chat.
+- [dbt v2 migration workflow](#fusion-migration-workflow): Fix <Constant name="dbtv2" /> compatibility errors with the migration skill.
+- [Bring your own skills](#bringing-your-own-skills): Teach <Constant name="wizard" /> your team's conventions with custom skills.
+- [Write effective prompts](#writing-effective-prompts): Get better results by including scope, intent, and constraints.
 
 ### Debug job failures
 
