@@ -12,7 +12,7 @@ availability:
 import ServicePrincipalAuditEvents from '/snippets/_service-principal-audit-events.md';
 
 <IntroText>
-A service principal is an identity for automated tools, like a CI pipeline or a scheduled script, that call dbt when no person is logged in. The principal decides what the tool can do. Its service tokens are the keys the tool uses to log in. You can revoke a token without losing the permissions behind it.
+A service principal is a non-user identity leveraged for automated tools, like a CI pipeline or a scheduled script, that call dbt. The principal's permissions determine what the tool can do. Its service tokens provide the credentials the tool uses to log in.
 </IntroText>
 
 ## How it works
