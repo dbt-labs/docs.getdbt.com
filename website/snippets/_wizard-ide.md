@@ -95,7 +95,7 @@ After you run a command, <Constant name="wizard" /> adds an icon and a tooltip t
 
 **Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail.
 
-#### Ask about your data {#ask-questions-in-explore-mode}
+### Ask about your data {#ask-questions-in-explore-mode}
 
 Explore mode queries with your personal warehouse credentials.
 

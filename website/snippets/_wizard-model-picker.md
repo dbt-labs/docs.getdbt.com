@@ -5,4 +5,4 @@ With dbt <Term id="managed" /> inference, you can switch between the supported m
 - In <Constant name="dbt_platform" />, you only see models from the model families your admin turned on. If a model you used before disappears from the picker, your admin might have turned off its model family. Refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
 - If you [bring your own key (BYOK)](/docs/dbt-ai/wizard-byok), <Constant name="wizard" /> uses the provider and model you configured with your key rather than the managed model picker.
 
-<Lightbox src="/img/docs/dbt-platform/wizard-model-picker.png" width="95%" title="The model picker dropdown next to the Agent mode control in the Wizard panel." />
+<Lightbox src="/img/docs/dbt-platform/wizard-model-picker.png" width="95%" title="The model picker dropdown next to the Agent mode button in the Wizard panel." />
