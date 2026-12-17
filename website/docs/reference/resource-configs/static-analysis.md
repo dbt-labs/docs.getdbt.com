@@ -220,7 +220,7 @@ If a custom materialization adds, renames, or retypes columns, <Constant name="d
 <VersionBlock firstVersion="2.1">
 You have two options:
 
-- **Declare the model's columns in YAML** using [`static_analysis_config: {schema_origin: local}`](/reference/resource-configs/static-analysis-config). Include every column the materialization produces, including any the SQL doesn't output directly. This preserves static analysis for the model and its downstream models.
+- **Declare the model's columns in YAML** using [`static_analysis_config: {schema_origin: local}`](/reference/resource-configs/static-analysis-config). Include every column the materialization produces, including those added outside the model's SQL. This preserves static analysis for the model and its downstream models.
 - **Disable static analysis** with `static_analysis: off` on the affected models. Because `off` cascades, every downstream model also loses static analysis.
 
 </VersionBlock>
