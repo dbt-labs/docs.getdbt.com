@@ -207,7 +207,7 @@ Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
      1. From the main menu, go to **Orchestration** → **Runs** and open the run.
      2. Select the **Invoke dbt** step and turn on **Debug logs**. On <Constant name="fusion_engine" /> jobs, you can also use the **Failure** filter.
 
-   * **<Constant name="core" />:** Open the `target/compiled` directory in your project folder.
+   * **<Constant name="dbtv1" />:** Open the `target/compiled` directory in your project folder.
      * Generic tests defined in YAML often land at a path such as `target/compiled/PROJECT_NAME/models/YAML_FILE/TEST_NAME.sql`.
      * Singular tests often land under `target/compiled/PROJECT_NAME/tests/`.
      * If dbt reported an error, the terminal output also includes a `compiled code at` line with the file path.

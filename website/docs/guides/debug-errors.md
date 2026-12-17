@@ -24,7 +24,7 @@ Learning how to debug is a skill, and one that will make you great at your role!
     - The `logs/dbt.log` file contains all the queries that dbt runs, and additional logging. Recent errors will be at the bottom of the file.
     - **<Constant name="studio_ide" /> users**: Open **Invocation history** (the `^` icon next to the command bar), select the command you ran, select the resource by name, and turn on **Debug logs** to read the compiled SQL in the log text. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs).
     - **Job run users**: From the main menu, go to **Orchestration** → **Runs**, open the run, select the **Invoke dbt** step, and turn on **Debug logs**. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs).
-    - **<Constant name="core" /> users**: Note that your code editor _may_ be hiding these files from the tree <Term id="view" /> [VSCode help](https://stackoverflow.com/questions/42891463/how-can-i-show-ignored-files-in-visual-studio-code)).
+    - **<Constant name="dbtv1" /> users**: Note that your code editor _may_ be hiding these files from the tree <Term id="view" /> [VSCode help](https://stackoverflow.com/questions/42891463/how-can-i-show-ignored-files-in-visual-studio-code)).
 5. If you are really stuck, try [asking for help](/community/resources/getting-help). Before doing so, take the time to write your question well so that others can diagnose the problem quickly.
 
 ## Types of errors
@@ -361,7 +361,7 @@ In some cases, these errors might occur as a result of queries that dbt runs "be
 In these cases, you should check out the logs — this contains _all_ the queries dbt has run.
 - **<Constant name="studio_ide" />**: Open **Invocation history**, select the command you ran, select the resource by name, and turn on **Debug logs** to read the log text. Or check the `logs/dbt.log` file. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs). For failed data tests, refer to [Debug failed tests](/faqs/Runs/failed-tests).
 - **Job runs**: From the main menu, go to **Orchestration** → **Runs**, open the run, select the **Invoke dbt** step, and turn on **Debug logs**. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs). For failed data tests, refer to [Debug failed tests](/faqs/Runs/failed-tests).
-- **<Constant name="core" />**: Open the `logs/dbt.log` file.
+- **<Constant name="dbtv1" />**: Open the `logs/dbt.log` file.
 
 :::tip Isolating errors in the logs
 If you're hitting a strange `Database Error`, it can be a good idea to clean out your logs by opening the file, and deleting the contents. Then, re-execute `dbt run` for _just_ the problematic model. The logs will _just_ have the output you're looking for.
