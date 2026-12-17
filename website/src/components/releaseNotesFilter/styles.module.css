@@ -98,18 +98,15 @@
   margin: 1.25rem 0 0.5rem;
 }
 
-/* Monthly page: the running count of updates next to each month heading. */
+/* Monthly page: the running count of updates, as a lighter line under each
+   month heading. */
 :global(.rn-page .rn-count) {
-  background: var(--ifm-color-emphasis-100);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 20px;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.8rem;
-  font-weight: 500;
-  margin-left: 12px;
-  padding: 2px 10px;
-  vertical-align: middle;
-  white-space: nowrap;
+  color: var(--ifm-color-emphasis-600);
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 4px;
 }
 
 /* The table of contents copies the month headings, count included. Keep the
