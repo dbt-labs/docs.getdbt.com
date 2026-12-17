@@ -25,7 +25,7 @@ Some dbt commands write to this file automatically. You can also edit it manuall
 When you run [`dbt login`](/reference/commands/login?version=2.0#dbt-login-with-dbt-state), dbt writes to `user_settings.yml`:
 
 - **Log in with your <Constant name="dbt_platform" /> account**
-  - In <Constant name="fusion_engine" />, the CLI prompts you before writing to `user_settings.yml`.
+  - In <Constant name="dbtv2" />, the CLI prompts you before writing to `user_settings.yml`.
   - In dbt v1.13, dbt writes `manage_state: true` automatically. If you previously set `manage_state: false`, the CLI prompts you before overwriting it.
   - Setting `manage_state: true` enables dbt State locally on every `dbt run` or `dbt build`.
 

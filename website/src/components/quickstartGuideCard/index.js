@@ -155,14 +155,7 @@ export function QuickstartGuideTitle({ frontMatter }) {
   return (
     <>
       <div className={styles.infoContainer}>
-        {/* Full page load so the guides layout experiment in middleware.js
-            sends visitors back to the layout they were assigned.
-            Change back to `to="/guides"` when the experiment ends. */}
-        <Link
-          className={styles.backButton}
-          to="pathname:///guides"
-          target="_self"
-        >
+        <Link className={styles.backButton} to="/guides">
           Back to guides
         </Link>
 

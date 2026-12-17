@@ -1,4 +1,4 @@
-To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the <Constant name="fusion" />-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
+To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the <Constant name="dbtv2" />-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
 
 - Packages with a `require-dbt-version` that equals or contains `2.0.0` are compatible with dbt v2. For example, `require-dbt-version: ">=1.10.0,<3.0.0"`.
 
@@ -11,6 +11,6 @@ Fivetran package considerations:
 - The Fivetran `source` and `transformation` packages have been combined into a single package.
 - If you manually installed source packages like `fivetran/github_source`, you need to ensure `fivetran/github` is installed and deactivate the transformation models.
 
-import FusionPackageCompatibility from '/snippets/_v2-package-compatibility.md';
+import V2PackageCompatibility from '/snippets/_v2-package-compatibility.md';
 
-<FusionPackageCompatibility />
+<V2PackageCompatibility />

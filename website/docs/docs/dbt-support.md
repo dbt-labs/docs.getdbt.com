@@ -114,7 +114,7 @@ Support tickets are assigned a severity level based on the impact of the issue o
 
 ## Leave feedback
 
-Leave feedback or submit a feature request for <Constant name="dbt" /> or <Constant name="core" />.
+Leave feedback or submit a feature request for <Constant name="dbt" /> or <Constant name="dbtv1" />.
 
 #### Share feedback or feature request for the dbt platform
 1. In the <Constant name="dbt" /> navigation, click **Leave feedback**.

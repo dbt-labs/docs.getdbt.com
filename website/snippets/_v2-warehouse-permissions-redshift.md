@@ -1,4 +1,4 @@
-The Redshift database user that <Constant name="fusion_engine" /> uses must be able to run dbt workloads and read catalog metadata used for introspection.
+The Redshift database user that <Constant name="dbtv2" /> uses must be able to run dbt workloads and read catalog metadata used for introspection.
 
 ### Required Redshift objects
 
@@ -29,7 +29,7 @@ The following permissions are required for fundamental dbt features:
 
 ### Metadata operations 
 
-<Constant name="fusion" /> queries these Redshift system relations:
+<Constant name="dbtv2" /> queries these Redshift system relations:
 
 | System relation | Purpose | Permission required |
 | --- | --- | --- |

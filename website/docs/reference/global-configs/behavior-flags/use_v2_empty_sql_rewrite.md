@@ -5,7 +5,7 @@ sidebar_label: "use v2 empty SQL rewrite"
 ---
 
 :::info
-This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Constant name="core" />.
+This behavior change flag is specific to dbt v2.1+ and has no equivalent in <Constant name="dbtv1" />.
 :::
 
 <SimpleTable>

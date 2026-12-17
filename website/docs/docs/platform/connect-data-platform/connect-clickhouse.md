@@ -11,13 +11,13 @@ availability:
 
 # Connect ClickHouse <Lifecycle status="beta" /> <ProductCard text="dbt v2 compatible" />
 
-The <Constant name="fusion_engine" /> in <Constant name="dbt_platform" /> supports connecting to [ClickHouse Cloud](https://clickhouse.com/cloud). Use a <Constant name="fusion" /> release track for the environment that uses this connection.
+The <Constant name="dbtv2" /> in <Constant name="dbt_platform" /> supports connecting to [ClickHouse Cloud](https://clickhouse.com/cloud). Use a <Constant name="dbtv2" /> release track for the environment that uses this connection.
 
 :::caution ClickHouse beta
 ClickHouse connections on v2 are in beta. Make sure you read the [Limitations](#limitations) section before you connect.
 :::
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionClickHouseWarehousePerms from '/snippets/_v2-warehouse-permissions-clickhouse.md';
 
@@ -81,4 +81,4 @@ The ClickHouse connection is in beta. On the <Constant name="dbt_platform" /> sp
 - The dbt <Constant name="semantic_layer" /> isn't supported for ClickHouse connections yet.
 - Only username and password authentication is available. OAuth, key pair authentication, SSH tunneling, and private connectivity aren't supported for ClickHouse yet.
 
-The <Constant name="fusion" /> ClickHouse adapter limitations apply here too. For the full feature-by-feature status, refer to the [ClickHouse documentation](https://clickhouse.com/docs/integrations/connectors/data-ingestion/etl-tools/dbt/dbt-core-v2-fusion-and-platform).
+The <Constant name="dbtv2" /> ClickHouse adapter limitations apply here too. For the full feature-by-feature status, refer to the [ClickHouse documentation](https://clickhouse.com/docs/integrations/connectors/data-ingestion/etl-tools/dbt/dbt-core-v2-fusion-and-platform).
