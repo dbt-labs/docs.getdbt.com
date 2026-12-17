@@ -98,6 +98,26 @@
   margin: 1.25rem 0 0.5rem;
 }
 
+/* Monthly page: the running count of updates next to each month heading. */
+:global(.rn-page .rn-count) {
+  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 20px;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-left: 12px;
+  padding: 2px 10px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* The table of contents copies the month headings, count included. Keep the
+   sidebar to the month names. */
+:global(.table-of-contents .rn-count) {
+  display: none;
+}
+
 /* Weekly page: dates are `##` with a rule above them, note types are tagged
    `.rn-type`, and areas are the headings under a type. */
 :global(.rn-weekly h2:not(.rn-type)) {
