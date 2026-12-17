@@ -93,7 +93,7 @@ After you run a command, <Constant name="wizard" /> adds an icon and a tooltip t
 
 <Lightbox src="/img/docs/dbt-platform/wizard-agent-modes.png" width="60%" title="The Agent mode menu in dbt Wizard showing Explore only, Ask for approval, Edit automatically, and Bypass approvals." />
 
-**Explore only** works differently from the other three modes, so it gets its own walkthrough.
+**Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail.
 
 #### Ask about your data {#ask-questions-in-explore-mode}
 
