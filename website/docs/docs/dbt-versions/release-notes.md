@@ -78,6 +78,10 @@ The full list lives in website/release-note-areas.json.
 - **New:** [<Constant name="catalog" /> lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
 - **Fix:** In <Constant name="catalog" /> lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
+#### Orchestration and run status {#orchestration-and-run-status-december-2026}
+
+- **New:** The official <Constant name="dbt_platform" /> app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions there, then connect your workspace from **Account settings** in <Constant name="dbt_platform" />. Refer to [dbt job notifications for Slack](/docs/deploy/slack-job-notifications).
+
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
 - **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
