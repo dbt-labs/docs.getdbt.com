@@ -175,7 +175,7 @@ Fivetran only shares client personal information as needed to perform the servic
 
 <Expandable alt_header="Can dbt Wizard data be deleted upon client written request?">
 
-Yes. <Constant name="wizard" /> conversation history is retained for 90 days by default, feedback you submit on a <Constant name="wizard" /> conversation is retained for 400 days, and you can delete this information in the product at any time. To the extent a client identifies personal or sensitive information uploaded to Fivetran systems, that data can be deleted within 30 days of written request.
+Yes. <Constant name="wizard" /> conversation history is retained for 90 days by default, feedback you submit on a <Constant name="wizard" /> conversation is retained for 400 days, and you can delete this information in the product at any time. To the extent a client identifies personal or sensitive information uploaded to dbt systems, that data can be deleted within 30 days of written request.
 
 </Expandable>
 
