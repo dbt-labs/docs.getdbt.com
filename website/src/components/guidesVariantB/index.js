@@ -24,7 +24,8 @@ import {
 // matching guides as the same cards in a grid. Filters sit in a sidebar, as on the current page.
 
 const TITLE = 'Guides';
-const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
+const INTRO =
+  'dbt turns raw warehouse data into trusted data products. These step-by-step guides help you get started on the dbt platform or locally with dbt v2, then build, test, and deploy your project.';
 
 // Cards that fit in one topic row on a wide screen.
 const ROW_SIZE = 3;
