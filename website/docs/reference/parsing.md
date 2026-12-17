@@ -41,7 +41,7 @@ The [`PARTIAL_PARSE` global config](/reference/global-configs/parsing) can be en
 
 <VersionBlock firstVersion="2.0">
 
-:::note <Constant name="fusion" /> and partial parsing
+:::note <Constant name="dbtv2" /> and partial parsing
 
 <FusionPartialParseCliFlags />
 

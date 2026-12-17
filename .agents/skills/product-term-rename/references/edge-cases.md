@@ -25,7 +25,7 @@ edit it — it is either denylisted or a false positive.
   `2025-06-16-the-new-dbt-vscode-extension.md`.
 - **Casing** is inconsistent — the same page uses `Fusion` and `fusion` for one
   concept. Match case-insensitively; output case-aware.
-- **Constant spacing** varies: `<Constant name="fusion"/>` vs `<Constant name="fusion" />`.
+- **Constant spacing** varies: `<Constant name="dbtv2"/>` vs `<Constant name="dbtv2" />`.
 
 ## Structural — reported, never auto-edited
 
@@ -55,7 +55,7 @@ prose. Include them in the rename and the Step 8 residue sweep:
 
 ## Pill/body agreement — `_adapters-*.md`
 
-The adapter cards carry a `pills` array (e.g. `<Constant name="fusion" />`) AND body
+The adapter cards carry a `pills` array (e.g. `<Constant name="dbtv2" />`) AND body
 copy. When you rewrite the body, the pill must render the SAME product. After the
 constants flip, a `fusion` pill renders "dbt v2" — make sure the card body says
 "Install with dbt v2" (the v2 path), not a generic "Install with dbt", so pill and

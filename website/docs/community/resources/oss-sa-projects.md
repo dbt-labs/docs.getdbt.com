@@ -8,7 +8,7 @@ Looking for a good place to get involved contributing code? dbt supports the fol
 
 ## Python
 
-- [<Constant name="core" />](https://github.com/dbt-labs/dbt/tree/1.latest) - the original engine powering dbt
+- [<Constant name="dbtv1" />](https://github.com/dbt-labs/dbt/tree/1.latest) - the original engine powering dbt
 - [hubcap](https://github.com/dbt-labs/hubcap) - the code powering the dbt Package hub
 
 ## dbt

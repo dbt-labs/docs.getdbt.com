@@ -44,7 +44,7 @@ Edit `dbt_project.yml` to set up common project configurations such as:
 | :--- | :--- |
 | [name](/reference/project-configs/name) | Your project’s name in [snake case](https://en.wikipedia.org/wiki/Snake_case) |
 | [version](/reference/project-configs/version) | Version of your project |
-| [require-dbt-version](/reference/project-configs/require-dbt-version) | Restrict your project to only work with a range of [<Constant name="core" /> versions](/docs/dbt-versions) |
+| [require-dbt-version](/reference/project-configs/require-dbt-version) | Restrict your project to only work with a range of [<Constant name="dbtv1" /> versions](/docs/dbt-versions) |
 | [profile](/reference/project-configs/profile) | The profile dbt uses to connect to your data platform |
 | [model-paths](/reference/project-configs/model-paths) | Directories to where your model and source files live  |
 | [seed-paths](/reference/project-configs/seed-paths) | Directories to where your seed files live |
@@ -103,4 +103,4 @@ If you want to see what a mature, production project looks like, check out the [
 ## Related docs
 * [Best practices: How we structure our dbt projects](/best-practices/how-we-structure/1-guide-overview)
 * [Quickstarts for <Constant name="dbt" />](/guides)
-* [Quickstart for <Constant name="core" />](/guides/manual-install)
+* [Quickstart for <Constant name="dbtv1" />](/guides/manual-install)

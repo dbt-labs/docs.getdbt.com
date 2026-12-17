@@ -34,8 +34,8 @@ Compare changes in development is available for models only. Support for seeds, 
 
 To use the dbt VS Code extension compare changes feature, you need:
 
-- A <Constant name="fusion" /> [supported data platform](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters) (BigQuery, Databricks, Redshift, or Snowflake)
-- The [dbt VS Code extension](/docs/install-dbt-extension) installed with a self-hosted installation of the [<Constant name="fusion_engine" />](/docs/dbt/get-started-dbt)
+- A <Constant name="dbtv2" /> [supported data platform](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters) (BigQuery, Databricks, Redshift, or Snowflake)
+- The [dbt VS Code extension](/docs/install-dbt-extension) installed with a self-hosted installation of the [<Constant name="dbtv2" />](/docs/dbt/get-started-dbt)
 - A baseline state to compare your changes against &mdash; refer to [How it works](#how-it-works) to choose between [automatic deferral](/docs/platform/about-defer) or [`manifest.json`](/reference/artifacts/manifest-json?version=2.0) manual setup.
 
 **Sign-in and authentication**
@@ -51,7 +51,7 @@ Compare changes in development works by comparing two materialized models in you
 
 The path you choose determines whether you need a <Constant name="dbt_platform" /> account:
 
-  - **<Constant name="dbt_platform" /> deferral (recommended):** Requires a <Constant name="dbt_platform" /> account and at least one successful job run in the environment you're deferring to (usually staging or production). <Constant name="fusion" /> auto-downloads the deferred manifest and uses it as your baseline state.
+  - **<Constant name="dbt_platform" /> deferral (recommended):** Requires a <Constant name="dbt_platform" /> account and at least one successful job run in the environment you're deferring to (usually staging or production). <Constant name="dbtv2" /> auto-downloads the deferred manifest and uses it as your baseline state.
   - **Manual `state` directory:** Point the extension at a local `manifest.json` (for example, copied from another environment). No <Constant name="dbt_platform" /> account is required; no job run is required. <br />
 
 ## Use compare changes
@@ -82,7 +82,7 @@ The **Compare** tab displays the changes to the data's primary keys, rows, and c
 
 <Expandable alt_header="Are queries run on behalf of the developer?"> 
 
-  Yes. All comparison queries in development run using your development credentials or platform-based user credentials, directly from the dbt VS Code extension. If you authenticated with a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) file, these are the credentials configured in your **Account settings**; otherwise it uses the credentials from your active dbt profile. <Constant name="fusion_engine" /> uses your credentials to execute comparison queries in your warehouse. The results are stored in memory, so that we can keep them populated into the Compare tab for that file until you re-run.
+  Yes. All comparison queries in development run using your development credentials or platform-based user credentials, directly from the dbt VS Code extension. If you authenticated with a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) file, these are the credentials configured in your **Account settings**; otherwise it uses the credentials from your active dbt profile. <Constant name="dbtv2" /> uses your credentials to execute comparison queries in your warehouse. The results are stored in memory, so that we can keep them populated into the Compare tab for that file until you re-run.
 </Expandable>
 <Expandable alt_header="Is this using my warehouse credits?"> 
   Yes. Because the comparison runs in your development environment using your dev credentials, it will use your warehouse’s compute.

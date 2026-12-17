@@ -36,7 +36,7 @@ Read the official documentation for using **watsonx.data** with `dbt-watsonx-spa
 - [Documentation for IBM watsonx.data software](https://www.ibm.com/docs/en/watsonx/watsonxdata/2.1.x?topic=integration-data-build-tool-adapter-spark)
 
 ## Installing dbt-watsonx-spark
-Note: Installing an adapter doesn't install '<Constant name="core" />' automatically. This is because adapters and <Constant name="core" /> versions are decoupled to avoid overwriting <Constant name="core" /> installations. Use the following command for installation:
+Note: Installing an adapter doesn't install '<Constant name="dbtv1" />' automatically. This is because adapters and <Constant name="dbtv1" /> versions are decoupled to avoid overwriting <Constant name="dbtv1" /> installations. Use the following command for installation:
 
 ```sh
 python -m pip install dbt-core dbt-watsonx-spark

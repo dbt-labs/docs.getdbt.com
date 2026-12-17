@@ -12,7 +12,7 @@ availability:
  
 <Constant name="dbt_platform" /> supports connecting to Redshift. 
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionRedshiftWarehousePerms from '/snippets/_v2-warehouse-permissions-redshift.md';
 

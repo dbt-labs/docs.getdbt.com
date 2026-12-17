@@ -240,7 +240,7 @@ Done. PASS=0 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=12 TOTAL=12
 dbt run --target dev --select "customers"
 ```
 
-Imagine you've made a small change to the `customers` model and run it in a fresh developer schema. Without dbt State, <Constant name="core" /> fails because upstream relations are missing. With dbt State, dbt [defers](/docs/deploy/dbt-state-deferral) to prod for upstream models and runs only the updated `customers` model.
+Imagine you've made a small change to the `customers` model and run it in a fresh developer schema. Without dbt State, <Constant name="dbtv1" /> fails because upstream relations are missing. With dbt State, dbt [defers](/docs/deploy/dbt-state-deferral) to prod for upstream models and runs only the updated `customers` model.
 
 <Tabs queryString="select-customers-fresh-dev">
 <TabItem value="without" label="Without dbt State">
@@ -303,7 +303,7 @@ Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
 dbt run --target dev --select "customers"
 ```
 
-Suppose you create a fresh dev schema and run only the `customers` model. Without dbt State, <Constant name="core" /> fails because there is no data in the schema. With dbt State, dbt knows `customers` just ran in another schema: it defers to prod for upstream models and clones `customers` because the outcome is unchanged.
+Suppose you create a fresh dev schema and run only the `customers` model. Without dbt State, <Constant name="dbtv1" /> fails because there is no data in the schema. With dbt State, dbt knows `customers` just ran in another schema: it defers to prod for upstream models and clones `customers` because the outcome is unchanged.
 
 <Tabs queryString="select-customers-new-dev">
 <TabItem value="without" label="Without dbt State">

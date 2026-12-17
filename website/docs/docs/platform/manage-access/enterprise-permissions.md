@@ -175,14 +175,14 @@ Notable features:
 </Expandable>
 <Expandable alt_header="v2 Migration Admin">
 
-This permission set enables users to interact with <Constant name="fusion"/> upgrade workflows. We recommend limiting this permission to users who are actively [working on migrating](/guides/upgrade-to-v2?step=1) a project to <Constant name="fusion"/>.
+This permission set enables users to interact with <Constant name="dbtv2"/> upgrade workflows. We recommend limiting this permission to users who are actively [working on migrating](/guides/upgrade-to-v2?step=1) a project to <Constant name="dbtv2"/>.
 
-By default, all users can access the <Constant name="fusion"/> upgrade experience. When the upgrade permissions setting is enabled, only users with the **v2 Migration Admin** or **Account admin** permission set can perform upgrades. If the setting is disabled (no check mark), upgrades are not restricted.
+By default, all users can access the <Constant name="dbtv2"/> upgrade experience. When the upgrade permissions setting is enabled, only users with the **v2 Migration Admin** or **Account admin** permission set can perform upgrades. If the setting is disabled (no check mark), upgrades are not restricted.
 
 - **v2 Migration Admin** &mdash; Assign to user accounts only. Cannot be assigned to service tokens.
 - **Account admin** &mdash; Assign to user accounts or service tokens. Allows both users and service tokens to perform upgrades.
 
-For more information, refer to [Upgrade to <Constant name="fusion"/>](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2).
+For more information, refer to [Upgrade to <Constant name="dbtv2"/>](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2).
 
 </Expandable>
 <Expandable alt_header="Git admin">

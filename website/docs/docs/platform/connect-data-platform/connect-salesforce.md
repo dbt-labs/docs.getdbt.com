@@ -11,7 +11,7 @@ availability:
 
 # Connect Salesforce Data 360 <Lifecycle status="community_maintained"/> <ProductCard text="dbt v2 compatible" />
 
-<Constant name="fusion_engine" /> in <Constant name="dbt_platform" /> supports connecting to Salesforce Data 360.
+<Constant name="dbtv2" /> in <Constant name="dbt_platform" /> supports connecting to Salesforce Data 360.
 
 import SalesforcePrereqs from '/snippets/_salesforce-data-cloud-prereqs.md';
 
