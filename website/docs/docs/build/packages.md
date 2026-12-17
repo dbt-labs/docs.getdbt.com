@@ -181,7 +181,7 @@ Where `name: 'dbt_utils'` specifies the subfolder of `dbt_packages` that's creat
 Native private packages let you install packages from [supported](#prerequisites) private <Constant name="git" /> repos using the `private` key, without having to configure a [token](#git-token-method) or write out a full Git URL. This simplifies setup and reduces credential management.
 
 - <Constant name="dbt_platform" />: Uses your existing <Constant name="git" /> [integration](/docs/platform/git/configure-git) for authentication.
-- Locally using <Constant name="fusion" /> or <Constant name="dbt" /> v1.12+: Uses your system's SSH configuration. Requires the [`provider` key](#using-the-provider-key).
+- Locally using <Constant name="dbtv2" /> or <Constant name="dbt" /> v1.12+: Uses your system's SSH configuration. Requires the [`provider` key](#using-the-provider-key).
 
 #### Prerequisites
 
@@ -191,7 +191,7 @@ Native private packages let you install packages from [supported](#prerequisites
     - Use the `org/project/repo` path with the `ado` provider.
   - **[GitLab](/docs/platform/git/connect-gitlab)**
     - Every GitLab repo with private packages must also be a <Constant name="dbt_platform" /> project.
-- **Locally using <Constant name="fusion" /> or <Constant name="dbt" /> v1.12+**: You must have an SSH key configured on your machine for the relevant Git provider and include the [`provider` key](#using-the-provider-key) in your package configuration.
+- **Locally using <Constant name="dbtv2" /> or <Constant name="dbt" /> v1.12+**: You must have an SSH key configured on your machine for the relevant Git provider and include the [`provider` key](#using-the-provider-key) in your package configuration.
 
 #### Configuration
 
@@ -241,7 +241,7 @@ There are some considerations and limitations when using native private packages
 
     - As a workaround, reduce the number of Azure DevOps projects connected to your account, then rerun `dbt deps`. The number of projects you can connect depends on your Azure DevOps organization structure and repo count.
     
-    This limitation doesn't affect local development with <Constant name="core" /> or <Constant name="fusion" /> when cloning private packages over SSH.
+    This limitation doesn't affect local development with <Constant name="core" /> or <Constant name="dbtv2" /> when cloning private packages over SSH.
 
     We're currently working to address this, and if you're running into issues, please contact your dbt Labs account team.
 
@@ -260,8 +260,8 @@ packages:
 #### Using the `provider` key
 
 Add the `provider` key when:
-- You are using multiple <Constant name="git" /> integrations or using <Constant name="fusion_engine" />.
-- You are using <Constant name="fusion" /> locally (with the [<Constant name="fusion" /> CLI](/docs/local/install-dbt?version=2) or the [VS Code extension](/docs/local/install-dbt?version=2)) (required).
+- You are using multiple <Constant name="git" /> integrations or using <Constant name="dbtv2" />.
+- You are using <Constant name="dbtv2" /> locally (with the [<Constant name="dbtv2" /> CLI](/docs/local/install-dbt?version=2) or the [VS Code extension](/docs/local/install-dbt?version=2)) (required).
 - You are using <Constant name="dbt" /> v1.12 or later for SSH-based cloning (required).
 
 ```yaml
@@ -270,7 +270,7 @@ packages:
     provider: "github" # Supported values: "github", "gitlab", "ado"
 ```
 
-<Constant name="core" /> and <Constant name="fusion" /> use the `provider` value to construct the correct SSH URL for cloning, based on the provider:
+<Constant name="core" /> and <Constant name="dbtv2" /> use the `provider` value to construct the correct SSH URL for cloning, based on the provider:
 
 | Provider | SSH URL format |
 | --- | --- |
@@ -278,7 +278,7 @@ packages:
 | `gitlab` | `git@gitlab.com:org/repo.git` |
 | `ado` | `git@ssh.dev.azure.com:v3/org/project/repo` |
 
-<Constant name="core" /> and <Constant name="fusion" /> rely on your system's SSH configuration to authenticate and clone the private repository. If `git clone` works on your system for the private package repo, the private package install should work too.
+<Constant name="core" /> and <Constant name="dbtv2" /> rely on your system's SSH configuration to authenticate and clone the private repository. If `git clone` works on your system for the private package repo, the private package install should work too.
 
 ### SSH key method (CLI only)
 
@@ -307,7 +307,7 @@ If you're using the <Constant name="dbt_platform" />, the SSH key method will no
 
 :::note
 
-[Native private packages](#native-private-packages) is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in <Constant name="core" />, <Constant name="fusion" />, and the <Constant name="dbt_platform" />, but requires provisioning a personal access token. It remains the supported path for <Constant name="core" /> users who need HTTPS-based cloning.
+[Native private packages](#native-private-packages) is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in <Constant name="core" />, <Constant name="dbtv2" />, and the <Constant name="dbt_platform" />, but requires provisioning a personal access token. It remains the supported path for <Constant name="core" /> users who need HTTPS-based cloning.
 
 :::
 

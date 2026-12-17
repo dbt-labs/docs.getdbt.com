@@ -17,7 +17,7 @@ import FusionThreads from '/snippets/_v2-threads.md';
 import FusionPartialParseCliFlags from '/snippets/_v2-partial-parse-cli-flags.md';
 import SourceFreshnessLegacy from '/snippets/_source-freshness-legacy.md';
 
-dbt v2 is the latest major version of the dbt framework. When you install dbt, you get <Constant name="fusion" /> by default. This guide walks you through upgrading a v1 project to v2. 
+dbt v2 is the latest major version of the dbt framework. When you install dbt, you get <Constant name="dbtv2" /> by default. This guide walks you through upgrading a v1 project to v2. 
 
 v2 is faster and stricter, but your existing project language and DAG semantics carry over, so once you upgrade, your project works as before &mdash; just faster.
 
@@ -665,7 +665,7 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 <SimpleTable>
 | Distribution | Package | Use it when |
 | --- | --- | --- |
-| <Constant name="fusion" /> | `dbt` | The recommended v2 experience. |
+| <Constant name="dbtv2" /> | `dbt` | The recommended v2 experience. |
 | dbt OSS | `dbt-oss` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-v2). |
 </SimpleTable>
 
@@ -679,7 +679,7 @@ If your project uses any of the following, you can still use v2, but full migrat
 - Tooling that depends on v1.x's exact log output
 - Workflows built around dbt platform features v2 doesn't yet support, like model-level notifications
 - Using the dbt VS Code extension in Cursor's Agent mode &mdash; lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
-- [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) &mdash; You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with <Constant name="fusion_engine"/> but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with <Constant name="fusion" />. Support varies by where you run it:
-    - **<Constant name="dbt_platform"/> CI jobs**: CI jobs on a <Constant name="fusion"/> version invoke [`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
-    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="core"/> engine templater rather than <Constant name="fusion"/>. 
-    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="fusion"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
+- [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) &mdash; You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with <Constant name="dbtv2"/> but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with <Constant name="dbtv2" />. Support varies by where you run it:
+    - **<Constant name="dbt_platform"/> CI jobs**: CI jobs on a <Constant name="dbtv2"/> version invoke [`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
+    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="core"/> engine templater rather than <Constant name="dbtv2"/>. 
+    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)

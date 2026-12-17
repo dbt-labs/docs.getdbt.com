@@ -52,7 +52,7 @@ dbt strongly recommends only running unit tests in development or CI environment
 
 Use the [resource type](/reference/global-configs/resource-type) flag `--exclude-resource-type` or the `DBT_ENGINE_EXCLUDE_RESOURCE_TYPES` environment variable to exclude unit tests from your production builds and save compute.
 
-To run only unit tests on demand, use the `test_type` selector — this works across all engines (<Constant name="core" /> and <Constant name="fusion" />):
+To run only unit tests on demand, use the `test_type` selector — this works across all engines (<Constant name="core" /> and <Constant name="dbtv2" />):
 
 ```bash
 dbt test --select "test_type:unit"

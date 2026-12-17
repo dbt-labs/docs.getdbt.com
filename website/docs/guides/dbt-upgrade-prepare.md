@@ -20,15 +20,15 @@ import FusionAdapters from '/snippets/_v2-dwh-platform.md';
 
 ## Introduction
 
-<Constant name="fusion_engine" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="fusion" /> is a new version, and like any new version you should take steps to prepare to upgrade. This guide will take you through those preparations. 
+<Constant name="dbtv2" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="dbtv2" /> is a new version, and like any new version you should take steps to prepare to upgrade. This guide will take you through those preparations. 
 
-If <Constant name="fusion" /> is brand new to you, take a look at our [comprehensive documentation](/docs/introduction) on what it is, how it behaves, and what's different from <Constant name="core" /> before getting started with this guide. Once you're caught up, it's time to begin preparing your projects for the speed and power that <Constant name="fusion" /> has to offer.
+If <Constant name="dbtv2" /> is brand new to you, take a look at our [comprehensive documentation](/docs/introduction) on what it is, how it behaves, and what's different from <Constant name="core" /> before getting started with this guide. Once you're caught up, it's time to begin preparing your projects for the speed and power that <Constant name="dbtv2" /> has to offer.
 
 <AgentPrompt />
 
 ## Prerequisites
 
-This guide will cover the preparations for upgrading to <Constant name="fusion_engine" /> and is intended for customers already using the <Constant name="dbt_platform" /> with a version of <Constant name="core" />. If you're brand new to dbt, check out our [quickstart guides](/guides).
+This guide will cover the preparations for upgrading to <Constant name="dbtv2" /> and is intended for customers already using the <Constant name="dbt_platform" /> with a version of <Constant name="core" />. If you're brand new to dbt, check out our [quickstart guides](/guides).
 
 To follow the steps in this guide, you must meet the following prerequisites:
 
@@ -79,7 +79,7 @@ Then commit your changes and open a pull request. After you merge it, re-run you
 
 ## Enable dbt v2 readiness features
 
-The <Constant name="fusion" /> readiness panel in the <Constant name="dbt_platform" /> shows each project's eligibility status and blockers. If it hasn't been automatically enabled for your account, an [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) can manually enable it. This lets admins and developers see which projects and jobs are eligible for <Constant name="fusion" />, identify blockers, and initiate the upgrade once preparation is complete.
+The <Constant name="dbtv2" /> readiness panel in the <Constant name="dbt_platform" /> shows each project's eligibility status and blockers. If it hasn't been automatically enabled for your account, an [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) can manually enable it. This lets admins and developers see which projects and jobs are eligible for <Constant name="dbtv2" />, identify blockers, and initiate the upgrade once preparation is complete.
 
 ### Step 1: Enable the readiness toggle
 
@@ -91,8 +91,8 @@ This step requires account admin access in <Constant name="dbt_platform" />:
 4. Click **Save**.
 
 Once enabled:
-- All admins and developers can see each project's <Constant name="fusion" /> readiness status, including which jobs are eligible or ineligible for <Constant name="fusion" /> and why.
-- Admins can initiate the <Constant name="fusion" /> upgrade from development environments, environment settings, and job settings (subject to existing permissions).
+- All admins and developers can see each project's <Constant name="dbtv2" /> readiness status, including which jobs are eligible or ineligible for <Constant name="dbtv2" /> and why.
+- Admins can initiate the <Constant name="dbtv2" /> upgrade from development environments, environment settings, and job settings (subject to existing permissions).
 
 ### Step 2: Restrict upgrade access (optional)
 
@@ -111,12 +111,12 @@ When enabled, only users assigned the [`v2 Migration Admin`](/docs/platform/mana
 
 ### The dbt v2 readiness panel
 
-With the readiness experience enabled, you can monitor your project's eligibility as you work through the preparation steps below. The panel shows which jobs are eligible or ineligible for <Constant name="fusion" /> and why.
+With the readiness experience enabled, you can monitor your project's eligibility as you work through the preparation steps below. The panel shows which jobs are eligible or ineligible for <Constant name="dbtv2" /> and why.
 
 <Lightbox src="/img/v2/v2-readiness.png" width="60%" title="The dbt v2 readiness checklist"/>
 
 Common blockers to eligibility include:
-- No environment is on a [release track](/docs/dbt-versions/dbt-release-tracks#which-release-tracks-are-available) that supports <Constant name="fusion" /> (a pinned legacy version such as 1.9 blocks eligibility)
+- No environment is on a [release track](/docs/dbt-versions/dbt-release-tracks#which-release-tracks-are-available) that supports <Constant name="dbtv2" /> (a pinned legacy version such as 1.9 blocks eligibility)
 - Your [data platform isn’t supported](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters). 
 - None of the project’s jobs have run successfully
 - The job hasn’t run in the last 7 days, or its most recent run failed, showing an unknown status.
@@ -127,7 +127,7 @@ As you complete the steps in this guide, check the readiness panel to see your e
 
 ## Upgrade to the latest <Constant name="core" /> version {#upgrade-to-latest-v1}
 
-Before upgrading to <Constant name="fusion" />, we recommend moving your environments to the **v1 Latest** [<Constant name="core" /> release track](/docs/dbt-versions/dbt-release-tracks). The **v1 Latest** track includes all the features and tooling to help you prepare for <Constant name="fusion" />. It ensures the smoothest upgrade experience by validating that your project doesn't rely on deprecated behaviors.
+Before upgrading to <Constant name="dbtv2" />, we recommend moving your environments to the **v1 Latest** [<Constant name="core" /> release track](/docs/dbt-versions/dbt-release-tracks). The **v1 Latest** track includes all the features and tooling to help you prepare for <Constant name="dbtv2" />. It ensures the smoothest upgrade experience by validating that your project doesn't rely on deprecated behaviors.
 
 :::tip Test before you deploy
 
@@ -147,7 +147,7 @@ Test the **v1 Latest** release track for your individual account without changin
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/example-override-version.png" width="60%" title="Override dbt version in your account settings"/>
 
 5. Launch the <Constant name="studio_ide" /> or <Constant name="platform_cli" /> and test your normal development workflows.
-6. Verify the override is active by running any dbt command and checking the **System Logs**. The first line should show `Running with dbt=` and your selected version. If the version number is `v1.11` or higher, you're on the right path to <Constant name="fusion" /> readiness.
+6. Verify the override is active by running any dbt command and checking the **System Logs**. The first line should show `Running with dbt=` and your selected version. If the version number is `v1.11` or higher, you're on the right path to <Constant name="dbtv2" /> readiness.
 
 If everything works as expected, proceed to the next step to start upgrading your environments. If you encounter deprecation warnings, don't fear! We'll address those [later in this guide](/guides/prepare-v2-upgrade?step=5). If you encounter errors, revert to your previous version and refer to the [version upgrade guides](/docs/dbt-versions/dbt-upgrade) to resolve any differences between your current version and the latest available <Constant name="core" /> version.
 
@@ -195,7 +195,7 @@ While environments control the dbt version for most scenarios, some older job co
 
 ## Resolve all deprecation warnings
 
-<Constant name="fusion" /> enforces strict validation and won't accept deprecated code that currently generates warnings in <Constant name="core" />. You must resolve all deprecation warnings before upgrading to <Constant name="fusion" />. Fortunately, the autofix tool in the <Constant name="studio_ide" /> can automatically resolve most common deprecations for you.
+<Constant name="dbtv2" /> enforces strict validation and won't accept deprecated code that currently generates warnings in <Constant name="core" />. You must resolve all deprecation warnings before upgrading to <Constant name="dbtv2" />. Fortunately, the autofix tool in the <Constant name="studio_ide" /> can automatically resolve most common deprecations for you.
 
 :::tip VS Code extension
 
@@ -216,7 +216,7 @@ Check out the [autofix readme](https://github.com/dbt-labs/dbt-autofix/) for a c
 
 :::note dbt v2 package compatibility
 
-In addition to deprecations, the autofix tool attempts to upgrade packages to the lowest supported <Constant name="fusion" />-compatible version. Check out [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support) for more information about <Constant name="fusion" /> compatibility.
+In addition to deprecations, the autofix tool attempts to upgrade packages to the lowest supported <Constant name="dbtv2" />-compatible version. Check out [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support) for more information about <Constant name="dbtv2" /> compatibility.
 
 :::
 
@@ -304,7 +304,7 @@ Once all deprecations are resolved:
 1. Create a pull request in your git provider to merge your deprecation fixes.
 2. Have your team review the changes.
 3. Merge the PR to your main development branch.
-4. Ensure these changes are deployed to your environments before proceeding with the <Constant name="fusion" /> upgrade.
+4. Ensure these changes are deployed to your environments before proceeding with the <Constant name="dbtv2" /> upgrade.
 
 ## Validate and upgrade your dbt packages
 
@@ -312,17 +312,17 @@ Once all deprecations are resolved:
 
 This section contains instructions for manual package upgrades. We recommend running the autofix tool before taking these steps.
 
-The autofix tool finds packages incompatible with <Constant name="fusion" /> and upgrades them to the lowest compatible version. For more information, check out [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support).
+The autofix tool finds packages incompatible with <Constant name="dbtv2" /> and upgrades them to the lowest compatible version. For more information, check out [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support).
 
 :::
 
-dbt packages extend your project's functionality, but they must be compatible with <Constant name="fusion" />. Most commonly used packages from dbt Labs (like `dbt_utils` and `dbt_project_evaluator`) and many community packages [already support <Constant name="fusion" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support). Before upgrading, verify your packages are compatible and upgrade them to the latest versions. Check for packages that support version 2.0.0, or ask the maintainer if you're unsure.
+dbt packages extend your project's functionality, but they must be compatible with <Constant name="dbtv2" />. Most commonly used packages from dbt Labs (like `dbt_utils` and `dbt_project_evaluator`) and many community packages [already support <Constant name="dbtv2" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support). Before upgrading, verify your packages are compatible and upgrade them to the latest versions. Check for packages that support version 2.0.0, or ask the maintainer if you're unsure.
 
 What if a package isn't compatible?
 
-If a critical package isn't yet compatible with <Constant name="fusion" />:
+If a critical package isn't yet compatible with <Constant name="dbtv2" />:
 - Check with the package maintainer about their roadmap.
-- Open an issue requesting <Constant name="fusion" /> support.
+- Open an issue requesting <Constant name="dbtv2" /> support.
 - Consider contributing the compatibility updates yourself.
 - Try it out anyway! The incompatible portion of the package might not impact your project. 
 
@@ -350,12 +350,12 @@ packages:
 
 ### Step 2: Check compatibility and find the latest package versions
 
-Review [the dbt package hub](https://hub.getdbt.com) to see verified <Constant name="fusion" />-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support) for more information.
+Review [the dbt package hub](https://hub.getdbt.com) to see verified <Constant name="dbtv2" />-compatible packages by checking that the `require-dbt-version` configuration includes `2.0.0` or higher. Refer to [package support](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#package-support) for more information.
 
-For packages that aren't <Constant name="fusion" />-compatible:
+For packages that aren't <Constant name="dbtv2" />-compatible:
    - Visit the package's GitHub repository.
-   - Check the README or recent releases for <Constant name="fusion" /> compatibility information.
-   - Look for issues or discussions about <Constant name="fusion" /> support.
+   - Check the README or recent releases for <Constant name="dbtv2" /> compatibility information.
+   - Look for issues or discussions about <Constant name="dbtv2" /> support.
 
 For each package, find the most recent version:
 
@@ -449,13 +449,13 @@ Once you've verified the updated packages work correctly:
 
 ## Update your jobs
 
-Use the <Constant name="fusion" /> readiness panel to validate your jobs against <Constant name="fusion_engine" /> and fix any issues you find.
+Use the <Constant name="dbtv2" /> readiness panel to validate your jobs against <Constant name="dbtv2" /> and fix any issues you find.
 
-For jobs that are eligible for <Constant name="fusion" /> in the readiness experience, **Run once on <Constant name="fusion" />** is replaced by a **Debug on <Constant name="fusion" />** dropdown in the eligibility banner or modal. Use a debug option when you want to inspect or fix issues interactively in <Constant name="studio_ide" />. Use **Run once on <Constant name="fusion" />** when you want to validate execution behavior in a deployment context.
+For jobs that are eligible for <Constant name="dbtv2" /> in the readiness experience, **Run once on <Constant name="dbtv2" />** is replaced by a **Debug on <Constant name="dbtv2" />** dropdown in the eligibility banner or modal. Use a debug option when you want to inspect or fix issues interactively in <Constant name="studio_ide" />. Use **Run once on <Constant name="dbtv2" />** when you want to validate execution behavior in a deployment context.
 
 ### Review your jobs
 
-The readiness panel shows how many jobs are ineligible for <Constant name="fusion" /> or have an unknown eligibility status. If you don't see eligibility messaging, ask an account admin to enable **dbt v2 readiness & upgrade features** in [Account settings](/docs/platform/account-settings). For setup steps, refer to [Enable dbt v2 readiness features](/guides/prepare-v2-upgrade?step=3).
+The readiness panel shows how many jobs are ineligible for <Constant name="dbtv2" /> or have an unknown eligibility status. If you don't see eligibility messaging, ask an account admin to enable **dbt v2 readiness & upgrade features** in [Account settings](/docs/platform/account-settings). For setup steps, refer to [Enable dbt v2 readiness features](/guides/prepare-v2-upgrade?step=3).
 
 :::note
 If a job has not run in the last 7 days, you must run it once for the debugging options to be available.
@@ -465,16 +465,16 @@ If a job has not run in the last 7 days, you must run it once for the debugging 
    - From the main menu, go to **Orchestration** → **Jobs**.
    - From the readiness panel, click **Review jobs**.
    <Lightbox src="/img/v2/review-jobs.png" width="60%" title="Shortcut to review your jobs from the readiness panel"/>
-2. Find the <Constant name="fusion" /> eligibility icon to the right of your jobs. Click **Review job** for  any job that is ineligible or has an unknown eligibility status.
+2. Find the <Constant name="dbtv2" /> eligibility icon to the right of your jobs. Click **Review job** for  any job that is ineligible or has an unknown eligibility status.
    <Lightbox src="/img/v2/job-eligibility.png" width="60%" title="Take action on your jobs to make them v2 eligible."/>
-3. Click **Debug on <Constant name="fusion" />** and choose one of the following:
+3. Click **Debug on <Constant name="dbtv2" />** and choose one of the following:
    - [Debug in Studio](#debug-in-studio)
    - [Debug in Studio with <Constant name="wizard" />](#debug-in-studio-with-dbt-wizard)
-   - [Run once on <Constant name="fusion" />](#run-once-on-fusion)
+   - [Run once on <Constant name="dbtv2" />](#run-once-on-fusion)
 
 #### Debug in Studio
 
-In the <Constant name="studio_ide" />, run <Constant name="fusion" /> in your development environment to review project warnings and errors:
+In the <Constant name="studio_ide" />, run <Constant name="dbtv2" /> in your development environment to review project warnings and errors:
 
 1. Click **Debug in Studio**. dbt sets your user-level `DBT_DEVELOP_CORE_VERSION` environment variable to `v2-stable`, then opens the <Constant name="studio_ide" /> with the **Problems** tab selected.
 
@@ -493,23 +493,23 @@ import FusionMigrationWorkflow from '/snippets/_v2-migration-workflow.md';
 
 <FusionMigrationWorkflow />
 
-#### Run once on <Constant name="fusion" />
+#### Run once on <Constant name="dbtv2" />
 
-When you are confident a job is ready for <Constant name="fusion" />, you can run it once on the engine without changing environment-wide settings. **Run once on <Constant name="fusion" />** can be temporarily unavailable while a <Constant name="fusion" /> run request is already pending.
+When you are confident a job is ready for <Constant name="dbtv2" />, you can run it once on the engine without changing environment-wide settings. **Run once on <Constant name="dbtv2" />** can be temporarily unavailable while a <Constant name="dbtv2" /> run request is already pending.
 
-1. Click **Run once on <Constant name="fusion" />**.
-2. The job window opens and dbt runs the job on <Constant name="fusion" /> without changing other jobs or environment settings.
+1. Click **Run once on <Constant name="dbtv2" />**.
+2. The job window opens and dbt runs the job on <Constant name="dbtv2" /> without changing other jobs or environment settings.
 3. When the job succeeds, click **Override eligibility status** to update the eligibility status.
    <Lightbox src="/img/v2/eligibility-status.png" width="60%" title="Override the eligibility status of a successful job."/>
 
-Congratulations! You have validated <Constant name="fusion" /> eligibility for your jobs.
+Congratulations! You have validated <Constant name="dbtv2" /> eligibility for your jobs.
 
 <Lightbox src="/img/v2/v2-eligible.png" width="60%" title="Your job is now ready for v2!"/>
 
 
 ## What's next? 
 
-With limitations identified and addressed, you've completed all the preparation steps. Your project is now ready to upgrade to <Constant name="fusion" />!
+With limitations identified and addressed, you've completed all the preparation steps. Your project is now ready to upgrade to <Constant name="dbtv2" />!
 
 Check out [Part 2: Making the move](/guides/upgrade-to-v2)
 

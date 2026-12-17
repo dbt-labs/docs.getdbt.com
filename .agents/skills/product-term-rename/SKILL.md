@@ -72,7 +72,7 @@ prose pass trims constant-adjacent versioned forms to bare `v1`/`v2` inline (rul
    `Fusion engine`, `Fusion` — across scope INCLUDING frontmatter `tags:`, JSX attribute
    strings, `hoverSnippet`, and pill arrays. These are easy to miss; drive the count to 0
    (excluding denylisted identifiers). Confirm pill/body agreement in `_adapters-*.md`
-   (a `pills` array `<Constant name="fusion">` must match the rewritten body).
+   (a `pills` array `<Constant name="dbtv2">` must match the rewritten body).
 9. **Verify.** `python3 scripts/verify.py`, then `npm run build` (`onBrokenLinks: throw`)
    and `vale website/docs website/snippets`. Never proceed on a red gate.
 10. **Report.** Files changed, occurrences by class, structural items deferred,

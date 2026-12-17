@@ -55,7 +55,7 @@ The <Constant name="studio_ide" /> streamlines your workflow, and features a pop
 
 Refer to [Using defer in <Constant name="dbt" />](/docs/platform/about-defer#defer-in-the-dbt-ide) for more info.
 
-7. **Status:** The <Constant name="studio_ide" /> Status button, located on the lower right of the <Constant name="studio_ide" />, displays the current connection statuses to both the warehouse and the dbt [language server (LSP)](/docs/about-dbt-lsp) status if you're on <Constant name="fusion" /> or the engine server status if you're on <Constant name="core" />. It includes shortcuts to environment settings and user credentials.
+7. **Status:** The <Constant name="studio_ide" /> Status button, located on the lower right of the <Constant name="studio_ide" />, displays the current connection statuses to both the warehouse and the dbt [language server (LSP)](/docs/about-dbt-lsp) status if you're on <Constant name="dbtv2" /> or the engine server status if you're on <Constant name="core" />. It includes shortcuts to environment settings and user credentials.
 
     <Lightbox src="/img/docs/dbt-platform/platform-ide/server-status.png" width="60%" title="View the connection statuses for your account."/>
 
@@ -70,7 +70,7 @@ Refer to [Using defer in <Constant name="dbt" />](/docs/platform/about-defer#def
       - **Restart Studio:** You will lose any unsaved information.
       - **Reinstall dependencies:** Overwrites project dependencies with a fresh installation.
       - **Clean dbt project:** Runs the [`dbt clean` command](/reference/commands/clean) for your project.
-      - **Autofix deprecation warnings:** Runs the dbt [autofix tool](/docs/platform/studio-ide/autofix-deprecations). Helps prepare for <Constant name="fusion" /> upgrade. 
+      - **Autofix deprecation warnings:** Runs the dbt [autofix tool](/docs/platform/studio-ide/autofix-deprecations). Helps prepare for <Constant name="dbtv2" /> upgrade. 
       
       <Lightbox src="/img/docs/dbt-platform/platform-ide/ide-menu.png" width="60%" title="IDE menu with additional information and actions."/> 
 
@@ -188,7 +188,7 @@ Starting from dbt v1.6 or higher, when you save changes to a model, you can comp
 
 6. **Commands tab** &mdash; View the most recently run [dbt commands](/reference/dbt-commands) from your current IDE session, their results, and relevant system logs.
 
-7. **Problems tab** &mdash; You must be running <Constant name="fusion_engine" /> to utilize the problems tab. Gain insights into problems with your dbt project that may prevent it from running properly in <Constant name="fusion" /> as you edit and before you execute runs. 
+7. **Problems tab** &mdash; You must be running <Constant name="dbtv2" /> to utilize the problems tab. Gain insights into problems with your dbt project that may prevent it from running properly in <Constant name="dbtv2" /> as you edit and before you execute runs. 
 <Lightbox src="/img/docs/dbt-platform/platform-ide/ide-problems-tab.png" width="90%" title="Preview results show up in the Results console tab"/>
 
 8. **Results tab** &mdash; The Results console tab displays the most recent Preview results in tabular format. 

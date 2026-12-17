@@ -60,9 +60,9 @@ This table outlines which month of the **v1 Latest** release track in <Constant 
 | [allow_jinja_file_extensions](/reference/global-configs/behavior-flags/allow_jinja_file_extensions) | 2026.5 | - | 1.12.0 | - | - |
 | [latest_version_pointer_enabled_by_default](/reference/global-configs/behavior-flags/latest_version_pointer_enabled_by_default) | 2026.5 | - | 1.12.0 | - | - |
 
-### Introduced in <Constant name="fusion" /> {#introduced-in-dbt-v2}
+### Introduced in <Constant name="dbtv2" /> {#introduced-in-dbt-v2}
 
-The following flags are specific to <Constant name="fusion" /> and have no equivalent in <Constant name="core" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
+The following flags are specific to <Constant name="dbtv2" /> and have no equivalent in <Constant name="core" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
 
 | Flag | Adapter | Default | Introduced | Becomes default |
 |---|---|---|---|---|

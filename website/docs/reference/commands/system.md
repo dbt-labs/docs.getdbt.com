@@ -11,7 +11,7 @@ import V2ReleaseChannels from '/snippets/_v2-release-channels.md';
 
 `dbt system` provides commands for managing your dbt installation. v2 is a single compiled binary with no dependencies on other libraries. Once installed, `dbt system` lets you update, uninstall, and manage drivers directly without pip, brew, or a Python environment. 
 
-`dbt system update` and `dbt system uninstall` are only supported for [CDN installations](/docs/local/install-dbt) of <Constant name="fusion" />. If you installed <Constant name="fusion" /> via Pip, Homebrew, or Winget, you'll need to update or uninstall dbt from those tools.
+`dbt system update` and `dbt system uninstall` are only supported for [CDN installations](/docs/local/install-dbt) of <Constant name="dbtv2" />. If you installed <Constant name="dbtv2" /> via Pip, Homebrew, or Winget, you'll need to update or uninstall dbt from those tools.
 
 <Constant name="core" /> has no equivalent.
 
@@ -26,7 +26,7 @@ dbt system <subcommand> [flags]
 | Subcommand | Description |
 |---|---|
 | `dbt system update` | Update dbt to the latest (or a specified) version |
-| `dbt system uninstall` | Remove <Constant name="fusion" />  from your system |
+| `dbt system uninstall` | Remove <Constant name="dbtv2" />  from your system |
 | `dbt system install-drivers` | Pre-install all supported ADBC adapter drivers |
 
 ## dbt system update
@@ -95,4 +95,4 @@ This command takes no additional flags.
 ## Related commands
 
 - [`dbt debug`](/reference/commands/debug) &mdash; Test your dbt project and connection configuration.
-- [dbt v2 networking requirements](/docs/local/dbt-networking-requirements) &mdash; Review outbound endpoints required by <Constant name="fusion_engine" />.
+- [dbt v2 networking requirements](/docs/local/dbt-networking-requirements) &mdash; Review outbound endpoints required by <Constant name="dbtv2" />.

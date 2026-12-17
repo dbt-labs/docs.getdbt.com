@@ -8,7 +8,7 @@ availability:
 ---
 
 
-You can address deprecation warnings in the <Constant name="dbt_platform" /> by finding and fixing them using the autofix tool in the <Constant name="studio_ide" />. You can run the autofix tool on the [**v1 Compatible** or **v1 Latest** release track](/docs/dbt-versions/dbt-release-tracks) of <Constant name="core" /> before you upgrade to <Constant name="fusion" />!
+You can address deprecation warnings in the <Constant name="dbt_platform" /> by finding and fixing them using the autofix tool in the <Constant name="studio_ide" />. You can run the autofix tool on the [**v1 Compatible** or **v1 Latest** release track](/docs/dbt-versions/dbt-release-tracks) of <Constant name="core" /> before you upgrade to <Constant name="dbtv2" />!
 
 To find and fix deprecations:
 
@@ -39,7 +39,7 @@ To find and fix deprecations:
     </VersionBlock>
 
 9. Click **Commit and sync** in the top left of <Constant name="studio_ide" /> to commit these changes to the project repository.
-10. You are now ready to enable <Constant name="fusion" /> if you [meet the requirements](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters)!
+10. You are now ready to enable <Constant name="dbtv2" /> if you [meet the requirements](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#supported-adapters)!
 
 ## Related docs
 
