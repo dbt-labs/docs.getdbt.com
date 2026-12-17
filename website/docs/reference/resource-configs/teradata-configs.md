@@ -1,5 +1,6 @@
 ---
 title: "Teradata configurations"
+sidebar_label: "Teradata"
 description: "Configure Teradata-specific settings for dbt models, including quote_columns and other adapter options."
 id: "teradata-configs"
 ---

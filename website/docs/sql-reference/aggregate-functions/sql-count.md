@@ -25,7 +25,7 @@ Let’s take a look at a practical example using COUNT, DISTINCT, and GROUP BY b
 
 ### COUNT example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select
