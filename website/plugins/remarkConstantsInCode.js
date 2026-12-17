@@ -4,7 +4,7 @@
  * `<Constant>` is a render-time React component wired through the MDX theme
  * override, so MDX only turns it into the component in JSX positions. Inside
  * inline code (single backticks) and fenced code blocks the tag is literal
- * text, so the reader sees the raw `<Constant name="core" />` string instead of
+ * text, so the reader sees the raw `<Constant name="dbtv1" />` string instead of
  * the product name.
  *
  * This runs on the mdast before compilation and substitutes the tag with its

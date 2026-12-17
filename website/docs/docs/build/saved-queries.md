@@ -20,8 +20,6 @@ Note that we use dot notation (`.`) to indicate whether a parameter is nested wi
 :::
 
 <!-- For versions 1.9 and higher -->
-<VersionBlock firstVersion="1.9">
-
 | Parameter | Type    | Required | Description    |
 |-------|---------|----------|----------------|
 | `name`       | String    | Required     | Name of the saved query object.          |
@@ -42,8 +40,6 @@ Note that we use dot notation (`.`) to indicate whether a parameter is nested wi
 | `exports.config.schema`   | String   | Optional    | The [schema](/reference/resource-configs/schema) for creating the table or view. This option cannot be used for caching.   |
 | `exports.config.alias`  | String     | Optional    | The table [alias](/reference/resource-configs/alias) used to write to the table or view.  This option cannot be used for caching.  | 
 
-</VersionBlock>
-
 If you use multiple metrics in a saved query, then you will only be able to reference the common dimensions these metrics share in the `group_by` or `where` clauses. Use the entity name prefix with the Dimension object, like `Dimension('user__ds')`.
 
 ## Configure saved query
@@ -57,8 +53,6 @@ In your saved query config, you can also leverage [caching](/docs/use-dbt-semant
 In the following example, you can set the saved query in the `semantic_model.yml` file:
 
 <File name='semantic_model.yml'>
-<VersionBlock firstVersion="1.9">
-
 ```yaml
 saved_queries:
   - name: test_saved_query
@@ -83,8 +77,6 @@ saved_queries:
           alias: my_export_alias
           schema: my_export_schema_name
 ```
-</VersionBlock>
-
 </File>
 
 
@@ -137,8 +129,6 @@ Once you've configured your saved query and set the foundation block, you can no
 The following is an example of a saved query with an export:
 
 <File name='semantic_model.yml'>
-<VersionBlock firstVersion="1.9">
-
 ```yaml
 saved_queries:
   - name: order_metrics
@@ -167,8 +157,6 @@ saved_queries:
           [alias](/reference/resource-configs/alias): my_export_alias # Optional - defaults to Export name
           [schema](/reference/resource-configs/schema): my_export_schema_name # Optional - defaults to deployment schema           
 ```
-</VersionBlock>
-
 
 </File>
 

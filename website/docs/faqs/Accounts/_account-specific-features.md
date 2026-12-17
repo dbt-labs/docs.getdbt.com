@@ -75,7 +75,7 @@ SCIM (System for Cross-Domain Identity Management) automates user identities and
 
 ## Hybrid projects <Lifecycle status="managed, managed_plus"/>
 
-Hybrid projects refer to a setup where both <Constant name="core" /> and <Constant name="dbt" /> are utilized within the same organization, often working on the same codebase or data platform. This approach enables different teams or contributors to work in the environment that aligns best with their preferences or workflows, while still benefiting from shared assets and centralized metadata.
+Hybrid projects refer to a setup where both <Constant name="dbtv1" /> and <Constant name="dbt" /> are utilized within the same organization, often working on the same codebase or data platform. This approach enables different teams or contributors to work in the environment that aligns best with their preferences or workflows, while still benefiting from shared assets and centralized metadata.
 
 ## Enterprise security <Lifecycle status="managed_plus"/>
 

@@ -17,7 +17,7 @@ The AVG function is a part of the group of mathematical or aggregate functions (
 
 ### AVG function example
 
-The following example is querying from a sample dataset created by dbt Labs called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
+The following example is querying from a sample dataset created by dbt called [jaffle_shop](https://github.com/dbt-labs/jaffle_shop):
 
 ```sql
 select

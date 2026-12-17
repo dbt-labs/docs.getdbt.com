@@ -71,7 +71,7 @@ As a result, the column description displays the text defined in the markdown fi
  
 Docs block names must be unique within your project. If you define multiple `{% docs %}` blocks with the same name, dbt cannot reliably determine which block to use when `doc('DOCS_BLOCK_NAME')` is called.
  
-<VersionBlock firstVersion="1.11" lastVersion="1.99">
+<VersionBlock lastVersion="1.99">
  
 In <Constant name="dbt" /> v1.11 and later 1.x versions, duplicate docs block names are not allowed. If duplicates are found, dbt reports the conflicting files and raises a compilation error. Rename one block so each docs block name is unique.
  
@@ -109,7 +109,7 @@ Compilation Error
  
 <VersionBlock firstVersion="2.0">
  
-In <Constant name="fusion_engine" />, duplicate docs block names are not allowed. If duplicates are found, dbt reports the conflicting files and surfaces a warning. Rename one block so each docs block name is unique. For more information, refer to [Stricter evaluation of duplicate docs blocks](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2.0#stricter-evaluation-of-duplicate-docs-blocks).
+In <Constant name="dbtv2" />, duplicate docs block names are not allowed. If duplicates are found, dbt reports the conflicting files and surfaces a warning. Rename one block so each docs block name is unique. For more information, refer to [Stricter evaluation of duplicate docs blocks](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2.0#stricter-evaluation-of-duplicate-docs-blocks).
  
 <File name="models/docs/example.md">
  

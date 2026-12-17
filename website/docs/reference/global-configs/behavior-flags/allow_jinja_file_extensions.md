@@ -4,7 +4,7 @@ id: "allow_jinja_file_extensions"
 sidebar_label: "allow jinja file extensions"
 ---
 
-| allow_jinja_file_extensions | <Constant name="dbt" /> **v1 Latest** | <Constant name="core" /> |
+| allow_jinja_file_extensions | <Constant name="dbt" /> **v1 Latest** | <Constant name="dbtv1" /> |
 |---|---|---|
 | Introduced | 2026.5 | 1.12.0 |
 | Matured (default → `true`) | — | — |

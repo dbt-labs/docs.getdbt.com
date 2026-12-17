@@ -14,7 +14,7 @@ import WizardModelPicker from '/snippets/_wizard-model-picker.md';
 import WizardBackgroundChats from '/snippets/_wizard-background-chats.md';
 import WizardVideoCourse from '/snippets/_wizard-video-course.md';
 
-# dbt Wizard in Studio IDE <Lifecycle status="preview"/>
+# dbt Wizard in Studio IDE <Lifecycle status="beta" />
 
 <IntroText>
 Use <Constant name="wizard" /> in the <Constant name="studio_ide" /> to ship trusted dbt changes faster. It understands your project, answers context-grounded questions, generates models, tests, docs, and <Constant name="semantic_layer" /> definitions, and shows file diffs before changes are persisted.
@@ -30,7 +30,7 @@ Use <Constant name="wizard" /> in the <Constant name="studio_ide" /> to ship tru
 
 The agent comes with the following out of the box, meaning no configuration needed:
 
-- [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills): dbt-recommended guidance and instructions, managed by dbt Labs.
+- [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills): dbt-recommended guidance and instructions, managed by dbt.
 - [dbt MCP server Product docs toolset](/docs/dbt-ai/mcp-available-tools#product-docs): Tools for searching and fetching content from dbt's official documentation.
 
 AI features are being enabled by default. They're already on for new accounts and are rolling out soon to existing accounts. If your organization opted out, they'll remain off. Admins can [turn AI off or back on and configure providers](/docs/platform/manage-dbt-ai) anytime.

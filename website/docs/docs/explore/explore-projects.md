@@ -10,7 +10,8 @@ availability:
   access: paid_plan
   minPlan: starter
 ---
- 
+
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
 
 # Discover data with Catalog
 
@@ -34,7 +35,7 @@ import Generatemetadata from '/snippets/_generate-metadata.md';
 <Generatemetadata /> 
 
 :::tip
-If your organization works in both <Constant name="core" /> and Cloud, you can unify these workflows by automatically uploading <Constant name="core" /> artifacts into dbt Cloud and viewing them in <Constant name="catalog" /> for a more connected dbt experience. To learn more, visit [hybrid projects](/docs/deploy/hybrid-projects).
+If your organization works in both <Constant name="dbtv1" /> and Cloud, you can unify these workflows by automatically uploading <Constant name="dbtv1" /> artifacts into dbt Cloud and viewing them in <Constant name="catalog" /> for a more connected dbt experience. To learn more, visit [hybrid projects](/docs/deploy/hybrid-projects).
 :::
 
 ## Catalog overview 
@@ -217,6 +218,12 @@ Under the **Models** option, you can filter on model properties (access or mater
 <Constant name="catalog" /> builds on the functionality of the old navigation and introduces exciting new capabilities to enhance your experience. For more information, refer to [Global navigation](/docs/explore/global-navigation).
 
 </Expandable>
+
+### Wizard summary <Lifecycle status="preview" /> {#wizard-summary}
+
+<WizardSummaryCatalogSearch />
+
+For more information about <Constant name="wizard" />, refer to [About dbt Wizard in dbt platform](/docs/platform/wizard-platform#wizard-summary-in-catalog).
 
 ### Example of keyword search
 

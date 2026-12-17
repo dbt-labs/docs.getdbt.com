@@ -95,7 +95,7 @@ In the platform:
 
 - <Constant name="wizard" /> shows file edits as diffs for you to accept or reject before anything is persisted
 - dbt commands ask for confirmation before running
-- In the home app and Studio IDE, toggle **Ask for approval** or **Edit files automatically** to choose how much freedom the agent has per session
+- In the home app and Studio IDE, switch between **Ask for approval**, **Edit automatically**, and **Bypass approvals** to choose how much freedom the agent has per session
 
 There is no bash sandbox in the platform — shell access is not exposed the way it is in the CLI.
 

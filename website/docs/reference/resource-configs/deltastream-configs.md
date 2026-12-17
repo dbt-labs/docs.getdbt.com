@@ -1,10 +1,15 @@
 ---
 title: "DeltaStream configurations"
+sidebar_label: "DeltaStream"
 description: "DeltaStream Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "deltastream-configs"
 ---
 
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
 # DeltaStream resource configurations
+
+<PlatformConfigIntro platform="DeltaStream" summary="streaming materializations, stores, entities, compute pools, and seeds." />
 
 ## Supported materializations
 

@@ -684,8 +684,6 @@ group by 1
 ```
 #### Iceberg Snapshot source code example
 
-<VersionBlock firstVersion="1.9">
-
 ```sql
 
 {% snapshot demosnapshot %}
@@ -703,8 +701,6 @@ select * from {{ ref('customers') }}
 {% endsnapshot %}
 
 ```
-
-</VersionBlock>
 
 ## Monitoring your Glue Interactive Session
 
@@ -1025,7 +1021,7 @@ For more information, check the dbt documentation about [testing a new adapter](
 
 ### Supported Functionality
 
-Most <Constant name="core" /> functionality is supported, but some features are only available with Apache Hudi.
+Most <Constant name="dbtv1" /> functionality is supported, but some features are only available with Apache Hudi.
 
 Apache Hudi-only features:
 1. Incremental model updates by `unique_key` instead of `partition_by` (see [`merge` strategy](/reference/resource-configs/glue-configs#the-merge-strategy))

@@ -2,7 +2,7 @@
   "_meta": {
     "platform": "snowflake",
     "platform_name": "Snowflake",
-    "count": 1367
+    "count": 1386
   },
   "functions": [
     {
@@ -17,7 +17,7 @@
       "category": "Aggregate",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/accumulate",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "AGG",
@@ -1312,7 +1312,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_decfloat",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TO_DECIMAL , TO_NUMBER , TO_NUMERIC",
@@ -1333,7 +1333,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_ipaddress",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TO_JSON",
@@ -1368,7 +1368,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/to_uuid",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TO_VARIANT",
@@ -1417,7 +1417,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_decfloat",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TRY_TO_DECIMAL, TRY_TO_NUMBER, TRY_TO_NUMERIC",
@@ -1438,7 +1438,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_ipaddress",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "TRY_TO_TIME",
@@ -1459,7 +1459,7 @@
       "category": "Conversion",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/try_to_uuid",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "NORMAL",
@@ -4056,98 +4056,98 @@
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_content_type",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_ETAG",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_etag",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_FILE_TYPE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_file_type",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_LAST_MODIFIED",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_last_modified",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_RELATIVE_PATH",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_relative_path",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_SCOPED_FILE_URL",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_scoped_file_url",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_SIZE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_size",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_STAGE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_stage",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_GET_STAGE_FILE_URL",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_get_stage_file_url",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_AUDIO",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_audio",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_COMPRESSED",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_compressed",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_DOCUMENT",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_document",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_IMAGE",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_image",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "FL_IS_VIDEO",
       "category": "File",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/fl_is_video",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "GET_ABSOLUTE_PATH",
@@ -5757,7 +5757,7 @@
       "category": "Semi-structured and structured data",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/array_construct_structured",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "ARRAY_CONTAINS",
@@ -6688,7 +6688,7 @@
       "category": "String & binary",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/format_string_template",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "HEX_DECODE_BINARY",
@@ -7314,6 +7314,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$ALLOW_PROVIDER_TO_SHARE_INTO_VPS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_allow_provider_to_share_into_vps",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$ALLOWLIST",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_allowlist",
@@ -7440,6 +7447,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$CANCEL_TASK_GRAPH",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cancel_task_graph",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$CAST_MULTI_PARTY_APPROVAL_VOTE",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cast_multi_party_approval_vote",
@@ -7458,7 +7472,7 @@
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_cke_hash_function",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "SYSTEM$CLEANUP_DATABASE_ROLE_GRANTS",
@@ -7738,7 +7752,7 @@
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_encode_cke_primary_key",
       "preview_status": "GA",
-      "fusion_typecheck": false
+      "fusion_typecheck": true
     },
     {
       "name": "SYSTEM$END_DEBUG_APPLICATION",
@@ -7835,6 +7849,34 @@
       "name": "SYSTEM$FINISH_OAUTH_FLOW",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_finish_oauth_flow",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GDS_CREATE_DATABASE_FROM_LISTING",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_create_database_from_listing",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GDS_GET_AVAILABLE_LISTINGS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_get_available_listings",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GDS_REQUEST_LISTING",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_gds_request_listing",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GENERATE_CROSS_REGION_GROUP_SHARING_TOKEN",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_generate_cross_region_group_sharing_token",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -8119,6 +8161,13 @@
       "fusion_typecheck": true
     },
     {
+      "name": "SYSTEM$GET_REMOTE_STANDARD_LISTING_STATUS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_remote_standard_listing_status",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$GET_RESULTSET_STATUS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_resultset_status",
@@ -8227,6 +8276,27 @@
       "name": "SYSTEM$GET_TZDB_VERSION",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_tzdb_version",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_CONNECTOR_CONFIG",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_connector_config",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_CONNECTOR_LINKED_DATABASE_CONFIG",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_connector_linked_database_config",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$GET_ZEROCOPY_METADATA_AUTO_REFRESH_INTERVAL",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_get_zerocopy_metadata_auto_refresh_interval",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -8665,6 +8735,13 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$SAP_PUBLISH_DATA_PRODUCT",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_sap_publish_data_product",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$SCHEDULE_ASYNC_REPLICATION_GROUP_REFRESH",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_schedule_async_replication_group_refresh",
@@ -8749,11 +8826,32 @@
       "fusion_typecheck": false
     },
     {
+      "name": "SYSTEM$SET_ZEROCOPY_METADATA_AUTO_REFRESH_INTERVAL",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_set_zerocopy_metadata_auto_refresh_interval",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
       "name": "SYSTEM$SHOW_ACTIVE_BEHAVIOR_CHANGE_BUNDLES",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_active_behavior_change_bundles",
       "preview_status": "GA",
       "fusion_typecheck": true
+    },
+    {
+      "name": "SYSTEM$SHOW_ALLOWED_PROVIDER_ORGANIZATIONS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_allowed_provider_organizations",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$SHOW_ARTIFACT_GRANTS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_artifact_grants",
+      "preview_status": "GA",
+      "fusion_typecheck": false
     },
     {
       "name": "SYSTEM$SHOW_BUDGET_SHARED_RESOURCE_CANDIDATES",
@@ -8801,6 +8899,13 @@
       "name": "SYSTEM$SHOW_OAUTH_CLIENT_SECRETS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_oauth_client_secrets",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$SHOW_ORGANIZATION",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_show_organization",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -8857,6 +8962,13 @@
       "name": "SYSTEM$SUPPORTED_DBT_VERSIONS",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_supported_dbt_versions",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$SYNC_ZEROCOPY_OBJECTS",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_sync_zerocopy_objects",
       "preview_status": "GA",
       "fusion_typecheck": false
     },
@@ -9151,6 +9263,27 @@
       "name": "SYSTEM$WHITELIST_PRIVATELINK — DEPRECATED",
       "category": "System",
       "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_whitelist_privatelink",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_CONNECTOR_LIST_SHARES",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_connector_list_shares",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_REFRESH_SEMANTIC_VIEW",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_refresh_semantic_view",
+      "preview_status": "GA",
+      "fusion_typecheck": false
+    },
+    {
+      "name": "SYSTEM$ZEROCOPY_SWAP_IMPORTED_DB_WITH_CLD",
+      "category": "System",
+      "docs_url": "https://docs.snowflake.com/en/sql-reference/functions/system_zerocopy_swap_imported_db_with_cld",
       "preview_status": "GA",
       "fusion_typecheck": false
     },

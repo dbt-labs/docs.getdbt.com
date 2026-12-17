@@ -11,7 +11,7 @@ availability: local_free
 
 <VersionBlock lastVersion="1.99">
 
-This page is for installing dbt OSS, the Apache 2.0 open-source distribution of v2. To view the installation instructions, select **v2** from the version picker in the docs navigation. To install <Constant name="core_v1" />, refer to [Install <Constant name="core_v1" />](/docs/local/install-dbt?version=1.12).
+This page is for installing dbt OSS, the Apache 2.0 open-source distribution of v2. To view the installation instructions, select **v2** from the version picker in the docs navigation. To install <Constant name="dbtv1" />, refer to [Install <Constant name="dbtv1" />](/docs/local/install-dbt?version=1.12).
 
 To upgrade an existing v1 project to v2, refer to [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2.0).
 
@@ -72,14 +72,14 @@ You can then use `dbto <command>` (or your chosen alias) instead of `dbt <comman
 
 ## What's not included
 
-The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="fusion" />, which adds the following on top of the open source layer:
+The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="dbtv2" />, which adds the following on top of the open source layer:
 
 - SQL comprehension and static analysis
 - <Term id="lsp" /> features (autocomplete, hover info, inline errors)
 - `dbt lint` and error diagnostics
 - dbt VS Code extension integration
 
-For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/dbt-availability).
+For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/supported-features).
 
 ## Contributing
 

@@ -1,5 +1,6 @@
 ---
 title: "DuckDB configurations"
+sidebar_label: "DuckDB"
 id: "duckdb-configs"
 description: "Reference for DuckDB-specific configurations in dbt-duckdb, including secrets, DuckLake, external files, incremental strategies, and more."
 tags: ['DuckDB']
@@ -163,8 +164,8 @@ DuckLake applies partitioning using `ALTER TABLE ... SET PARTITIONED BY (...)`, 
 
 `dbt-duckdb` has a [plugin system](https://github.com/duckdb/dbt-duckdb#configuring-dbt-duckdb-plugins) for extending the adapter with custom Python UDFs, loading source data from Excel/Google Sheets/SQLAlchemy, and more. For details on configuring and writing plugins, refer to the [dbt-duckdb documentation on plugins](https://github.com/duckdb/dbt-duckdb#configuring-dbt-duckdb-plugins).
 
-:::info <Constant name="core" /> only
-Plugins are a `dbt-duckdb` feature and are not supported in <Constant name="fusion_engine" /> or <Constant name="dbt_platform" />.
+:::info <Constant name="dbtv1" /> only
+Plugins are a `dbt-duckdb` feature and are not supported in <Constant name="dbtv2" /> or <Constant name="dbt_platform" />.
 :::
 
 ## Python models

@@ -171,6 +171,21 @@ You'll be able to set a monthly spend limit for <Constant name="wizard" /> in <C
 
 </Expandable>
 
+<Expandable alt_header="How do I make sure I only use my included credits?">
+
+Set your monthly <Constant name="wizard" /> spend limit to `$0` in the Wizard billing page. Your account keeps using its included usage credits and the spend limit stops any usage beyond them.
+
+An account admin or billing admin can set the limit in **Billing & Usage** > **Usage-based features** > **Wizard**. 
+
+Refer to the following steps to set the limit:
+
+1. Navigate to [**Account settings**](/docs/platform/account-settings).
+2. Select **Billing & Usage** under the Settings header.
+3. Open **Usage-based features > Wizard**.
+4. Set the monthly spend limit to `$0` and click **Save spend limit**.
+
+</Expandable>
+
 
 ### Bring Your Own Key (BYOK)
 

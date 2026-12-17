@@ -93,7 +93,7 @@ function Home() {
                   title="Get started with dbt"
                   tag="Guide"
                   body="Get up and running quickly with our dbt quickstart guides."
-                  link="/docs/get-started-dbt"
+                  link="/docs/quickstarts"
                   icon="settings"
                 />
                 <Card

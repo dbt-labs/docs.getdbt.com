@@ -83,7 +83,7 @@ Then follow the tab that matches your auth method:
 <Tabs>
 <TabItem value="oauth" label="OAuth (remote)">
 
-_Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts._
+_Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts._
 
 <MCPOauthPreflight />
 
@@ -176,7 +176,7 @@ Claude Code can connect to the remote dbt MCP server over HTTP using `"type": "h
     <Tabs>
     <TabItem value="oauth" label="OAuth (remote)">
 
-    _Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts._
+    _Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts._
 
     <MCPOauthPreflight />
 

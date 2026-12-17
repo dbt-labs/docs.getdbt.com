@@ -3,7 +3,7 @@ title: "Unit test overrides"
 sidebar_label: "Overrides"
 ---
 
-When configuring your unit test, you can override the output of [macros](/docs/build/jinja-macros#macros), [project variables](/docs/build/project-variables), or [environment variables](/docs/build/environment-variables) for a given unit test. 
+When configuring your unit test, you can override the output of [macros](/docs/build/jinja-macros#macros), [project variables](/docs/build/project-variables), or [environment variables](/docs/environment-variables) for a given unit test. 
 
 
 <File name='models/schema.yml'>

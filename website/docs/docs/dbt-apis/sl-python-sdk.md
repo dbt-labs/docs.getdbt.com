@@ -115,11 +115,6 @@ To improve performance, you can opt into lazy loading by passing `lazy=True` whe
 <VersionBlock firstVersion="1.12">
 Lazy loading is currently only supported for `dimensions` and `entities` on `Metric` objects.
 </VersionBlock>
-<VersionBlock lastVersion="1.9">
-
-Lazy loading is currently only supported for `dimensions`, `entities`, and `measures` on `Metric` objects.
-
-</VersionBlock>
 
 For example, the following code fetches all available metrics from the metadata API and displays only the dimensions of certain metrics:
 
@@ -222,7 +217,7 @@ For additional usage examples, check out the [usage examples](https://github.com
 - [List saved queries async](https://github.com/dbt-labs/semantic-layer-sdk-python/blob/main/examples/list_saved_queries_async.py)
 
 ## Disable telemetry
-By default, the Python SDK sends some [platform-related information](https://github.com/dbt-labs/semantic-layer-sdk-python/blob/main/dbtsl/env.py) to dbt Labs. To opt-out, set the `PLATFORM.anonymous` attribute to `True`:
+By default, the Python SDK sends some [platform-related information](https://github.com/dbt-labs/semantic-layer-sdk-python/blob/main/dbtsl/env.py) to dbt. To opt-out, set the `PLATFORM.anonymous` attribute to `True`:
 
 ```python
 from dbtsl.env import PLATFORM

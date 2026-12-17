@@ -1,8 +1,13 @@
 ---
 title: "IBM Db2 configurations"
+sidebar_label: "IBM Db2"
 description: "Configure IBM Db2-specific settings for dbt models, including instance requirements and adapter permissions."
 id: "ibm-db2-config"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="IBM Db2" summary="instance requirements, materializations, snapshots, constraints, and grants." />
 
 ## Instance requirements
 

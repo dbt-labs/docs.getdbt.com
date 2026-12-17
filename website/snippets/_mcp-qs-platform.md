@@ -20,11 +20,11 @@ For self-hosted CLI only (with or without a <Constant name="dbt_platform"/> acco
 
 <TabItem value="oauth" label="OAuth">
 
-_MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts._
+_MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts._
 
 OAuth is the fastest setup for <Constant name="dbt_platform"/> accounts, no tokens to copy or manage. A browser window opens to authenticate the first time you connect. 
 
-For OAuth _without_ a self-hosted installation, use the [remote MCP server](/docs/dbt-ai/mcp-quickstart-remote). Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts. If your client does not support OAuth or you need token-based access, use [token-based authentication](/docs/dbt-ai/setup-remote-mcp#token-based-authentication).
+For OAuth _without_ a self-hosted installation, use the [remote MCP server](/docs/dbt-ai/mcp-quickstart-remote). Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts. If your client does not support OAuth or you need token-based access, use [token-based authentication](/docs/dbt-ai/setup-remote-mcp#token-based-authentication).
 
 <StaticSubdomainRequired />
 

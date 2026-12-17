@@ -17,6 +17,36 @@ const SCAN_DIRS = [
 
 const FILE_EXTENSIONS = new Set([".md", ".mdx"]);
 
+// Images under /img/ are served from a CDN via a Vercel rewrite, so they may
+// not exist under website/static. Read the CDN base URL from vercel.json so
+// we can check there before reporting a path as broken.
+function getImgCdnBase() {
+	try {
+		const config = JSON.parse(
+			fs.readFileSync(path.join(REPO_ROOT, "website", "vercel.json"), "utf8"),
+		);
+		const rewrite = (config.rewrites || []).find(
+			(r) => r.source === "/img/:path*",
+		);
+		return rewrite ? rewrite.destination.replace(/:path\*$/, "") : null;
+	} catch {
+		return null;
+	}
+}
+const IMG_CDN_BASE = getImgCdnBase();
+
+async function existsOnCdn(ref) {
+	if (!IMG_CDN_BASE || !ref.startsWith("/img/")) return false;
+	try {
+		const res = await fetch(IMG_CDN_BASE + ref.slice("/img/".length), {
+			method: "HEAD",
+		});
+		return res.ok;
+	} catch {
+		return false;
+	}
+}
+
 // Matches src="..." / src='...' on any tag or component (<img>, <Lightbox>,
 // custom components, etc.) plus standard markdown image syntax ![alt](path).
 const SRC_ATTR_RE = /\bsrc\s*=\s*["']([^"']+)["']/g;
@@ -49,7 +79,7 @@ function lineNumberAt(content, index) {
 	return content.slice(0, index).split("\n").length;
 }
 
-function checkFile(filePath, errors) {
+async function checkFile(filePath, errors) {
 	const content = fs.readFileSync(filePath, "utf8");
 	const relFile = path.relative(REPO_ROOT, filePath);
 
@@ -61,7 +91,7 @@ function checkFile(filePath, errors) {
 			if (!isLocalStaticPath(ref)) continue;
 
 			const assetPath = path.join(STATIC_DIR, ref.replace(/^\//, ""));
-			if (!fs.existsSync(assetPath)) {
+			if (!fs.existsSync(assetPath) && !(await existsOnCdn(ref))) {
 				errors.push({
 					file: relFile,
 					line: lineNumberAt(content, match.index),
@@ -72,7 +102,7 @@ function checkFile(filePath, errors) {
 	}
 }
 
-function main() {
+async function main() {
 	const argFiles = process.argv.slice(2);
 	const files = argFiles.length
 		? argFiles
@@ -82,7 +112,7 @@ function main() {
 	const errors = [];
 
 	for (const file of files) {
-		checkFile(file, errors);
+		await checkFile(file, errors);
 	}
 
 	if (errors.length > 0) {
@@ -91,7 +121,7 @@ function main() {
 			console.error(`  ${file}:${line}  ->  ${ref}`);
 		}
 		console.error(
-			"\nFix the path above, or add the missing asset under website/static.",
+			"\nFix the path above, or add the missing asset under website/static (or to the CDN for /img/ paths).",
 		);
 		process.exit(1);
 	}
@@ -99,4 +129,7 @@ function main() {
 	console.log(`Checked ${files.length} files. No broken image paths found.`);
 }
 
-main();
+main().catch((err) => {
+	console.error(err);
+	process.exit(1);
+});

@@ -14,7 +14,7 @@ The dbt-databricks adapter is maintained by the Databricks team. The Databricks 
 
 ## About the dbt-databricks adapter
 
-dbt-databricks is compatible with the following versions of <Constant name="core" /> in <Constant name="dbt" /> with varying degrees of functionality. 
+dbt-databricks is compatible with the following versions of <Constant name="dbtv1" /> in <Constant name="dbt" /> with varying degrees of functionality. 
 
 | Feature | dbt Versions |
 | ----- | ----------- | 
@@ -33,7 +33,7 @@ To learn how to optimize performance with data platform-specific configurations 
 
 To grant users or roles database permissions (access rights and privileges), refer to the [example permissions](/reference/database-permissions/databricks-permissions) page.
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionDatabricksWarehousePerms from '/snippets/_v2-warehouse-permissions-databricks.md';
 

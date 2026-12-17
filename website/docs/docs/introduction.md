@@ -1,7 +1,7 @@
 ---
 title: "What is dbt?"
 id: "introduction"
-sidebar_label: "About dbt"
+sidebar_label: "What is dbt?"
 description: "dbt transforms raw warehouse data into trusted data products and brings purpose-built AI to every stage of the analytics development lifecycle."
 pagination_next: null
 pagination_prev: null
@@ -71,7 +71,7 @@ For the best development experience, we recommend pairing v2 with the [dbt VS Co
 To get started quickly, try the [dbt quickstart](/guides/dbt).
 
 Other ways to run self-hosted dbt:
-- [<Constant name="core_v1" />](/docs/local/install-dbt?version=1.0): The original Python-based CLI. 
+- [<Constant name="dbtv1" />](/docs/local/install-dbt?version=1.0): The original Python-based CLI. 
 - [dbt OSS](/docs/local/install-dbt-v2):  The free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
 
 To contribute to the open-source project, refer to the [GitHub repo](https://github.com/dbt-labs/dbt).
@@ -94,5 +94,6 @@ As a dbt user, your main focus will be on writing models (select queries) that r
 - [What is a dbt project?](/docs/build/projects)
 - [Supported features matrix](/docs/dbt/supported-features)
 - [AI and agents](/docs/dbt-ai/about-dbt-ai)
+- [Release notes](/docs/dbt-versions/release-notes)
 - [Licensing](/docs/dbt-licensing)
 - [v2 license agreement](https://www.getdbt.com/dbt-product-license-agreement)

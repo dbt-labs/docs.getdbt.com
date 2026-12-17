@@ -189,9 +189,9 @@ Hence, materialized views work similarly to incremental models with the benefit 
 This assumes, of course, that auto refresh is turned on and configured in the model.
 
 :::info
-`dbt-snowflake` _does not_ support materialized views, it uses Dynamic Tables instead. For details, refer to [Snowflake specific configurations](/reference/resource-configs/snowflake-configs#dynamic-tables).
+`dbt-snowflake` _does not_ support materialized views, it uses Dynamic Tables instead. For details, refer to [Dynamic tables](/reference/resource-configs/snowflake-dynamic-tables).
 
-Beginning in v1.12, `dbt-snowflake` supports interactive tables, which are optimized for low-latency, interactive queries and can refresh automatically like dynamic tables. For details, refer to [Interactive tables](/reference/resource-configs/snowflake-configs#interactive-tables).
+Beginning in v1.12, `dbt-snowflake` supports interactive tables, which are optimized for low-latency, interactive queries and can refresh automatically like dynamic tables. For details, refer to [Interactive tables](/reference/resource-configs/snowflake-interactive-tables).
 :::
 
 ## Python materializations

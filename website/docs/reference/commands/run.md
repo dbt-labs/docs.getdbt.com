@@ -7,6 +7,7 @@ id: "run"
 
 import InfoSchemaStaticAnalysis from '/snippets/_info-schema-static-analysis.md';
 import InfoSchemaIntro from '/snippets/_info-schema-intro.md';
+import InfoSchemaDefaultIntro from '/snippets/_info-schema-default-intro.md';
 
 ## Overview
 
@@ -65,7 +66,7 @@ For more information, see the [Model Selection Syntax Documentation](/reference/
 
 For more information on running parents or children of specific models, see the [Graph Operators Documentation](/reference/node-selection/graph-operators).
 
-<VersionBlock firstVersion="2.0">
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
 
 ## dbt Information Schema
 
@@ -79,6 +80,20 @@ dbt run --generate-info-schema
 
 ```shell
 dbt run --generate-info-schema --static-analysis strict
+```
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+## dbt Information Schema
+
+<InfoSchemaDefaultIntro command="dbt run" />
+
+<InfoSchemaStaticAnalysis />
+
+```shell
+dbt run --static-analysis strict
 ```
 
 </VersionBlock>

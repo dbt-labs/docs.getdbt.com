@@ -1,8 +1,13 @@
 ---
 title: "Microsoft Fabric Spark configurations"
+sidebar_label: "Microsoft Fabric Spark"
 id: "fabricspark-configs"
 description: "Microsoft Fabric Spark Configurations - Read this in-depth guide to learn about configurations in dbt."
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Microsoft Fabric Spark" summary="file format, partitions, incremental strategies, and persisting model descriptions." />
 
 ## Configuring tables
 
