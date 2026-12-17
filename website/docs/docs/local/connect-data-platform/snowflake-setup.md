@@ -20,15 +20,15 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Snowflake to <Constant name="fusion" />
+# Connect Snowflake to <Constant name="dbtv2" />
 
 import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
 <SetUpPagesV2 meta={frontMatter.meta} />
 
-You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
 
-The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The Snowflake adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Password 
 - Key pair
 - Single sign-on (SSO)
@@ -57,7 +57,7 @@ The information required for configuring the Snowflake adapter can be found conv
 
 <Lightbox src="/img/v2/connect-adapters/snowflake-account-details.png" width="60%" title="Sample config file in Snowflake." />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -254,7 +254,7 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Snowflake to <Constant name="core" />
+# Connect Snowflake to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
@@ -269,8 +269,6 @@ import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 ### User / Password authentication
 
 Snowflake can be configured using basic user/password authentication as shown below.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -337,8 +335,6 @@ my-snowflake-db:
       reuse_connections: True # default: True if client_session_keep_alive is False, otherwise None
 ```
 
-</VersionBlock>
-
 **Note:** To avoid receiving Duo push notifications for every model build, enable [MFA token caching](https://docs.snowflake.com/en/user-guide/security-mfa#label-mfa-token-caching) in your Snowflake warehouse by running `alter account set allow_client_mfa_caching = true;` with the ACCOUNTADMIN role.
 
 ### Key pair authentication
@@ -346,8 +342,6 @@ my-snowflake-db:
 To use key pair authentication, specify the `private_key_path` in your configuration, avoiding the use of a `password`. If needed, you can add a `private_key_passphrase`. **Note**: Unencrypted private keys are accepted, so add a passphrase only if necessary. However, for dbt v1.5 and v1.6, configurations using a private key in PEM format (for example, keys enclosed with BEGIN and END tags) are not supported. In these versions, you must use the `private_key_path` to reference the location of your private key file.
 
 dbt can specify a `private_key` directly as a string instead of a `private_key_path`. This `private_key` string can be in either Base64-encoded DER format, representing the key bytes, or in plain-text PEM format. Refer to [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth) for more info on how they generate the key.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -384,9 +378,9 @@ my-snowflake-db:
 
 </File>
 
-#### <Constant name="fusion_engine" /> key formats
+#### <Constant name="dbtv2" /> key formats
 
-<Constant name="fusion" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="fusion" />. Using older key formats may cause authentication failures.
+<Constant name="dbtv2" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="dbtv2" />. Using older key formats may cause authentication failures.
 
 If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8` error, then your private key is in the wrong format. You have two options:
 
@@ -444,8 +438,6 @@ my-snowflake-db:
 ```
 
 </File>
-
-</VersionBlock>
 
 **Note**: To avoid authentication prompts for every dbt connection (which can result in dozens of SSO tabs opening), enable [connection caching](https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-use#using-connection-caching-to-minimize-the-number-of-prompts-for-authentication-optional) in your Snowflake warehouse by running `alter account set allow_id_token = true;` with the ACCOUNTADMIN role.
 
@@ -582,7 +574,7 @@ During node execution (such as model and test), dbt opens connections against a 
 
 The `retry_on_database_errors` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters errors of type snowflake.connector.errors.DatabaseError. These retries can be helpful for handling errors of type "JWT token is invalid" when using key pair authentication.
 
-By default, `retry_on_database_errors` is set to `False` when using <Constant name="core" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
+By default, `retry_on_database_errors` is set to `False` when using <Constant name="dbtv1" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
 
 However, in the <Constant name="dbt_platform" />, this setting is automatically set to `True`, unless the user explicitly configures it. 
 

@@ -123,5 +123,5 @@ In addition to providing a hosted architecture for running dbt across your organ
 ## Related docs
 
 - [<Constant name="dbt" /> plans and pricing](https://www.getdbt.com/pricing/)
-- [Quickstart guides](/docs/get-started-dbt)
+- [Quickstart guides](/docs/quickstarts)
 - [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio)
