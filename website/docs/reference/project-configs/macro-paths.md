@@ -13,7 +13,8 @@ macro-paths: [directorypath]
 </File>
 
 ## Definition
-Optionally specify a custom list of directories where [macros](/docs/build/jinja-macros#macros) are located. Note that you cannot co-locate models and macros.
+
+Use the optional `macro-paths` config to tell dbt which directories contain your [macros](/docs/build/jinja-macros#macros). This is useful when macros live outside the default `macros` directory. You cannot co-locate models and macros.
 
 ## Default
 By default, dbt will search for macros in a directory named `macros`. For example, `macro-paths: ["macros"]`. 
@@ -37,7 +38,10 @@ absolute="/Users/username/project/macros"
     macro-paths: ["/Users/username/project/macros"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `macro-paths`:
+
 ### Use a subdirectory named `custom_macros` instead of `macros`
 
 <File name='dbt_project.yml'>

@@ -13,7 +13,8 @@ analysis-paths: [directorypath]
 </File>
 
 ## Definition
-Specify a custom list of directories where [analyses](/docs/build/analyses) are located. 
+
+`analysis-paths` tells dbt which directories contain your [analyses](/docs/build/analyses). Use this config so dbt compiles those SQL files as analyses. Without it, dbt does not compile any `.sql` files as analyses. 
 
 ## Default
 Without specifying this config, dbt will not compile any `.sql` files as analyses.
@@ -40,6 +41,9 @@ absolute="/Users/username/project/analyses"
     ```
 
 ## Examples
+
+The following examples show how to use `analysis-paths`:
+
 ### Use a subdirectory named `analyses`
 This is the value populated by the [`dbt init` command](/reference/commands/init).
 

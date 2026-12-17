@@ -1281,7 +1281,8 @@ const sidebarSettings = {
       link: {
         type: "generated-index",
         title: "Project configs",
-        description: "The list of project configs available in dbt.",
+        description:
+          "Project configs tell dbt how to operate your project. You set them in `dbt_project.yml`.",
       },
       collapsed: true,
       items: [
