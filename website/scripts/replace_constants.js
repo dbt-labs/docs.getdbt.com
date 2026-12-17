@@ -5,8 +5,8 @@ const path = require('path');
 const CONSTANTS_MAP = {
   'Git': '<Constant name="git" />',
   'dbt Cloud': '<Constant name="cloud" />',
-  'dbt Core': '<Constant name="core" />',
-  'dbt-core': '<Constant name="core" />',
+  'dbt Core': '<Constant name="dbtv1" />',
+  'dbt-core': '<Constant name="dbtv1" />',
   'dbt': 'dbt',
   'dbt Cloud CLI': '<Constant name="cloud_cli" />',
   'dbt Explorer': '<Constant name="explorer" />',

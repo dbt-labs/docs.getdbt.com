@@ -10,7 +10,7 @@ availability:
 
 # Connect BigQuery <ProductCard text="dbt v2 compatible" />
 
-To see which BigQuery functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
+To see which BigQuery functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
 
 ## Required permissions
 
@@ -18,7 +18,7 @@ import BigQueryPerms from '/snippets/_bigquery-permissions.md';
 
 <BigQueryPerms />
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionBigQueryWarehousePerms from '/snippets/_v2-warehouse-permissions-bigquery.md';
 

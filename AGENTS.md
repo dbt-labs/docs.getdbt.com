@@ -121,12 +121,12 @@ All other features (models, environments, configs, settings) are common nouns.
 
 ```jsx
 <Constant name="dbt_platform" />   // → "dbt platform"
-<Constant name="fusion" />         // → "dbt v2"
-<Constant name="core" />           // → "dbt v1"
+<Constant name="dbtv2" />         // → "dbt v2"
+<Constant name="dbtv1" />           // → "dbt v1"
 <Constant name="studio_ide" />     // → "Studio IDE"
 ```
 
-Use the **specific** constant (`core` / `fusion`) when a reader needs to know which
+Use the **specific** constant (`dbtv1` / `dbtv2`) when a reader needs to know which
 version a sentence refers to. Use `<Constant name="dbt" />` as the default and when the statement is product-agnostic.
 
 Refer to `website/constants.js` for constant names.

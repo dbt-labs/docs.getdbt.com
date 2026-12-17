@@ -35,18 +35,18 @@ Use this page to understand the different types of changes, what to do, and wher
 
 </div>
 
-## Preparing for <Constant name="fusion" />
+## Preparing for <Constant name="dbtv2" />
 
-If you're upgrading to <Constant name="fusion" />, you should:
+If you're upgrading to <Constant name="dbtv2" />, you should:
 
-- [ ] Resolve all [deprecations](/reference/deprecations) to avoid causing errors in <Constant name="fusion" />.
-- [ ] Review [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) and the **Removed** column to see which flags are always-on in <Constant name="fusion" /> versus which remain configurable.
-- [ ] Update [deprecated CLI flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) to avoid errors in <Constant name="fusion" />.
+- [ ] Resolve all [deprecations](/reference/deprecations) to avoid causing errors in <Constant name="dbtv2" />.
+- [ ] Review [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) and the **Removed** column to see which flags are always-on in <Constant name="dbtv2" /> versus which remain configurable.
+- [ ] Update [deprecated CLI flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) to avoid errors in <Constant name="dbtv2" />.
 
 ## Related docs
 
 - [Full deprecations list](/reference/deprecations)
 - [Behavior change flags](/reference/global-configs/behavior-changes)
-- [Upgrading to <Constant name="fusion" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2)
-- [<Constant name="fusion" /> readiness checklist](/docs/dbt/dbt-readiness)
+- [Upgrading to <Constant name="dbtv2" />](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2)
+- [<Constant name="dbtv2" /> readiness checklist](/docs/dbt/dbt-readiness)
 - [Events and logging](/reference/events-logging)

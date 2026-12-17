@@ -27,7 +27,7 @@ The <Constant name="semantic_layer" /> includes the following components:
 
 ## Feature comparison
 
-The following table compares the features available in <Constant name="dbt" /> and source available in <Constant name="core" />:
+The following table compares the features available in <Constant name="dbt" /> and source available in <Constant name="dbtv1" />:
 
 | Feature | MetricFlow Source available | <Constant name="semantic_layer" /> with <Constant name="dbt" /> |
 | ----- | :------: | :------: |

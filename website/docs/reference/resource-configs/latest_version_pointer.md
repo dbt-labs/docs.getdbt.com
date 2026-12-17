@@ -76,9 +76,9 @@ models:
 
 ## Definition
 
-:::note dbt platform on <Constant name="fusion" />
+:::note dbt platform on <Constant name="dbtv2" />
 
-In <Constant name="fusion" />, `latest_version_pointer` is enabled by default for all versioned models. If you have a versioned model with an explicit `alias` that matches the model's base name, you may see a `dbt1005` collision error. See [Naming collisions](#naming-collisions) below for how to resolve it.
+In <Constant name="dbtv2" />, `latest_version_pointer` is enabled by default for all versioned models. If you have a versioned model with an explicit `alias` that matches the model's base name, you may see a `dbt1005` collision error. See [Naming collisions](#naming-collisions) below for how to resolve it.
 
 :::
 

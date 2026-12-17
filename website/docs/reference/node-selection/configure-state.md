@@ -22,7 +22,7 @@ You can set the project directory with [`--project-dir`](/reference/dbt_project.
 
 <VersionBlock lastVersion="1.13">
 
-<Constant name="core" /> resolves relative paths against your project directory, not the directory you ran dbt from. The project directory is wherever dbt finds `dbt_project.yml`, or the location you set with `--project-dir`. When you set it, the two directories differ:
+<Constant name="dbtv1" /> resolves relative paths against your project directory, not the directory you ran dbt from. The project directory is wherever dbt finds `dbt_project.yml`, or the location you set with `--project-dir`. When you set it, the two directories differ:
 
 ```shell
 # Looks for projects/data_warehouse/tmp/state/manifest.json
@@ -52,7 +52,7 @@ Runtime Error
 
 <VersionBlock firstVersion="2.0">
 
-<Constant name="fusion" /> resolves relative `--state` paths against the directory you ran dbt from, even when you set `--project-dir`:
+<Constant name="dbtv2" /> resolves relative `--state` paths against the directory you ran dbt from, even when you set `--project-dir`:
 
 ```shell
 # Looks for ./tmp/state/manifest.json, relative to where you ran the command

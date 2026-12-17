@@ -134,7 +134,7 @@ View past queries, their statuses (All, Success, Error, or Pending), start time,
 
 ## LSP features
 
-The following Language Server Protocol (LSP) features are available for projects upgraded to <Constant name="fusion" />:
+The following Language Server Protocol (LSP) features are available for projects upgraded to <Constant name="dbtv2" />:
 
 - **Live CTE previews:** Preview a CTE’s output for faster validation and debugging.
 

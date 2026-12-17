@@ -42,12 +42,12 @@ For more information on defaults, see [Caveats](/docs/local/connect-data-platfor
 
 ### Pure Python
 
-If you use <Constant name="core" />, you no longer have to download an independent driver to interact with Databricks. The connection information is all embedded in a pure-Python library called `databricks-sql-connector`.
+If you use <Constant name="dbtv1" />, you no longer have to download an independent driver to interact with Databricks. The connection information is all embedded in a pure-Python library called `databricks-sql-connector`.
 
 
 ## Migrate your dbt projects in dbt
 
-You can migrate your projects to the Databricks-specific adapter from the generic Apache Spark adapter. If you're using <Constant name="core" />, then skip to Step 4.
+You can migrate your projects to the Databricks-specific adapter from the generic Apache Spark adapter. If you're using <Constant name="dbtv1" />, then skip to Step 4.
 
 The migration to the `dbt-databricks` adapter from `dbt-spark` shouldn't cause any downtime for production jobs. dbt recommends that you schedule the connection change when usage of the IDE is light to avoid disrupting your team.
 
@@ -78,7 +78,7 @@ These credentials will not get lost when there's a successful connection to Data
 
 ## Migrate dbt projects in <Constant name="dbt" />
 
-To migrate your <Constant name="core" /> projects to the `dbt-databricks` adapter from `dbt-spark`, you:
+To migrate your <Constant name="dbtv1" /> projects to the `dbt-databricks` adapter from `dbt-spark`, you:
 1. Install the [dbt-databricks adapter](https://github.com/databricks/dbt-databricks) in your environment
 1. Update your Databricks connection by modifying your `target` in your `~/.dbt/profiles.yml` file
 

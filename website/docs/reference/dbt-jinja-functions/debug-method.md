@@ -12,7 +12,7 @@ The `debug()` macro is only available when using the self-hosted dbt CLI in a de
 
 Do not deploy code to production that uses the `debug` macro.
 
-If developing in <Constant name="dbt_platform"/> or using <Constant name="fusion"/>, you can instead use:
+If developing in <Constant name="dbt_platform"/> or using <Constant name="dbtv2"/>, you can instead use:
 - [`{{ print() }}`](/reference/dbt-jinja-functions/print) - Print messages to both the log file and standard output (`stdout`).
 - [`{{ log() }}`](/reference/dbt-jinja-functions/log) - Structured logging that prints messages during Jinja rendering.
 
@@ -22,7 +22,7 @@ If developing in <Constant name="dbt_platform"/> or using <Constant name="fusion
 The `{{ debug() }}` macro will open an iPython debugger in the context of a compiled dbt macro. The `DBT_ENGINE_MACRO_DEBUGGING` environment variable must be set to use the debugger.
 
 This function requires:
-- Interactive terminal access with iPython debugger (`ipdb`) installed. <Constant name="fusion"/> doesn't provide a iPython (ipdb) debugger since its built on Rust. It instead outputs a non-interactive snapshot of the MiniJinja render context in the compiled code.
+- Interactive terminal access with iPython debugger (`ipdb`) installed. <Constant name="dbtv2"/> doesn't provide a iPython (ipdb) debugger since its built on Rust. It instead outputs a non-interactive snapshot of the MiniJinja render context in the compiled code.
 - Development environment running the self-hosted dbt CLI
 - `DBT_ENGINE_MACRO_DEBUGGING` environment variable set
 

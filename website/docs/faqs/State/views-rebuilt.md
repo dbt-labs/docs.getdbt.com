@@ -92,7 +92,7 @@ Python models are always rebuilt because dbt State only analyzes SQL models. The
 After a run, use <VersionBlock firstVersion="2.0">[`dbt state explain`](/reference/commands/state-explain)</VersionBlock><VersionBlock lastVersion="1.99">[`dbt-state explain`](/reference/commands/state-explain)</VersionBlock> to see why dbt State rebuilt, reused, or cloned a specific model. For a detailed breakdown, use the `--verbose` flag with `-s` to select your model:
 
 :::note
-The command name differs by version: <Constant name="core_v2" /> uses `dbt state explain` (with a space), while <Constant name="core_v1" /> uses `dbt-state explain` (with a hyphen).
+The command name differs by version: <Constant name="dbtv2" /> uses `dbt state explain` (with a space), while <Constant name="dbtv1" /> uses `dbt-state explain` (with a hyphen).
 :::
 
 <VersionBlock firstVersion="2.0">

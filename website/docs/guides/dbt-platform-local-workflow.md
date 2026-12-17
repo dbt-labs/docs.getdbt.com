@@ -10,33 +10,33 @@ recently_updated: true
 
 ## Introduction
 
-Hybrid dbt deployments are becoming increasingly common. <Constant name="fusion" /> adopters are frequently working in several places at once: in the <Constant name="dbt_platform" /> for production runs and IDE-based development, and on their local machine using the <Constant name="dbt_platform"/> CLI or the dbt VS Code extension.
+Hybrid dbt deployments are becoming increasingly common. <Constant name="dbtv2" /> adopters are frequently working in several places at once: in the <Constant name="dbt_platform" /> for production runs and IDE-based development, and on their local machine using the <Constant name="dbt_platform"/> CLI or the dbt VS Code extension.
 
 These paths are fully supported for <Constant name="dbt_platform" /> users. Keeping the environments in sync across credentials, environment variables, and engine versions is one of the first operational challenges teams encounter.
 
-This guide walks through command routing, credentials, environment variables, <Constant name="fusion" /> versions, and Mesh or deferral, with concrete, copy-paste-ready steps to keep everything aligned.
+This guide walks through command routing, credentials, environment variables, <Constant name="dbtv2" /> versions, and Mesh or deferral, with concrete, copy-paste-ready steps to keep everything aligned.
 
-If you run both the <Constant name="platform_cli" /> and a local <Constant name="fusion" /> build from the same project, start with [Choosing which dbt runs](/guides/dbt-platform-local-workflow?step=3#choosing-which-dbt-runs). Both tools are invoked as `dbt`, and the rest of this guide assumes you can tell them apart.
+If you run both the <Constant name="platform_cli" /> and a local <Constant name="dbtv2" /> build from the same project, start with [Choosing which dbt runs](/guides/dbt-platform-local-workflow?step=3#choosing-which-dbt-runs). Both tools are invoked as `dbt`, and the rest of this guide assumes you can tell them apart.
 
 ## Prerequisites
 
-- You have a <Constant name="dbt_platform" /> account with at least one project using <Constant name="fusion_engine" />.
+- You have a <Constant name="dbt_platform" /> account with at least one project using <Constant name="dbtv2" />.
 - You have either the [dbt platform CLI](/docs/platform/dbt-cli-installation) or the [dbt VS Code extension + local dbt](/docs/local/install-dbt) installed.
 
 
 ## Choosing which dbt runs
 
-If you install both the <Constant name="platform_cli" /> and a local <Constant name="fusion" /> build, you have two separate programs on your machine that are both invoked by typing `dbt`. Before you configure credentials, environment variables, or versions, make it unambiguous which one you're calling.
+If you install both the <Constant name="platform_cli" /> and a local <Constant name="dbtv2" /> build, you have two separate programs on your machine that are both invoked by typing `dbt`. Before you configure credentials, environment variables, or versions, make it unambiguous which one you're calling.
 
 Skip this section if you only ever install one of the two.
 
 ### The two execution paths
 
-Both the <Constant name="platform_cli" /> and the local <Constant name="fusion" /> execution paths read the same project files &mdash; one clone of your repository, one `dbt_project.yml`, one set of models, macros, and tests. What differs is where the work happens and where the connection details come from.
+Both the <Constant name="platform_cli" /> and the local <Constant name="dbtv2" /> execution paths read the same project files &mdash; one clone of your repository, one `dbt_project.yml`, one set of models, macros, and tests. What differs is where the work happens and where the connection details come from.
 
 <SimpleTable>
 
-| Area | <Constant name="platform_cli" /> | Local <Constant name="fusion" /> |
+| Area | <Constant name="platform_cli" /> | Local <Constant name="dbtv2" /> |
 |---|---|---|
 | **What it is** | A client that sends your command to <Constant name="dbt_platform" /> | A dbt executable that runs on your machine |
 | **Where dbt runs** | On <Constant name="dbt_platform" /> infrastructure | Locally, or inside your agent's virtual machine |
@@ -47,7 +47,7 @@ Both the <Constant name="platform_cli" /> and the local <Constant name="fusion" 
 
 Because both programs are installed as `dbt`, whichever one appears first in your `$PATH` opens when you use `dbt`. To avoid relying on `$PATH` order, you can assign at least one of them an alias that you can use on the command line to call each one explicitly.
 
-The <Constant name="fusion" /> [installation script](/docs/local/install-dbt) already provides `dbtf` as an alias and points to the local <Constant name="fusion" /> binary, or executable program. You can also add a `dbt-cli` alias for the <Constant name="platform_cli" /> so each command calls exactly what it says, for example:
+The <Constant name="dbtv2" /> [installation script](/docs/local/install-dbt) already provides `dbtf` as an alias and points to the local <Constant name="dbtv2" /> binary, or executable program. You can also add a `dbt-cli` alias for the <Constant name="platform_cli" /> so each command calls exactly what it says, for example:
 
 ```shell
 dbtf build --select my_model      # Runs locally, on your installed v2 binary
@@ -63,7 +63,7 @@ Follow these steps to set up an alias:
    ```
 
 2. Install the tools you need:
-   - Install <Constant name="fusion" /> using the [installation script](/docs/local/install-dbt), which puts it in `$HOME/.local/bin/dbt` on macOS and Linux, or `C:\Users\USERNAME\.local\bin\dbt.exe` on Windows, and adds the `dbtf` alias.
+   - Install <Constant name="dbtv2" /> using the [installation script](/docs/local/install-dbt), which puts it in `$HOME/.local/bin/dbt` on macOS and Linux, or `C:\Users\USERNAME\.local\bin\dbt.exe` on Windows, and adds the `dbtf` alias.
    - Install the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) separately.
 
 3. Using the path you identified in Step 1 for your dbt platform CLI install, add an alias to your shell profile that points to its installed program.
@@ -100,8 +100,8 @@ Follow these steps to set up an alias:
 
 Most commands (`build`, `run`, `test`, `compile`) behave equivalently, but the run happens in a different place. A few are specific to one tool, and running them against the other either fails or does something you didn't intend:
 
-- `dbt system update` and `dbt system uninstall` manage a local <Constant name="fusion" /> install. They have no meaning for the <Constant name="platform_cli" /> and no effect on <Constant name="dbt_platform" />.
-- `dbt init` hydrates a local `profiles.yml`. You need it for the local <Constant name="fusion" /> path, not for the <Constant name="platform_cli" />, which doesn't use `profiles.yml`.
+- `dbt system update` and `dbt system uninstall` manage a local <Constant name="dbtv2" /> install. They have no meaning for the <Constant name="platform_cli" /> and no effect on <Constant name="dbt_platform" />.
+- `dbt init` hydrates a local `profiles.yml`. You need it for the local <Constant name="dbtv2" /> path, not for the <Constant name="platform_cli" />, which doesn't use `profiles.yml`.
 - `dbt debug` inspects a local profile, target, and connection. Use [`dbt environment`](/reference/commands/dbt-environment) for <Constant name="platform_cli" /> environment and connection details.
 
 When both tools are installed, write these as `dbtf system update`, `dbtf init`, and `dbtf debug` so they can't be misread.
@@ -123,7 +123,7 @@ Each tool in your workflow resolves `dbt` on its own terms. Configuring one does
 
 :::note `dbt.fusionPath` is not a terminal setting
 
-`dbt.fusionPath` tells the dbt VS Code extension which binary to start the <Term id="lsp" /> and the extension's own menu actions from. It has no effect on commands you type in an integrated terminal, and no effect on commands an agent runs. It must point to a valid <Constant name="fusion" /> binary &mdash; an absolute filesystem path, not an alias name and not the <Constant name="platform_cli" />.
+`dbt.fusionPath` tells the dbt VS Code extension which binary to start the <Term id="lsp" /> and the extension's own menu actions from. It has no effect on commands you type in an integrated terminal, and no effect on commands an agent runs. It must point to a valid <Constant name="dbtv2" /> binary &mdash; an absolute filesystem path, not an alias name and not the <Constant name="platform_cli" />.
 
 Find the path to pass it with:
 
@@ -158,8 +158,8 @@ Use absolute paths in agent instructions rather than the `dbtf` and `dbt-cli` al
 ## Managing credentials
 
 How you authenticate to your data warehouse locally depends on which self-hosted tool you use:
-- [dbt platform CLI](/guides/dbt-platform-local-workflow?step=4#dbt-platform-cli): For a CLI-only development experience (without the dbt VS Code extension), use the <Constant name="platform_cli" /> with <Constant name="fusion"/> set as your platform release track. Warehouse credentials are managed centrally in <Constant name="dbt_platform" /> and passed through automatically &mdash; no `profiles.yml` required.
-- [dbt VS Code extension](/guides/dbt-platform-local-workflow?step=4#dbt-vs-code-extension-profilesyml-required): For IDE-based local development, the dbt VS Code extension runs <Constant name="fusion_engine" /> and its <Term id="lsp" /> features in a local process. This path requires a `profiles.yml` to connect directly to your warehouse.
+- [dbt platform CLI](/guides/dbt-platform-local-workflow?step=4#dbt-platform-cli): For a CLI-only development experience (without the dbt VS Code extension), use the <Constant name="platform_cli" /> with <Constant name="dbtv2"/> set as your platform release track. Warehouse credentials are managed centrally in <Constant name="dbt_platform" /> and passed through automatically &mdash; no `profiles.yml` required.
+- [dbt VS Code extension](/guides/dbt-platform-local-workflow?step=4#dbt-vs-code-extension-profilesyml-required): For IDE-based local development, the dbt VS Code extension runs <Constant name="dbtv2" /> and its <Term id="lsp" /> features in a local process. This path requires a `profiles.yml` to connect directly to your warehouse.
 
 ### <Constant name="platform_cli" /> {#dbt-platform-cli}
 
@@ -173,9 +173,9 @@ This is the lowest-friction path for teams that don't need full IDE integration 
 
 ### dbt VS Code extension (profiles.yml required)
 
-The dbt VS Code extension runs <Constant name="fusion" /> and its language server in a local process and connects directly to your warehouse. For this reason, you need a `profiles.yml` for local extension development sessions.
+The dbt VS Code extension runs <Constant name="dbtv2" /> and its language server in a local process and connects directly to your warehouse. For this reason, you need a `profiles.yml` for local extension development sessions.
 
-Download your [`dbt_cloud.yml`](/reference/dbt_cloud.yml) from your <Constant name="dbt_platform" /> **Account settings** and <Constant name="fusion" /> attempts to hydrate non-sensitive credential metadata from <Constant name="dbt_platform" /> automatically. 
+Download your [`dbt_cloud.yml`](/reference/dbt_cloud.yml) from your <Constant name="dbt_platform" /> **Account settings** and <Constant name="dbtv2" /> attempts to hydrate non-sensitive credential metadata from <Constant name="dbt_platform" /> automatically. 
 
 
 If you get access to a new project, re-download the `dbt_cloud.yml` file before working on it locally. To switch between projects already listed in your file, update [`context.active-project`](/reference/dbt_cloud.yml#update-or-switch-projects). To avoid manually recreating your warehouse configuration, use `dbt init`.
@@ -184,7 +184,7 @@ If you get access to a new project, re-download the `dbt_cloud.yml` file before 
 dbt init
 ```
 
-<Constant name="fusion" /> pulls down fields such as your **username**, **role**, **warehouse**, **database**, and **schema**, but never sensitive values like passwords or tokens. If your authentication mechanism is passwordless (such as `externalbrowser` or SSO-based OAuth), <Constant name="fusion" /> configures that too, so you can work without storing secrets locally.
+<Constant name="dbtv2" /> pulls down fields such as your **username**, **role**, **warehouse**, **database**, and **schema**, but never sensitive values like passwords or tokens. If your authentication mechanism is passwordless (such as `externalbrowser` or SSO-based OAuth), <Constant name="dbtv2" /> configures that too, so you can work without storing secrets locally.
 
 :::note
 This hydration happens once during initial setup and does not stay in sync automatically. When your warehouse configuration changes in <Constant name="dbt_platform" />, run `dbt init` again to refresh your local `profiles.yml`.
@@ -206,7 +206,7 @@ When you use the <Constant name="platform_cli" />, <Constant name="dbt_platform"
 
 ### VS Code extension (.env file)
 
-The dbt VS Code extension runs <Constant name="fusion" /> as a local process, so environment variables from <Constant name="dbt_platform" /> are not automatically available. Instead, use a [`.env` file](https://dotenvx.com/docs) at the root of your dbt project:
+The dbt VS Code extension runs <Constant name="dbtv2" /> as a local process, so environment variables from <Constant name="dbt_platform" /> are not automatically available. Instead, use a [`.env` file](https://dotenvx.com/docs) at the root of your dbt project:
 
 ```shell
 # .env
@@ -215,7 +215,7 @@ DBT_MY_SCHEMA=my_dev_schema
 DBT_TARGET_SCHEMA=analytics_dev
 ```
 
-<Constant name="fusion" /> and the dbt VS Code extension automatically load values from this file. You can also view and override individual environment variables from the extension's settings UI.
+<Constant name="dbtv2" /> and the dbt VS Code extension automatically load values from this file. You can also view and override individual environment variables from the extension's settings UI.
 
 Reference these variables in your `profiles.yml` or elsewhere in your dbt project using the [`env_var` Jinja function](/reference/dbt-jinja-functions/env_var):
 
@@ -252,7 +252,7 @@ cp .env.example .env
 ```
 
 :::warning Do not commit .env
-<Constant name="fusion" /> and the dbt VS Code extension only load from a file named exactly `.env`, so each developer needs their own copy. Make sure `.env` is in your `.gitignore` so credentials are never committed. Running `dbt init` adds this automatically.
+<Constant name="dbtv2" /> and the dbt VS Code extension only load from a file named exactly `.env`, so each developer needs their own copy. Make sure `.env` is in your `.gitignore` so credentials are never committed. Running `dbt init` adds this automatically.
 
 ```shell
 echo ".env" >> .gitignore
@@ -269,11 +269,11 @@ Consider a script that fetches variables from your secrets manager (for example,
 
 ## Managing dbt v2 versions
 
-The **v2 Stable** release track on <Constant name="dbt_platform" /> updates continuously as <Constant name="fusion" /> ships new releases. If your local version falls behind, you might see inconsistent behavior. The same query could compile differently locally than in production, or a feature might exist in <Constant name="dbt_platform" /> but not in your local binary. Stay current to avoid these mismatches.
+The **v2 Stable** release track on <Constant name="dbt_platform" /> updates continuously as <Constant name="dbtv2" /> ships new releases. If your local version falls behind, you might see inconsistent behavior. The same query could compile differently locally than in production, or a feature might exist in <Constant name="dbt_platform" /> but not in your local binary. Stay current to avoid these mismatches.
 
 :::warning A v2 release track does not change your local dbt
 
-Moving a <Constant name="dbt_platform" /> environment to a v2 release track changes the engine that <Constant name="dbt_platform" /> uses for that environment. It does not install, update, replace, or select the <Constant name="fusion" /> executable on your machine, and it does not turn the <Constant name="platform_cli" /> into <Constant name="fusion" />.
+Moving a <Constant name="dbt_platform" /> environment to a v2 release track changes the engine that <Constant name="dbt_platform" /> uses for that environment. It does not install, update, replace, or select the <Constant name="dbtv2" /> executable on your machine, and it does not turn the <Constant name="platform_cli" /> into <Constant name="dbtv2" />.
 
 The reverse is also true: running `dbt system update` locally updates your local install only. It has no effect on which build your <Constant name="dbt_platform" /> environments run.
 
@@ -283,11 +283,11 @@ Treat the two version settings as independent, and keep them aligned yourself us
 
 ### Versions on the dbt platform
 
-On <Constant name="dbt_platform" />, <Constant name="fusion" /> follows a versionless release track model. The default release track is **v2 Stable**, which always runs the most recent stable release. For details on release tracks and their stability levels, see [<Constant name="fusion" /> releases](/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks).
+On <Constant name="dbt_platform" />, <Constant name="dbtv2" /> follows a versionless release track model. The default release track is **v2 Stable**, which always runs the most recent stable release. For details on release tracks and their stability levels, see [<Constant name="dbtv2" /> releases](/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks).
 
 ### Versions installed locally
 
-By default, the <Constant name="fusion" /> [installation instructions](/docs/local/install-dbt) install the latest stable release, the same version that ships with the **v2 Stable** release track on <Constant name="dbt_platform" />:
+By default, the <Constant name="dbtv2" /> [installation instructions](/docs/local/install-dbt) install the latest stable release, the same version that ships with the **v2 Stable** release track on <Constant name="dbt_platform" />:
 
 ```shell
 # macOS / Linux
@@ -308,9 +308,9 @@ dbt --version
 
 ### Keeping versions in sync: dev containers (recommended)
 
-Use a [VS Code dev container](https://code.visualstudio.com/docs/devcontainers/containers) for the most reliable match between local <Constant name="fusion" /> versions and <Constant name="dbt_platform" />. A dev container runs your environment inside a Docker image that rebuilds at the start of each session and performs a fresh <Constant name="fusion" /> install each time, so everyone on your team uses the same version as <Constant name="dbt_platform" /> without manual updates.
+Use a [VS Code dev container](https://code.visualstudio.com/docs/devcontainers/containers) for the most reliable match between local <Constant name="dbtv2" /> versions and <Constant name="dbt_platform" />. A dev container runs your environment inside a Docker image that rebuilds at the start of each session and performs a fresh <Constant name="dbtv2" /> install each time, so everyone on your team uses the same version as <Constant name="dbt_platform" /> without manual updates.
 
-Our friends at Brooklyn Data have published a ready-to-use <Constant name="fusion" /> dev container:
+Our friends at Brooklyn Data have published a ready-to-use <Constant name="dbtv2" /> dev container:
 
 - **Dev container template:** [brooklyn-data/dbt-fusion-devcontainer](https://github.com/brooklyn-data/dbt-fusion-devcontainer)
 - **Blog post:** [Why you should use dev containers with dbt v2](https://www.brooklyndata.co/ideas/2025/06/11/why-you-should-use-dev-containers-with-dbt-fusion)
@@ -322,10 +322,10 @@ To get started with their template:
 curl -fsSL https://raw.githubusercontent.com/brooklyn-data/dbt-fusion-devcontainer/main/setup.sh | sh
 ```
 
-Then open your project in VS Code and select **Reopen in Container** when prompted. VS Code builds the image and installs the latest stable <Constant name="fusion" /> release automatically.
+Then open your project in VS Code and select **Reopen in Container** when prompted. VS Code builds the image and installs the latest stable <Constant name="dbtv2" /> release automatically.
 
 :::info Coming soon
-We're introducing additional <Constant name="fusion" /> release tracks on <Constant name="dbt_platform" /> beyond **v2 Stable**. When they're available, we'll update this guide with steps to pin your dev container to a specific track.
+We're introducing additional <Constant name="dbtv2" /> release tracks on <Constant name="dbt_platform" /> beyond **v2 Stable**. When they're available, we'll update this guide with steps to pin your dev container to a specific track.
 :::
 
 ### Without dev containers: update at the start of each session
@@ -360,22 +360,22 @@ You can also document this convention in your project's `CONTRIBUTING.md` so it'
 
 ## dbt Mesh and deferral
 
-If your project uses [dbt Mesh](/docs/mesh/about-mesh), referencing models from other dbt projects via cross-project refs, <Constant name="fusion" /> handles this automatically during development when a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is present.
+If your project uses [dbt Mesh](/docs/mesh/about-mesh), referencing models from other dbt projects via cross-project refs, <Constant name="dbtv2" /> handles this automatically during development when a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is present.
 
 ### How it works
 
-When <Constant name="fusion" /> detects upstream projects defined in your `dependencies.yml`, it downloads the publication artifact for each upstream project from <Constant name="dbt_platform" /> before resolving cross-project refs. Then `ref('upstream_project', 'model_name')` works locally without manual setup.
+When <Constant name="dbtv2" /> detects upstream projects defined in your `dependencies.yml`, it downloads the publication artifact for each upstream project from <Constant name="dbt_platform" /> before resolving cross-project refs. Then `ref('upstream_project', 'model_name')` works locally without manual setup.
 
-Your logs include lines such as the following while <Constant name="fusion" /> resolves cross-project refs:
+Your logs include lines such as the following while <Constant name="dbtv2" /> resolves cross-project refs:
 
 ```
 Downloading publication artifact for <upstream_project> (resolving cross-project refs)
 Downloaded publication artifact for <upstream_project> to <path> (resolving cross-project refs)
 ```
 
-<Constant name="fusion" /> caches downloaded publication artifacts for up to one hour, so subsequent runs in the same session skip the download and resolve refs from the local cache.
+<Constant name="dbtv2" /> caches downloaded publication artifacts for up to one hour, so subsequent runs in the same session skip the download and resolve refs from the local cache.
 
-Auto-deferral is also on by default. When a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is present, <Constant name="fusion" /> defers to your project's configured deferral environment, so you build only modified models and their downstream dependencies while the rest resolve against the production state.
+Auto-deferral is also on by default. When a [`dbt_cloud.yml`](/reference/dbt_cloud.yml) is present, <Constant name="dbtv2" /> defers to your project's configured deferral environment, so you build only modified models and their downstream dependencies while the rest resolve against the production state.
 
 ### Disabling deferral
 
@@ -407,11 +407,11 @@ The following table summarizes the key differences between the two development p
 
 ## Related docs
 
-- [Install <Constant name="fusion" />](/docs/local/install-dbt)
+- [Install <Constant name="dbtv2" />](/docs/local/install-dbt)
 - [dbt platform CLI installation](/docs/platform/dbt-cli-installation)
 - [dbt extension settings, including `dbt.fusionPath`](/docs/configure-dbt-extension#dbt-extension-settings)
 - [`dbt environment` command](/reference/commands/dbt-environment)
-- [<Constant name="fusion" /> releases and release channels](/docs/dbt/dbt-releases)
+- [<Constant name="dbtv2" /> releases and release channels](/docs/dbt/dbt-releases)
 - [About profiles.yml](/docs/local/profiles.yml)
 - [Environment variables (local)](/docs/environment-variables#local-environment-variables)
 - [VS Code dev containers](https://code.visualstudio.com/docs/devcontainers/containers)
