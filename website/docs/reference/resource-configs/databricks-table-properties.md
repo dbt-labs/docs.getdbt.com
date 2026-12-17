@@ -33,8 +33,8 @@ One use case is making `delta` tables compatible with `iceberg` readers using th
 ```sql
 {{ config(
     tblproperties={
-      'delta.enableIcebergCompatV2' = 'true'
-      'delta.universalFormat.enabledFormats' = 'iceberg'
+      'delta.enableIcebergCompatV2' : 'true',
+      'delta.universalFormat.enabledFormats' : 'iceberg'
     }
  ) }}
 ```

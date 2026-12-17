@@ -168,7 +168,7 @@ create temporary view databricks_incremental__dbt_tmp as
         date_day,
         count(*) as users
 
-    from events
+    from new_events
     group by 1
 
 ;
@@ -226,7 +226,7 @@ select
     user_id,
     max(date_day) as last_seen
 
-from events
+from new_events
 group by 1
 ```
 
@@ -253,7 +253,7 @@ create temporary view merge_incremental__dbt_tmp as
         user_id,
         max(date_day) as last_seen
 
-    from events
+    from new_events
     group by 1
 
 ;
@@ -418,7 +418,7 @@ When `replace_where` inserts by position, if you reorder columns and the data is
 {{ config(
     materialized='incremental',
     file_format='delta',
-    incremental_strategy = 'replace_where'
+    incremental_strategy = 'replace_where',
     incremental_predicates = 'user_id >= 10000' # Never replace users with ids < 10000
 ) }}
 
@@ -436,7 +436,7 @@ select
     user_id,
     max(date_day) as last_seen
 
-from events
+from new_events
 group by 1
 ```
 
@@ -463,7 +463,7 @@ create temporary view replace_where__dbt_tmp as
         user_id,
         max(date_day) as last_seen
 
-    from events
+    from new_events
     group by 1
 
 ;
@@ -640,7 +640,7 @@ In the following example, the upstream table `events` have been annotated with a
 {{ config(
     materialized='incremental',
     file_format='delta',
-    incremental_strategy = 'microbatch'
+    incremental_strategy = 'microbatch',
     event_time='date' # Use 'date' as the grain for this microbatch table
 ) }}
 
@@ -655,7 +655,7 @@ select
     date,
     count(*) as visits
 
-from events
+from new_events
 group by 1, 2
 ```
 
@@ -678,7 +678,7 @@ create temporary view replace_where__dbt_tmp as
         user_id,
         date,
         count(*) as visits
-    from events
+    from new_events
     group by 1, 2
 ;
 
