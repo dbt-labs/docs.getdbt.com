@@ -49,7 +49,7 @@ Refer to [VS Code extension features](/docs/dbt-extension-features#feature-avail
   3. Click **Continue**.
   4. Verify your e-mail address. 
 
-In <Constant name="fusion_engine" />, after platform authentication, the CLI checks your configuration and responds accordingly:
+In <Constant name="dbtv2" />, after platform authentication, the CLI checks your configuration and responds accordingly:
 
 <SimpleTable>
 
@@ -263,7 +263,7 @@ Status: unauthenticated
 
 ### dbt license info
 
-dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="fusion" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
+dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="dbtv2" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
 
 ```shell
 dbt license info

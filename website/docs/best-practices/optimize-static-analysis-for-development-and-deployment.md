@@ -13,18 +13,18 @@ import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
 
 <IntroText>
 
-Static analysis helps <Constant name="fusion_engine" /> validate your SQL before it runs. This guide shows how to configure it so you get stronger checks while you develop, and faster, less blocking runs in deployment.
+Static analysis helps <Constant name="dbtv2" /> validate your SQL before it runs. This guide shows how to configure it so you get stronger checks while you develop, and faster, less blocking runs in deployment.
 
 </IntroText>
 
-This guide explains why using `strict` in development and `baseline` (the default, lighter static analysis mode) in deployment is a valid and recommended pattern, and how to configure it in your <Constant name="fusion" /> project. For more information about modes and features, refer to [About static analysis](/docs/build/about-static-analysis).
+This guide explains why using `strict` in development and `baseline` (the default, lighter static analysis mode) in deployment is a valid and recommended pattern, and how to configure it in your <Constant name="dbtv2" /> project. For more information about modes and features, refer to [About static analysis](/docs/build/about-static-analysis).
 
 ## Why this pattern
 
 - **Development:** `strict` mode has the strongest SQL checks before you promote changes, including richer column-level features in the VS Code extension.
 - **Deployment:** `baseline` skips remote warehouse schema downloads and surfaces findings as warnings, so jobs are less likely to block. That can save compile time (and warehouse cost) in deployment, especially in projects with many sources. Review deployment logs for warnings that `strict` would have raised as errors in development.
 
-`strict` can increase compile time because <Constant name="fusion_engine" /> downloads schemas for all sources (including sources your models do not reference). Teams with thousands of sources have seen large differences between `baseline` and `strict`.
+`strict` can increase compile time because <Constant name="dbtv2" /> downloads schemas for all sources (including sources your models do not reference). Teams with thousands of sources have seen large differences between `baseline` and `strict`.
 
 ## Set the mode with the CLI flag
 
@@ -42,7 +42,7 @@ dbt compile --static-analysis strict
 dbt compile --static-analysis baseline
 ```
 
-You can use the same flag with `dbt run` or `dbt build`. If you already have <Constant name="core" /> or the platform CLI installed alongside <Constant name="fusion" />, use `dbtf` as the unambiguous <Constant name="fusion" /> command.
+You can use the same flag with `dbt run` or `dbt build`. If you already have <Constant name="core" /> or the platform CLI installed alongside <Constant name="dbtv2" />, use `dbtf` as the unambiguous <Constant name="dbtv2" /> command.
 
 You can also configure [`static_analysis`](/reference/resource-configs/static-analysis) per directory or model. Refer to [Configuring `static_analysis`](/docs/build/about-static-analysis#configuring-static_analysis) for examples.
 

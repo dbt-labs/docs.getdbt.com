@@ -40,7 +40,7 @@ Run `dbt retry --help` for the full list of flags available.
 
 <VersionBlock firstVersion="2.0">
 
-The following flags are supported when you run `dbt retry` with <Constant name="fusion_engine" />:
+The following flags are supported when you run `dbt retry` with <Constant name="dbtv2" />:
 
 | Flag | Input value | Description | Example |
 |------|-------------|-------------|---------|
@@ -57,7 +57,7 @@ Run `dbt retry --help` for the full list of flags available.
 
 ### dbt v2 node selection
 
-Unlike `dbt retry` with <Constant name="core" />, <Constant name="fusion" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
+Unlike `dbt retry` with <Constant name="core" />, <Constant name="dbtv2" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
 
 #### Examples
 

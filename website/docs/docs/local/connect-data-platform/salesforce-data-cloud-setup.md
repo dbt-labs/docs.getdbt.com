@@ -20,13 +20,13 @@ availability: local_free
 
 # Salesforce Data 360 setup <Lifecycle status="private_preview"/>
 
-This `dbt-salesforce` adapter is available via the <Constant name="fusion_engine" /> CLI. To access the adapter, [install <Constant name="fusion" />](/docs/local/install-dbt). We recommend using the [VS Code Extension](/docs/local/install-dbt?version=2) as the development interface. <Constant name="dbt_platform" /> support coming soon. 
+This `dbt-salesforce` adapter is available via the <Constant name="dbtv2" /> CLI. To access the adapter, [install <Constant name="dbtv2" />](/docs/local/install-dbt). We recommend using the [VS Code Extension](/docs/local/install-dbt?version=2) as the development interface. <Constant name="dbt_platform" /> support coming soon. 
 
 import SalesforcePrereqs from '/snippets/_salesforce-data-cloud-prereqs.md';
 
 <SalesforcePrereqs />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 To connect dbt to Salesforce Data 360, set up your `profiles.yml`. Refer to the following configuration:
 

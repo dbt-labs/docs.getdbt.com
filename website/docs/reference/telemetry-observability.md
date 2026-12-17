@@ -9,7 +9,7 @@ pagination_prev: null
 
 import SaoDeprecated from '/snippets/_sao-deprecated.md';
 
-<Constant name="fusion_engine" /> provides a comprehensive observability system that replaces [<Constant name="core" />'s structured logging](/reference/events-logging#structured-logging). Built on [OpenTelemetry](https://opentelemetry.io/) conventions and backed by a stable protobuf schema, it enables deep integration with orchestrators, observability platforms, and custom tooling.
+<Constant name="dbtv2" /> provides a comprehensive observability system that replaces [<Constant name="core" />'s structured logging](/reference/events-logging#structured-logging). Built on [OpenTelemetry](https://opentelemetry.io/) conventions and backed by a stable protobuf schema, it enables deep integration with orchestrators, observability platforms, and custom tooling.
 
 For shared CLI logging configs such as `--log-format` and `--log-level`, refer to [Logs](/reference/global-configs/logs).
 
@@ -19,7 +19,7 @@ This uses the same integration that <Constant name="dbt_platform" /> relies on f
 
 ## Available output formats
 
-<Constant name="fusion" /> telemetry supports three output formats, which you can enable independently:
+<Constant name="dbtv2" /> telemetry supports three output formats, which you can enable independently:
 
 | Format      | Use case                                                         | Availability               |
 | ----------- | ---------------------------------------------------------------- | -------------------------- |
@@ -60,13 +60,13 @@ OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318" dbtf build --export-to-otlp
 
 ### Download telemetry from platform job runs
 
-On the <Constant name="dbt_platform" />, <Constant name="fusion"/> job runs store OTel telemetry as Parquet artifacts for dbt command steps. From a completed run, open the **Run summary** tab, select a step, and click **Download** > **Download OTel log**. The option appears only for <Constant name="fusion"/> runs where the step produced an OTel file. For step-by-step instructions, refer to [Downloading logs](/docs/deploy/run-visibility#access-logs).
+On the <Constant name="dbt_platform" />, <Constant name="dbtv2"/> job runs store OTel telemetry as Parquet artifacts for dbt command steps. From a completed run, open the **Run summary** tab, select a step, and click **Download** > **Download OTel log**. The option appears only for <Constant name="dbtv2"/> runs where the step produced an OTel file. For step-by-step instructions, refer to [Downloading logs](/docs/deploy/run-visibility#access-logs).
 
 #### Retrieve telemetry using the API
 
 You can also retrieve the OTel Parquet artifact for a run step through the [dbt Administrative API v2](/dbt-cloud/api-v2#/operations/Retrieve%20Run%20Artifact), which lets you download artifacts after a job completes. Use this to automate ingestion of node outcomes and test outcomes into a downstream system, such as a data quality framework in your warehouse.
 
-Each <Constant name="fusion"/> command step that produces telemetry writes a `telemetry-STEP_NUMBER-otel.parquet` artifact. Some steps like `dbt deps` don't produce a Parquet artifact.
+Each <Constant name="dbtv2"/> command step that produces telemetry writes a `telemetry-STEP_NUMBER-otel.parquet` artifact. Some steps like `dbt deps` don't produce a Parquet artifact.
 
 You can use the Retrieve Run Artifact endpoint to fetch this artifact:
 
@@ -91,12 +91,12 @@ To find which step produced the telemetry artifact you want, list the run's step
 GET https://YOUR_ACCESS_URL/api/v2/accounts/ACCOUNT_ID/runs/RUN_ID/?include_related=["run_steps"]
 ```
 
-You can only retrieve this artifact for <Constant name="fusion"/> steps that emitted an OTel log.
+You can only retrieve this artifact for <Constant name="dbtv2"/> steps that emitted an OTel log.
 
 
 ## Telemetry data
 
-<Constant name="fusion" /> telemetry contains two types of records:
+<Constant name="dbtv2" /> telemetry contains two types of records:
 
 - **Spans** &mdash; Operations with a start and end time (like compiling a model or running a test).
 - **Log records** &mdash; Point-in-time events within a span.
@@ -122,7 +122,7 @@ The `trace_id` (also known as `invocation_id`) remains consistent across all tel
 
 Every node produces a result for each phase it participates in. Some phases, such as `parse`, don't involve node-level execution, so they don't produce node spans or node outcomes.
 
- The `node_outcome` field indicates whether or not <Constant name="fusion" /> executed the node's operation. 
+ The `node_outcome` field indicates whether or not <Constant name="dbtv2" /> executed the node's operation. 
 
 | Outcome    | Description                                                    |
 | ---------- | -------------------------------------------------------------- |
@@ -133,12 +133,12 @@ Every node produces a result for each phase it participates in. Some phases, suc
 
 ### Skip reasons
 
-When <Constant name="fusion" /> skips a node, the telemetry includes a reason:
+When <Constant name="dbtv2" /> skips a node, the telemetry includes a reason:
 
 | Skip reason      | Description                                                      |
 | ---------------- | ---------------------------------------------------------------- |
 | `upstream`       | A dependency failed.                                              |
-| `cached`         | <Constant name="fusion" /> reused results from cache (no changes detected via [dbt State](/docs/deploy/dbt-state-about)). |
+| `cached`         | <Constant name="dbtv2" /> reused results from cache (no changes detected via [dbt State](/docs/deploy/dbt-state-about)). |
 | `phase_disabled` | The phase was disabled (for example, `--static-analysis off`).    |
 | `noop`           | Node doesn't perform work in this phase (for example, ephemeral models). |
 
@@ -154,7 +154,7 @@ When a test executes successfully (`node_outcome: success`), it reports the test
 
 :::info Test outcomes
 
-A test with `node_outcome: success` and `test_outcome: failed` means <Constant name="fusion" /> successfully ran the test, and the test reported data quality issues. This differs from `node_outcome: error`, which means the test itself couldn't run (for example, invalid SQL).
+A test with `node_outcome: success` and `test_outcome: failed` means <Constant name="dbtv2" /> successfully ran the test, and the test reported data quality issues. This differs from `node_outcome: error`, which means the test itself couldn't run (for example, invalid SQL).
 
 :::
 
@@ -245,7 +245,7 @@ For ad hoc exploration without a local install, web-based Parquet viewers (such 
 
 ## OpenTelemetry integration
 
-<Constant name="fusion" />'s native OTLP support lets you send telemetry directly to any OpenTelemetry-compatible receiver, including Datadog, Jaeger, Google Cloud Trace, Grafana Tempo, and Honeycomb.
+<Constant name="dbtv2" />'s native OTLP support lets you send telemetry directly to any OpenTelemetry-compatible receiver, including Datadog, Jaeger, Google Cloud Trace, Grafana Tempo, and Honeycomb.
 
 This enables:
 
@@ -273,9 +273,9 @@ dbtf build --export-to-otlp
 
 ## Mapping to <Constant name="core" /> concepts
 
-If you're familiar with <Constant name="core" />'s structured logging, here's how <Constant name="fusion" /> telemetry maps:
+If you're familiar with <Constant name="core" />'s structured logging, here's how <Constant name="dbtv2" /> telemetry maps:
 
-| <Constant name="core" />            | <Constant name="fusion" /> telemetry                     |
+| <Constant name="core" />            | <Constant name="dbtv2" /> telemetry                     |
 | ----------------------------------- | -------------------------------------------------------- |
 | `invocation_id`                     | `trace_id` (same value, different format)                |
 | `run_results.json` status           | `node_outcome` + `skip_reason` or `test_outcome`         |
@@ -284,7 +284,7 @@ If you're familiar with <Constant name="core" />'s structured logging, here's ho
 
 ### Node status mapping
 
-| <Constant name="core" /> status | <Constant name="fusion" /> outcome                       |
+| <Constant name="core" /> status | <Constant name="dbtv2" /> outcome                       |
 | ------------------------------- | -------------------------------------------------------- |
 | `success`                       | `node_outcome: success`                                  |
 | `error`                         | `node_outcome: error`                                    |
@@ -293,9 +293,9 @@ If you're familiar with <Constant name="core" />'s structured logging, here's ho
 | `warn` (tests)                  | `node_outcome: success`, `test_outcome: warned`          |
 | `fail` (tests)                  | `node_outcome: success`, `test_outcome: failed`          |
 
-Note that <Constant name="core" />'s `fail` status maps to <Constant name="fusion" />'s `node_outcome: success` because <Constant name="fusion" /> distinguishes between "the test ran successfully and found data issues" versus "the test couldn't run." This separation enables more precise alerting and retry logic.
+Note that <Constant name="core" />'s `fail` status maps to <Constant name="dbtv2" />'s `node_outcome: success` because <Constant name="dbtv2" /> distinguishes between "the test ran successfully and found data issues" versus "the test couldn't run." This separation enables more precise alerting and retry logic.
 
-<Constant name="fusion" /> adds `skip_reason: cached` for nodes reused via [dbt State](/docs/deploy/dbt-state-about), which has no <Constant name="core" /> equivalent.
+<Constant name="dbtv2" /> adds `skip_reason: cached` for nodes reused via [dbt State](/docs/deploy/dbt-state-about), which has no <Constant name="core" /> equivalent.
 
 <SaoDeprecated />
 
@@ -332,12 +332,12 @@ Each telemetry record contains envelope fields plus event-specific `attributes`:
 
 ## Schema stability
 
-Unlike <Constant name="core" />'s structured logging, <Constant name="fusion" /> telemetry is backed by a public protobuf schema with strict compatibility guarantees:
+Unlike <Constant name="core" />'s structured logging, <Constant name="dbtv2" /> telemetry is backed by a public protobuf schema with strict compatibility guarantees:
 
 - **Additive only** &mdash; New fields and event types may be added, but existing fields are never removed or changed.
 - **Forward compatible** &mdash; Your integrations will continue to work as the schema evolves.
 
-This makes <Constant name="fusion" /> telemetry a reliable foundation for production integrations, orchestrators, and long-term analytics pipelines.
+This makes <Constant name="dbtv2" /> telemetry a reliable foundation for production integrations, orchestrators, and long-term analytics pipelines.
 
 ## Official client library
 
