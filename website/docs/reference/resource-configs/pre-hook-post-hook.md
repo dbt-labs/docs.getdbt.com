@@ -194,13 +194,13 @@ If multiple instances of any hooks are defined, dbt will run each hook using the
 
 Hooks look like regular Jinja, but dbt renders them in two passes:
 
-- **While dbt parses your project:** Anything _outside_ the hook string's quotes is evaluated now and locked in. dbt also does a practice run of the hook string itself, so it can spot `ref()` and `source()` calls and build those resources first. During this pass, `execute` is `False`, `run_query()` returns `None`, and `ref()` doesn't point to real tables yet. dbt throws away the practice run's output.
+- **While dbt parses your project:** Anything _outside_ the hook string's quotes is evaluated now and locked in. dbt also does a practice run of the hook string itself, so it can spot `ref()` and `source()` calls and build those resources first. During this pass, `execute` is `False`, `run_query()` has no results to return, and `ref()` might not point to real tables yet. dbt throws away the practice run's output.
 - **Right before the hook runs:** dbt renders the hook string again, for real, and runs the SQL it produces.
 
 That gives you two rules:
 
 1. **Keep your Jinja inside the quotes.** Think of the quotes as a "do not open until run time" label. This is the one place where [curlies inside curlies](/best-practices/dont-nest-your-curlies#an-exception) are fine. The same applies to hooks in `dbt_project.yml` and properties YAML files.
-2. **Wrap database queries in `{% if execute %}`.** Without it, `run_query()` returns `None` during the practice run, and dbt fails to parse your project.
+2. **Wrap database queries in `{% if execute %}`.** Without it, `run_query()` has no results during the practice run. On <Constant name="dbtv1" />, dbt then fails to parse your project with an error like `'None' has no attribute 'table'`. <Constant name="dbtv2" /> doesn't fail here, but keep the guard so your hook works on both.
 
 #### Reference another model or source
 
@@ -212,7 +212,7 @@ Put `ref()` or `source()` inside the hook string:
 ) }}
 ```
 
-dbt records `audit_log` as a dependency, so it's built before this model. If you build the string outside the quotes instead, for example `post_hook="insert into " ~ ref('audit_log')`, the `ref()` resolves during parsing and might point to the wrong table.
+dbt records `audit_log` as a dependency, so it's built before this model. If you build the string outside the quotes instead, for example `post_hook="insert into " ~ ref('audit_log')`, the `ref()` resolves during parsing. On <Constant name="dbtv1" />, it then points to the current model and not to `audit_log`.
 
 #### Check the model's materialization
 
@@ -234,7 +234,7 @@ Wrap the macro call in curly braces _and_ quotes, so it runs when the hook runs:
 <File name='models/my_model.sql'>
 
 ```sql
--- depends_on: {{ ref('audit_log') }}
+-- depends_on: {{ ref('row_count_log') }}
 {{ config(
     post_hook="{{ log_row_count() }}"
 ) }}
@@ -250,25 +250,28 @@ select ...
 {% macro log_row_count() %}
   {% if execute %}
     {% set row_count = run_query('select count(*) from ' ~ this).columns[0].values()[0] %}
-    insert into {{ ref('audit_log') }} select '{{ this }}', {{ row_count }}
+    insert into {{ ref('row_count_log') }} select '{{ this }}', {{ row_count }}
   {% endif %}
 {% endmacro %}
 ```
 
 </File>
 
-Because the `ref()` sits inside `{% if execute %}`, the practice run never reaches it, so dbt can't detect the dependency on its own. The `-- depends_on:` comment at the top of the model tells dbt about it. If you leave it out, dbt stops with an error that suggests adding it.
+Because the `ref()` sits inside `{% if execute %}`, the practice run never reaches it, so dbt can't detect the dependency on its own. The `-- depends_on:` comment at the top of the model tells dbt about it. If you leave it out:
 
-If you drop the quotes, as in `post_hook=log_row_count()`, the macro runs while dbt parses your project, when `execute` is `False`. The hook then runs whatever SQL the macro produced at that point, which is often nothing at all, or SQL that points to the wrong table.
+- **<Constant name="dbtv1" />:** dbt stops with an error that suggests adding it.
+- **<Constant name="dbtv2" />:** dbt doesn't raise an error, but it also doesn't record the dependency, so `row_count_log` might not be built before this model.
+
+If you drop the quotes, as in `post_hook=log_row_count()`, the macro runs while dbt parses your project, when `execute` is `False`, so the hook ends up empty and never inserts a row. dbt also calls the macro again when it compiles the model, before the model's table exists. On a first build, that makes the model fail with a "table does not exist" error.
 
 #### Set and use a variable
 
 Put the `{% set %}` inside the hook string too, along with the `{% if execute %}` guard if the value comes from a query:
 
 ```sql
--- depends_on: {{ ref('audit_log') }}
+-- depends_on: {{ ref('row_count_log') }}
 {{ config(
-    post_hook="{% if execute %}{% set row_count = run_query('select count(*) from ' ~ this).columns[0].values()[0] %}insert into {{ ref('audit_log') }} select '{{ this }}', {{ row_count }}{% endif %}"
+    post_hook="{% if execute %}{% set row_count = run_query('select count(*) from ' ~ this).columns[0].values()[0] %}insert into {{ ref('row_count_log') }} select '{{ this }}', {{ row_count }}{% endif %}"
 ) }}
 ```
 
