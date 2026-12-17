@@ -101,12 +101,17 @@
 /* Monthly page: the running count of updates, as a lighter line under each
    month heading. */
 :global(.rn-page .rn-count) {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-800);
   display: block;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
   margin-top: 4px;
+}
+
+/* Dark mode keeps the softer gray, which reads fine on the dark background. */
+:global([data-theme='dark'] .rn-page .rn-count) {
+  color: var(--ifm-color-emphasis-600);
 }
 
 /* The table of contents copies the month headings, count included. Keep the
