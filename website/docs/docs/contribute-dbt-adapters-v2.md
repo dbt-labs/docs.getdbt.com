@@ -15,23 +15,23 @@ This guide is a work in progress — synthesized from internal v2 adapter team d
 
 ## Step 1: Introduction
 
-<Constant name="core_v2" /> adapters work very differently from <Constant name="core_v1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
+<Constant name="dbtv2" /> adapters work very differently from <Constant name="dbtv1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
 
 This guide walks you through contributing a new v2 adapter to `dbt-labs/dbt` as a community member. The [reference section](#reference-file-by-file-implementation-guide) identifies the core integration surfaces a community v2 adapter touches. Exasol, a community contributed v2 adapter, is the example used throughout this guide.
 
-:::info What is <Constant name="core_v2" />?
+:::info What is <Constant name="dbtv2" />?
 dbt v2 is the new Rust-based dbt engine. Adapters in v2 are written in Rust and live inside the `dbt-labs/dbt` monorepo, rather than as standalone Python packages.
 :::
 
 ### How adapters are different now
 
-In <Constant name="core_v1" />, every adapter is:
+In <Constant name="dbtv1" />, every adapter is:
 - A **separate Python package** (for example, `dbt-snowflake` and `dbt-bigquery`)
 - **Community-owned** and maintained independently
 - **Dynamically loaded** at runtime through Python's plugin system
 - Built upon vendor-maintained Python SDK connectors/drivers
 
-In <Constant name="core_v2" />, adapters are:
+In <Constant name="dbtv2" />, adapters are:
 - **Part of the `dbt-labs/dbt` monorepo**, contributed as PRs
 - **Written in Rust** (with Jinja SQL macros still used for SQL logic)
 - Connected to warehouses through **ADBC drivers** — a unified driver interface that abstracts away connection management
@@ -95,7 +95,7 @@ If no driver exists yet, building one is a separate project that comes before th
 Skip to the checklist below, then go straight to Step 4. You won't have macro SQL or connection logic to port, but the rest of the guide (crate structure, Rust patterns, AI workflow) still applies.
 :::
 
-Most community contributors aren't building from scratch — they're porting an adapter they already maintain or use in Python for <Constant name="core_v1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
+Most community contributors aren't building from scratch — they're porting an adapter they already maintain or use in Python for <Constant name="dbtv1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
 
 Before writing any Rust, check a few things:
 
@@ -209,9 +209,9 @@ Before writing code, it helps to understand the layers you'll be working in.
 
 ### Why ADBC?
 
-A key architectural decision in <Constant name="core_v2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
+A key architectural decision in <Constant name="dbtv2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
 
-In <Constant name="core_v1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
+In <Constant name="dbtv1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
 
 In v2, each warehouse connects through an **ADBC driver** — a pre-compiled binary that handles the wire protocol, authentication handshakes, and connection pooling. Your adapter code never touches any of that. For CDN-supported first-party adapters, <Constant name="dbtv2" /> downloads this driver automatically on first use. For community adapters, users install it manually — which is why Step 2 covers finding or building a driver.
 
@@ -525,7 +525,7 @@ The loader discovers adapter packages by scanning `src/dbt_macro_assets/`. You d
 | File | What to do |
 |---|---|
 | `dbt_macro_assets/dbt-<warehouse>/dbt_project.yml` | Adapter plugin project definition: `name: dbt_<warehouse>`, `macro-paths: ["macros"]` |
-| `macros/adapters.sql` | <Constant name="core" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
+| `macros/adapters.sql` | <Constant name="dbtv1" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
 
 v2 uses the same `adapter.dispatch()` pattern as v1. Your macros use the `<warehouse>__` prefix to override defaults:
 

@@ -14,7 +14,7 @@ level: 'Beginner'
 
 ## What is the terminal?
 
-The terminal (also called the command line, shell, or CLI) is a text-based interface for running commands on your computer. Many dbt tools — including <Constant name="dbtv2" />, <Constant name="core" />, and the <Constant name="wizard" /> CLI &mdash; run from the terminal.
+The terminal (also called the command line, shell, or CLI) is a text-based interface for running commands on your computer. Many dbt tools — including <Constant name="dbtv2" />, <Constant name="dbtv1" />, and the <Constant name="wizard" /> CLI &mdash; run from the terminal.
 
 You don't need to be a terminal expert to use dbt. This guide covers the basics.
 
@@ -111,7 +111,7 @@ dbt-fusion 2.0.1
 ## Common issues
 
 **`command not found`**
-The tool isn't installed or isn't on your PATH. Double-check the install instructions for [<Constant name="core" />](/docs/local/install-dbt) or [<Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli).
+The tool isn't installed or isn't on your PATH. Double-check the install instructions for [<Constant name="dbtv1" />](/docs/local/install-dbt) or [<Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli).
 
 **`Permission denied`**
 You may need to run the command with elevated permissions, or check that the file is executable.
@@ -121,7 +121,7 @@ Make sure you pressed **Enter** after the command.
 
 ## Next steps
 - [Install the <Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli) — use the <Constant name="wizard" /> CLI in your terminal
-- [Install dbt](/docs/local/install-dbt) — set up <Constant name="dbtv2" /> or <Constant name="core" /> locally
+- [Install dbt](/docs/local/install-dbt) — set up <Constant name="dbtv2" /> or <Constant name="dbtv1" /> locally
 - [dbt commands reference](/reference/dbt-commands) — all available dbt CLI commands
 
 </div>

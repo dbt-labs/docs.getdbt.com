@@ -24,7 +24,7 @@ Learning how to debug is a skill, and one that will make you great at your role!
     - The `logs/dbt.log` file contains all the queries that dbt runs, and additional logging. Recent errors will be at the bottom of the file.
     - **<Constant name="studio_ide" /> users**: Open **Invocation history** (the `^` icon next to the command bar), select the command you ran, select the resource by name, and turn on **Debug logs** to read the compiled SQL in the log text. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs).
     - **Job run users**: From the main menu, go to **Orchestration** → **Runs**, open the run, select the **Invoke dbt** step, and turn on **Debug logs**. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs).
-    - **<Constant name="core" /> users**: Note that your code editor _may_ be hiding these files from the tree <Term id="view" /> [VSCode help](https://stackoverflow.com/questions/42891463/how-can-i-show-ignored-files-in-visual-studio-code)).
+    - **<Constant name="dbtv1" /> users**: Note that your code editor _may_ be hiding these files from the tree <Term id="view" /> [VSCode help](https://stackoverflow.com/questions/42891463/how-can-i-show-ignored-files-in-visual-studio-code)).
 5. If you are really stuck, try [asking for help](/community/resources/getting-help). Before doing so, take the time to write your question well so that others can diagnose the problem quickly.
 
 ## Types of errors
@@ -190,7 +190,7 @@ hello: world # this is not allowed
 
 ## Compilation Errors
 
-_Note: if you're using the <Constant name="studio_ide" /> to work on your dbt project, this error often shows as a red bar in your command prompt as you work on your dbt project. For <Constant name="core" /> users, these won't get picked up until you run `dbt run` or `dbt compile`._
+_Note: if you're using the <Constant name="studio_ide" /> to work on your dbt project, this error often shows as a red bar in your command prompt as you work on your dbt project. For <Constant name="dbtv1" /> users, these won't get picked up until you run `dbt run` or `dbt compile`._
 
 
 ### Invalid `ref` function
@@ -234,7 +234,7 @@ To fix this:
 - Use the error message to find your mistake
 
 To prevent this:
-- _(<Constant name="core" /> only)_ Use snippets to auto-complete pieces of Jinja ([atom-dbt package](https://github.com/dbt-labs/atom-dbt))
+- _(<Constant name="dbtv1" /> only)_ Use snippets to auto-complete pieces of Jinja ([atom-dbt package](https://github.com/dbt-labs/atom-dbt))
 
 </details>
 
@@ -285,7 +285,7 @@ To fix this:
 - Find the mistake and fix it
 
 To prevent this:
-- (<Constant name="core" /> users) Turn on indentation guides in your code editor to help you inspect your files
+- (<Constant name="dbtv1" /> users) Turn on indentation guides in your code editor to help you inspect your files
 - Use a YAML validator ([example](http://www.yamllint.com/)) to debug any issues
 
 </details>
@@ -345,10 +345,10 @@ Database Error in model customers (models/customers.sql)
 90% of the time, there's a mistake in the SQL of your model. To fix this:
 1. Open the offending file:
     - **<Constant name="dbt" />:** Open the model (in this case `models/customers.sql` as per the error message)
-    - **<Constant name="core" />:** Open the model as above. Also open the compiled SQL (in this case `target/run/jaffle_shop/models/customers.sql` as per the error message) — it can be useful to show these side-by-side in your code editor.
+    - **<Constant name="dbtv1" />:** Open the model as above. Also open the compiled SQL (in this case `target/run/jaffle_shop/models/customers.sql` as per the error message) — it can be useful to show these side-by-side in your code editor.
 2. Try to re-execute the SQL to isolate the error:
     - **<Constant name="dbt" />:** Use the `Preview` button from the model file
-    - **<Constant name="core" />:** Copy and paste the compiled query into a query runner (e.g. the Snowflake UI, or a desktop app like DataGrip / TablePlus) and execute it
+    - **<Constant name="dbtv1" />:** Copy and paste the compiled query into a query runner (e.g. the Snowflake UI, or a desktop app like DataGrip / TablePlus) and execute it
 3. Fix the mistake.
 4. Rerun the failed model.
 
@@ -361,7 +361,7 @@ In some cases, these errors might occur as a result of queries that dbt runs "be
 In these cases, you should check out the logs — this contains _all_ the queries dbt has run.
 - **<Constant name="studio_ide" />**: Open **Invocation history**, select the command you ran, select the resource by name, and turn on **Debug logs** to read the log text. Or check the `logs/dbt.log` file. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs). For failed data tests, refer to [Debug failed tests](/faqs/Runs/failed-tests).
 - **Job runs**: From the main menu, go to **Orchestration** → **Runs**, open the run, select the **Invoke dbt** step, and turn on **Debug logs**. Refer to [Reviewing SQL that dbt runs](/faqs/Runs/checking-logs). For failed data tests, refer to [Debug failed tests](/faqs/Runs/failed-tests).
-- **<Constant name="core" />**: Open the `logs/dbt.log` file.
+- **<Constant name="dbtv1" />**: Open the `logs/dbt.log` file.
 
 :::tip Isolating errors in the logs
 If you're hitting a strange `Database Error`, it can be a good idea to clean out your logs by opening the file, and deleting the contents. Then, re-execute `dbt run` for _just_ the problematic model. The logs will _just_ have the output you're looking for.
@@ -384,7 +384,7 @@ Using the `Preview` button is useful when developing models and you want to visu
 We've all been there. dbt uses the last-saved version of a file when you execute a command. In most code editors, and in the <Constant name="studio_ide" />, a dot next to a filename indicates that a file has unsaved changes. Make sure you hit `cmd + s` (or equivalent) before running any dbt commands — over time it becomes muscle memory.
 
 ### Editing compiled files
-_(More likely for <Constant name="core" /> users)_
+_(More likely for <Constant name="dbtv1" /> users)_
 
 If you just opened a SQL file in the `target/` directory to help debug an issue, it's not uncommon to accidentally edit that file! To avoid this, try changing your code editor settings to grey out any files in the `target/` directory — the visual cue will help avoid the issue.
 

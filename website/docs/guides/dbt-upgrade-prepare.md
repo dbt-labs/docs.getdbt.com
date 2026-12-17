@@ -22,13 +22,13 @@ import FusionAdapters from '/snippets/_v2-dwh-platform.md';
 
 <Constant name="dbtv2" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="dbtv2" /> is a new version, and like any new version you should take steps to prepare to upgrade. This guide will take you through those preparations. 
 
-If <Constant name="dbtv2" /> is brand new to you, take a look at our [comprehensive documentation](/docs/introduction) on what it is, how it behaves, and what's different from <Constant name="core" /> before getting started with this guide. Once you're caught up, it's time to begin preparing your projects for the speed and power that <Constant name="dbtv2" /> has to offer.
+If <Constant name="dbtv2" /> is brand new to you, take a look at our [comprehensive documentation](/docs/introduction) on what it is, how it behaves, and what's different from <Constant name="dbtv1" /> before getting started with this guide. Once you're caught up, it's time to begin preparing your projects for the speed and power that <Constant name="dbtv2" /> has to offer.
 
 <AgentPrompt />
 
 ## Prerequisites
 
-This guide will cover the preparations for upgrading to <Constant name="dbtv2" /> and is intended for customers already using the <Constant name="dbt_platform" /> with a version of <Constant name="core" />. If you're brand new to dbt, check out our [quickstart guides](/guides).
+This guide will cover the preparations for upgrading to <Constant name="dbtv2" /> and is intended for customers already using the <Constant name="dbt_platform" /> with a version of <Constant name="dbtv1" />. If you're brand new to dbt, check out our [quickstart guides](/guides).
 
 To follow the steps in this guide, you must meet the following prerequisites:
 
@@ -125,9 +125,9 @@ Common blockers to eligibility include:
 
 As you complete the steps in this guide, check the readiness panel to see your eligibility improve.
 
-## Upgrade to the latest <Constant name="core" /> version {#upgrade-to-latest-v1}
+## Upgrade to the latest <Constant name="dbtv1" /> version {#upgrade-to-latest-v1}
 
-Before upgrading to <Constant name="dbtv2" />, we recommend moving your environments to the **v1 Latest** [<Constant name="core" /> release track](/docs/dbt-versions/dbt-release-tracks). The **v1 Latest** track includes all the features and tooling to help you prepare for <Constant name="dbtv2" />. It ensures the smoothest upgrade experience by validating that your project doesn't rely on deprecated behaviors.
+Before upgrading to <Constant name="dbtv2" />, we recommend moving your environments to the **v1 Latest** [<Constant name="dbtv1" /> release track](/docs/dbt-versions/dbt-release-tracks). The **v1 Latest** track includes all the features and tooling to help you prepare for <Constant name="dbtv2" />. It ensures the smoothest upgrade experience by validating that your project doesn't rely on deprecated behaviors.
 
 :::tip Test before you deploy
 
@@ -149,7 +149,7 @@ Test the **v1 Latest** release track for your individual account without changin
 5. Launch the <Constant name="studio_ide" /> or <Constant name="platform_cli" /> and test your normal development workflows.
 6. Verify the override is active by running any dbt command and checking the **System Logs**. The first line should show `Running with dbt=` and your selected version. If the version number is `v1.11` or higher, you're on the right path to <Constant name="dbtv2" /> readiness.
 
-If everything works as expected, proceed to the next step to start upgrading your environments. If you encounter deprecation warnings, don't fear! We'll address those [later in this guide](/guides/prepare-v2-upgrade?step=5). If you encounter errors, revert to your previous version and refer to the [version upgrade guides](/docs/dbt-versions/dbt-upgrade) to resolve any differences between your current version and the latest available <Constant name="core" /> version.
+If everything works as expected, proceed to the next step to start upgrading your environments. If you encounter deprecation warnings, don't fear! We'll address those [later in this guide](/guides/prepare-v2-upgrade?step=5). If you encounter errors, revert to your previous version and refer to the [version upgrade guides](/docs/dbt-versions/dbt-upgrade) to resolve any differences between your current version and the latest available <Constant name="dbtv1" /> version.
 
 ### Step 2: Upgrade your development environment
 
@@ -195,7 +195,7 @@ While environments control the dbt version for most scenarios, some older job co
 
 ## Resolve all deprecation warnings
 
-<Constant name="dbtv2" /> enforces strict validation and won't accept deprecated code that currently generates warnings in <Constant name="core" />. You must resolve all deprecation warnings before upgrading to <Constant name="dbtv2" />. Fortunately, the autofix tool in the <Constant name="studio_ide" /> can automatically resolve most common deprecations for you.
+<Constant name="dbtv2" /> enforces strict validation and won't accept deprecated code that currently generates warnings in <Constant name="dbtv1" />. You must resolve all deprecation warnings before upgrading to <Constant name="dbtv2" />. Fortunately, the autofix tool in the <Constant name="studio_ide" /> can automatically resolve most common deprecations for you.
 
 :::tip VS Code extension
 

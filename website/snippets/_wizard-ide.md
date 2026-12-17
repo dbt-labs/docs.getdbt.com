@@ -4,7 +4,7 @@ import WizardAgentModes from '/snippets/_wizard-agent-modes.md';
 <Expandable alt_header="Availability and considerations">
 
 - **Where it runs:** Supported in the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio) only, all [deployment types](/docs/platform/about-platform/tenancy?version=2.0). Not supported in VS Code or the <Constant name="platform_cli" />.
-- **Engines:** Works with <Constant name="dbtv2" /> and <Constant name="core" />.
+- **Engines:** Works with <Constant name="dbtv2" /> and <Constant name="dbtv1" />.
 - **Conversations:** In the conversation list, open **More actions** menu (three dots) of the conversation you want to delete, then click **Delete** to remove one thread. Deleting the open thread clears the panel.
 - **Sessions:** Chats keep running in the background. You can refresh, switch tabs, or close the tab, then reopen the chat from your conversation list. Refer to [Background chats](/docs/dbt-ai/wizard-ide#background-chats).
 - **Chat history:** Retained for 90 days only. Chat history isn't supported yet on single-tenant deployments, so save anything important before closing.

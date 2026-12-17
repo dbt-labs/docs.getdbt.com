@@ -51,7 +51,7 @@ With the <Constant name="studio_ide" />, you can seamlessly use [SQLFluff](https
 - Displays a **Code quality** tab to view lint and format results. Some editor diagnostics also appear in the **Problems** tab.
 
 :::info Linting considerations
-- The <Constant name="studio_ide" /> runs linting using the <Constant name="core" /> engine, even when your development environment uses the **v2 Stable** release track. For more information, refer to [<Constant name="dbtv2" /> limitations](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations).
+- The <Constant name="studio_ide" /> runs linting using the <Constant name="dbtv1" /> engine, even when your development environment uses the **v2 Stable** release track. For more information, refer to [<Constant name="dbtv2" /> limitations](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations).
 - Linting doesn't support ephemeral models in dbt v1.5 and lower. Refer to the [FAQs](#faqs) for more info.
 :::
 
@@ -72,13 +72,13 @@ Linting is available on all branches, including your protected primary git branc
 
 ### Lint multiple files
 
-You can lint multiple SQL files at once, depending on how you are working with dbt. The behavior differs between the <Constant name="studio_ide" />, <Constant name="core" />, and the <Constant name="platform_cli" />.
+You can lint multiple SQL files at once, depending on how you are working with dbt. The behavior differs between the <Constant name="studio_ide" />, <Constant name="dbtv1" />, and the <Constant name="platform_cli" />.
 
 - **<Constant name="studio_ide" />:** By default, linting runs against all modified `.sql` files in your project on your current branch. Refer to [Snapshot linting](#snapshot-linting) for more information.
 
-- **<Constant name="core" />:** Does not include a built-in linter. To lint SQL files in your project, use a third-party linter such as SQLFluff configured to use the [dbt templater](https://docs.sqlfluff.com/en/stable/configuration/templating/dbt.html). You can lint multiple files by specifying one or more file or directory paths as arguments to the command.
+- **<Constant name="dbtv1" />:** Does not include a built-in linter. To lint SQL files in your project, use a third-party linter such as SQLFluff configured to use the [dbt templater](https://docs.sqlfluff.com/en/stable/configuration/templating/dbt.html). You can lint multiple files by specifying one or more file or directory paths as arguments to the command.
 
-- **<Constant name="platform_cli" />:** Supports the same linting [commands](/docs/platform/configure-dbt-cli#lint-sql-files) as <Constant name="core" />:
+- **<Constant name="platform_cli" />:** Supports the same linting [commands](/docs/platform/configure-dbt-cli#lint-sql-files) as <Constant name="dbtv1" />:
 
     ```
     dbt sqlfluff lint [PATHS]... [flags]

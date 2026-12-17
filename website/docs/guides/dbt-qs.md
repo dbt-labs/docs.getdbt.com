@@ -72,7 +72,7 @@ It's easy to think of <Constant name="dbtv2" /> and the dbt extension as two dif
 :::info
 - You can install <Constant name="dbtv2" /> and use it standalone with the CLI.
 - You *cannot* use the dbt extension without <Constant name="dbtv2" /> installed.
-- Use `dbt` as your default command. If you already have another dbt command-line tool installed (such as the <Constant name="platform_cli" /> or <Constant name="core" />), you can use `dbtf` as an unambiguous alias for <Constant name="dbtv2" />.
+- Use `dbt` as your default command. If you already have another dbt command-line tool installed (such as the <Constant name="platform_cli" /> or <Constant name="dbtv1" />), you can use `dbtf` as an unambiguous alias for <Constant name="dbtv2" />.
 :::
 
 The following are the essential steps from the [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2) and [extension](/docs/install-dbt-extension) installation guides:
