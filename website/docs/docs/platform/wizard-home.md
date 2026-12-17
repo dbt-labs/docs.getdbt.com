@@ -44,7 +44,7 @@ The <Constant name="wizard" /> home tab is complementary to the [<Constant name=
 
 If <Constant name="wizard" /> stops responding, your account may have used up its usage credits. Refer to [Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing).
 
-## What you can do
+## Use dbt Wizard in the home tab
 
 Use <Constant name="wizard" /> in the home tab to:
 
@@ -75,10 +75,6 @@ For most development workflows, you can move between the two surfaces freely. Us
 :::tip Best practices for using dbt Wizard
 Refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows &mdash; including [debugging a failed job](/best-practices/how-to-use-wizard/wizard-5-debug-failed-job), which applies directly to the home tab.
 :::
-
-## Use dbt Wizard in the home tab
-
-Review what the agent changed, pick a model, and keep chats running while you do other work.
 
 ### Review changes with inline preview {#inline-preview-mode}
 
