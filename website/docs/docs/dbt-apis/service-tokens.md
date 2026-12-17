@@ -2,7 +2,7 @@
 title: "Service tokens"
 id: "service-tokens"
 sidebar_label: "Service tokens"
-description: "Service tokens are how a service principal logs in to dbt. Create, expire, and revoke them."
+description: "Create and manage service tokens used by a service principal to log in to dbt. "
 availability:
   surface: platform
   access: paid_plan
@@ -13,7 +13,7 @@ import TokenExpiration from '/snippets/_token-expiration.md';
 
 # Service tokens
 
-A service token is how a [service principal](/docs/dbt-apis/service-principals) proves who it is when your tool calls the <Constant name="dbt" /> API. The service principal holds the permissions, and the token is the credential your tool sends. While similar to [personal access tokens](user-tokens), service tokens belong to an account rather than a user.
+A service token is a credential used by a [service principal](/docs/dbt-apis/service-principals) to authenticate with <Constant name="dbt" /> APIs. The service principal holds the permissions, and the token is the credential your tool sends. While similar to [personal access tokens](user-tokens), service tokens belong to an account rather than a user.
 
 You can use service tokens for system-level integrations that do not run on behalf of any one user. The permission sets available can vary slightly depending on your plan:
 

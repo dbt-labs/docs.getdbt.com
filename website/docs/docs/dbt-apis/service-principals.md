@@ -64,12 +64,12 @@ Create an account-scoped or project-scoped service principal, then assign it the
 3. Click **Create service principal**.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**, assign a **Project**, and set the **Environment write access**. Click **Add permission set** to add another row.
-  - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) users with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for a few permission sets, including **Job Creator**.
+  - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) principals with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for select permission sets, including **Job Creator**.
 
 
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
-    - Account scoped service principals can use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    - Account-scoped service principals can use these permission sets. The **Cost Insights** and **Semantic Layer Only** sets only appear if their respective services are enabled. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -132,7 +132,7 @@ Create an account-scoped or project-scoped service principal, then assign it the
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-service-principal.png" width="85%" title="Create a project scoped service principal"/>
 
-You can also see all project scoped service principals on the **Project scoped** tab of the **Service principals** page.
+You can view all project-scoped service principals on the **Project scoped** tab of the **Service principals** page.
 
 </TabItem>
 
@@ -188,7 +188,7 @@ All of its service tokens become invalid, and anything using them breaks.
 
 ## Managed service principals
 
-A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't see, edit, or delete it. Its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
+A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't view, edit, or delete it. Its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
 
 ## Existing service tokens
 
