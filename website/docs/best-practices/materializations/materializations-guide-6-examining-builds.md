@@ -38,9 +38,9 @@ That’s where <Constant name="dbt" />’s Model Timing visualization comes in e
 
 </DocCarousel>
 
-If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the <Constant name="dbtv1" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
+If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the self-hosted <Constant name="dbtv1" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
 
-### dbt v1 CLI output
+### Self-hosted dbt v1 CLI output
 
 If you’ve ever run dbt, whether `build`, `test`, `run` or something else, you’ve seen some output like below. Let’s take a closer look at how to read this.
 
