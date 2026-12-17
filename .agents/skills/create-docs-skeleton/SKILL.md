@@ -17,7 +17,7 @@ to the `website/` directory (repo root for this project).
    SEO fields (`meta_description` / `keywords`) — don't ask about the rest,
    don't skip the defaults.
 4. **Apply brand rules** to all generated prose (title, description, headings,
-   body): `dbt` always lowercase, `dbt Labs` capital L, job titles lowercase,
+   body): `dbt` always lowercase, job titles lowercase, `Fivetran` (not "dbt Labs") as the company name for support, account management, terms, privacy, and billing (use `dbt` for the product and the team that works on it),
    sentence case headings, "dbt platform" not "dbt Cloud", `<Constant>` for
    product names where one exists in `constants.js`.
 5. **Write the file** with the skeleton for the chosen doc type.
