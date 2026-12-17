@@ -56,14 +56,15 @@ flags:
 
 ## The `snowflake_dynamic_table_create_or_alter` flag
 
-Available starting `dbt-snowflake` v1.13. The `snowflake_dynamic_table_create_or_alter` flag controls whether <Constant name="dbt" /> updates [Snowflake dynamic table](/reference/resource-configs/snowflake-dynamic-tables) SQL definitions in place during `dbt run` without requiring `--full-refresh`.
+Available from `dbt-snowflake` v1.13. 
+Enable the `snowflake_dynamic_table_create_or_alter` flag to deploy SQL changes to [Snowflake dynamic tables](/reference/resource-configs/snowflake-dynamic-tables) with `dbt run`, without passing `--full-refresh`. When the SQL changes, Snowflake still recomputes the table’s data on its next refresh.
 
 By default, <Constant name="dbt" /> only compares configuration settings on dynamic tables, so editing a model's SQL query without changing its configuration leaves the existing query running until you pass `--full-refresh`. When you enable this flag, <Constant name="dbt" /> runs Snowflake's [`CREATE OR ALTER DYNAMIC TABLE`](https://docs.snowflake.com/en/sql-reference/sql/create-dynamic-table) (or [`CREATE OR ALTER DYNAMIC ICEBERG TABLE`](https://docs.snowflake.com/en/sql-reference/sql/create-dynamic-table#create-or-alter-dynamic-iceberg-table)) on every `dbt run`. As a result, SQL edits deploy automatically while keeping existing privileges, row access policies, and tags on the table.
 
-- When set to `false` (default): <Constant name="dbt" /> only checks dynamic table configuration changes during `dbt run`. Deploying a SQL-only change requires `dbt run --full-refresh`.
-- When set to `true`: <Constant name="dbt" /> syncs native dynamic tables and [Snowflake-managed Iceberg](/docs/build/iceberg/adapters/snowflake-iceberg-support) dynamic tables with `CREATE OR ALTER` on every run. If nothing changed, Snowflake treats the statement as a no-op.
+- When set to `false` (default): dbt compares the table’s configuration settings. If you change only the SQL, Snowflake keeps using the previous query until you run `dbt run --full-refresh`.
+- When set to `true`: dbt uses `CREATE OR ALTER` to apply SQL changes to the existing table, preserving its privileges, row access policies, and tags. If the definition already matches, Snowflake skips the update.
 
-Set the flag in your `dbt_project.yml` under the `flags` key:
+The flag applies to native Snowflake dynamic tables and [Snowflake-managed Iceberg tables](/docs/build/iceberg/adapters/snowflake-iceberg-support). To enable it, add the following to `dbt_project.yml`:
 
 <File name='dbt_project.yml'>
 
@@ -76,9 +77,13 @@ flags:
 
 :::caution Reinitialization in `INCREMENTAL` and `AUTO` refresh modes
 
-When [`refresh_mode`](/reference/resource-configs/snowflake-dynamic-tables#refresh-mode) is `INCREMENTAL` or `AUTO`, editing a dynamic table's SQL query causes Snowflake to reinitialize the table (recomputing all rows and discarding existing incremental state). `CREATE OR ALTER` keeps the object (including privileges, policies, and tags), but the data and incremental state are discarded. This differs from <Constant name="dbt" /> [incremental models](/docs/build/incremental-models), where SQL changes do not rebuild existing data unless you run `--full-refresh`. Other definition changes can also trigger reinitialization. For the full list, refer to Snowflake's [What triggers reinitialization](https://docs.snowflake.com/en/user-guide/dynamic-tables/modify#what-triggers-reinitialization).
+With the flag enabled, dbt run applies SQL changes to your dynamic table without `--full-refresh`. If [`refresh_mode`](/reference/resource-configs/snowflake-dynamic-tables#refresh-mode) is `INCREMENTAL` or `AUTO`, Snowflake still recomputes all rows using the updated query on the next refresh. Snowflake calls this reinitialization. It resets the state Snowflake uses to track changes between refreshes and keeps the same table, including its privileges, policies, and tags.
 
-Snowflake also compares stored query text character for character, including whitespace. If an `INCREMENTAL` or `AUTO` dynamic table was created by an earlier <Constant name="dbt" /> version that formatted the query with different indentation, the first run after enabling this flag may reinitialize the table once even if your model SQL has not changed.
+By comparison, in a dbt [incremental model](/docs/build/incremental-models), you typically run `--full-refresh` to apply new SQL logic to all existing rows.
+
+The first run after you enable the flag can also trigger reinitialization if an earlier version of dbt formatted the stored query differently. Even a difference in indentation can trigger it without an edit to your model SQL.
+
+For other changes that can trigger reinitialization, refer to Snowflake's  [What triggers reinitialization](https://docs.snowflake.com/en/user-guide/dynamic-tables/modify#what-triggers-reinitialization).
 
 :::
 
