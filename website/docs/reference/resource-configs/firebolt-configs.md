@@ -1,5 +1,6 @@
 ---
 title: "Firebolt configurations"
+sidebar_label: "Firebolt"
 description: "Configure Firebolt-specific settings for dbt models, including quote_columns and other adapter options."
 id: "firebolt-configs"
 ---

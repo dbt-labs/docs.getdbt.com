@@ -8,7 +8,7 @@ description: "How Git branch names and commit history carry over when you change
 tags: [Git]
 ---
 
-This FAQ explains how Git branch names and commit history carry over when you switch Git providers (for example, GitHub or GitLab), start using a new repository, or reconnect your project to a different remote. It is for <Constant name="core" /> and <Constant name="dbt_platform" /> users: general Git behavior about remotes, branches, and history applies to both; sections on the <Constant name="studio_ide" />, managed repositories, and disconnecting a project repository apply only to the <Constant name="dbt_platform" />.
+This FAQ explains how Git branch names and commit history carry over when you switch Git providers (for example, GitHub or GitLab), start using a new repository, or reconnect your project to a different remote. It is for <Constant name="dbtv1" /> and <Constant name="dbt_platform" /> users: general Git behavior about remotes, branches, and history applies to both; sections on the <Constant name="studio_ide" />, managed repositories, and disconnecting a project repository apply only to the <Constant name="dbt_platform" />.
 
 Your branch names and history only appear on a new Git provider if you copied the entire repository with its history. If you only copied files or created a fresh repository, old branches do not show up. If you use the <Constant name="dbt_platform" /> and the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio), work you saved there but have not pushed is separate and could be lost.
 
