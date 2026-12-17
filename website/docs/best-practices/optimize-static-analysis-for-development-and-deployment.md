@@ -42,7 +42,7 @@ dbt compile --static-analysis strict
 dbt compile --static-analysis baseline
 ```
 
-You can use the same flag with `dbt run` or `dbt build`. If you already have <Constant name="core" /> or the platform CLI installed alongside <Constant name="dbtv2" />, use `dbtf` as the unambiguous <Constant name="dbtv2" /> command.
+You can use the same flag with `dbt run` or `dbt build`. If you already have <Constant name="dbtv1" /> or the platform CLI installed alongside <Constant name="dbtv2" />, use `dbtf` as the unambiguous <Constant name="dbtv2" /> command.
 
 You can also configure [`static_analysis`](/reference/resource-configs/static-analysis) per directory or model. Refer to [Configuring `static_analysis`](/docs/build/about-static-analysis#configuring-static_analysis) for examples.
 

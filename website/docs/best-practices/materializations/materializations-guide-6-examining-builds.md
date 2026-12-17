@@ -38,7 +38,7 @@ That’s where <Constant name="dbt" />’s Model Timing visualization comes in e
 
 </DocCarousel>
 
-If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the <Constant name="core" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
+If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the <Constant name="dbtv1" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
 
 ### dbt v1 CLI output
 
@@ -60,6 +60,6 @@ If you’ve ever run dbt, whether `build`, `test`, `run` or something else, you�
 
 ### dbt Artifacts package
 
-- 🎨  Lastly, when it comes to examining your dbt runs, you’re **not stuck without fancy visuals** if you’re using <Constant name="core" />. It’s not set up out-of-the-box, but if you want to introspect your project more deeply, you can use the [dbt Artifacts package](https://github.com/brooklyn-data/dbt_artifacts).
+- 🎨  Lastly, when it comes to examining your dbt runs, you’re **not stuck without fancy visuals** if you’re using <Constant name="dbtv1" />. It’s not set up out-of-the-box, but if you want to introspect your project more deeply, you can use the [dbt Artifacts package](https://github.com/brooklyn-data/dbt_artifacts).
 - 👩‍🎨  This provides models you can **visualize for every aspect of your project** at a very granular level.
 - ⌚  You can use it to **create your own model timing visualization** in your BI tool, and any other reports you need to keep an eye on your materialization strategy.

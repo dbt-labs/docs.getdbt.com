@@ -14,7 +14,7 @@ The dbt-databricks adapter is maintained by the Databricks team. The Databricks 
 
 ## About the dbt-databricks adapter
 
-dbt-databricks is compatible with the following versions of <Constant name="core" /> in <Constant name="dbt" /> with varying degrees of functionality. 
+dbt-databricks is compatible with the following versions of <Constant name="dbtv1" /> in <Constant name="dbt" /> with varying degrees of functionality. 
 
 | Feature | dbt Versions |
 | ----- | ----------- | 

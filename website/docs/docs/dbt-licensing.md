@@ -31,7 +31,7 @@ Typically you'd choose the open source installation directly only if you're in o
 1. Your organization's license policy requires a strict open-source distribution
 2. You're building something custom on top of the OSS code itself. 
 
-Already running <Constant name="core_v1" />? You don't have to move to v2 &mdash; it's still fully supported. Over time, new capabilities will land in v2 only, so most people will eventually want to [upgrade](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
+Already running <Constant name="dbtv1" />? You don't have to move to v2 &mdash; it's still fully supported. Over time, new capabilities will land in v2 only, so most people will eventually want to [upgrade](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
 
 To check which distribution you're using, run `dbt --version` in the command line.
 
@@ -43,7 +43,7 @@ To check which distribution you're using, run `dbt --version` in the command lin
 - dbt v2 builds on dbt OSS and extends it with additional proprietary capabilities under the dbt Product Licensing Agreement.
 
 **Unchanged:**
-- <Constant name="core_v1" /> is still fully available and still Apache 2.0.
+- <Constant name="dbtv1" /> is still fully available and still Apache 2.0.
 - <Constant name="dbtv2" /> is still completely free to use, with some features unlocked when you sign in to a dbt platform account on [any plan](https://www.getdbt.com/pricing). A dbt platform account isn't required for any distribution.
 - Contributing to dbt is still open to everyone.
 
@@ -54,7 +54,7 @@ To check which distribution you're using, run `dbt --version` in the command lin
 
 dbt v1 is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). It's fully supported and free to install and run.
 
-Typically, you'd use <Constant name="core_v1" /> if you're managing older projects and aren't yet ready to [upgrade to v2](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
+Typically, you'd use <Constant name="dbtv1" /> if you're managing older projects and aren't yet ready to [upgrade to v2](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
 
 ### What's v2?
 
@@ -66,7 +66,7 @@ When you're ready to upgrade to v2, check out the [Upgrade to v2](/docs/dbt-vers
 
 ## Licensing details
 
-[<Constant name="core" />](https://github.com/dbt-labs/dbt) is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). <Constant name="dbtv2" /> is proprietary to dbt Labs, made available under the [dbt Product Licensing Agreement](https://www.getdbt.com/dbt-product-license-agreement).
+[<Constant name="dbtv1" />](https://github.com/dbt-labs/dbt) is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). <Constant name="dbtv2" /> is proprietary to dbt Labs, made available under the [dbt Product Licensing Agreement](https://www.getdbt.com/dbt-product-license-agreement).
 
 For the full breakdown of what's permitted under each license &mdash; source visibility, contributions, modifications, self-hosting, and redistribution &mdash; see the [dbt Licensing FAQ](https://www.getdbt.com/licenses-faq).
 
