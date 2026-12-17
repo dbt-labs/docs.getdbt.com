@@ -308,7 +308,24 @@ Put the `{% set %}` inside the hook string too, along with the `{% if execute %}
 ) }}
 ```
 
-A variable you set outside the quotes is evaluated during parsing, so its value is locked in before the model runs. Once hook logic gets this long, it's usually easier to read as a macro, like the [macro example](#call-a-macro).
+Once hook logic gets this long, it's usually easier to read as a macro, like the [macro example](#call-a-macro).
+
+A variable you set outside the quotes doesn't carry over into the hook string. If you set `{% set audit_table = ref('audit_log') %}` above `config()`, you get one of two results:
+
+- **You use the variable by name inside the quotes**, as in `post_hook="insert into {{ audit_table }} ..."`. The hook can't see the variable when it runs, so it renders as empty. dbt doesn't raise an error.
+- **You join the variable's value into the hook string**, as in `post_hook="insert into " ~ audit_table ~ " ..."`. The value is locked in during parsing, the same as [building the string outside the quotes](#reference-another-model-or-source).
+
+To keep part of a hook in a variable, store the Jinja as a string, and join that string into the hook:
+
+```sql
+{% set audit_table = "ref('audit_log')" %}
+
+{{ config(
+    post_hook="insert into {{ " ~ audit_table ~ " }} select '{{ this }}', current_timestamp"
+) }}
+```
+
+The variable holds the text `ref('audit_log')`, not the table it points to. dbt only runs the `ref()` when it renders the hook, so it resolves to the right table and dbt still records the dependency. The same approach works for macro arguments, as in `post_hook="{{ my_macro(this, " ~ audit_table ~ ") }}"`.
 
 ### Transaction behavior
 If you're using an adapter that uses transactions (namely Postgres or Redshift), it's worth noting that by default hooks are executed inside of the same transaction as your model being created.
