@@ -2,8 +2,9 @@
 title: Quickstart for dbt v1 using DuckDB
 id: duckdb
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
-guide_order: 11
+guide_platforms: ['DuckDB']
+guide_dbt_versions: ['dbt v1']
+guide_order: 12
 description: "Learn to use dbt v1 using DuckDB."
 hoverSnippet: "Learn to use dbt v1 using DuckDB."
 platform: 'dbt-core'

@@ -1,8 +1,9 @@
 ---
 title: "Upgrade to dbt v2 part 1: Preparing to upgrade"
+description: "Get your project ready for dbt v2 before you upgrade."
 id: "prepare-v2-upgrade"
 guide_group: 'migrate'
-guide_topics: ['dbt v2 upgrade']
+guide_dbt_versions: ['dbt v2']
 guide_order: 4
 level: 'Intermediate'
 icon: 'zap'

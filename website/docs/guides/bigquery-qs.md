@@ -1,9 +1,11 @@
 ---
 title: "Quickstart for dbt and BigQuery"
+description: "Connect dbt to BigQuery, then build, test, and schedule your first models."
 id: "bigquery"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'BigQuery']
-guide_order: 2
+guide_platforms: ['BigQuery']
+guide_dbt_versions: ['dbt v2']
+guide_order: 3
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'bigquery'

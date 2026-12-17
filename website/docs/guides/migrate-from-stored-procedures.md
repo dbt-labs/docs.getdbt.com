@@ -2,7 +2,6 @@
 title: Migrate from DDL, DML, and stored procedures
 id: migrate-from-stored-procedures
 guide_group: 'migrate'
-guide_topics: ['Migration']
 guide_order: 10
 description:  Learn how to transform from a historical codebase of mixed DDL and DML statements to dbt models, including tips and patterns for the shift from a procedural to a declarative approach in defining datasets.
 displayText: Migrate from DDL, DML, and stored procedures

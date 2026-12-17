@@ -4,7 +4,6 @@ description: Implement a CI environment for safe project validation.
 hoverSnippet: Learn how to implement a CI environment for safe project validation.
 id: set-up-ci
 guide_group: 'deploy'
-guide_topics: ['Orchestration and CI']
 guide_order: 1
 # time_to_complete: '30 minutes' commenting out until we test
 icon: 'guides'

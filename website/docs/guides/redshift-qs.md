@@ -1,9 +1,11 @@
 ---
 title: "Quickstart for dbt and Redshift"
+description: "Connect dbt to Redshift, then build, test, and schedule your first models."
 id: redshift
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
-guide_order: 4
+guide_platforms: ['Redshift']
+guide_dbt_versions: ['dbt v2']
+guide_order: 6
 level: 'Beginner'
 icon: 'redshift'
 hide_table_of_contents: true

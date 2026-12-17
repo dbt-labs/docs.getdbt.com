@@ -2,7 +2,7 @@
 title: "Migrate from dbt-spark to dbt-databricks"
 id: "migrate-from-spark-to-databricks"
 guide_group: 'migrate'
-guide_topics: ['Migration', 'Databricks']
+guide_platforms: ['Databricks']
 guide_order: 9
 description: Learn how to migrate from dbt-spark to dbt-databricks.
 displayText: Migrate from Spark to Databricks

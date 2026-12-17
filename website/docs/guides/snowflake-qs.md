@@ -1,8 +1,10 @@
 ---
 title: "Quickstart for dbt and Snowflake"
+description: "Connect dbt to Snowflake, then build, test, and schedule your first models."
 id: "snowflake"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Snowflake']
+guide_platforms: ['Snowflake']
+guide_dbt_versions: ['dbt v2']
 guide_order: 1
 level: 'Beginner'
 icon: 'snowflake'

@@ -2,7 +2,8 @@
 title: "Get hands-on with Snowflake Horizon and Apache Iceberg"
 id: "iceberg"
 guide_group: 'platform'
-guide_topics: ['Snowflake']
+guide_platforms: ['Snowflake', 'DuckDB']
+guide_dbt_versions: ['dbt v2']
 guide_order: 5
 time_to_complete: '60 minutes' 
 level: 'Advanced'

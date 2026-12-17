@@ -2,7 +2,7 @@
 title: "Use Databricks workflows to run dbt jobs"
 id: databricks-workflows
 guide_group: 'deploy'
-guide_topics: ['Orchestration and CI', 'Databricks']
+guide_platforms: ['Databricks']
 guide_order: 4
 description: Learn how to use Databricks workflows to run dbt jobs
 displayText: "Use Databricks workflows to run dbt jobs"
