@@ -78,6 +78,29 @@ The home tab and <Constant name="studio_ide" /> support different parts of the d
 
 For most development workflows, you can move between the two surfaces freely. Use the home tab to investigate and generate, and drop into <Constant name="studio_ide" /> when you need direct control.
 
+## Use dbt Wizard in the home tab
+
+Review what the agent changed, pick a model, and keep chats running while you do other work.
+
+### Review changes with inline preview {#inline-preview-mode}
+
+A core part of the home tab experience is **inline preview mode**, which gives you multiple ways to review and validate agent-generated changes directly in the workflow without switching to a separate tool.
+
+The preview experience includes:
+
+- **Enhanced SQL diffs**: Review proposed code changes side by side before accepting them.
+- **Structural DAG visualizations**: Inspect transformations as operator-level DAG views that break logic into familiar patterns — joins, filters, aggregations, and projections — making it easier to understand how a model changed beyond the raw SQL.
+- **Execution-aware validation feedback**: See results from compile and build checks inline, so you can assess both the proposed implementation and how the transformation behaves in practice.
+- **Jump to related surfaces**: From the preview, open a model directly in <Constant name="catalog" /> to explore metadata and lineage, or open the file in <Constant name="studio_ide" /> to iterate manually when needed.
+
+### Choose a model
+
+<WizardModelPicker />
+
+### Background chats
+
+<WizardBackgroundChats />
+
 ## Agent modes {#agent-modes}
 
 <WizardAgentModes />
@@ -96,28 +119,13 @@ In the home tab, click **Open** on a result to view the visualization in the rig
 
 <Lightbox src="/img/docs/dbt-platform/wizard-home-explore-viz.png" width="95%" title="Explore mode in the dbt Wizard home tab, with a plain-language summary, a chart, and Chart/Table/SQL toggles." />
 
-## Review changes with inline preview {#inline-preview-mode}
+## Common workflows
 
-A core part of the home tab experience is **inline preview mode**, which gives you multiple ways to review and validate agent-generated changes directly in the workflow without switching to a separate tool.
+Here are some common tasks you can do with <Constant name="wizard" />.
 
-The preview experience includes:
-
-- **Enhanced SQL diffs**: Review proposed code changes side by side before accepting them.
-- **Structural DAG visualizations**: Inspect transformations as operator-level DAG views that break logic into familiar patterns — joins, filters, aggregations, and projections — making it easier to understand how a model changed beyond the raw SQL.
-- **Execution-aware validation feedback**: See results from compile and build checks inline, so you can assess both the proposed implementation and how the transformation behaves in practice.
-- **Jump to related surfaces**: From the preview, open a model directly in <Constant name="catalog" /> to explore metadata and lineage, or open the file in <Constant name="studio_ide" /> to iterate manually when needed.
-
-## Debug job failures {#debug-job-failures}
+### Debug job failures {#debug-job-failures}
 
 <WizardDebugFailedRuns />
-
-## Background chats
-
-<WizardBackgroundChats />
-
-## Choose a model
-
-<WizardModelPicker />
 
 ## Related docs
 
