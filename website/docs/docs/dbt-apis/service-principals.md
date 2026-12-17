@@ -2,7 +2,7 @@
 title: "Service principals"
 id: "service-principals"
 sidebar_label: "Service principals"
-description: "Create service principals to give automated tools their own identity, permissions, and service tokens in dbt."
+description: "Create service principals to grant automated tools their own identity, permissions, and service tokens in dbt."
 availability:
   surface: platform
   access: paid_plan
@@ -17,27 +17,27 @@ A service principal is an identity for automated tools, like a CI pipeline or a 
 
 ## How it works
 
-A service principal owns the permissions, and its service tokens do the logging in. A service principal can't connect to dbt on its own, so you need to create both:
+A service principal works like a user: you assign it permissions, and its service tokens provide the credentials it uses to authenticate. Because a service principal can't connect to dbt on its own, you need to create both:
 
 1. [Create a service principal](#create-a-service-principal) and choose its permissions.
-2. [Add a service token](#add-a-service-token) to it, then give that token to your tool.
+2. [Assign a service token](#add-a-service-token) to it, then give that token to your tool.
 
-Note that a service principal can have multiple service tokens, so you can rotate a token without downtime. dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
+Note that a service principal can have multiple service tokens, so you can rotate tokens without downtime. dbt checks the service principal's permissions on every request, so permission changes and deletes take effect on the next request.
 
-Every service principal is either account scoped or project scoped:
+Every service principal is either account-scoped or project-scoped:
 
-- **Account scoped**
+- **Account-scoped**
   - Access: any permission set [available to service tokens on your plan](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens), across projects
-  - Who manages it: account admins and owners
+  - Managed by: account admins and owners
   - Not visible to project admins
-- **Project scoped**
+- **Project-scoped**
   - Access: one project, set when you create it
-  - Who manages it: project admins, project creators, account admins, and owners
+  - Managed by: project admins, project creators, account admins, and owners
   - Visible to project admins for their project only
 
 You can't change a service principal's scope or project after you create it.
 
-Project admins can't see account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, [create a project scoped service principal](/docs/dbt-apis/service-principals?scope=project#create-a-service-principal).
+Project admins can't access account service principals, because an account service principal can have account-wide access, like Account Admin. If a project needs automation, [create a project scoped service principal](/docs/dbt-apis/service-principals?scope=project#create-a-service-principal).
 
 ## Authenticate as a service principal
 
@@ -47,23 +47,23 @@ A service principal proves who it is with an authentication method. Each method 
 
 | Method | How it works |
 | ------ | ------------ |
-| [Service tokens](/docs/dbt-apis/service-tokens) | Your tool sends a token with each request. You can add several tokens to one service principal. |
+| [Service tokens](/docs/dbt-apis/service-tokens) | Your tool sends a token with each request. You can add multiple tokens to one service principal. |
 
 </SimpleTable>
 
 ## Create a service principal
 
-Create an account scoped or project scoped service principal, then give it the permission sets it needs.
+Create an account-scoped or project-scoped service principal, then assign it the permission sets it needs.
 
 <Tabs queryString="scope">
 
-<TabItem value="account" label="Account scoped">
+<TabItem value="account" label="Account-scoped">
 
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
 2. Click **Service principals**. The **Account scoped** tab lists your account service principals.
 3. Click **Create service principal**.
 4. Enter a **Principal name**.
-5. For each row, choose a **Permission set**. Each row also sets a **Project** and **Environment write access**. Click **Add permission set** to add another row.
+5. For each row, choose a **Permission set**, assign a **Project**, and set the **Environment write access**. Click **Add permission set** to add another row.
   - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) users with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for a few permission sets, including **Job Creator**.
 
 
