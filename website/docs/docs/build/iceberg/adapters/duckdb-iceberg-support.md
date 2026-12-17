@@ -37,6 +37,8 @@ When you configure a catalog with a `duckdb` block in `catalogs.yml`, dbt genera
 
 DuckDB can attach to any catalog that implements the Iceberg REST protocol, including self-hosted catalogs (such as [Lakekeeper](https://github.com/lakekeeper/lakekeeper) or [Nessie](https://github.com/projectnessie/nessie)), AWS Glue, and AWS S3 Tables.
 
+dbt doesn't need to create every table in these catalogs. For example, an ingestion tool such as [OLake Go](https://olake.io/docs/) can replicate operational databases into an Iceberg REST catalog with change data capture (CDC), and your dbt models can then read and transform those tables.
+
 <File name='catalogs.yml'>
 
 ```yaml
