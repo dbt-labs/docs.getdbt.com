@@ -29,7 +29,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 <SetUpPages meta={frontMatter.meta}/>
 
-Starting with the release of <Constant name="dbt" /> 1.0.0, versions of dbt-sqlite are aligned to the same major+minor [version](https://semver.org/) of <Constant name="core" />.
+Starting with the release of <Constant name="dbt" /> 1.0.0, versions of dbt-sqlite are aligned to the same major+minor [version](https://semver.org/) of <Constant name="dbtv1" />.
 - versions 1.1.x of this adapter work with <Constant name="dbt" /> 1.1.x
 - versions 1.0.x of this adapter work with <Constant name="dbt" /> 1.0.x
 

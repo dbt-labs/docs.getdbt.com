@@ -156,13 +156,13 @@ AI features are enabled by default. Admins can [turn them off or back on anytime
 
   #### Additional configuration for dbt v2 tools
 
-By default, <Constant name="fusion"/> tools use the environment you set in `x-dbt-prod-environment-id` for model and table metadata.
+By default, <Constant name="dbtv2"/> tools use the environment you set in `x-dbt-prod-environment-id` for model and table metadata.
   <SimpleTable>
   | Header | Required | Description |
   | --- | --- | --- |
   | x-dbt-dev-environment-id | Required| Your <Constant name="dbt_platform"/> development environment ID. Refer to [How to find your dbt MCP IDs](/docs/dbt-ai/mcp-find-ids#dbt-dev-env-id) for step-by-step instructions. |
   | x-dbt-user-id | Required | Your <Constant name="dbt_platform"/> user ID. Refer to [Where can I find my user ID?](/faqs/Accounts/find-user-id) for details. |
-  | x-dbt-fusion-disable-defer | Optional | Default: `false`. When set to `true`, <Constant name="fusion"/> tools will not defer to the production environment and use the models and table metadata from the development environment (`x-dbt-dev-environment-id`) instead. |
+  | x-dbt-fusion-disable-defer | Optional | Default: `false`. When set to `true`, <Constant name="dbtv2"/> tools will not defer to the production environment and use the models and table metadata from the development environment (`x-dbt-dev-environment-id`) instead. |
  </SimpleTable>
 
   #### Configuration to disable tools

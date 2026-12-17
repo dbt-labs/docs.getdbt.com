@@ -63,7 +63,7 @@ To precisely track which models were reused or rebuilt, check `run_results.json`
 
 <VersionBlock lastVersion="1.99">
 
-The run results file produced by <Constant name="core" /> will show models' `status` as `success` and specific information in the `message` field:
+The run results file produced by <Constant name="dbtv1" /> will show models' `status` as `success` and specific information in the `message` field:
 
 | Outcome | `status` | `message` |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ The run results file produced by <Constant name="core" /> will show models' `sta
 
 <VersionBlock firstVersion="2.0">
 
-The run results file produced by <Constant name="fusion" /> will show models' `status` as `success` or `reused` and specific information in the `message` field:
+The run results file produced by <Constant name="dbtv2" /> will show models' `status` as `success` or `reused` and specific information in the `message` field:
 
 | Outcome | `status` | `message` |
 | --- | --- | --- |

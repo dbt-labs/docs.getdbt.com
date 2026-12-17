@@ -18,9 +18,9 @@ agent_guidance:
 
 ## Introduction
 
-In this quickstart guide, you'll learn how to use <Constant name="core" /> with DuckDB, enabling you to get set up quickly and efficiently. [DuckDB](https://duckdb.org/) is an open-source database management system which is designed for analytical workloads. It is designed to provide fast and easy access to large datasets, making it well-suited for data analytics tasks. 
+In this quickstart guide, you'll learn how to use <Constant name="dbtv1" /> with DuckDB, enabling you to get set up quickly and efficiently. [DuckDB](https://duckdb.org/) is an open-source database management system which is designed for analytical workloads. It is designed to provide fast and easy access to large datasets, making it well-suited for data analytics tasks. 
 
-This guide covers DuckDB with <Constant name="core" /> command-line interface (CLI). For dbt v2-specific DuckDB setup, refer to [DuckDB setup](/docs/local/connect-data-platform/duckdb-setup?version=2).
+This guide covers DuckDB with <Constant name="dbtv1" /> command-line interface (CLI). For dbt v2-specific DuckDB setup, refer to [DuckDB setup](/docs/local/connect-data-platform/duckdb-setup?version=2).
 
 This guide will demonstrate how to: 
 
@@ -47,16 +47,16 @@ You can learn more through high-quality [dbt Learn courses and workshops](https:
 
 ## Prerequisites
 
-- When using DuckDB with <Constant name="core" />, you'll need to use the CLI. Currently, DuckDB is not supported in <Constant name="dbt_platform" />.
+- When using DuckDB with <Constant name="dbtv1" />, you'll need to use the CLI. Currently, DuckDB is not supported in <Constant name="dbt_platform" />.
 - It's important that you know some basics of the terminal. In particular, you should understand `cd`, `ls` , and `pwd` to navigate through the directory structure of your computer easily.
 - You have a [GitHub account](https://github.com/join).
 - You have Python 3.12 or later. Earlier versions can fail when you install its `requirements.txt` (for example, `networkx` 3.7 needs Python 3.12 or later).
 
-## Set up DuckDB for <Constant name="core" />
+## Set up DuckDB for <Constant name="dbtv1" />
 
 This section will provide a step-by-step guide for setting up DuckDB for use in local (Mac and Windows) environments and web browsers.
 
-In the repository, there's a [`requirements.txt`](https://github.com/dbt-labs/jaffle_shop_duckdb/blob/duckdb/requirements.txt) file which is used to install <Constant name="core" />, DuckDB, and all other necessary dependencies. You can check this file to see what will be installed on your machine. It's typically located in the root directory of your project alongside other key files like `dbt_project.yml`. Otherwise, we will show you how in later steps.
+In the repository, there's a [`requirements.txt`](https://github.com/dbt-labs/jaffle_shop_duckdb/blob/duckdb/requirements.txt) file which is used to install <Constant name="dbtv1" />, DuckDB, and all other necessary dependencies. You can check this file to see what will be installed on your machine. It's typically located in the root directory of your project alongside other key files like `dbt_project.yml`. Otherwise, we will show you how in later steps.
 
 Below is an example of the `requirements.txt` file alongside other key files like `dbt_project.yml`:
 
@@ -97,7 +97,7 @@ For more information, refer to the [DuckDB setup](/docs/local/connect-data-platf
     ```
 
 
-3. Install <Constant name="core" /> and DuckDB in a virtual environment.
+3. Install <Constant name="dbtv1" /> and DuckDB in a virtual environment.
 
     <Expandable alt_header="Example for Mac" >
 
@@ -287,7 +287,7 @@ If you'd like to work with a larger selection of Jaffle Shop data, you can gener
 As you increase the number of years, it takes exponentially more time to generate the data because the Jaffle Shop stores grow in size and number. For a good balance of data size and time to build, dbt suggests a maximum of 6 years.
 ## Next steps
 
-Now that you have <Constant name="core" />, DuckDB, and the Jaffle Shop data up and running, you can explore dbt's capabilities. Refer to these materials to get a better understanding of dbt projects and commands:
+Now that you have <Constant name="dbtv1" />, DuckDB, and the Jaffle Shop data up and running, you can explore dbt's capabilities. Refer to these materials to get a better understanding of dbt projects and commands:
 
 - The [About projects](/docs/build/projects) page guides you through the structure of a dbt project and its components.
 - [dbt command reference](/reference/dbt-commands) explains the various commands available and what they do.
@@ -321,7 +321,7 @@ git push
 
 ### Schedule a job
 
-1. Ensure <Constant name="core" /> is installed and configured to connect to your DuckDB instance.
+1. Ensure <Constant name="dbtv1" /> is installed and configured to connect to your DuckDB instance.
 2. Create a dbt project and define your [`models`](/docs/build/models), [`seeds`](/reference/seed-properties), and [`tests`](/reference/commands/test).
 3. Use a scheduler such [Prefect](/docs/deploy/deployment-tools#prefect) to schedule your dbt runs. You can create a DAG (Directed Acyclic Graph) that triggers dbt commands at specified intervals.
 4. Write a script that runs your dbt commands, such as [`dbt run`](/reference/commands/run), `dbt test` and more so.
