@@ -80,7 +80,7 @@ The full list lives in website/release-note-areas.json.
 
 #### Orchestration and run status {#orchestration-and-run-status-december-2026}
 
-- **New:** The official <Constant name="dbt_platform" /> app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions there, then connect your workspace from **Account settings** in <Constant name="dbt_platform" />. Refer to [dbt job notifications for Slack](/docs/deploy/slack-job-notifications).
+- **New:** The official <Constant name="dbt_platform" /> app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions and then connect your workspace to <Constant name="dbt_platform"/>. Refer to [dbt job notifications for Slack](/docs/deploy/slack-job-notifications).
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
