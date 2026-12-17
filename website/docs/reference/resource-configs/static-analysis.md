@@ -215,9 +215,23 @@ Refer to the v2 concepts page for deeper discussion and visuals: [New concepts](
 
 Models that use a [custom materialization](/guides/create-new-materializations) follow the same `static_analysis` rules as any other model, whether you give the materialization a new name or reuse a built-in one like `table` or `incremental`. Downstream models follow the usual [cascading rules](#how-static-analysis-modes-cascade).
 
-If a custom materialization adds, renames, or retypes columns, <Constant name="dbtv2" /> can't predict those changes from the model's SQL. This mainly affects `strict`, which needs accurate upstream schemas. If you use `strict`, set `static_analysis: off` on the models that use that materialization.
+If a custom materialization adds, renames, or retypes columns, <Constant name="dbtv2" /> can't predict those changes from the model's SQL. This mainly affects `strict`, which needs accurate upstream schemas.
 
-Because `off` cascades, every downstream model also loses static analysis and the features that depend on it, such as column-level lineage and type checking. To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
+<VersionBlock firstVersion="2.1">
+You have two options:
+
+- **Declare the model's columns in YAML** using [`static_analysis_config: {schema_origin: local}`](/reference/resource-configs/static-analysis-config). Include every column the materialization produces, including any the SQL doesn't output directly. This preserves static analysis for the model and its downstream models.
+- **Disable static analysis** with `static_analysis: off` on the affected models. Because `off` cascades, every downstream model also loses static analysis.
+
+</VersionBlock>
+
+<VersionBlock lastVersion="2.0">
+
+Disable static analysis with `static_analysis: off` on the affected models. Because `off` cascades, every downstream model also loses static analysis.
+
+To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
+
+</VersionBlock>
 
 For more information, refer to [Custom materializations](/docs/build/about-static-analysis#custom-materializations).
 
@@ -463,3 +477,6 @@ snapshots:
 - [About static analysis](/docs/build/about-static-analysis)
 - [`--static-analysis` flag](/reference/global-configs/static-analysis-flag)
 - [Optimize static analysis for development and deployment](/best-practices/optimize-static-analysis-for-development-and-deployment)
+<VersionBlock firstVersion="2.1"> 
+- [`static_analysis_config` config](/reference/resource-configs/static-analysis-config)
+</VersionBlock>

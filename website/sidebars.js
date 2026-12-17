@@ -1453,6 +1453,7 @@ const sidebarSettings = {
             "reference/resource-configs/pre-hook-post-hook",
             "reference/resource-configs/schema",
             "reference/resource-configs/static-analysis",
+            "reference/resource-configs/static-analysis-config",
             "reference/resource-configs/tags",
             "reference/resource-configs/unique_key",
           ],
