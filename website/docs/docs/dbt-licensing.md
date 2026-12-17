@@ -14,7 +14,7 @@ dbt v2 has the following distributions today, all free to install and run.
 
 | Distribution | Package | Use it when |
 | --- | --- | --- |
-| <Constant name="fusion" /> | `dbt` | The recommended v2 experience. |
+| <Constant name="dbtv2" /> | `dbt` | The recommended v2 experience. |
 | dbt OSS | `dbt-oss` | Your organization has a strict requirement to use the Apache 2.0 open-source runtime |
 
 </SimpleTable>
@@ -23,28 +23,28 @@ If you have a older project that isn’t ready to move to v2, continue using v1.
 
 ## Which one should I use?
 
-For most people: <Constant name="fusion" />. It has more [capabilities](/docs/dbt/supported-features) out of the box than the open source v2 &mdash; including a built-in high-performance SQL linter &mdash; even if you never create a dbt account.
+For most people: <Constant name="dbtv2" />. It has more [capabilities](/docs/dbt/supported-features) out of the box than the open source v2 &mdash; including a built-in high-performance SQL linter &mdash; even if you never create a dbt account.
 
-We recommend everyone to just [install dbt](/docs/local/install-dbt) and get <Constant name="fusion" /> by default.
+We recommend everyone to just [install dbt](/docs/local/install-dbt) and get <Constant name="dbtv2" /> by default.
 
 Typically you'd choose the open source installation directly only if you're in one of two specific situations: 
 1. Your organization's license policy requires a strict open-source distribution
 2. You're building something custom on top of the OSS code itself. 
 
-Already running <Constant name="core_v1" />? You don't have to move to v2 &mdash; it's still fully supported. Over time, new capabilities will land in v2 only, so most people will eventually want to [upgrade](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
+Already running <Constant name="dbtv1" />? You don't have to move to v2 &mdash; it's still fully supported. Over time, new capabilities will land in v2 only, so most people will eventually want to [upgrade](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
 
 To check which distribution you're using, run `dbt --version` in the command line.
 
 ## What changed, and what didn't
 
 **Changed:**
-- v2 is available through two distributions: <Constant name="fusion" /> and dbt OSS.
+- v2 is available through two distributions: <Constant name="dbtv2" /> and dbt OSS.
 - dbt OSS, the Apache 2.0 open-source distribution for v2, is powered by the shared Rust engine code and is now available in `dbt-oss`.
 - dbt v2 builds on dbt OSS and extends it with additional proprietary capabilities under the dbt Product Licensing Agreement.
 
 **Unchanged:**
-- <Constant name="core_v1" /> is still fully available and still Apache 2.0.
-- <Constant name="fusion" /> is still completely free to use, with some features unlocked when you sign in to a dbt platform account on [any plan](https://www.getdbt.com/pricing). A dbt platform account isn't required for any distribution.
+- <Constant name="dbtv1" /> is still fully available and still Apache 2.0.
+- <Constant name="dbtv2" /> is still completely free to use, with some features unlocked when you sign in to a dbt platform account on [any plan](https://www.getdbt.com/pricing). A dbt platform account isn't required for any distribution.
 - Contributing to dbt is still open to everyone.
 
 
@@ -54,11 +54,11 @@ To check which distribution you're using, run `dbt --version` in the command lin
 
 dbt v1 is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). It's fully supported and free to install and run.
 
-Typically, you'd use <Constant name="core_v1" /> if you're managing older projects and aren't yet ready to [upgrade to v2](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
+Typically, you'd use <Constant name="dbtv1" /> if you're managing older projects and aren't yet ready to [upgrade to v2](/docs/dbt-versions/upgrade-dbt-platform-version?version=2.0#dbt-v2).
 
 ### What's v2?
 
-dbt v2 introduces a shared Rust runtime available through two free distributions: the Apache 2.0 open-source distribution, and <Constant name="fusion" />, which builds on the open source offering with more capabilities out of the box. Over time, new capabilities will land in v2 only, so most people will eventually want to upgrade when possible.
+dbt v2 introduces a shared Rust runtime available through two free distributions: the Apache 2.0 open-source distribution, and <Constant name="dbtv2" />, which builds on the open source offering with more capabilities out of the box. Over time, new capabilities will land in v2 only, so most people will eventually want to upgrade when possible.
 
 When you're ready to upgrade to v2, check out the [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) for guidance.
 
@@ -66,7 +66,7 @@ When you're ready to upgrade to v2, check out the [Upgrade to v2](/docs/dbt-vers
 
 ## Licensing details
 
-[<Constant name="core" />](https://github.com/dbt-labs/dbt) is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). <Constant name="fusion" /> is proprietary to Fivetran, made available under the [dbt Product Licensing Agreement](https://www.getdbt.com/dbt-product-license-agreement).
+[<Constant name="dbtv1" />](https://github.com/dbt-labs/dbt) is released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0). <Constant name="dbtv2" /> is proprietary to Fivetran, made available under the [dbt Product Licensing Agreement](https://www.getdbt.com/dbt-product-license-agreement).
 
 For the full breakdown of what's permitted under each license &mdash; source visibility, contributions, modifications, self-hosting, and redistribution &mdash; see the [dbt Licensing FAQ](https://www.getdbt.com/licenses-faq).
 
