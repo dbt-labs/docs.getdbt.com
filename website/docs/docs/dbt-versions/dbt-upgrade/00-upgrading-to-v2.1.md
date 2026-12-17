@@ -56,6 +56,10 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
 
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
+### Snowflake dynamic table SQL updates
+
+In dbt v2.1, you can update Snowflake [dynamic table](/reference/resource-configs/snowflake-dynamic-tables) SQL definitions during `dbt run` without `--full-refresh` by setting the [`snowflake_dynamic_table_create_or_alter`](/reference/global-configs/snowflake-changes#the-snowflake_dynamic_table_create_or_alter-flag) flag to `true` in `dbt_project.yml` (default `false`). When enabled, <Constant name="dbt" /> syncs native and Snowflake-managed Iceberg dynamic tables in place with `CREATE OR ALTER`, keeping existing privileges, policies, and tags attached.
+
 ### Experimental features
 #### Test agents with dbt evals <Lifecycle status="Experimental" />
 
