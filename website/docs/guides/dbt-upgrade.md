@@ -18,9 +18,9 @@ import SaoDeprecated from '/snippets/_sao-deprecated.md';
 
 ## Introduction 
 
-<Constant name="fusion_engine" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="fusion" /> is a new version, and moving to it is the same as upgrading between <Constant name="core" /> versions in the <Constant name="dbt_platform" />. Once your project is <Constant name="fusion" /> ready, it's only a matter of pulling a few levers to make the move, but you have some flexibility in how you do so, especially in your development environments. 
+<Constant name="dbtv2" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="dbtv2" /> is a new version, and moving to it is the same as upgrading between <Constant name="dbtv1" /> versions in the <Constant name="dbt_platform" />. Once your project is <Constant name="dbtv2" /> ready, it's only a matter of pulling a few levers to make the move, but you have some flexibility in how you do so, especially in your development environments. 
 
-Once you complete the <Constant name="fusion" /> migration, your team will benefit from:
+Once you complete the <Constant name="dbtv2" /> migration, your team will benefit from:
 
 - ⚡ Up to 30x faster parsing and compilation
 - 💰 30%+ reduction in warehouse costs (with [dbt State](/docs/deploy/dbt-state-about))
@@ -35,23 +35,23 @@ Before upgrading your development environment, confirm:
 - Your project must be using a supported adapter and auth method.    
     <FusionAdapters/>
 - You have a developer license in <Constant name="dbt_platform" />
-- <Constant name="fusion" /> has been enabled for your account
+- <Constant name="dbtv2" /> has been enabled for your account
 - You have appropriate permissions to modify environments (see [Assign upgrade access](https://docs.getdbt.com/guides/upgrade-to-v2?step=3#assign-upgrade-access-optional) if restricted)
 
 
 ## Upgrade your development environment
 
-With your project prepared and tested on the **v1 Latest** release track, you're ready to upgrade your development environment to <Constant name="fusion" />. The <Constant name="dbt_platform" /> provides a guided upgrade assistant that walks you through the process and helps validate your project is <Constant name="fusion" /> ready.
+With your project prepared and tested on the **v1 Latest** release track, you're ready to upgrade your development environment to <Constant name="dbtv2" />. The <Constant name="dbt_platform" /> provides a guided upgrade assistant that walks you through the process and helps validate your project is <Constant name="dbtv2" /> ready.
 
 :::tip Start with development
 
-Always upgrade your development environment first before moving to production. This lets you and your team test <Constant name="fusion" /> in a safe environment and address any issues before they affect production workflows.
+Always upgrade your development environment first before moving to production. This lets you and your team test <Constant name="dbtv2" /> in a safe environment and address any issues before they affect production workflows.
 
 :::
 
 ### Assign upgrade access (optional)
 
-The <Constant name="fusion" /> upgrade assistant is controlled by two account-level settings. An [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) must first enable the readiness experience, and can optionally restrict which users can execute the upgrade.
+The <Constant name="dbtv2" /> upgrade assistant is controlled by two account-level settings. An [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) must first enable the readiness experience, and can optionally restrict which users can execute the upgrade.
 
 #### Enable the dbt v2 readiness experience
 
@@ -84,7 +84,7 @@ For more details on access control, see [Assign access to upgrade](/docs/dbt-ver
 
 ### Step 1: Start the upgrade assistant
 
-Launch the <Constant name="fusion" /> upgrade workflow from your project:
+Launch the <Constant name="dbtv2" /> upgrade workflow from your project:
 
 1. Log into <Constant name="dbt_platform" /> and navigate to your project.
 2. From the project homepage or sidebar, click **Start dbt v2 upgrade** or **Get started**.
@@ -108,7 +108,7 @@ Even if you resolved deprecations in Part 1, run a final check to ensure nothing
 
 :::info Inconsistent dbt v2 warnings and `dbt-autofix` logs
 
-You may see <Constant name="fusion" /> deprecation warnings about packages not being compatible with <Constant name="fusion" />, while `dbt autofix` indicates they are compatible. Use `dbt autofix` as the source of truth because it has additional context that <Constant name="fusion" /> warnings don't have yet. This conflict is temporary and will be resolved as soon as we implement and roll out `dbt-autofix`'s enhanced compatibility detection to <Constant name="fusion" /> warnings. 
+You may see <Constant name="dbtv2" /> deprecation warnings about packages not being compatible with <Constant name="dbtv2" />, while `dbt autofix` indicates they are compatible. Use `dbt autofix` as the source of truth because it has additional context that <Constant name="dbtv2" /> warnings don't have yet. This conflict is temporary and will be resolved as soon as we implement and roll out `dbt-autofix`'s enhanced compatibility detection to <Constant name="dbtv2" /> warnings. 
 
 :::
 
@@ -133,29 +133,29 @@ If the autofix tool can't resolve all deprecations automatically, you'll need to
 
 :::
 
-### Step 4: Enable <Constant name="fusion" />
+### Step 4: Enable <Constant name="dbtv2" />
 
 After you resolve all deprecations, upgrade your development environment:
 
-1. Click the **Enable <Constant name="fusion" />** button at the top of the <Constant name="studio_ide" />.
+1. Click the **Enable <Constant name="dbtv2" />** button at the top of the <Constant name="studio_ide" />.
 2. Confirm the upgrade when prompted.
 3. Wait for the environment to update (this typically takes just a few seconds).
 
-Your development environment is now running on <Constant name="fusion" />!
+Your development environment is now running on <Constant name="dbtv2" />!
 
 ### Step 5: Restart the IDE
 
-After upgrading, all users need to restart their IDE to connect to the new <Constant name="fusion" />-powered environment:
+After upgrading, all users need to restart their IDE to connect to the new <Constant name="dbtv2" />-powered environment:
 
 1. If you're currently in the <Constant name="studio_ide" />, refresh your browser window.
 2. Notify your team members that they also need to restart their IDEs.
 
 ### Step 6: Verify the upgrade
 
-Confirm your development environment is running <Constant name="fusion" />:
+Confirm your development environment is running <Constant name="dbtv2" />:
 
 1. Open or create a dbt model file in the <Constant name="studio_ide" />.
-2. Look for <Constant name="fusion" />-powered [features](/docs/dbt/supported-features#what-you-get-with-v2):
+2. Look for <Constant name="dbtv2" />-powered [features](/docs/dbt/supported-features#what-you-get-with-v2):
    - Faster parsing and compilation times
    - Enhanced SQL validation and error messages
    - Improved autocomplete functionality
@@ -177,15 +177,15 @@ Before declaring victory, test your typical development workflows:
 
 :::tip Share feedback
 
-If you encounter any unexpected behavior or have feedback about the <Constant name="fusion" /> experience, share it with your account team or [dbt Support](/docs/dbt-support).
+If you encounter any unexpected behavior or have feedback about the <Constant name="dbtv2" /> experience, share it with your account team or [dbt Support](/docs/dbt-support).
 
 :::
 
 ### What about production?
 
-Your development environment is now on <Constant name="fusion" />, but your production environment and deployment jobs are still running on <Constant name="core" />. This is intentional as it gives you and your team time to:
+Your development environment is now on <Constant name="dbtv2" />, but your production environment and deployment jobs are still running on <Constant name="dbtv1" />. This is intentional as it gives you and your team time to:
 
-- Test <Constant name="fusion" /> thoroughly in development.
+- Test <Constant name="dbtv2" /> thoroughly in development.
 - Build confidence in the new engine.
 - Identify and resolve any project-specific issues.
 - Train team members on any workflow changes.
@@ -194,12 +194,12 @@ When you're ready to upgrade production, you'll update your deployment environme
 
 ## Upgrade staging and intermediate environments
 
-After successfully upgrading and testing your development environment, the next step is upgrading your staging or other intermediate deployment environments. These environments serve as a critical validation layer before promoting <Constant name="fusion" /> to production, allowing you to test with production-like data and workflows while limiting risk.
+After successfully upgrading and testing your development environment, the next step is upgrading your staging or other intermediate deployment environments. These environments serve as a critical validation layer before promoting <Constant name="dbtv2" /> to production, allowing you to test with production-like data and workflows while limiting risk.
 
 :::tip Why upgrade staging first?
 
 Staging environments provide:
-- A final validation layer for <Constant name="fusion" /> with production-scale data
+- A final validation layer for <Constant name="dbtv2" /> with production-scale data
 - The ability to test scheduled jobs and deployment workflows
 - An opportunity to verify integrations and downstream dependencies
 - A safe environment to identify performance characteristics before production
@@ -210,7 +210,7 @@ Staging environments provide:
 
 A [staging environment](/docs/deploy/deploy-environments#staging-environment) is a deployment environment that mirrors your production setup but uses non-production data or limited access credentials. It enables your team to test deployment workflows, scheduled jobs, and data transformations without affecting production systems.
 
-If you don't have a staging environment yet, consider creating one before upgrading production to <Constant name="fusion" />. It provides an invaluable testing ground.
+If you don't have a staging environment yet, consider creating one before upgrading production to <Constant name="dbtv2" />. It provides an invaluable testing ground.
 
 ### Step 1: Navigate to environment settings
 
@@ -226,7 +226,7 @@ Access the settings for your staging or intermediate environment:
 
 ### Step 2: Update the dbt version
 
-Change your staging environment to use the <Constant name="fusion" /> release track:
+Change your staging environment to use the <Constant name="dbtv2" /> release track:
 
 1. In the environment settings, scroll to the **dbt version** section.
 2. Click the **dbt version** dropdown menu.
@@ -235,11 +235,11 @@ Change your staging environment to use the <Constant name="fusion" /> release tr
 
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/platform-upgrading-dbt-versions/upgrade-v2.png" width="90%" title="Select v2 Stable from the dbt version dropdown"/>
 
-Your staging environment is now configured to use <Constant name="fusion" />! Any jobs associated with this environment will use <Constant name="fusion" /> on their next run.
+Your staging environment is now configured to use <Constant name="dbtv2" />! Any jobs associated with this environment will use <Constant name="dbtv2" /> on their next run.
 
 ### Step 3: Run a test job
 
-Validate that <Constant name="fusion" /> works correctly in your staging environment by running a job:
+Validate that <Constant name="dbtv2" /> works correctly in your staging environment by running a job:
 
 1. From the **Environments** page, click on your staging environment.
 2. Select an existing job or click **Create job** to make a new one.
@@ -253,7 +253,7 @@ If you have scheduled jobs in your staging environment, monitor their next sched
 1. Navigate to **Deploy** → **Jobs** and filter to your staging environment.
 2. Wait for scheduled jobs to run automatically (or trigger them manually).
 3. Review job run history for any unexpected failures or warnings.
-4. Compare run times to previous <Constant name="core" /> runs. You should see significant improvements.
+4. Compare run times to previous <Constant name="dbtv1" /> runs. You should see significant improvements.
 
 ### Step 5: Validate integrations and dependencies
 
@@ -292,11 +292,11 @@ Don't rush this phase. Thorough testing in staging prevents production disruptio
 
 ## Upgrade your production environment
 
-Congratulations! You've successfully upgraded development and staging environments and you're now ready for the final step: upgrading your production environment to <Constant name="fusion_engine" />.
+Congratulations! You've successfully upgraded development and staging environments and you're now ready for the final step: upgrading your production environment to <Constant name="dbtv2" />.
 
 :::caution Production environment upgrade considerations
 
-Upgrading production is a critical operation. While <Constant name="fusion" /> is production ready and has been thoroughly tested in your dev and staging environments, follow these best practices:
+Upgrading production is a critical operation. While <Constant name="dbtv2" /> is production ready and has been thoroughly tested in your dev and staging environments, follow these best practices:
 - Plan the upgrade during a low-traffic window to minimize impact.
 - Notify stakeholders about the maintenance window.
 - Have a rollback plan ready (reverting to **v1 Latest** release track).
@@ -328,7 +328,7 @@ Access your production environment configuration:
 
 ### Step 3: Upgrade to v2 Stable
 
-Update your production environment to use <Constant name="fusion" />:
+Update your production environment to use <Constant name="dbtv2" />:
 
 1. In the environment settings, scroll to the **dbt version** section.
 2. Click the **dbt version** dropdown menu.
@@ -338,7 +338,7 @@ Update your production environment to use <Constant name="fusion" />:
 
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/platform-upgrading-dbt-versions/upgrade-v2.png" width="90%" title="Select v2 Stable for production"/>
 
-Your production environment is now running on <Constant name="fusion" />!
+Your production environment is now running on <Constant name="dbtv2" />!
 
 ### Step 4: Run an immediate test job
 
@@ -386,12 +386,12 @@ Ensure all systems dependent on your production data still function correctly:
 
 ### Step 8: Update any remaining jobs with version overrides
 
-Some jobs might have [version overrides](/docs/dbt-versions/upgrade-dbt-platform-version#override-dbt-version) set from earlier testing. Now that production is on <Constant name="fusion" />, remove these overrides:
+Some jobs might have [version overrides](/docs/dbt-versions/upgrade-dbt-platform-version#override-dbt-version) set from earlier testing. Now that production is on <Constant name="dbtv2" />, remove these overrides:
 
 1. Navigate to **Orchestration** → **Jobs**.
 2. Review each job's settings.
 3. If a job has a version override (showing in the **dbt version** section), click **Edit**.
-4. Remove the override to let the job inherit the environment's <Constant name="fusion" /> setting.
+4. Remove the override to let the job inherit the environment's <Constant name="dbtv2" /> setting.
 5. Click **Save**.
 
 ### Rollback procedure
@@ -402,17 +402,17 @@ If you encounter critical issues in production, you can revert your dbt version:
 2. Click **Edit**.
 3. Change **dbt version** from **v2 Stable** back to **v1 Latest**.
 4. Click **Save**.
-5. Jobs will use <Constant name="core" /> on their next run.
+5. Jobs will use <Constant name="dbtv1" /> on their next run.
 
 :::info Rollback impact
 
-Rolling back to **v1 Latest** will disable <Constant name="fusion" />-specific features. Only rollback if you're experiencing production-critical issues.
+Rolling back to **v1 Latest** will disable <Constant name="dbtv2" />-specific features. Only rollback if you're experiencing production-critical issues.
 
 :::
 
 ## dbt lint
 
-Now that your project is running on <Constant name="fusion" />, you have access to `dbt lint`. The `lint` command is a high-performance SQL linter built into <Constant name="fusion" />. It is SQLFluff-compatible: it reads your existing `.sqlfluff` config file, uses the same rule codes (for example, `CP01`, `RF03`), and respects `-- noqa` suppression comments. Compatible does not mean identical. For parity expectations, refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
+Now that your project is running on <Constant name="dbtv2" />, you have access to `dbt lint`. The `lint` command is a high-performance SQL linter built into <Constant name="dbtv2" />. It is SQLFluff-compatible: it reads your existing `.sqlfluff` config file, uses the same rule codes (for example, `CP01`, `RF03`), and respects `-- noqa` suppression comments. Compatible does not mean identical. For parity expectations, refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
 
 ### Basic usage
 
@@ -436,17 +436,17 @@ See the [`dbt lint` reference](/reference/commands/lint?version=2.0) for the ful
 
 🎉 Congratulations!
 
-You've successfully upgraded your entire dbt platform project to <Constant name="fusion" />!
+You've successfully upgraded your entire dbt platform project to <Constant name="dbtv2" />!
 
 For your next steps:
 
 - **Optimize further**: Explore [dbt State configurations](/reference/resource-configs/dbt-state-configs) to fine-tune refresh intervals.
 - **Monitor savings**: Use [Cost Insights](/docs/explore/cost-insights) to track models built vs. reused.
-- **Train your team**: Share <Constant name="fusion" /> features and best practices with your team.
-- **Explore new features**: Check out column-level lineage, live CTE previews, and other <Constant name="fusion" />-powered capabilities.
+- **Train your team**: Share <Constant name="dbtv2" /> features and best practices with your team.
+- **Explore new features**: Check out column-level lineage, live CTE previews, and other <Constant name="dbtv2" />-powered capabilities.
 
 :::tip Share your success
 
-We'd love to hear about your <Constant name="fusion" /> upgrade experience! Share feedback with your account team or join the [dbt Community Slack](https://www.getdbt.com/community/join-the-community/) to discuss <Constant name="fusion" /> with other users.
+We'd love to hear about your <Constant name="dbtv2" /> upgrade experience! Share feedback with your account team or join the [dbt Community Slack](https://www.getdbt.com/community/join-the-community/) to discuss <Constant name="dbtv2" /> with other users.
 
 :::
