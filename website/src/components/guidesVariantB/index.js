@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Hero from '@site/src/components/hero';
 import SearchInput from '@site/src/components/searchInput';
+import getSvgIcon from '@site/src/utils/get-svg-icon';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y } from 'swiper/modules';
 import 'swiper/css';
@@ -33,6 +34,20 @@ const URL_PARAMS = {
   topic: 'topic',
   platform: 'platform',
   version: 'dbt',
+};
+
+// Favorites live in the browser, under the same key the current guides page
+// and each guide's own star use, so a starred guide is starred everywhere.
+const FAVORITES_KEY = 'favoriteGuides';
+const FavoritesContext = createContext(null);
+
+const readFavorites = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
 };
 
 const readParam = (key) => {
@@ -85,18 +100,37 @@ function FilterGroup({ legend, options, selected, counts, onToggle, limit }) {
 // One guide as a small card. Topics and search or filter results both use it,
 // so a guide looks the same wherever it shows up.
 function GuideCard({ guide, band }) {
+  const favorites = useContext(FavoritesContext);
+  const isFavorite = favorites.ids.includes(guide.id);
+
   return (
-    <Link
-      to={`/guides/${guide.id}`}
-      className={styles.card}
-      data-guides-band={band}
-    >
-      <span className={styles.cardTitle}>{guide.title}</span>
-      {guide.description && (
-        <span className={styles.cardText}>{guide.description}</span>
-      )}
-      {guide.level && <span className={styles.level}>{guide.level}</span>}
-    </Link>
+    <div className={styles.cardWrap}>
+      <Link
+        to={`/guides/${guide.id}`}
+        className={styles.card}
+        data-guides-band={band}
+      >
+        <span className={styles.cardTitle}>{guide.title}</span>
+        {guide.description && (
+          <span className={styles.cardText}>{guide.description}</span>
+        )}
+        {guide.level && <span className={styles.level}>{guide.level}</span>}
+      </Link>
+      {/* Sits beside the link, not inside it, so the star is its own button. */}
+      <button
+        type="button"
+        className={`${styles.favorite} ${isFavorite ? styles.favorited : ''}`}
+        aria-pressed={isFavorite}
+        aria-label={
+          isFavorite
+            ? `Remove ${guide.title} from favorites`
+            : `Add ${guide.title} to favorites`
+        }
+        onClick={() => favorites.toggle(guide.id)}
+      >
+        {getSvgIcon('fa-star')}
+      </button>
+    </div>
   );
 }
 
@@ -111,16 +145,17 @@ function TopicSection({ section, onViewAll }) {
     setEdges({ start: instance.isBeginning, end: instance.isEnd });
 
   const canMove = !(edges.start && edges.end);
+  const Heading = section.heading || 'h3';
 
   return (
     <div className={styles.topic} id={`guides-topic-${section.key}`}>
       <div className={styles.topicHeader}>
         <div>
-          <h3>{section.title}</h3>
+          <Heading>{section.title}</Heading>
           {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
         </div>
         <div className={styles.topicNav}>
-          {section.guides.length > ROW_SIZE && (
+          {onViewAll && section.guides.length > ROW_SIZE && (
             <button
               type="button"
               className={styles.textButton}
@@ -177,7 +212,7 @@ function TopicSection({ section, onViewAll }) {
       >
         {section.guides.map((guide) => (
           <SwiperSlide key={guide.id} className={styles.slide}>
-            <GuideCard guide={guide} band="all" />
+            <GuideCard guide={guide} band={section.band || 'all'} />
           </SwiperSlide>
         ))}
       </Swiper>
@@ -195,6 +230,28 @@ function GuidesVariantB({ quickstartData }) {
   const [platforms, setPlatforms] = useState([]);
   const [versions, setVersions] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState([]);
+
+  // Favorites are read after load, since the server has no browser storage.
+  useEffect(() => {
+    setFavoriteIds(readFavorites());
+  }, []);
+
+  const favoritesValue = useMemo(
+    () => ({
+      ids: favoriteIds,
+      toggle: (id) => {
+        // Start from storage, in case another tab changed it.
+        const stored = readFavorites();
+        const next = stored.includes(id)
+          ? stored.filter((item) => item !== id)
+          : [...stored, id];
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+        setFavoriteIds(next);
+      },
+    }),
+    [favoriteIds]
+  );
 
   // Normalize guide data once. Group, topics, and order come from each
   // guide's own frontmatter: guide_group, guide_platforms,
@@ -317,6 +374,12 @@ function GuidesVariantB({ quickstartData }) {
     guides: guides.filter((guide) => guide.group === group.key),
   })).filter((section) => section.guides.length > 0);
 
+  // Starred guides, newest first, as a row above everything else.
+  const favoriteGuides = [...favoriteIds]
+    .reverse()
+    .map((id) => byId[id])
+    .filter(Boolean);
+
   // "View all" on a topic row: tick that topic so its guides show as a grid.
   const viewAll = (key) => {
     setTopics([key]);
@@ -433,6 +496,7 @@ function GuidesVariantB({ quickstartData }) {
           </div>
         </aside>
 
+        <FavoritesContext.Provider value={favoritesValue}>
         <div className={styles.main}>
         {hasFilters ? (
           <section aria-labelledby="guides-results">
@@ -453,6 +517,23 @@ function GuidesVariantB({ quickstartData }) {
           </section>
         ) : (
           <>
+            {favoriteGuides.length > 0 && (
+              <section aria-label="Your favorites">
+                <TopicSection
+                  // A new row when the list changes, so the swiper starts fresh.
+                  key={favoriteGuides.map((guide) => guide.id).join(',')}
+                  section={{
+                    key: 'favorites',
+                    title: 'Your favorites',
+                    blurb: 'Guides you starred. Select a star again to remove it.',
+                    heading: 'h2',
+                    band: 'favorites',
+                    guides: favoriteGuides,
+                  }}
+                />
+              </section>
+            )}
+
             <section className={styles.startBand} aria-labelledby="guides-start">
               <h2 id="guides-start">New to dbt? Pick a quickstart</h2>
               <div className={styles.tiles}>
@@ -487,6 +568,7 @@ function GuidesVariantB({ quickstartData }) {
           </>
         )}
         </div>
+        </FavoritesContext.Provider>
       </div>
     </Layout>
   );
