@@ -84,7 +84,7 @@ For most development workflows, you can move between the two surfaces freely. Us
 
 **Explore only** works differently from the other three modes, so it gets its own walkthrough.
 
-### Ask questions in Explore mode
+### Ask about your data {#ask-questions-in-explore-mode}
 
 Explore mode queries with your personal warehouse credentials. If you don't have any, it falls back to the project's [analytics credential](/docs/platform/wizard-read-only-users#set-up-analytics-credentials), a shared credential an admin sets up. This is how [read-only users](/docs/platform/wizard-read-only-users) query without their own credentials. If neither exists, <Constant name="wizard" /> asks you to set up credentials or contact an admin.
 
