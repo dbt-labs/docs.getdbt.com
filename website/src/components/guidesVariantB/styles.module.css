@@ -8,6 +8,7 @@
   --guides-border: var(--border-neutral-tertiary);
   --guides-surface: var(--bg-surface-default);
   --guides-hover: var(--bg-neutral-tertiary-hover);
+  --guides-star: #9ca3af;
 }
 
 [data-theme='dark'] .page,
@@ -17,6 +18,7 @@
   --guides-border: var(--border-inverse-tertiary);
   --guides-surface: var(--bg-surface-inverse);
   --guides-hover: rgba(255, 255, 255, 0.06);
+  --guides-star: #6b7280;
 }
 
 .container {
@@ -350,6 +352,13 @@
   line-height: 1.3;
 }
 
+/* The favorites row sits above the page's other sections, so it gets their heading size. */
+.topic h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
 .topicBlurb {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
@@ -371,6 +380,14 @@
 
 .cards li {
   display: flex;
+}
+
+/* Holds the card link and its favorite star side by side in the same box. */
+.cardWrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .card {
@@ -400,9 +417,41 @@
 }
 
 .cardTitle {
+  /* Room for the favorite star. */
+  padding-right: 1.75rem;
   font-family: var(--ifm-heading-font-family);
   font-weight: 600;
   line-height: 1.3;
+}
+
+/* Favorite star: same star and orange as the current guides page. */
+.favorite {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--guides-star);
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.favorite svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.favorite:hover,
+.favorite.favorited {
+  color: var(--color-transform-orange-600);
 }
 
 .cardText {
