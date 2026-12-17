@@ -8,6 +8,7 @@ hoverSnippet: Use strict static analysis in development and baseline in deployme
 ---
 
 import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
+import LocalSetup from '/snippets/_static-analysis-config-local-setup.md';
 
 <FusionLifecycle />
 
@@ -69,8 +70,21 @@ Then set the variable per environment:
 
 For more information about `env_var`, refer to [About env_var](/reference/dbt-jinja-functions/env_var) and [Environment variables](/docs/environment-variables).
 
+<VersionBlock firstVersion="2.1">
+
+## Run CI without a warehouse connection <Lifecycle status="beta" />
+
+Using `baseline` in deployment eliminates warehouse schema downloads, but you may want to run static analysis commands with no warehouse connection at all. If your CI environment has no warehouse credentials, you can declare column names and data types in YAML and tell dbt to use those declarations instead of fetching from the warehouse.
+
+<LocalSetup />
+
+</VersionBlock>
+
 ## Related docs
 
 - [About static analysis](/docs/build/about-static-analysis)
 - [`static_analysis` config](/reference/resource-configs/static-analysis)
 - [`--static-analysis` flag](/reference/global-configs/static-analysis-flag)
+<VersionBlock firstVersion="2.1" > 
+- [`static_analysis_config` config](/reference/resource-configs/static-analysis-config)
+</VersionBlock>
