@@ -38,9 +38,9 @@ Configure your project to use a different dbt version than what's configured in 
 5. (Optional) Verify that <Constant name="dbt" /> will use your override setting to build the project by invoking a `dbt build` command in the <Constant name="studio_ide" />'s command bar. Expand the **System Logs** section and find the output's first line. It should begin with `Running with dbt=` and list the version <Constant name="dbt" /> is using. <br /><br />
    For users on Release tracks, the output will display `Running dbt...` instead of a specific version, reflecting the flexibility and continuous automatic updates provided by the release track functionality.
 
-## <Constant name="fusion_engine" /> {#dbt-v2}
+## <Constant name="dbtv2" /> {#dbt-v2}
 
-dbt Labs has introduced the new [<Constant name="fusion_engine" />](/docs/introduction), a ground-up rebuild of dbt. This is currently generally available for Snowflake, BigQuery, Redshift, and Databricks projects. It is in preview for other supported adapters on the <Constant name="dbt_platform" />. Eligible customers can update environments to <Constant name="fusion" /> using the same workflows as v1.x, but remember:
+dbt Labs has introduced the new [<Constant name="dbtv2" />](/docs/introduction), a ground-up rebuild of dbt. This is currently generally available for Snowflake, BigQuery, Redshift, and Databricks projects. It is in preview for other supported adapters on the <Constant name="dbt_platform" />. Eligible customers can update environments to <Constant name="dbtv2" /> using the same workflows as v1.x, but remember:
 - If you don't see the **v2 Stable** release track as an option, you should check with your dbt Labs account team about eligibility.
 - To increase the compatibility of your project, update all jobs and environments to the **v1 Latest** release track and read more about the changes in our [upgrade guide](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 - Make sure you're using a [supported adapter](/docs/platform/connect-data-platform/about-connections?version=2.0) and authentication method:
@@ -50,9 +50,9 @@ dbt Labs has introduced the new [<Constant name="fusion_engine" />](/docs/introd
 
   <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/platform-upgrading-dbt-versions/upgrade-v2.png" width="90%" title="Upgrade to v2 in your environment settings." />
 
-### Upgrading environments to <Constant name="fusion" />
+### Upgrading environments to <Constant name="dbtv2" />
 
-When you're ready to upgrade your project(s) to <Constant name="fusion_engine" />, there are some tools available to you in the dbt platform UI to help you get started. The <Constant name="fusion" /> upgrade assistant will step you through the process of preparing and upgrading your projects. 
+When you're ready to upgrade your project(s) to <Constant name="dbtv2" />, there are some tools available to you in the dbt platform UI to help you get started. The <Constant name="dbtv2" /> upgrade assistant will step you through the process of preparing and upgrading your projects. 
 
   <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/v2-upgrade-gui.png" width="60%" title="The v2 upgrade assistant."/>
 
@@ -61,18 +61,18 @@ When you're ready to upgrade your project(s) to <Constant name="fusion_engine" /
 To take advantage of the upgrade assistant and other upgrade tools, you'll need to meet the following prerequisites:
 - Your dbt project must be updated to use the **v1 Latest** release track.
 - You must have a `developer` license.
-- You must have the proper [permissions set](/docs/platform/manage-access/enterprise-permissions) to execute individual upgrade tasks. Migrating to <Constant name="fusion" /> is a multi-step process and some of these steps may be repeated across projects by different users:
+- You must have the proper [permissions set](/docs/platform/manage-access/enterprise-permissions) to execute individual upgrade tasks. Migrating to <Constant name="dbtv2" /> is a multi-step process and some of these steps may be repeated across projects by different users:
 
 | Upgrade task | Required permission(s) | Supported permission sets |
 |---------|------------------------|-----------------------------|
 | Enable dbt v2 access (triggers migration flows) | dbt v2 readiness: `write` <br></br> Projects: `write` | Admin, Account Admin, and anyone assigned the v2 Migration Admin set, provided their base role also has `write` access to projects |
 | View dbt v2 readiness and job eligibility | dbt v2 readiness: `read` | Developer, Admin, Member, Account Admin, v2 Migration Admin |
-| **Run once on <Constant name="fusion" />** job action | Runs: `write` | Job Admin, Job Runner, Admin, Member, Project Creator, Account Admin |
+| **Run once on <Constant name="dbtv2" />** job action | Runs: `write` | Job Admin, Job Runner, Admin, Member, Project Creator, Account Admin |
 | Enable **v2 Stable** for an environment | Environments: `write` | Job Admin, Admin, Member, Project Creator, Account Admin |
 
 #### Assign access to upgrade
 
-The <Constant name="fusion" /> readiness & upgrade flow are controlled by two account-level settings that an admin must configure.
+The <Constant name="dbtv2" /> readiness & upgrade flow are controlled by two account-level settings that an admin must configure.
 
 Step 1: Enable dbt v2 readiness features (required)
 
@@ -83,37 +83,37 @@ The upgrade assistant and readiness panel only appear after enabling this settin
 3. Click the box next to **Enable dbt v2 readiness & upgrade features**.
 4. Click **Save**.
 
-Once enabled, all admins and developers can see each project's v2 readiness status and which jobs are eligible or ineligible for <Constant name="fusion" />. Admins can also initiate the <Constant name="fusion" /> upgrade from development environments, environment settings, and job settings (subject to existing user permissions). Developer-licensed users will have access to debug tools to help make projects <Constant name="fusion" /> eligible in both development and production environments.
+Once enabled, all admins and developers can see each project's v2 readiness status and which jobs are eligible or ineligible for <Constant name="dbtv2" />. Admins can also initiate the <Constant name="dbtv2" /> upgrade from development environments, environment settings, and job settings (subject to existing user permissions). Developer-licensed users will have access to debug tools to help make projects <Constant name="dbtv2" /> eligible in both development and production environments.
 
 Step 2: Restrict upgrade access (optional, Enterprise/Enterprise+ only)
 
-By default, all admins and developer-licensed users can access the <Constant name="fusion" /> readiness & upgrade flow. To restrict upgrade execution to users with the `v2 Migration Admin` permission set, enable this additional setting. From your **Account settings**:
+By default, all admins and developer-licensed users can access the <Constant name="dbtv2" /> readiness & upgrade flow. To restrict upgrade execution to users with the `v2 Migration Admin` permission set, enable this additional setting. From your **Account settings**:
 
 1. Navigate to the **Account** screen.
 2. Click **Edit** and scroll to the **Settings** section.
 3. Click the box next to **Enable restricted dbt v2 upgrade permissions**.
 4. Click **Save**.
 
-This hides the <Constant name="fusion" /> upgrade workflows from users who don't have the [`v2 Migration Admin`](/docs/platform/manage-access/enterprise-permissions#v2-migration-admin) permission set. To grant access to the upgrade workflows to specific projects and/or specific users:
+This hides the <Constant name="dbtv2" /> upgrade workflows from users who don't have the [`v2 Migration Admin`](/docs/platform/manage-access/enterprise-permissions#v2-migration-admin) permission set. To grant access to the upgrade workflows to specific projects and/or specific users:
 1. Navigate to an existing group in your **Account settings** and click **Edit**, or click [**Create group**](/docs/platform/manage-access/about-user-access#create-new-groups) to create a new one.
 2. Scroll to the **Access and permissions** section and click **Add permission**.
 3. Select the **v2 Migration Admin** permission set from the dropdown, then select the project(s) you want the users to access. 
 4. Click **Save**.
 
-The <Constant name="fusion" /> upgrade workflows helps identify areas of the project that need to be updated and provides tools for manually resolving and autofixing any errors. 
+The <Constant name="dbtv2" /> upgrade workflows helps identify areas of the project that need to be updated and provides tools for manually resolving and autofixing any errors. 
 
 #### Upgrade your development environment
 
-To begin the process of upgrading to <Constant name="fusion" /> with the assistant:
+To begin the process of upgrading to <Constant name="dbtv2" /> with the assistant:
 1. From the project homepage, click the **Start dbt v2 upgrade** or **Upgrade** button. You will be redirected to the <Constant name="studio_ide" />.
 2. At the top of the <Constant name="studio_ide" /> click **Check deprecation warnings**. 
   <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/check-deprecations.png" width="60%" title="Begin the process of parsing for deprecation warnings."/>
 3. dbt parses your project for the deprecations and presents a list of all deprecation warnings along with the option to **Autofix warnings**. Autofixing attempts to correct all syntax errors automatically. See [Fix deprecation warnings](/docs/platform/studio-ide/autofix-deprecations) for more information. 
-4. Once the deprecation warnings have been resolved, click the **Upgrade to <Constant name="fusion" />** button. This upgrades your development environment to <Constant name="fusion" />!
+4. Once the deprecation warnings have been resolved, click the **Upgrade to <Constant name="dbtv2" />** button. This upgrades your development environment to <Constant name="dbtv2" />!
 
   <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/autofix-success.png" width="60%" title="You're now ready to upgrade to v2 in your development environment!"/>
 
-Now that you've upgraded your development environment to <Constant name="fusion" />, you're ready to start the process of upgrading your Production, Staging, and General environments. Follow your organization's standard procedures and use the [release tracks](/docs/dbt-versions/dbt-release-tracks) to upgrade.
+Now that you've upgraded your development environment to <Constant name="dbtv2" />, you're ready to start the process of upgrading your Production, Staging, and General environments. Follow your organization's standard procedures and use the [release tracks](/docs/dbt-versions/dbt-release-tracks) to upgrade.
 
 import FusionReadinessPanel from '/snippets/_v2-migration-readiness-panel.md';
 

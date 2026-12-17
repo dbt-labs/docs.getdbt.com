@@ -1,4 +1,4 @@
-The Snowflake user or service account that <Constant name="fusion_engine" /> connects as must be able to run dbt workloads (queries, metadata, and typical materializations). Grant privileges through a Snowflake role assigned to that user.
+The Snowflake user or service account that <Constant name="dbtv2" /> connects as must be able to run dbt workloads (queries, metadata, and typical materializations). Grant privileges through a Snowflake role assigned to that user.
 
 ### Required Snowflake objects
 
@@ -7,7 +7,7 @@ Before connecting, these objects must exist:
 | Object | Purpose |
 | --- | --- |
 | **Account** | Your Snowflake account identifier |
-| **User** | Service account or user for <Constant name="fusion" /> |
+| **User** | Service account or user for <Constant name="dbtv2" /> |
 | **Role** | Role assigned to the user with required privileges |
 | **Warehouse** | Virtual warehouse for compute |
 | **Database** | Target database or databases for dbt models |

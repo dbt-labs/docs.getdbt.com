@@ -76,7 +76,13 @@ As a tip, most command-line tools have a `--help` flag to show available command
  
 ## Lint SQL files 
 
-From the <Constant name="platform_cli" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
+:::info
+
+SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
+
+:::
+
+If you use <Constant name="core" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
 
 The available SQLFluff commands are: 
 
@@ -101,7 +107,7 @@ When running `dbt sqlfluff` from the <Constant name="platform_cli" />, the follo
 
 - dbt reads the `.sqlfluff` file, if it exists, for any custom configurations you might have.
 - For continuous integration/continuous development (CI/CD) workflows, your project must have a `dbt_cloud.yml` file and you have successfully run commands from within this dbt project.
-- An SQLFluff command will return an exit code of 0 if it ran with any file violations. This dbt behavior differs from SQLFluff behavior, where a linting violation returns a non-zero exit code. dbt Labs plans on addressing this in a later release.
+- An SQLFluff command will return an exit code of 0 if it ran with any file violations. This dbt behavior differs from SQLFluff behavior, where a linting violation returns a non-zero exit code. dbt plans on addressing this in a later release.
 
 ## Considerations
 

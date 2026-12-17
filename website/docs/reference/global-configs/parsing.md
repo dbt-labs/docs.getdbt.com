@@ -10,7 +10,7 @@ import FusionPartialParseCliFlags from '/snippets/_v2-partial-parse-cli-flags.md
 
 <VersionBlock firstVersion="2.0">
 
-:::note <Constant name="fusion" /> and partial parsing
+:::note <Constant name="dbtv2" /> and partial parsing
 
 <FusionPartialParseCliFlags />
 
@@ -66,7 +66,7 @@ The v2 parser flag only applies to dbt v1.12 and higher 1.x versions. If you're 
 
 The `use_v2_parser` flag delegates parsing to the v2 parser. This is an opt-in flag.
 
-The v2 parser is the Rust-based parser from <Constant name="fusion_engine" />. It's significantly faster than the v1 Python parser, especially on larger projects, where it can be 5–10× quicker. Enabling it can speed up your development workflow and cut down on job startup times. Because it delegates to the parser used in v2.0, it's also a low-risk way to test compatibility with v2 from within <Constant name="dbt" /> v1.12.
+The v2 parser is the Rust-based parser from <Constant name="dbtv2" />. It's significantly faster than the v1 Python parser, especially on larger projects, where it can be 5–10× quicker. Enabling it can speed up your development workflow and cut down on job startup times. Because it delegates to the parser used in v2.0, it's also a low-risk way to test compatibility with v2 from within <Constant name="dbt" /> v1.12.
 
 You can enable the v2 parser in three ways:
 
