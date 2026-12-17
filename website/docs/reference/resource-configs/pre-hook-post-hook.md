@@ -199,7 +199,7 @@ Hooks look like regular Jinja, but dbt renders them in two passes:
 
 That gives you two rules:
 
-1. **Keep your Jinja inside the quotes.** Think of the quotes as a "do not open until run time" label. This is the one place where [curlies inside curlies](/best-practices/dont-nest-your-curlies#an-exception) are fine. The same applies to hooks in `dbt_project.yml` and properties YAML files.
+1. **Keep your Jinja inside the quotes.** Think of the quotes as a "don't open until run time" label. This is the one place where [curlies inside curlies](/best-practices/dont-nest-your-curlies#an-exception) are fine. The same applies to hooks in `dbt_project.yml` and properties YAML files.
 2. **Wrap database queries in `{% if execute %}`.** Without it, `run_query()` has no results during the practice run.
 
 <VersionBlock lastVersion="1.99">
@@ -234,7 +234,7 @@ If you build the string outside the quotes instead, for example `post_hook="inse
 
 <VersionBlock firstVersion="2.0">
 
-If you build the string outside the quotes instead, for example `post_hook="insert into " ~ ref('audit_log')`, <Constant name="dbtv2" /> still resolves the `ref()` to `audit_log`. Keep it inside the quotes anyway, so the same hook also works on <Constant name="dbtv1" />.
+If you build the string outside the quotes instead, for example `post_hook="insert into " ~ ref('audit_log')`, <Constant name="dbtv2" /> still resolves the `ref()` to `audit_log`. 
 
 </VersionBlock>
 
