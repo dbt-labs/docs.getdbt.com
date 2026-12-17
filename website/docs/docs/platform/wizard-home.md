@@ -103,7 +103,7 @@ The preview experience includes:
 
 <WizardAgentModes />
 
-**Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail
+**Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail.
 
 #### Ask about your data {#ask-questions-in-explore-mode}
 
