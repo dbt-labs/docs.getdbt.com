@@ -128,7 +128,7 @@ The available values for `schema_origin` depend on the resource type:
 - `remote`: dbt fetches the schema from the warehouse.
 - `local`: dbt reads the schema from the resource's YAML `columns` declarations. dbt makes no warehouse call for that resource, and analyzes all downstream models against those declared columns. 
 
-  When using `local`, declare every column with a [`data_type`](/reference/resource-properties/columns) in YAML. Ephemeral models don't need column declarations because they have no relation.
+  When using `local`, declare every column with a [`data_type`](/reference/resource-properties/columns) in YAML. A `data_type` that static analysis doesn't recognize is treated as `text` and emits a warning. Ephemeral models don't need column declarations because they have no relation.
 
   For incremental models with `schema_origin: local`, dbt evaluates `is_incremental()` and reads column information from your YAML declarations instead of querying the warehouse.
 
