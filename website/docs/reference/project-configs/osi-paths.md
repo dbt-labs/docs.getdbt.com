@@ -15,7 +15,7 @@ osi-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [Apache Ossie semantic layer documents](/docs/build/ossie-semantic-models) are located.
+Use the optional `osi-paths` config to tell dbt which directories contain your [Apache Ossie semantic layer documents](/docs/build/ossie-semantic-models). This is useful when those documents live outside the default `OSI` directory, or in more than one directory.
 
 ## Default
 

@@ -15,7 +15,7 @@ config-version: 2
 
 ## Definition
 
-Specify your `dbt_project.yml` as using the v2 structure.
+`config-version` tells dbt which `dbt_project.yml` structure your project uses. Use `2` for the current structure, where configuration keys use the `+` prefix. Version 1 does not support that prefix.
 
 ## Default
 

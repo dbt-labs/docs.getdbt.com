@@ -13,12 +13,15 @@ clean-targets: [directorypath]
 
 
 ## Definition
-Optionally specify a custom list of directories to be removed by the `dbt clean` [command](/reference/commands/clean). As such, you should only include directories containing artifacts (e.g. compiled files, logs, installed packages) in this list.
+
+Use the optional `clean-targets` config to list directories that the `dbt clean` [command](/reference/commands/clean) removes. This is useful when you want `dbt clean` to delete artifact directories such as compiled files, logs, or installed packages. Include only directories that contain artifacts.
 
 ## Default
 If this configuration is not included in your `dbt_project.yml` file, the `clean` command will remove files in your [target-path](/reference/global-configs/json-artifacts).
 
 ## Examples
+
+The following examples show how to use `clean-targets`:
 
 ### Remove packages and compiled files as part of `dbt clean` (preferred) {#remove-packages-and-compiled-files-as-part-of-dbt-clean}
 
