@@ -55,7 +55,7 @@ Use this section if you're drafting, editing, or reviewing content in this repo.
 
 ### Project overview
 
-- **Framework**: Docusaurus 3.7.0, deployed on Vercel
+- **Framework**: Docusaurus 3.10.2, deployed on Vercel
 - **PR base branch**: `current`
 - **Content format**: Markdown (`.md`) and MDX (`.mdx`)
 
@@ -121,12 +121,12 @@ All other features (models, environments, configs, settings) are common nouns.
 
 ```jsx
 <Constant name="dbt_platform" />   // → "dbt platform"
-<Constant name="fusion" />         // → "dbt v2"
-<Constant name="core" />           // → "dbt v1"
+<Constant name="dbtv2" />         // → "dbt v2"
+<Constant name="dbtv1" />           // → "dbt v1"
 <Constant name="studio_ide" />     // → "Studio IDE"
 ```
 
-Use the **specific** constant (`core` / `fusion`) when a reader needs to know which
+Use the **specific** constant (`dbtv1` / `dbtv2`) when a reader needs to know which
 version a sentence refers to. Use `<Constant name="dbt" />` as the default and when the statement is product-agnostic.
 
 Refer to `website/constants.js` for constant names.
@@ -231,8 +231,8 @@ Managed in `website/dbt-versions.js`. First entry = latest/default.
 Show/hide content based on selected version:
 
 ```jsx
-<VersionBlock firstVersion="1.5" lastVersion="1.9">
-Content only visible for versions 1.5 through 1.9
+<VersionBlock firstVersion="1.11" lastVersion="1.99">
+Content only visible for versions 1.11 through 1.99
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">
