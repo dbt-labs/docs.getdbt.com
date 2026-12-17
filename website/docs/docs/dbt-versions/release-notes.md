@@ -59,9 +59,9 @@ The full list lives in website/release-note-areas.json.
 - **New:** GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 are now available in the <Constant name="wizard" /> model picker. When you choose **Auto**, <Constant name="wizard" /> now uses GPT-6.2 Sol if it's available to your account. The models you see depend on your account's AI providers and the model families your admin turned on. Learn more about [choosing a model](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
 - **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
 - **New:** Admins can now choose which models users see in <Constant name="wizard" />. In **Account settings** &rarr; **AI providers**, turn OpenAI, Anthropic, and open weight models on or off, and choose whether to enable new model families automatically. These settings also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. For setup steps, refer to [Manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider).
-- **Enhancement:** Lineage that <Constant name="wizard" /> looks up now shows up as a lineage graph in the chat. In the <Constant name="studio_ide" />, <Constant name="wizard" /> reads lineage from your development session, so it includes models you just created or changed, even before you commit them. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide#lineage-in-chat).
+- **Enhancement:** Lineage that <Constant name="wizard" /> looks up now shows up as a lineage graph in the chat. In the <Constant name="studio_ide" />, <Constant name="wizard" /> reads lineage from your development session, so it includes models you just created or changed, even before you commit them. Refer to [<Constant name="wizard" /> in <Constant name="studio_ide" />](/docs/dbt-ai/wizard-ide#lineage-in-chat).
 - **Enhancement:** In the [home tab](/docs/platform/wizard-home), <Constant name="wizard" /> no longer commits directly to your environment's [custom primary branch](/faqs/Environments/custom-branch-settings), or pushes `main` or `master` when another branch is your primary branch. It creates a new branch and pushes that instead.
-- **Enhancement:** Files you @-mention in the <Constant name="wizard" /> message box in <Constant name="dbt_platform"/> now show as chips with a file icon, both while you type and in sent messages. Press <kbd>Tab</kbd> or <kbd>Enter</kbd> to pick a suggestion, and backspace into a chip to edit it as text. In the <Constant name="studio_ide" />, click a mention to open the file in a new editor tab. Refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
+- **Enhancement:** Files you @-mention in the <Constant name="wizard" /> message box in <Constant name="dbt_platform"/> now show as chips with a file icon, both while you type and in sent messages. Press <kbd>Tab</kbd> or <kbd>Enter</kbd> to pick a suggestion, and backspace into a chip to edit it as text. In the <Constant name="studio_ide" />, click a mention to open the file in a new editor tab. Refer to [<Constant name="wizard" /> in <Constant name="studio_ide" />](/docs/dbt-ai/wizard-ide).
 - **Fix:** When you stop a [background chat](/docs/platform/wizard-home#background-chats), <Constant name="wizard" /> now stops after the step that's already running, instead of first running every tool call it had queued.
 - **Fix:** Reopening a [background chat](/docs/platform/wizard-home#background-chats) just as it finishes no longer shows duplicate completion footers for the same turn.
 - **Fix:** When a job run artifact is too large to download, `get_job_run_artifacts` now tells <Constant name="wizard" /> that changing the filter won't help and points it to the model metadata and lineage tools, instead of retrying the same download. This also applies to the remote dbt MCP server. Refer to [Available tools](/docs/dbt-ai/mcp-available-tools).
@@ -75,8 +75,8 @@ The full list lives in website/release-note-areas.json.
 #### Catalog {#catalog-december-2026}
 
 - **Preview:** <Constant name="wizard" /> summarizes top matches above the full keyword search results in <Constant name="catalog" />. Use the **Continue asking about** topic buttons to follow up in <Constant name="wizard" /> with your search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
-- **New:** [Catalog lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
-- **Fix:** In Catalog lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
+- **New:** [<Constant name="catalog" /> lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+- **Fix:** In <Constant name="catalog" /> lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
@@ -118,8 +118,8 @@ The full list lives in website/release-note-areas.json.
 ##### Wizard
 
 - **New:** <Constant name="wizard" /> chats in the home tab and <Constant name="studio_ide" /> now run in the background. Switch tabs or close the page and <Constant name="wizard" /> keeps working. Reopen the chat from your chat history to see the result. Each chat shows a status indicator (running, unread, idle, done, waiting for input, or failed), so you can run several chats at once in any mode. Refer to [Background chats](/docs/platform/wizard-home#background-chats).
-- **New:** In the <Constant name="studio_ide" />, <Constant name="wizard" /> Desktop, and the Wizard CLI, <Constant name="wizard" /> uses [MetricFlow](/docs/build/about-metricflow) to build the SQL for a metric from the metric definition, including its filters. In the <Constant name="wizard" /> CLI and Wizard Desktop, it runs that SQL in your warehouse. The SQL is written in that warehouse's syntax on Snowflake, BigQuery, Redshift, Databricks, and DuckDB. On other warehouses, such as Postgres, the SQL is written for DuckDB and may not run unchanged. Refer to [How dbt Wizard queries metrics](/docs/dbt-ai/wizard-how-it-works#how-dbt-wizard-queries-metrics).
-- **New:** Use the **Legacy dbt versions** dashboard in **Account settings** to find every project, environment, and job still on a legacy dbt version, upgrade a project's code with **Upgrade with dbt Wizard** when <Constant name="wizard" /> is available to you, and move environments and jobs to the **v1 Latest** release track. You can also export the environment list as a CSV file and see when each environment and job last ran. Refer to [Migrate off legacy dbt versions](/guides/migrate-off-legacy-dbt-versions).
+- **New:** In the <Constant name="studio_ide" />, <Constant name="wizard" /> Desktop, and the <Constant name="wizard" /> CLI, <Constant name="wizard" /> uses [MetricFlow](/docs/build/about-metricflow) to build the SQL for a metric from the metric definition, including its filters. In the <Constant name="wizard" /> CLI and <Constant name="wizard" /> Desktop, it runs that SQL in your warehouse. The SQL is written in that warehouse's syntax on Snowflake, BigQuery, Redshift, Databricks, and DuckDB. On other warehouses, such as Postgres, the SQL is written for DuckDB and may not run unchanged. Refer to [How <Constant name="wizard" /> queries metrics](/docs/dbt-ai/wizard-how-it-works#how-dbt-wizard-queries-metrics).
+- **New:** Use the **Legacy dbt versions** dashboard in **Account settings** to find every project, environment, and job still on a legacy dbt version, upgrade a project's code with **Upgrade with <Constant name="wizard" />** when <Constant name="wizard" /> is available to you, and move environments and jobs to the **v1 Latest** release track. You can also export the environment list as a CSV file and see when each environment and job last ran. Refer to [Migrate off legacy dbt versions](/guides/migrate-off-legacy-dbt-versions).
 - **New:** Use Claude Haiku 5.5 and Claude Sonnet 5.5 through Databricks in <Constant name="wizard" />.
 - **New:** <Constant name="wizard" /> now automatically switches to AWS Bedrock if an AI model provider (OpenAI, Anthropic, or Fireworks) has an outage, so you can keep working. Available for <Constant name="dbt_platform" /> accounts hosted on AWS that use dbt <Term id="managed" /> models. Learn more about [automatic backup during outages](/docs/dbt-ai/pricing-billing/overview#automatic-backup-during-outages).
 - **Enhancement:** In the full-screen <Constant name="wizard" />, you can resize the conversation sidebar, collapse it with **Hide conversations**, and reopen it with **Show conversations**. Hover over a truncated chat title to see the full title. Older chats now load as you scroll, without reloading the whole list.
@@ -154,7 +154,7 @@ The full list lives in website/release-note-areas.json.
 - **Enhancement:** <Constant name="wizard" /> Desktop now retries interrupted update downloads up to three times. Signature checks are unchanged.
 - **Enhancement:** In <Constant name="wizard" /> Desktop, multi-question cards now open as a single paged card. Go back to change your answers, and submit multiple-choice responses with clearer inline controls.
 - **Enhancement:** In <Constant name="wizard" /> Desktop, the Inspector's **Checks** tab is now **CI checks**, so it's easier to tell apart from [dbt checks](/docs/build/checks).
-- **Fix:** With the <Constant name="platform_cli" />, the Catalog view in <Constant name="wizard" /> Desktop no longer re-runs its queries in a loop. The loop tied up the dbt session, blocked agent compiles and validation, and caused "Session occupied" errors. Catalog still refreshes after builds.
+- **Fix:** With the <Constant name="platform_cli" />, the <Constant name="catalog" /> view in <Constant name="wizard" /> Desktop no longer re-runs its queries in a loop. The loop tied up the dbt session, blocked agent compiles and validation, and caused "Session occupied" errors. <Constant name="catalog" /> still refreshes after builds.
 - **Fix:** Automatic deferral in <Constant name="wizard" /> Desktop now matches the dbt executable you select, including a manually chosen <Constant name="platform_cli" /> path. It also keeps deferral settings you change while a chat is starting.
 - **Fix:** Renaming and restoring environments in <Constant name="wizard" /> Desktop keeps them on their original schema after project deferral changes. This includes quoted or unquoted Jinja schemas and targets without a schema.
 - **Fix:** When you or the agent rename a branch in the terminal, <Constant name="wizard" /> Desktop updates the environment's name and stored branch to match.
@@ -173,14 +173,14 @@ The full list lives in website/release-note-areas.json.
 - **New:** When your environment uses a [custom protected primary branch](/faqs/Environments/custom-branch-settings), <Constant name="studio_ide" /> and <Constant name="wizard" /> now ask you to confirm before you push to that branch. That helps stop accidental pushes that skip your branch protection rules.
 - **Fix:** When a dbt v2 run reuses a model from an earlier run, <Constant name="studio_ide" /> now shows **Reused**. It used to show **Skip**.
 - **Fix:** A long error popup, such as a file path from a lint warning, now wraps onto the next line so you can still see the dismiss button.
-- **Behavior change:** dbt v2 runs in <Constant name="studio_ide" /> now follow the [`threads`](/docs/running-a-dbt-project/using-threads) value in your [user credentials](/docs/dbt-platform-environments#set-user-credentials) instead of the dbt v2 default (for example, 48 on Snowflake). The same change also applies to Canvas runs. Jobs, dbt v1 runs, and editor features such as autocomplete are unchanged.
+- **Behavior change:** dbt v2 runs in <Constant name="studio_ide" /> now follow the [`threads`](/docs/running-a-dbt-project/using-threads) value in your [user credentials](/docs/dbt-platform-environments#set-user-credentials) instead of the dbt v2 default (for example, 48 on Snowflake). The same change also applies to <Constant name="canvas" /> runs. Jobs, dbt v1 runs, and editor features such as autocomplete are unchanged.
 
 #### Catalog {#catalog-november-2026}
 
 - **New:** The [Discovery API](/docs/dbt-apis/discovery-api) now exposes a `columnCount` field on applied-state models, sources, seeds, and snapshots. It returns the number of catalog columns: `null` if the node has no catalog entry, and `0` if there are no columns. Refer to the [models object schema](/docs/dbt-apis/discovery-schema-environment-applied-models) for the full field list.
-- **Enhancement:** The [**Marts**](/docs/explore/explore-projects#catalog-overview) table on the Catalog project landing page now shows 20 rows per page by default, up from 5. The page size dropdown includes a **20 Rows** option, so you move through the list with fewer page turns.
+- **Enhancement:** The [**Marts**](/docs/explore/explore-projects#catalog-overview) table on the <Constant name="catalog" /> project landing page now shows 20 rows per page by default, up from 5. The page size dropdown includes a **20 Rows** option, so you move through the list with fewer page turns.
 - **Fix:** <Constant name="catalog" /> no longer crashes when an [`accepted_values` data test](/reference/resource-properties/data-tests#accepted_values) uses a Jinja expression, such as `{{ var('x') }}`. The test [details page](/docs/explore/explore-projects#view-resource-details), lineage drawer, and **Columns** tab tooltip now display the raw Jinja text instead.
-- **Fix:** In the [Discovery API](/docs/dbt-apis/discovery-api), a model's parents used to leave out models that live in another project ([Mesh](/docs/mesh/about-mesh)). Those parent models are included now. Lineage already listed these parents.
+- **Fix:** In the [Discovery API](/docs/dbt-apis/discovery-api), a model's parents used to leave out models that live in another project ([<Constant name="mesh" />](/docs/mesh/about-mesh)). Those parent models are included now. Lineage already listed these parents.
 
 #### Orchestration and run status {#orchestration-and-run-status-november-2026}
 
@@ -397,7 +397,7 @@ Admins can check their settings and update the default as needed. This is availa
 
 #### Catalog {#catalog-september-2026}
 
-- **New:** The models table in Catalog navigation now shows a column count for each model.
+- **New:** The models table in <Constant name="catalog" /> navigation now shows a column count for each model.
 - **Enhancement:** The [column lineage](/docs/explore/column-level-lineage#column-lens) panel now shows SQL transformation expressions for all users. You can see how columns are derived across your lineage without any additional configuration.
 - **Enhancement:** The **Upstream Sources** table on the model detail pages now sorts by freshness severity by default (Error first, Pass last). Click **Name** or **Status** to change the sort order. The **Status** column also no longer overflows on wide screens.
 
@@ -441,7 +441,7 @@ Admins can check their settings and update the default as needed. This is availa
 
 #### dbt platform {#dbt-platform-september-2026}
 
-- **Enhancement:** The "last run finished at" column in the account Insights table now displays times in UTC, giving you a consistent reference regardless of your local timezone.
+- **Enhancement:** The "last run finished at" column in the account <Constant name="insights" /> table now displays times in UTC, giving you a consistent reference regardless of your local timezone.
 
 ### dbt Summit 2026 announcements
 
@@ -465,7 +465,7 @@ Two other things moved:
 
 - The GitHub repo for dbt (v1 and v2) is now at [dbt-labs/dbt](https://github.com/dbt-labs/dbt).
 - The [`pip install`](/docs/local/install-dbt?version=2) instructions:
-  - dbt v2: `pip install dbt` (previously installed the dbt platform CLI).
+  - dbt v2: `pip install dbt` (previously installed the <Constant name="platform_cli" />).
   - dbt v1: `pip install dbt-core` remains for now, but over time will be migrated to `pip install dbt-oss`.
 
 #### Now generally available
@@ -486,11 +486,11 @@ Two other things moved:
 
 #### dbt AI and agents {#dbt-ai-and-agents-september-2026-pre-dbt-summit}
 
-- **Behavior change:** AI features in the <Constant name="dbt_platform" /> are being enabled by default. They're already on for new accounts and are rolling out soon to existing accounts. Organizations that opted out stay off, and admins can turn AI features on or off anytime in **Account settings**. Refer to [AI features in dbt platform](/docs/platform/manage-dbt-ai).
+- **Behavior change:** AI features in the <Constant name="dbt_platform" /> are being enabled by default. They're already on for new accounts and are rolling out soon to existing accounts. Organizations that opted out stay off, and admins can turn AI features on or off anytime in **Account settings**. Refer to [AI features in <Constant name="dbt_platform" />](/docs/platform/manage-dbt-ai).
 
 ##### Wizard
 
-- **Preview:** Explore mode is now available in the <Constant name="wizard" /> [home tab](/docs/platform/wizard-home#ask-questions-in-explore-mode) and [Studio IDE](/docs/dbt-ai/wizard-ide#ask-questions-in-explore-mode). Explore mode lets users ask questions of governed production data in plain language, with the SQL or metric definition behind every answer. Read-only users can now be [invited](/docs/platform/wizard-read-only-users) to ask questions about your data without a developer license in the Wizard home tab.
+- **Preview:** Explore mode is now available in the <Constant name="wizard" /> [home tab](/docs/platform/wizard-home#ask-questions-in-explore-mode) and [<Constant name="studio_ide" />](/docs/dbt-ai/wizard-ide#ask-questions-in-explore-mode). Explore mode lets users ask questions of governed production data in plain language, with the SQL or metric definition behind every answer. Read-only users can now be [invited](/docs/platform/wizard-read-only-users) to ask questions about your data without a developer license in the Wizard home tab.
 - **New:** <Constant name="wizard" /> now uses usage-based billing for dbt-<Term id="managed" /> AI. Usage is metered per token against your consumption pool, with monthly included usage or a trial to start and admin-set spend limits. Refer to [Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing) and the [Billing and access FAQs](/docs/dbt-ai/wizard-billing-faqs).
 
 #### dbt State {#dbt-state-september-2026-pre-dbt-summit}
@@ -523,7 +523,7 @@ Two other things moved:
 
 #### dbt platform {#dbt-platform-september-2026-pre-dbt-summit}
 
-- **Behavior change:** The following behavior change flags on the dbt platform **Latest** release track have reached maturity, switching their default values from `false` to `true`. To preserve the previous behavior for any of these flags, set them to `false` in your `dbt_project.yml`.
+- **Behavior change:** The following behavior change flags on the <Constant name="dbt_platform" /> **Latest** release track have reached maturity, switching their default values from `false` to `true`. To preserve the previous behavior for any of these flags, set them to `false` in your `dbt_project.yml`.
   - [`skip_nodes_if_on_run_start_fails`](/reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails)
   - [`state_modified_compare_more_unrendered_values`](/reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values)
   - [`require_yaml_configuration_for_mf_time_spines`](/reference/global-configs/behavior-flags/require_yaml_configuration_for_mf_time_spines)
@@ -578,7 +578,7 @@ Two other things moved:
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-august-2026}
 
-- **Beta:** You can now request a Redshift PrivateLink endpoint in dbt platform in <Constant name="dbt_platform" /> without contacting dbt Support. For more information, refer to [Configure AWS PrivateLink for Redshift](/docs/platform/secure/private-connectivity/aws/aws-redshift#self-serve-private-endpoints). 
+- **Beta:** You can now request a Redshift PrivateLink endpoint in <Constant name="dbt_platform" /> without contacting dbt Support. For more information, refer to [Configure AWS PrivateLink for Redshift](/docs/platform/secure/private-connectivity/aws/aws-redshift#self-serve-private-endpoints). 
 - **Enhancement:** System for Cross-domain Identity Management (SCIM) API errors for seat or licensing failures now include email addresses so you can identify which users are blocking provisioning.
 
 #### Cost Insights {#cost-insights-august-2026}
@@ -760,9 +760,9 @@ The following features are new or enhanced as part of dbt Labs announcements at 
   - **New**: [dbt State pricing](/docs/platform/billing/dbt-state-usage) is usage-based at $0.094 per daily unique reuse. New organizations receive a 30-day free trial with no usage limit.
   - **Behavior change**: State-aware orchestration is no longer being enabled for new customers. Refer to [Migrate to dbt State](/docs/deploy/dbt-state-migration) for more information.
 
-- **New**: dbt Wizard is available in dbt platform as a public preview. Introducing dbt Wizard CLI as a public beta. Purpose-built for agentic governed data development in dbt, dbt Wizard understands your project through the [dbt Information Schema](/docs/build/dbt-information-schema), unlike general-purpose coding agents.
+- **New**: <Constant name="wizard" /> is available in <Constant name="dbt_platform" /> as a public preview. Introducing <Constant name="wizard" /> CLI as a public beta. Purpose-built for agentic governed data development in dbt, <Constant name="wizard" /> understands your project through the [dbt Information Schema](/docs/build/dbt-information-schema), unlike general-purpose coding agents.
   - **New**: [Support for Anthropic as a BYOK provider for dbt AI](/docs/platform/manage-dbt-ai#configure-ai-provider). 
-  - **New**: [`dbt login`](/reference/commands/login?version=2.0) is a new CLI command available in dbt Core 2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and dbt Wizard CLI with no separate sign-in flows needed.
+  - **New**: [`dbt login`](/reference/commands/login?version=2.0) is a new CLI command available in dbt Core 2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and <Constant name="wizard" /> CLI with no separate sign-in flows needed.
 - **New:** OAuth client registrations now accept custom-scheme redirect URIs (for example, `cursor://` or `vscode://`), so you can build native app OAuth integrations with Cursor and VS Code.
 - **New:** Public REST API endpoints at `/api/ide/v3/{environment_id}/files/` support <Constant name="studio_ide" /> workspace file operations, including stat, read, write, list, delete, mkdir, and rename. Pass file paths as query parameters.
 - **New:** The `GET /api/ide/v3/{environment_id}/status` endpoint returns the `dbt_version` and `is_fusion` status for a given environment.
@@ -800,7 +800,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 
 #### Integrations {#integrations-may-2026}
 
-- **New:** The Fusion + Snowflake connection experience is now generally available on the dbt platform. See our [Fusion upgrade guides](/guides/prepare-v2-upgrade?step=1) for information on enabling the upgrade workflows for your environments today!
+- **New:** The Fusion + Snowflake connection experience is now generally available on the <Constant name="dbt_platform" />. See our [Fusion upgrade guides](/guides/prepare-v2-upgrade?step=1) for information on enabling the upgrade workflows for your environments today!
 - **Enhancement:** Repository clone failures now surface a more actionable diagnostic message to help you resolve common issues faster. For guidance, refer to [Troubleshooting clone errors](/docs/platform/git/import-a-project-by-git-url#troubleshooting-clone-errors).
 - **Fix:** The connection test failure message now prompts you to verify your connection details and confirm that your credentials have access to the data warehouse, rather than showing a generic failure message.
 
@@ -830,8 +830,8 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 #### Studio IDE {#studio-ide-april-2026}
 
 - **Enhancement:** When using the [dbt autofix](https://github.com/dbt-labs/dbt-autofix) tool in the <Constant name="studio_ide" />, you can now compile your project directly from the results panel after a successful `dbt parse`. Click **Compile** next to the **Successfully resolved** result to kick off a compile. For more information, refer to [Fix deprecation warnings](/docs/platform/studio-ide/autofix-deprecations).
-- **Enhancement:** The Studio IDE now validates dbt YAML using <Constant name="dbtv2" /> aligned JSON Schema from [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) across [dbt platform release tracks](/docs/dbt-versions/dbt-release-tracks), including for development environments on <Constant name="dbtv1" />. This improves autocomplete and structural feedback in the editor. Diagnostics can occasionally disagree with what your environment accepts; use dbt runs and previews as the source of truth. For context, review [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec) and [dbt YAML validation in Studio](/docs/platform/studio-ide/develop-in-studio#dbt-yaml-validation). This will be a phased rollout starting the week of April 6th.
-- **Enhancement:** The Studio IDE status bar now offers more control, more detailed information, and quicker access to settings for deferral, dbt version, and project status. For more information, refer to the [Studio IDE docs](/docs/platform/studio-ide/ide-user-interface#the-command-and-status-bar). These updates roll out in phases to existing accounts starting April 6.
+- **Enhancement:** The <Constant name="studio_ide" /> now validates dbt YAML using <Constant name="dbtv2" /> aligned JSON Schema from [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), including for development environments on <Constant name="dbtv1" />. This improves autocomplete and structural feedback in the editor. Diagnostics can occasionally disagree with what your environment accepts; use dbt runs and previews as the source of truth. For context, review [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec) and [dbt YAML validation in Studio](/docs/platform/studio-ide/develop-in-studio#dbt-yaml-validation). This will be a phased rollout starting the week of April 6th.
+- **Enhancement:** The <Constant name="studio_ide" /> status bar now offers more control, more detailed information, and quicker access to settings for deferral, dbt version, and project status. For more information, refer to the [<Constant name="studio_ide" /> docs](/docs/platform/studio-ide/ide-user-interface#the-command-and-status-bar). These updates roll out in phases to existing accounts starting April 6.
 - **Enhancement:** The <Constant name="studio_ide" /> now supports deep links to a specific console tab using the `?consoleTab=` query parameter. For example, append `?consoleTab=problems` to open Studio with the **Problems** tab pre-selected. The `problems` tab applies only when it is available for the current session.
 
 #### Catalog {#catalog-april-2026}
@@ -845,7 +845,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-april-2026}
 
-- **New:** A universal login URL is available at [https://login.dbt.com](https://login.dbt.com), making it easier for you to view accounts you have access to across instances (regions and tenancies). This is currently available for multi-tenant accounts with an account-specific domain, and support for single-tenant accounts is coming soon. For more information, refer to [Log in to dbt platform](/docs/platform/about-platform/login).
+- **New:** A universal login URL is available at [https://login.dbt.com](https://login.dbt.com), making it easier for you to view accounts you have access to across instances (regions and tenancies). This is currently available for multi-tenant accounts with an account-specific domain, and support for single-tenant accounts is coming soon. For more information, refer to [Log in to <Constant name="dbt_platform" />](/docs/platform/about-platform/login).
 - **New**: You can now configure Snowflake PrivateLink endpoints directly in <Constant name="dbt_platform" /> without contacting dbt Support, available in private beta. Go to **Account settings → Integrations → Private endpoints** to request and manage Snowflake PrivateLink endpoints on AWS. This feature is available for Snowflake on AWS only. For more information, refer to [AWS PrivateLink for Snowflake](/docs/platform/secure/private-connectivity/aws/aws-snowflake?version=1.12).
 - **Enhancement:** You can now use arrays as values for keys in the <Constant name="dbt_platform" /> extended attributes YAML editor. For example, `db_groups: [db_editor, db_viewer]` is now valid. Previously, array values were only supported using the API. For more information, refer to [Extended attributes](/docs/dbt-platform-environments#extended-attributes).
 
@@ -902,18 +902,18 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 - **New**: Advanced CI (dbt compare in orchestration) is now supported in <Constant name="dbtv2" />. For more information, review [Advanced CI](/docs/deploy/advanced-ci).
 - **New:** [Profiles](/docs/platform/about-profiles) let you define and manage connections, credentials, and attributes for deployment environments at the project level. dbt automatically creates profiles for existing projects and environments based on the current configurations, so you don't need to take any action. This is being rolled out in phases during the coming weeks.
 - **Enhancement**: We clarified documentation for cumulative log size limits on run endpoints, originally introduced in [October 2025](/docs/dbt-versions/2025-release-notes#october-2025). When logs exceed the cumulative size limit, dbt omits them and displays a banner. No functional changes were made in February 2026. For more information, review [Run visibility](/docs/deploy/run-visibility#log-size-limits).
-- **Enhancement**: Improved performance on Runs endpoint for Admin V2 API and run details in dbt platform when connecting with GCP.
+- **Enhancement**: Improved performance on Runs endpoint for Admin V2 API and run details in <Constant name="dbt_platform" /> when connecting with GCP.
 
 #### Semantic Layer {#semantic-layer-february-2026}
 
-- **New**: The [dbt Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl) now supports [Omni](https://docs.omni.co/integrations/dbt/semantic-layer) as a partner integration. For more information, refer to [Available integrations](/docs/platform-integrations/avail-sl-integrations).
+- **New**: The [dbt <Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl) now supports [Omni](https://docs.omni.co/integrations/dbt/semantic-layer) as a partner integration. For more information, refer to [Available integrations](/docs/platform-integrations/avail-sl-integrations).
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-february-2026}
 
 - **Enhancement:** The Analyst permission now has the project-level access to read repositories. Review [Project access for project permissions](/docs/platform/manage-access/enterprise-permissions#project-access-for-project-permissions) for more information.
 - **Enhancement:** After a user accepts an email [invite](/docs/platform/manage-access/invite-users) to access an [SSO-protected](/docs/platform/manage-access/sso-overview) <Constant name="dbt_platform"/> account, the UI now prompts them to log in with SSO to complete the process. This replaces the previous "Joined successfully" message, helping avoid confusion when users accept an invite but do not complete the SSO login flow.
 - **Fix**: The user invite details now show more information in invite status, giving admins visibility into users who accepted an invite to an SSO-protected account but haven't yet logged in using SSO. Previously, these invites were hidden, making it appear as if the user hadn't been invited.
-The Invites endpoints of the dbt platform Admin v2 API now include these additional statuses:
+The Invites endpoints of the <Constant name="dbt_platform" /> Admin v2 API now include these additional statuses:
   - `4` (PENDINGEMAIL_VERIFICATION)
   - `5` (EMAIL_VERIFIED_SSO).
 
@@ -947,7 +947,7 @@ The Invites endpoints of the dbt platform Admin v2 API now include these additio
 #### Studio IDE {#studio-ide-january-2026}
 
 - **Enhancement:** The `defer-env-id` setting for choosing which deployment environment to defer to is [now available](/docs/platform/about-defer#configure-deferral-environment-id) in the <Constant name="studio_ide" />. Previously, this configuration only worked for the <Constant name="platform_cli" />
-- **Enhancement:** The [Studio IDE](/docs/platform/studio-ide/ide-user-interface#search-your-project) now includes search and replace functionality and a command palette, enabling you to quickly find and replace text across your project, navigate files, jump to symbols, and run IDE configuration commands. This feature is being rolled out in phases and will become available to all <Constant name="dbt_platform" /> accounts by mid-February. 
+- **Enhancement:** The [<Constant name="studio_ide" />](/docs/platform/studio-ide/ide-user-interface#search-your-project) now includes search and replace functionality and a command palette, enabling you to quickly find and replace text across your project, navigate files, jump to symbols, and run IDE configuration commands. This feature is being rolled out in phases and will become available to all <Constant name="dbt_platform" /> accounts by mid-February. 
 
 #### Orchestration and run status {#orchestration-and-run-status-january-2026}
 
@@ -973,4 +973,4 @@ The Invites endpoints of the dbt platform Admin v2 API now include these additio
 
 #### dbt platform {#dbt-platform-january-2026}
 
-- **New:** The [Semantic Layer querying](/docs/explore/navigate-dbt-insights#semantic-layer-querying) within dbt <Constant name="insights" /> is now generally available (GA), enabling you to build SQL queries against the Semantic Layer without writing SQL code.
+- **New:** The [<Constant name="semantic_layer" /> querying](/docs/explore/navigate-dbt-insights#semantic-layer-querying) within dbt <Constant name="insights" /> is now generally available (GA), enabling you to build SQL queries against the <Constant name="semantic_layer" /> without writing SQL code.
