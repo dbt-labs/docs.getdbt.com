@@ -20,7 +20,7 @@ To review the SQL that dbt runs, find the compiled SQL for the model, test, or o
 
 <TabItem value="dbt-v1">
 
-If you ran a dbt command locally with <Constant name="core" />:
+If you ran a dbt command locally with <Constant name="dbtv1" />:
 
 1. Check the terminal output. When a resource fails, dbt prints a `compiled code at` line with the file path to the compiled SQL.
 2. Open the file at that path from your project directory, or print its contents with `cat` and the file path.
@@ -62,8 +62,8 @@ If the command ran during a scheduled or deployed job on the <Constant name="fus
 
 For more on job run logs, refer to [Run visibility](/docs/deploy/run-visibility).
 
-:::note Jobs on <Constant name="core" />
-If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the resource name or `select`. Those runs do not use the **Success** / **Failure** resource filters described in this tab. If the log shows a count wrapper around test SQL, copy the inner query when you want to inspect the failing rows.
+:::note Jobs on <Constant name="dbtv1" />
+If the job ran on <Constant name="dbtv1" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the resource name or `select`. Those runs do not use the **Success** / **Failure** resource filters described in this tab. If the log shows a count wrapper around test SQL, copy the inner query when you want to inspect the failing rows.
 :::
 
 If a data test failed and you want to inspect the failing records, refer to [Debug failed tests](/faqs/Runs/failed-tests).

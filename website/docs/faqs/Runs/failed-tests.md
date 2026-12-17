@@ -20,7 +20,7 @@ To debug a failing test, find the SQL that dbt ran, run it in a query editor, an
 
 <TabItem value="dbt-v1">
 
-If you ran `dbt test` locally with <Constant name="core" />:
+If you ran `dbt test` locally with <Constant name="dbtv1" />:
 
 1. In your terminal, locate the failed test in the `dbt test` output.
 2. Find the line that includes `compiled code at` followed by a file path. Generic tests defined in YAML often look like `target/compiled/PROJECT_NAME/models/schema.yml/unique_my_model_id.sql`. Singular tests often look like `target/compiled/PROJECT_NAME/tests/TEST_NAME.sql`.
@@ -83,8 +83,8 @@ If the test failed during a scheduled or deployed job on the <Constant name="fus
 
 For more on job run logs, refer to [Run visibility](/docs/deploy/run-visibility).
 
-:::note Jobs on <Constant name="core" />
-If the job ran on <Constant name="core" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the test name or `select`. Those runs do not use the **Failure** resource filter described in this tab. If the log shows a count wrapper around the test SQL, copy the inner query when you want to inspect the failing rows.
+:::note Jobs on <Constant name="dbtv1" />
+If the job ran on <Constant name="dbtv1" />, open the **Invoke dbt** step, expand **System logs**, turn on **Debug logs**, and search the log text for the test name or `select`. Those runs do not use the **Failure** resource filter described in this tab. If the log shows a count wrapper around the test SQL, copy the inner query when you want to inspect the failing rows.
 :::
 
 </TabItem>
