@@ -60,16 +60,10 @@ Lake Compute connects to Snowflake in one of two ways:
 
 Lake Compute uses a Snowflake catalog integration to propagate Iceberg table metadata from MDLS to Snowflake after building each model.
 
-:::tip Recommended: use a Snowflake linked destination
-
-We recommend creating a Snowflake linked destination for your MDLS destination, instead of creating the catalog integration manually. A linked destination won't incur additional Fivetran costs and it unlocks Fivetran quickstarts. Refer to [Fivetran's Snowflake destination documentation](https://fivetran.com/docs/destinations/snowflake#metadatasyncforlakehousetables) for setup steps.
-
-:::
-
-If you aren't using a linked destination, create the catalog integration in Snowflake yourself. Name it `fivetran_catalog_DESTINATION_ID`, where `DESTINATION_ID` is the ID of your MDLS destination. Fivetran pre-populates this name for your destination on the **Catalog integration** tab of the MDLS destination page.
+Create the catalog integration in Snowflake yourself. Snowflake linked catalogs don't yet work with Lake Compute, so a linked destination can't replace this step. Name the integration `fivetran_catalog_CATALOG_NAME`, where `CATALOG_NAME` is the catalog name of your MDLS destination. Fivetran pre-populates this name for your destination on the **Catalog integration** tab of the MDLS destination page.
 
 ```sql
-CREATE CATALOG INTEGRATION fivetran_catalog_DESTINATION_ID
+CREATE CATALOG INTEGRATION fivetran_catalog_CATALOG_NAME
   CATALOG_SOURCE = POLARIS
   TABLE_FORMAT = ICEBERG
   REST_CONFIG = (
@@ -89,11 +83,14 @@ Replace the placeholders as follows:
 
 | Placeholder | Value |
 |-------------|-------|
-| `DESTINATION_ID` | The ID of your MDLS destination. |
-| `CATALOG_URI` and `CATALOG_NAME` | The catalog connection details for your MDLS destination, shown in the Fivetran UI. |
+| `CATALOG_URI` and `CATALOG_NAME` | The catalog connection details for your MDLS destination. Find them on the **Catalog integration** tab of the MDLS destination page in the Fivetran UI. |
 | `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` | Your existing credentials. If you've forgotten them, click **Regenerate client secret** in the Fivetran UI. |
 
-Lake Compute needs usage on the integration, so run `grant usage on integration fivetran_catalog_DESTINATION_ID to role ROLE_NAME` for all roles that run dbt with Lake Compute.
+Grant usage on the integration to every Snowflake role that runs dbt with Lake Compute, so those roles can query the tables Lake Compute builds:
+
+```sql
+grant usage on integration fivetran_catalog_CATALOG_NAME to role ROLE_NAME;
+```
 
 ### Allow Lake Compute's egress through a network policy (PAT only)
 
