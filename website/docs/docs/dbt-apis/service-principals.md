@@ -98,9 +98,13 @@ Create an account-scoped or project-scoped service principal, then assign it the
 
 6. Click **Save**.
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principals-list.png" width="85%" title="The Service principals page"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-account-scoped-service-principal.png" width="85%" title="Create an account scoped service principal"/>
+
+</DocCarousel>
 
 </TabItem>
 
@@ -136,11 +140,15 @@ Create an account-scoped or project-scoped service principal, then assign it the
 
 6. Click **Save**.
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-select-project.png" width="85%" title="Select a project when you create from the Project scoped tab"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-service-principal.png" width="85%" title="Create a project scoped service principal"/>
+
+</DocCarousel>
 
 You can view all project-scoped service principals on the **Project scoped** tab of the **Service principals** page.
 
