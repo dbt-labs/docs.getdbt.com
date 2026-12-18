@@ -177,7 +177,13 @@ Add a service token so your tool can log in as the service principal. Refer to [
 3. Enter a name for the token and choose when it expires. Refer to [Set a token expiration](/docs/dbt-apis/service-tokens#set-a-token-expiration) for the options.
 4. Copy the token and store it somewhere safe.
 
-<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-no-tokens.png" width="85%" title="A new service principal with no service tokens"/>
+<DocCarousel slidesPerView={1}>
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-no-tokens.png" width="85%" title="A new service principal shows a banner and no service tokens"/>
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-with-token.png" width="85%" title="The service principal after you add a service token"/>
+
+</DocCarousel>
 
 :::caution Store your token somewhere safe
 dbt only shows the token once. If you lose it, you need to revoke it and create a new one.
