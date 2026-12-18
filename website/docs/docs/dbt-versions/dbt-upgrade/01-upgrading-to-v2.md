@@ -233,15 +233,15 @@ sources:
     database: "{{ get_environment() }}"
 ```
 
-This is not supported in <Constant name="core_v1" />, because the two engines use different Jinja contexts when rendering YAML:
-- <Constant name="core_v2" /> registers project macros before rendering, so they're available to Jinja in the YAML.
-- In <Constant name="core_v1" />, YAML files are rendered using a separate, restricted context that doesn't include project macros &mdash; only built-in Jinja functions like `env_var()` and `doc()`.
+This is not supported in <Constant name="dbtv1" />, because the two engines use different Jinja contexts when rendering YAML:
+- <Constant name="dbtv2" /> registers project macros before rendering, so they're available to Jinja in the YAML.
+- In <Constant name="dbtv1" />, YAML files are rendered using a separate, restricted context that doesn't include project macros &mdash; only built-in Jinja functions like `env_var()` and `doc()`.
 
 For more information, refer to [Jinja support by file type](/reference/jinja-file-support).
 
 #### Parse time printing of relations will print out the full qualified name, instead of an empty string
 
-In <Constant name="core_v1" />, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
+In <Constant name="dbtv1" />, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
 
 In v2, to help with intelligent batching of `get_relation()` calls (and significantly speed up `dbt compile`), dbt needs to construct a relation object with the fully qualified name resolved at parse time for the `get_relation()` adapter call.
 
@@ -265,7 +265,7 @@ identifier='a'
 {{ print('relation_via_api: ' ~ relation_via_api) }}
 ```
 
-The output after `dbt parse` in <Constant name="core_v1" />:
+The output after `dbt parse` in <Constant name="dbtv1" />:
 
 ```
 relation: None
@@ -327,7 +327,7 @@ The following deprecated flag requires updates in your job definitions or script
 
 #### Conflicting package versions when a local package depends on a hub package which the root package also wants will error
 
-If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in <Constant name="core" />; it will install whatever the root project requests.
+If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in <Constant name="dbtv1" />; it will install whatever the root project requests.
 
 v2 will present an error:
 
@@ -404,7 +404,7 @@ To resolve this error, rename any duplicate docs blocks.
 
 #### `dbt clean` will not delete any files in configured resource paths or files outside the project directory
 
-In <Constant name="core_v1" />, `dbt clean` deletes:
+In <Constant name="dbtv1" />, `dbt clean` deletes:
 - Any files outside the project directory if `clean-targets` is configured with an absolute path or relative path containing `../`, though there is an opt-in config to disable this (`--clean-project-files-only` / `--no-clean-project-files-only`).
 - Any files in the `asset-paths` or `doc-paths` (even though other resource paths, like `model-paths` and `seed-paths`, are restricted).
 
@@ -412,13 +412,13 @@ In v2, `dbt clean` will not delete any files in configured resource paths or fil
 
 #### All unit tests are run first in `dbt build`
 
-In <Constant name="core_v1" />, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) _in lineage order_.
+In <Constant name="dbtv1" />, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) _in lineage order_.
 
 In v2, `dbt build` runs _all_ of the unit tests _first_, and then builds the rest of the DAG, due to built-in column name and type awareness.
 
 #### Configuring `--threads`
 
-<Constant name="core" /> runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
+<Constant name="dbtv1" /> runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
 
 v2 handles threading differently depending on your data platform:
 
@@ -434,7 +434,7 @@ When v2's `compile` encounters an error, it will skip nodes downstream of the on
 
 #### Seeds with extra commas don't result in extra columns
 
-In <Constant name="core_v1" />, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
+In <Constant name="dbtv1" />, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
 
 For example, the following seed file (with an extra comma):
 
@@ -464,7 +464,7 @@ In v2, it will not produce this extra column in the table resulting from `dbt se
 
 #### Seeds infer date and timestamp columns
 
-In v2, dbt may infer a date or timestamp type for values that v1 left as text. For example, `2022-10-01 00:00:00.00` loads as text in <Constant name="core_v1" /> and as a timestamp in v2.
+In v2, dbt may infer a date or timestamp type for values that v1 left as text. For example, `2022-10-01 00:00:00.00` loads as text in <Constant name="dbtv1" /> and as a timestamp in v2.
 
 This can also change values you already stored. If you reseed into a table with an existing `varchar` column, dbt can rewrite timestamp-like text in the process. For example, on Snowflake, `2022-10-01 00:00:00.00` becomes `2022-10-01T00:00:00`.
 
@@ -562,7 +562,7 @@ sources:
         name: merged_item
 ```
 
-This parsed successfully in v1 only because PyYAML (the YAML library <Constant name="core_v1" /> depends on) incidentally allows self-referential anchors, a side effect of Python's own support for cyclic data structures, not an intentional YAML feature. No other major YAML implementation allows this pattern.
+This parsed successfully in v1 only because PyYAML (the YAML library <Constant name="dbtv1" /> depends on) incidentally allows self-referential anchors, a side effect of Python's own support for cyclic data structures, not an intentional YAML feature. No other major YAML implementation allows this pattern.
 
 In v2, parsing this pattern hits a recursion limit and raises an error, so the entire properties file fails to parse. This is a deliberate limitation, not a bug. v2 does not plan to support self-referential anchors.
 
@@ -632,8 +632,8 @@ In addition, accessing the `meta` dictionary itself (rather than a specific key)
 <SimpleTable>
 | Engine | `config.get('meta', default={})` |
 |--------|-----------------------------------|
-| <Constant name="core_v1" /> | Does not work. |
-| <Constant name="core_v2" /> | Returns the full `meta` dictionary. |
+| <Constant name="dbtv1" /> | Does not work. |
+| <Constant name="dbtv2" /> | Returns the full `meta` dictionary. |
 </SimpleTable>
 
 To access custom configurations stored under `meta`, use the explicit methods:
@@ -681,5 +681,5 @@ If your project uses any of the following, you can still use v2, but full migrat
 - Using the dbt VS Code extension in Cursor's Agent mode &mdash; lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
 - [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) &mdash; You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with <Constant name="dbtv2"/> but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with <Constant name="dbtv2" />. Support varies by where you run it:
     - **<Constant name="dbt_platform"/> CI jobs**: CI jobs on a <Constant name="dbtv2"/> version invoke [`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
-    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="core"/> engine templater rather than <Constant name="dbtv2"/>. 
-    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
+    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="dbtv1"/> engine templater rather than <Constant name="dbtv2"/>. 
+    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="dbtv1"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)

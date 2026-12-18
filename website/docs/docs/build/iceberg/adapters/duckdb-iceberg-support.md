@@ -9,7 +9,7 @@ description: Understand DuckDB support for Apache Iceberg.
 
 :::info <Constant name="dbtv2" /> only
 
-DuckDB support for `catalogs.yml` requires [<Constant name="dbtv2" />](/docs/introduction) with the `use_catalogs_v2` behavior flag enabled. It isn't available in the legacy Python `dbt-duckdb` adapter for <Constant name="core" />.
+DuckDB support for `catalogs.yml` requires [<Constant name="dbtv2" />](/docs/introduction) with the `use_catalogs_v2` behavior flag enabled. It isn't available in the legacy Python `dbt-duckdb` adapter for <Constant name="dbtv1" />.
 
 <File name='dbt_project.yml'>
 

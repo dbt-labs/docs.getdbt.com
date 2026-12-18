@@ -40,7 +40,7 @@ Warnings that should be treated as errors can be specified through the `error` p
 
 <VersionBlock firstVersion="1.12">
 
-Starting in v1.12, <Constant name="core" /> ignores [dbt v2-specific names](https://github.com/dbt-labs/dbt/blob/1.12.latest/core/dbt/events/fusion_warn_error_options.py) in `warn_error_options` (for example, `StaticAnalysis` and `PackageParsingCompatibility`) instead of raising an error, and emits a note: `<name> is not being used because it's specific to the dbt Fusion engine.` This lets you share `warn_error_options` configs across <Constant name="core" /> and <Constant name="dbtv2" />. Genuine typos still raise an error.
+Starting in v1.12, <Constant name="dbtv1" /> ignores [dbt v2-specific names](https://github.com/dbt-labs/dbt/blob/1.12.latest/core/dbt/events/fusion_warn_error_options.py) in `warn_error_options` (for example, `StaticAnalysis` and `PackageParsingCompatibility`) instead of raising an error, and emits a note: `<name> is not being used because it's specific to the dbt Fusion engine.` This lets you share `warn_error_options` configs across <Constant name="dbtv1" /> and <Constant name="dbtv2" />. Genuine typos still raise an error.
 
 </VersionBlock>
 
@@ -166,7 +166,7 @@ This means that if a new warning is introduced in a future version of dbt, your 
 
 ## dbt v2 behavior and warning codes
 
-<Constant name="dbtv2" /> fully supports `warn_error_options`. This section describes important differences from <Constant name="core" /> behavior.
+<Constant name="dbtv2" /> fully supports `warn_error_options`. This section describes important differences from <Constant name="dbtv1" /> behavior.
 
 Existing dbt-core event names fall into three categories:
 
@@ -225,17 +225,17 @@ When you see a warning code in your logs, use the following table to find the ma
 | _no code_ | `RunResultWarning` | A model or test run completed with `warn` status |
 | _no code_ | `RunResultWarningMessage` | The message accompanying a `warn`-status run result |
 
-### Unsupported <Constant name="core" /> event names
+### Unsupported <Constant name="dbtv1" /> event names
 
-Only the legacy names in [Supported legacy dbt-Core event name aliases](#supported-legacy-dbt-core-event-name-aliases) are valid string aliases in <Constant name="dbtv2" />. There are many other <Constant name="core" /> warning event names; if you put one of those in `warn_error_options`, <Constant name="dbtv2" /> will throw a warning at startup.
+Only the legacy names in [Supported legacy dbt-Core event name aliases](#supported-legacy-dbt-core-event-name-aliases) are valid string aliases in <Constant name="dbtv2" />. There are many other <Constant name="dbtv1" /> warning event names; if you put one of those in `warn_error_options`, <Constant name="dbtv2" /> will throw a warning at startup.
 
-The table below is not a complete list of unsupported names. It only includes <Constant name="core" /> event names that <Constant name="dbtv2" /> recognizes by name so it can emit a startup warning explaining why the entry has no effect and prompting you to remove it: the underlying <Constant name="core" /> behavior was removed, replaced, or made unconditional in <Constant name="dbtv2" />. Many other unsupported <Constant name="core" /> names are not listed here; they still warn during startup validation when used in `warn_error_options`.
+The table below is not a complete list of unsupported names. It only includes <Constant name="dbtv1" /> event names that <Constant name="dbtv2" /> recognizes by name so it can emit a startup warning explaining why the entry has no effect and prompting you to remove it: the underlying <Constant name="dbtv1" /> behavior was removed, replaced, or made unconditional in <Constant name="dbtv2" />. Many other unsupported <Constant name="dbtv1" /> names are not listed here; they still warn during startup validation when used in `warn_error_options`.
 
 | dbt-core event name | Message |
 |---|---|
 | `MicrobatchMacroOutsideOfBatchesDeprecation` | <Constant name="dbtv2" /> only supports the newer behavior-change flag, where this case is a hard error. |
-| `SeedExceedsLimitSamePath` | This warning comes from partial parsing in <Constant name="core" />, which <Constant name="dbtv2" /> does not support. |
-| `SeedIncreased` | This warning comes from partial parsing in <Constant name="core" />, which <Constant name="dbtv2" /> does not support. |
+| `SeedExceedsLimitSamePath` | This warning comes from partial parsing in <Constant name="dbtv1" />, which <Constant name="dbtv2" /> does not support. |
+| `SeedIncreased` | This warning comes from partial parsing in <Constant name="dbtv1" />, which <Constant name="dbtv2" /> does not support. |
 | `GenerateSchemaNameNullValueDeprecation` | <Constant name="dbtv2" /> only supports the newer behavior-change flag, where this case is a hard error. |
 | `GenericSemanticLayerDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
 | `MFCumulativeTypeParamsDeprecation` | <Constant name="dbtv2" /> already implements the new semantic layer spec, so this legacy warning no longer applies. |
@@ -246,8 +246,8 @@ The table below is not a complete list of unsupported names. It only includes <C
 | `SemanticValidationFailure` | <Constant name="dbtv2" /> does not support semantic models, so this warning does not apply. |
 | `ValidationWarning` | <Constant name="dbtv2" /> already validates allowed YAML keys strictly, so this warning would be redundant. |
 | `PackageMaterializationOverrideDeprecation` | <Constant name="dbtv2" /> already enforces the latest behavior, which prevents packages from overriding built-in materializations. |
-| `TestsConfigDeprecation` | <Constant name="dbtv2" /> does not surface this warning by default, which matches current <Constant name="core" /> behavior. |
-| `ProjectFlagsMovedDeprecation` | <Constant name="dbtv2" /> already errors on this configuration, which matches newer <Constant name="core" /> behavior. |
+| `TestsConfigDeprecation` | <Constant name="dbtv2" /> does not surface this warning by default, which matches current <Constant name="dbtv1" /> behavior. |
+| `ProjectFlagsMovedDeprecation` | <Constant name="dbtv2" /> already errors on this configuration, which matches newer <Constant name="dbtv1" /> behavior. |
 | `ConfigSourcePathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
 | `ConfigLogPathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
 | `ConfigTargetPathDeprecation` | This is now fully deprecated in <Constant name="dbtv2" />. |
@@ -259,7 +259,7 @@ The table below is not a complete list of unsupported names. It only includes <C
 
 ### Warnings that are hard errors in <Constant name="dbtv2" />
 
-Some <Constant name="core" /> warning names correspond to behaviors that <Constant name="dbtv2" /> enforces unconditionally as parse errors. If you reference these names in `warn_error_options`, <Constant name="dbtv2" /> emits a startup warning explaining that the entry has no effect. You can carry over your `warn_error_options` config from <Constant name="core" /> without breaking, but these configs do nothing (They will throw a warning as `unsupported` and should be removed from the config):
+Some <Constant name="dbtv1" /> warning names correspond to behaviors that <Constant name="dbtv2" /> enforces unconditionally as parse errors. If you reference these names in `warn_error_options`, <Constant name="dbtv2" /> emits a startup warning explaining that the entry has no effect. You can carry over your `warn_error_options` config from <Constant name="dbtv1" /> without breaking, but these configs do nothing (They will throw a warning as `unsupported` and should be removed from the config):
 
 | dbt-Core event name | dbt v2 behavior | dbt v2 error code |
 |---|---|---|

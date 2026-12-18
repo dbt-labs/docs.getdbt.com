@@ -10,7 +10,7 @@ availability:
 import MCPExample from '/snippets/_mcp-config-files.md';
 import StaticSubdomainRequired from '/snippets/_static-subdomain-required.md';
 
-[The self-hosted dbt MCP server](https://github.com/dbt-labs/dbt-mcp) runs on your machine and supports <Constant name="core" />, <Constant name="dbtv2" />, and <Constant name="platform_cli" />. You can use it with or without a <Constant name="dbt_platform" /> account.
+[The self-hosted dbt MCP server](https://github.com/dbt-labs/dbt-mcp) runs on your machine and supports <Constant name="dbtv1" />, <Constant name="dbtv2" />, and <Constant name="platform_cli" />. You can use it with or without a <Constant name="dbt_platform" /> account.
 
 :::note No clone required
 You don't need to clone the dbt-mcp repository to use self-hosted MCP. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uvx dbt-mcp`, which fetches and runs dbt-mcp for you. 
@@ -80,7 +80,7 @@ After completing OAuth setup, skip to [Test your configuration](#optional-test-y
 
 This option runs the MCP server locally and connects it to your local dbt project using `DBT_PROJECT_DIR` and `DBT_PATH`.
 
-If you're using <Constant name="core_v1" /> or <Constant name="dbtv2" /> and don't need access to <Constant name="dbt_platform" /> features (Discovery API, Semantic Layer, Administrative API), you can set up local MCP with just your dbt project information.
+If you're using <Constant name="dbtv1" /> or <Constant name="dbtv2" /> and don't need access to <Constant name="dbt_platform" /> features (Discovery API, Semantic Layer, Administrative API), you can set up local MCP with just your dbt project information.
 
 Add this configuration to your MCP client (refer to the specific [integration guides](#set-up-your-mcp-client) for exact file locations):
 
@@ -304,12 +304,12 @@ You don't need to set `MULTICELL_ACCOUNT_PREFIX` or `DBT_HOST_PREFIX`.
 
 ## Environment variables
 
-The self-hosted dbt-mcp supports all flavors of dbt, including <Constant name="core" /> and <Constant name="dbtv2" />.
+The self-hosted dbt-mcp supports all flavors of dbt, including <Constant name="dbtv1" /> and <Constant name="dbtv2" />.
 
 | Environment variable | Required | Description | Example |
 | --- | --- | --- | --- |
 | `DBT_PROJECT_DIR` | Required | The full path to where the repository of your dbt project is hosted locally. This is the folder containing your `dbt_project.yml` file. | macOS/Linux: `/Users/myname/reponame`<br/>Windows: `C:/Users/myname/reponame` |
-| `DBT_PATH` | Required | The full path to your dbt executable (<Constant name="core" />/<Constant name="dbtv2" />/<Constant name="platform_cli" />). See the next section for how to find this. | macOS/Linux: `/opt/homebrew/bin/dbt`<br/>Windows: `C:/Python39/Scripts/dbt.exe` |
+| `DBT_PATH` | Required | The full path to your dbt executable (<Constant name="dbtv1" />/<Constant name="dbtv2" />/<Constant name="platform_cli" />). See the next section for how to find this. | macOS/Linux: `/opt/homebrew/bin/dbt`<br/>Windows: `C:/Python39/Scripts/dbt.exe` |
 | `DBT_CLI_TIMEOUT` | Optional | Configure the number of seconds before your agent will timeout dbt commands. | Defaults to 60 seconds. |
 
 ### Locating your `DBT_PATH`
@@ -341,7 +341,7 @@ Example output: `C:\Python39\Scripts\dbt.exe`
 
 **Additional notes:**
 
-- You can set any environment variable supported by your dbt executable, like [the ones supported in <Constant name="core" />](/reference/global-configs/about-global-configs#available-flags).
+- You can set any environment variable supported by your dbt executable, like [the ones supported in <Constant name="dbtv1" />](/reference/global-configs/about-global-configs#available-flags).
 - dbt MCP respects the standard environment variables and flags for usage tracking mentioned [here](/reference/global-configs/usage-stats).
 - `DBT_WARN_ERROR_OPTIONS='{"error": ["NoNodesForSelectionCriteria"]}'` is automatically set so that the MCP server knows if no node is selected when running a dbt command. You can overwrite it if needed, but it provides a better experience when calling dbt from the MCP server, ensuring the tool selects valid nodes.
 
@@ -364,7 +364,7 @@ All tools are available by default. Set any of these to `true` to turn off a too
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `DISABLE_DBT_CLI` | `false` | Disable <Constant name="core" />, <Constant name="platform_cli" />, and <Constant name="dbtv2" /> MCP tools. |
+| `DISABLE_DBT_CLI` | `false` | Disable <Constant name="dbtv1" />, <Constant name="platform_cli" />, and <Constant name="dbtv2" /> MCP tools. |
 | `DISABLE_SEMANTIC_LAYER` | `false` | Disable dbt Semantic Layer MCP tools. |
 | `DISABLE_DISCOVERY` | `false` | Disable dbt Discovery API MCP tools. |
 | `DISABLE_ADMIN_API` | `false` | Disable dbt Administrative API MCP tools. |

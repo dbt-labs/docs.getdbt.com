@@ -21,7 +21,7 @@ If you use the [<Constant name="dbt_platform" /> CLI](/docs/platform/dbt-cli-ins
 
 <VersionBlock lastVersion="1.99">
 
-The following flags are supported when you run `dbt retry` with the <Constant name="core" /> engine:
+The following flags are supported when you run `dbt retry` with the <Constant name="dbtv1" /> engine:
 
 | Flag | Input value | Description | Example |
 |------|-------------|-------------|---------|
@@ -57,7 +57,7 @@ Run `dbt retry --help` for the full list of flags available.
 
 ### dbt v2 node selection
 
-Unlike `dbt retry` with <Constant name="core" />, <Constant name="dbtv2" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
+Unlike `dbt retry` with <Constant name="dbtv1" />, <Constant name="dbtv2" /> lets you narrow what gets retried using [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), and [`--selector`](/reference/node-selection/yaml-selectors). Those arguments override the prior invocation’s selection set for the retry run instead of only inheriting it.
 
 #### Examples
 
@@ -90,7 +90,7 @@ Retry references [run_results.json](/reference/artifacts/run-results-json) to de
 
 <VersionBlock lastVersion="1.99">
 
-`dbt retry` reuses the prior command’s selection, including any [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), or [`--selector`](/reference/node-selection/yaml-selectors) arguments. You cannot override those selectors on retry with <Constant name="core" /> or the <Constant name="dbt_platform" /> CLI.
+`dbt retry` reuses the prior command’s selection, including any [`--select`](/reference/node-selection/syntax), [`--exclude`](/reference/node-selection/syntax), or [`--selector`](/reference/node-selection/yaml-selectors) arguments. You cannot override those selectors on retry with <Constant name="dbtv1" /> or the <Constant name="dbt_platform" /> CLI.
 
 </VersionBlock>
 

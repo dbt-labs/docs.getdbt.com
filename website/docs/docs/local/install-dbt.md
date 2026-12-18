@@ -149,9 +149,9 @@ Common issues and resolutions:
 Upgrade to v2 to get <Constant name="dbtv2" /> &mdash; up to 30x faster performance, <Term id="lsp" /> features like autocomplete and inline errors, and more. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 :::
 
-## Install <Constant name="core_v1" /> CLI
+## Install <Constant name="dbtv1" /> CLI
 
-<Constant name="core_v1" /> is the original open-source dbt engine. Install it with `pip`, Docker, or from source.
+<Constant name="dbtv1" /> is the original open-source dbt engine. Install it with `pip`, Docker, or from source.
 
 <Expandable alt_header="Pip installation" >
 
@@ -226,12 +226,12 @@ python3 -m pip install --pre dbt
 
 <Expandable alt_header="Docker">
 
-<Constant name="core" /> images are distributed via [GitHub Packages](https://github.com/dbt-labs/dbt/pkgs/container/dbt-core) and include pinned versions of dbt-core, one or more adapters, and all dependencies.
+<Constant name="dbtv1" /> images are distributed via [GitHub Packages](https://github.com/dbt-labs/dbt/pkgs/container/dbt-core) and include pinned versions of dbt-core, one or more adapters, and all dependencies.
 
 ### Prerequisites
 
 - [Docker](https://docs.docker.com/) installed
-- Familiarity with [adapters](/docs/supported-data-platforms) and [<Constant name="core" /> versioning](/docs/dbt-versions)
+- Familiarity with [adapters](/docs/supported-data-platforms) and [<Constant name="dbtv1" /> versioning](/docs/dbt-versions)
 
 ### Pull an image
 
@@ -315,7 +315,7 @@ Most command-line tools, including dbt, support a `--help` flag that shows avail
     brew uninstall dbt
     ```
 
-    If `dbt --version` still finds a version after uninstalling, another install of <Constant name="core" /> or <Constant name="platform_cli" /> may exist elsewhere on your `$PATH` (for example, a global or pipx install alongside a virtual environment). Check `which dbt` to confirm which install is being used, then uninstall that one too.
+    If `dbt --version` still finds a version after uninstalling, another install of <Constant name="dbtv1" /> or <Constant name="platform_cli" /> may exist elsewhere on your `$PATH` (for example, a global or pipx install alongside a virtual environment). Check `which dbt` to confirm which install is being used, then uninstall that one too.
   
   </Expandable>
 

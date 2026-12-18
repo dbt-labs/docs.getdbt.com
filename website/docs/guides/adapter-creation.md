@@ -12,15 +12,15 @@ level: 'Advanced'
 
 <div style={{maxWidth: '900px'}}>
 
-:::important <Constant name="core_v1" />
+:::important <Constant name="dbtv1" />
 
-This guide is for creating adapters for the Python-based <Constant name="core_v1" />. For adapter creation on the Rust-based <Constant name="core_v2" />, check out our [new guide](/guides/adapter-creation-v2?step=1)
+This guide is for creating adapters for the Python-based <Constant name="dbtv1" />. For adapter creation on the Rust-based <Constant name="dbtv2" />, check out our [new guide](/guides/adapter-creation-v2?step=1)
 
 :::
 
 ## Introduction
 
-Adapters are an essential component of dbt. At their most basic level, they are how dbt connects with the various supported data platforms. At a higher-level, <Constant name="core_v1" /> adapters strive to give analytics engineers more transferable skills as well as standardize how analytics projects are structured. Gone are the days where you have to learn a new language or flavor of SQL when you move to a new job that has a different data platform. That is the power of adapters in <Constant name="core_v1" />.
+Adapters are an essential component of dbt. At their most basic level, they are how dbt connects with the various supported data platforms. At a higher-level, <Constant name="dbtv1" /> adapters strive to give analytics engineers more transferable skills as well as standardize how analytics projects are structured. Gone are the days where you have to learn a new language or flavor of SQL when you move to a new job that has a different data platform. That is the power of adapters in <Constant name="dbtv1" />.
  
  Navigating and developing around the nuances of different databases can be daunting, but you are not alone. Visit [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM) Slack channel for additional help beyond the documentation.
 
@@ -151,9 +151,9 @@ It is easiest to build an adapter for dbt when the following the <Term id="data-
 
 When your adapter becomes more popular, and people start using it, you may quickly become the maintainer of an increasingly popular open source project. With this new role, comes some unexpected responsibilities that not only include code maintenance, but also working with a community of users and contributors. To help people understand what to expect of your project, you should communicate your intentions early and often in your adapter documentation or README. Answer questions like, Is this experimental work that people should use at their own risk? Or is this production-grade code that you're committed to maintaining into the future?
 
-#### Keeping the code compatible with <Constant name="core_v1" />
+#### Keeping the code compatible with <Constant name="dbtv1" />
 
-An adapter is compatible with <Constant name="core_v1" /> if it has correctly implemented the interface defined in [dbt-adapters](https://github.com/dbt-labs/dbt-adapters/) and is tested by [dbt-tests-adapters](https://github.com/dbt-labs/dbt-adapters/tree/main/dbt-tests-adapter). Prior to <Constant name="dbt" /> version 1.8, this interface was contained in `dbt-core`. 
+An adapter is compatible with <Constant name="dbtv1" /> if it has correctly implemented the interface defined in [dbt-adapters](https://github.com/dbt-labs/dbt-adapters/) and is tested by [dbt-tests-adapters](https://github.com/dbt-labs/dbt-adapters/tree/main/dbt-tests-adapter). Prior to <Constant name="dbt" /> version 1.8, this interface was contained in `dbt-core`. 
 
 New minor version releases of `dbt-adapters` may include changes to the Python interface for adapter plugins, as well as new or updated test cases. The maintainers of `dbt-adapters` will clearly communicate these changes in documentation and release notes, and they will aim for backwards compatibility whenever possible.
 
@@ -1246,14 +1246,14 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 ### Ongoing maintenance
 
-Keep the adapter usable after the first release. Cover the essential functionality of <Constant name="core_v1" />, and support more of the feature set when you can.
+Keep the adapter usable after the first release. Cover the essential functionality of <Constant name="dbtv1" />, and support more of the feature set when you can.
 
 Essential functionality includes:
 
 - table, view, and seed materializations
 - dbt tests
 
-Document how to connect and configure the adapter on this site, and keep those pages up to date. Refer to [Topics and pages to cover](#topics-and-pages-to-cover) for which pages to add. For how to version releases and stay compatible with <Constant name="core_v1" />, refer to [Versioning and releasing your adapter](/guides/adapter-creation?step=2#versioning-and-releasing-your-adapter).
+Document how to connect and configure the adapter on this site, and keep those pages up to date. Refer to [Topics and pages to cover](#topics-and-pages-to-cover) for which pages to add. For how to version releases and stay compatible with <Constant name="dbtv1" />, refer to [Versioning and releasing your adapter](/guides/adapter-creation?step=2#versioning-and-releasing-your-adapter).
 
 #### Stay current with dbt
 
@@ -1307,7 +1307,7 @@ Contributors to the community should think of contribution _as the end itself,_ 
 - Founder and executives who are interested in directly engaging with the community
   This is either incredibly successful or not at all depending on the profile of the founder. Typically, this works best when the founder has a practitioner-level of technical understanding and is interested in joining not to promote, but to learn and hear from users.
 
-- Software Engineers at partner products that are building and supporting integrations with either <Constant name="core_v1" /> or the <Constant name="dbt_platform" />
+- Software Engineers at partner products that are building and supporting integrations with either <Constant name="dbtv1" /> or the <Constant name="dbt_platform" />
   This is successful when the engineers are familiar with dbt as a product or at least have taken our training course. The Slack is often a place where end-user questions and feedback is initially shared, so it is recommended that someone technical from the team be present. There are also a handful of channels aimed at those building integrations, which tend to be a font of knowledge.
 
 ### Who might struggle in the dbt community

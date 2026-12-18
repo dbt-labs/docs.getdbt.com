@@ -216,7 +216,7 @@ To connect <Constant name="dbt" /> to Databricks using Partner Connect, do the f
 
 8. Click **Next**.
 
-   The **Email** box displays the email address for your Databricks account. dbt Labs uses this email address to prompt you to create a trial <Constant name="dbt" /> account.
+   The **Email** box displays the email address for your Databricks account. Fivetran uses this email address to prompt you to create a trial <Constant name="dbt" /> account.
 
 9. Click **Connect to <Constant name="dbt" />**.
 

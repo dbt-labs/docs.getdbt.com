@@ -21,7 +21,7 @@ dbt regardless of engine/version and naming the version would be wrong or noisy:
 - _"upgrade from dbt Core to the Fusion engine"_ → a version contrast → **"upgrade from v1 to v2"**.
 - _"dbt Core v1.10 introduced UDFs"_ → v1-specific → **"dbt v1.10 introduced UDFs"**.
 
-For **constant** occurrences (`<Constant name="core"/>` / `<Constant name="dbtv2"/>`):
+For **constant** occurrences (`<Constant name="dbtv1"/>` / `<Constant name="dbtv2"/>`):
 if the usage is generic, switch the tag to `<Constant name="dbt" />`. Otherwise leave
 the specific constant (it now renders `dbt v1` / `dbt v2` correctly). If genuinely
 ambiguous, prefer the specific version and flag it.
