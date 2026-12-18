@@ -1,7 +1,7 @@
 
 <ul>
     {props.v2Url && (
-      <li><strong><Constant name="fusion" /></strong>: <ProductCard text="Compatible" url={props.v2Url} /></li>
+      <li><strong><Constant name="dbtv2" /></strong>: <ProductCard text="Compatible" url={props.v2Url} /></li>
     )}
     <li><strong>Maintained by</strong>: {props.meta.maintained_by}</li>
     <li><strong>Authors</strong>: {props.meta.authors}</li>

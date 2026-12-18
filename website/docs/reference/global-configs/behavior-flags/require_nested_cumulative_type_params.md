@@ -6,7 +6,7 @@ sidebar_label: "require nested cumulative type params"
 
 
 
-| require_nested_cumulative_type_params | <Constant name="dbt" /> **v1 Latest** | <Constant name="core" /> |
+| require_nested_cumulative_type_params | <Constant name="dbt" /> **v1 Latest** | <Constant name="dbtv1" /> |
 |---|---|---|
 | Introduced | 2024.11 | 1.9.0 |
 | Matured (default → `true`) | 2026.09 | 1.12.0 |

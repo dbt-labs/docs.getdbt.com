@@ -173,7 +173,7 @@ Agents and judges run on either:
 
   </File>
 
-  Save `.env` in the root of your dbt project (where your `dbt_project.yml` is). When you run dbt from your project directory, it reads the file automatically ([Configure environment variables](/docs/local/configure-environment-variables)). A variable already set in your shell takes precedence. Add `.env` to `.gitignore`.
+  Save `.env` in the root of your dbt project (where your `dbt_project.yml` is). When you run dbt from your project directory, it reads the file automatically ([Environment variables in local development](/docs/environment-variables#local-environment-variables)). A variable already set in your shell takes precedence. Add `.env` to `.gitignore`.
 
 You can mix both in one project.
 

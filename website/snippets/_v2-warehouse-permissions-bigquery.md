@@ -1,4 +1,4 @@
-The Google Cloud identity (service account or user) that <Constant name="fusion_engine" /> uses must have IAM permissions to run jobs, read and write table data, and read metadata <Constant name="fusion" /> uses for introspection and source freshness.
+The Google Cloud identity (service account or user) that <Constant name="dbtv2" /> uses must have IAM permissions to run jobs, read and write table data, and read metadata <Constant name="dbtv2" /> uses for introspection and source freshness.
 
 ### Required Google Cloud objects
 
@@ -49,7 +49,7 @@ The following roles represent the typical starting point for dbt access:
 | `roles/bigquery.user` | Run jobs, create datasets | Job execution |
 | `roles/bigquery.jobUser` | Run jobs only | Minimal query execution |
 
-For Storage Read API access with <Constant name="fusion" />, also grant **BigQuery Read Session User** (`roles/bigquery.readSessionUser`) on the project, as noted in [Connect BigQuery](/docs/platform/connect-data-platform/connect-bigquery#required-permissions).
+For Storage Read API access with <Constant name="dbtv2" />, also grant **BigQuery Read Session User** (`roles/bigquery.readSessionUser`) on the project, as noted in [Connect BigQuery](/docs/platform/connect-data-platform/connect-bigquery#required-permissions).
 
 ### Metadata operations
 

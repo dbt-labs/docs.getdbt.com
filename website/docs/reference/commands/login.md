@@ -49,7 +49,7 @@ Refer to [VS Code extension features](/docs/dbt-extension-features#feature-avail
   3. Click **Continue**.
   4. Verify your e-mail address. 
 
-In <Constant name="fusion_engine" />, after platform authentication, the CLI checks your configuration and responds accordingly:
+In <Constant name="dbtv2" />, after platform authentication, the CLI checks your configuration and responds accordingly:
 
 <SimpleTable>
 
@@ -104,7 +104,7 @@ In non-interactive environments (such as CI/CD jobs, scheduled jobs, or external
 
 Unlike interactive `dbt login`, service tokens don't expire, so there's nothing to refresh. Rotate them yourself in <Constant name="dbt_platform" /> when you need to.
 
-Set the following [environment variables](/docs/build/environment-variables#special-environment-variables) so dbt can authenticate and provide that access:
+Set the following [environment variables](/docs/environment-variables#special-environment-variables) so dbt can authenticate and provide that access:
 
 <SimpleTable>
 
@@ -134,8 +134,8 @@ export DBT_CLOUD_PROJECT_ID=67890
 **I run jobs in <Constant name="dbt_platform" /> (scheduled deploys, CI jobs in the product)**
 
 1. Do not run `dbt login` in the job. <Constant name="dbt_platform" /> runs dbt for you using credentials from the deployment environment.
-2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/build/environment-variables#setting-and-overriding-environment-variables) and deployment credentials for that environment.
-3. Use the `DBT_ENV_SECRET_` prefix for sensitive values referenced in your project with `env_var()`. Refer to [Handling secrets](/docs/build/environment-variables#handling-secrets).
+2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/environment-variables#setting-and-overriding-environment-variables) and deployment credentials for that environment.
+3. Use the `DBT_ENV_SECRET_` prefix for sensitive values referenced in your project with `env_var()`. Refer to [Handling secrets](/docs/environment-variables#handling-secrets).
 
 **I need a token for an API integration (not for `dbt login`)**
 
@@ -263,7 +263,7 @@ Status: unauthenticated
 
 ### dbt license info
 
-dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="fusion" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
+dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="dbtv2" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
 
 ```shell
 dbt license info

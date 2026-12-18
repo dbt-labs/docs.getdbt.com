@@ -67,7 +67,7 @@ target/
 
 This inclusion uses a trailing slash, making these lines in the `.gitignore` file act as 'folder wildcards' that prevent any files or folders within them from being tracked by git. You can also specify additional exclusions as needed for your project.
 
-However, this global `.gitignore` _does not_ apply to <Constant name="core" /> and <Constant name="platform_cli" /> users directly. Therefore, if you're working with <Constant name="core" /> or <Constant name="platform_cli" />, you need to manually add the three lines mentioned previously to your project's `.gitignore` file.
+However, this global `.gitignore` _does not_ apply to <Constant name="dbtv1" /> and <Constant name="platform_cli" /> users directly. Therefore, if you're working with <Constant name="dbtv1" /> or <Constant name="platform_cli" />, you need to manually add the three lines mentioned previously to your project's `.gitignore` file.
 
 It's worth noting that while some git providers generate a basic `.gitignore` file when the repository is created, these often lack the necessary exclusions for <Constant name="dbt" />. This means it's important to ensure you add the three lines mentioned previously in your `.gitignore` to ensure <Constant name="dbt" /> operates smoothly.
 
@@ -75,7 +75,7 @@ It's worth noting that while some git providers generate a basic `.gitignore` fi
 
 - **<Constant name="dbt" /> projects created after Dec 1, 2022** &mdash; If you use the **Initialize dbt Project** button in the <Constant name="studio_ide" /> to set up a new and empty dbt project, <Constant name="dbt" /> will automatically add a `.gitignore` file with the required entries.  If a `.gitignore` file already exists, the necessary folders will be appended to the existing file.
 
-- **Migrating project from <Constant name="core" /> to <Constant name="dbt" />** &mdash; Make sure you check the `.gitignore` file contains the necessary entries. <Constant name="core" /> doesn't interact with git so <Constant name="dbt" /> doesn't automatically add or verify entries in the `.gitignore` file. Additionally, if the repository already contains dbt code and doesn't require initialization, <Constant name="dbt" /> won't add any missing entries to the .gitignore file.
+- **Migrating project from <Constant name="dbtv1" /> to <Constant name="dbt" />** &mdash; Make sure you check the `.gitignore` file contains the necessary entries. <Constant name="dbtv1" /> doesn't interact with git so <Constant name="dbt" /> doesn't automatically add or verify entries in the `.gitignore` file. Additionally, if the repository already contains dbt code and doesn't require initialization, <Constant name="dbt" /> won't add any missing entries to the .gitignore file.
 :::
 
 For additional info or troubleshooting tips please refer to the [detailed FAQ](/faqs/Git/gitignore).

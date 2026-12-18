@@ -19,7 +19,7 @@ The dashboard displays your full run history, including job name, status, associ
 
 <Constant name="dbt" /> developers can access their run history for the last 365 days through the <Constant name="dbt" /> user interface (UI) and API.
 
-dbt Labs limits self-service retrieval of run history metadata to 365 days to improve <Constant name="dbt" />'s performance.
+dbt limits self-service retrieval of run history metadata to 365 days to improve <Constant name="dbt" />'s performance.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/run-history.png" width="85%" title="Run history dashboard allows you to monitor the health of your dbt project and displays jobs, job status, environment, timing, and more."/>
 
@@ -55,7 +55,7 @@ For in-progress steps, <Constant name="dbt_platform" /> only displays the tail o
 
 <VersionBlock lastVersion="1.99">
 
-When a job on <Constant name="core" /> finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
+When a job on <Constant name="dbtv1" /> finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/system-logs.png" width="80%" title="System logs summary" />
 
@@ -69,7 +69,7 @@ To verify the actual count, use the up and down buttons on each status to naviga
 
 <VersionBlock firstVersion="2.0">
 
-When a job on <Constant name="fusion_engine" /> finishes, selecting a step displays a structured logs view showing the status of each resource. Nodes are classified into the following categories, and you can expand each node to view its log details:
+When a job on <Constant name="dbtv2" /> finishes, selecting a step displays a structured logs view showing the status of each resource. Nodes are classified into the following categories, and you can expand each node to view its log details:
 - **Success**
 - **Reused**
 - **Failed**
@@ -90,7 +90,7 @@ For more information about each status, refer to [dbt v2 telemetry and observabi
 - Note that when viewing debug logs, the log output is truncated. To view and export all debug logs for an individual step, click **Download** > **Download all debug logs**.
 
 
-- You can download OpenTelemetry (OTel) logs for <Constant name="fusion" /> job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt.
+- You can download OpenTelemetry (OTel) logs for <Constant name="dbtv2" /> job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt.
 
 To download it, go to the **Run summary** tab in the job, select a step and click **Download** > **Download OTel log** to export a Parquet file
 

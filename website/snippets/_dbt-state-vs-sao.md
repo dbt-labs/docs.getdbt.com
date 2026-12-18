@@ -1,6 +1,6 @@
 dbt State improves upon state-aware orchestration in a few key ways:
 
-- **Works everywhere** — dbt State works with <Constant name="core" />, <Constant name="fusion" />, and <Constant name="dbt_platform" />, as well as external orchestrators, across both development and deployment environments.
+- **Works everywhere** — dbt State works with <Constant name="dbtv1" />, <Constant name="dbtv2" />, and <Constant name="dbt_platform" />, as well as external orchestrators, across both development and deployment environments.
 - **Smarter data freshness tracking** — dbt State tracks data freshness across the <Term id="dag">DAG</Term> and automatically propagates it through models materialized as views. Unlike state-aware orchestration's `build_after` config which compares against the model's last successful execution, dbt State's `lag_tolerance` compares against the freshness of the underlying data.
 - **Advanced change detection** — dbt State can detect and ignore file modifications that don't change actual transformation logic, such as adding a comment or cleaning up whitespace.
 

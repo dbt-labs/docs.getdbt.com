@@ -1,11 +1,11 @@
 
-import FusionManualInstall from '/snippets/_v2-manual-install.md';
+import V2ManualInstall from '/snippets/_v2-manual-install.md';
 
 The dbt extension &mdash; available for [VS Code and Cursor](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt&ssr=false#overview), and [Windsurf](https://open-vsx.org/extension/dbtLabsInc/dbt) &mdash; makes dbt development smoother and more efficient. dbt v1 and v2 both support the extension &mdash; refer to [Version compatibility](/docs/about-dbt-extension#version-compatibility) for which features need which setup.
 
 :::note
 
-This is the only official dbt Labs VS Code extension. Other extensions _can_ work alongside the dbt VS Code extension, but they aren't tested or supported by dbt Labs.
+This is the only official dbt VS Code extension. Other extensions _can_ work alongside the dbt VS Code extension, but they aren't tested or supported by dbt.
 
 :::
 
@@ -64,7 +64,7 @@ You're ready to use the dbt extension. Next, you can:
 
 <Expandable alt_header="Install dbt v2 from the command line, if you haven't already.">
 
-<FusionManualInstall />
+<V2ManualInstall />
 
 After installation, follow the [getting started](#getting-started) workflow. You can get started by:
 

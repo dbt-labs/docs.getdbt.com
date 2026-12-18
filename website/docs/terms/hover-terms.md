@@ -107,7 +107,7 @@ lsp:
 
 managed:
   displayText: managed
-  hoverSnippet: dbt Labs manages the AI provider connection. Usage is billed by dbt, so no provider key is required.
+  hoverSnippet: dbt manages the AI provider connection. Usage is billed by dbt, so no provider key is required.
 
 inference:
   displayText: inference

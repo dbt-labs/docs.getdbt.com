@@ -4,7 +4,7 @@ id: "enable_truthy_nulls_equals_macro"
 sidebar_label: "enable truthy nulls equals macro"
 ---
 
-| enable_truthy_nulls_equals_macro | <Constant name="dbt" /> **v1 Latest** | <Constant name="core" /> |
+| enable_truthy_nulls_equals_macro | <Constant name="dbt" /> **v1 Latest** | <Constant name="dbtv1" /> |
 |---|---|---|
 | Introduced | 2025.02 | 1.9.0 |
 | Matured (default → `true`) | — | — |

@@ -85,7 +85,7 @@ Explore these additional configurations for performance and reliability improvem
 
 This section outlines the considerations and methods to connect your data platform to the <Constant name="dbt_platform" />.
 
-1. In the <Constant name="dbt_platform" />, set up your [data platform connections](/docs/platform/connect-data-platform/about-connections) and [environment variables](/docs/build/environment-variables). The <Constant name="dbt_platform" /> can connect with a variety of data platform providers including:
+1. In the <Constant name="dbt_platform" />, set up your [data platform connections](/docs/platform/connect-data-platform/about-connections) and [environment variables](/docs/environment-variables). The <Constant name="dbt_platform" /> can connect with a variety of data platform providers including:
    - [AlloyDB](/docs/platform/connect-data-platform/connect-postgresql-alloydb) 
    - [Amazon Athena](/docs/platform/connect-data-platform/connect-amazon-athena)
    - [Amazon Redshift](/docs/platform/connect-data-platform/connect-redshift) 
@@ -154,7 +154,7 @@ The most common data environments are production, staging, and development. The 
 ### Additional configuration
 Explore these additional configurations to optimize your developer setup further:
 
-1. **Custom target names** &mdash; Using [`custom target.names`](/docs/build/custom-target-names) in your dbt projects helps identify different environments (like development, staging, and production). While you can specify the `custom target.name` values in your development credentials or orchestration setup, we recommend using [environment variables](/docs/build/environment-variables) as the preferred method. They offer a clearer way to handle different environments and are better supported by dbt's partial parsing feature, unlike using [`{{ target }}` logic](/reference/dbt-jinja-functions/target) which is meant for defining the data warehouse connection.
+1. **Custom target names** &mdash; Using [`custom target.names`](/docs/build/custom-target-names) in your dbt projects helps identify different environments (like development, staging, and production). While you can specify the `custom target.name` values in your development credentials or orchestration setup, we recommend using [environment variables](/docs/environment-variables) as the preferred method. They offer a clearer way to handle different environments and are better supported by dbt's partial parsing feature, unlike using [`{{ target }}` logic](/reference/dbt-jinja-functions/target) which is meant for defining the data warehouse connection.
 
 ### dbt commands
 1. Review the [dbt commands](/reference/dbt-commands) supported for <Constant name="dbt_platform" /> development. For example, `dbt init` isn't needed in the <Constant name="dbt_platform" /> as you can create a new project directly in the <Constant name="dbt_platform" />.
@@ -165,7 +165,7 @@ This section will help you understand how to set up and manage <Constant name="d
 - [<Constant name="dbt_platform" /> environment variables order of precedence](/guides/dbt-migration-1?step=7#dbt-cloud-environment-variables-order-of-precedence)
 - [Set environment variables in the <Constant name="dbt_platform" />](/guides/dbt-migration-1?step=7#set-environment-variables-in-dbt-cloud)
 
-In the <Constant name="dbt_platform" />, you can set [environment variables](/docs/build/environment-variables) in the <Constant name="dbt_platform" /> user interface (UI). Read [Set up environment variables](#set-environment-variables-in-dbt-cloud) for more info.
+In the <Constant name="dbt_platform" />, you can set [environment variables](/docs/environment-variables) in the <Constant name="dbt_platform" /> user interface (UI). Read [Set up environment variables](#set-environment-variables-in-dbt-cloud) for more info.
 
 In self-hosted dbt, environment variables, or the [`env_var` function](/reference/dbt-jinja-functions/env_var), are defined manually by the developer or within the external application running dbt.
 
@@ -177,7 +177,7 @@ In self-hosted dbt, environment variables, or the [`env_var` function](/referenc
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/project-environment-view.png" title="Setting project level and environment level values"/>
 
 ### dbt environment variables order of precedence
-Environment variables in the <Constant name="dbt_platform" /> are managed with a clear [order of precedence](/docs/build/environment-variables#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
+Environment variables in the <Constant name="dbt_platform" /> are managed with a clear [order of precedence](/docs/environment-variables#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
    - The job level (job override) or in the <Constant name="studio_ide" /> for an individual developer (personal override). _Highest precedence_
    - The environment level, which can be overridden by the job level or personal override.
    - A project-wide default value, which can be overridden by the environment level, job level, or personal override.

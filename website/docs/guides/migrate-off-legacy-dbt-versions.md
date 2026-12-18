@@ -14,7 +14,7 @@ Legacy <Constant name="dbt" /> versions v1.3–v1.7 are being deprecated on <Con
 
 :::info Migrating to v1 Latest
 
-This guide and the **Legacy dbt versions** dashboard migrate you to the **v1 Latest** release track only. The tooling doesn't support migrating directly to <Constant name="fusion" />. If you want to move to v2, you can do so yourself after you finish this migration. Refer to [Upgrading to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2).
+This guide and the **Legacy dbt versions** dashboard migrate you to the **v1 Latest** release track only. The tooling doesn't support migrating directly to <Constant name="dbtv2" />. If you want to move to v2, you can do so yourself after you finish this migration. Refer to [Upgrading to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2).
 
 :::
 
