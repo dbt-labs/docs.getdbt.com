@@ -1,6 +1,9 @@
 ---
 title: "Hybrid development with dbt platform and dbt v2"
 id: "dbt-platform-local-workflow"
+guide_group: 'migrate'
+guide_topics: ['dbt v2 upgrade']
+guide_order: 7
 level: 'Beginner'
 icon: 'zap'
 hide_table_of_contents: true

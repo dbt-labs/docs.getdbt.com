@@ -1,0 +1,388 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Layout from '@theme/Layout';
+import Hero from '@site/src/components/hero';
+import SearchInput from '@site/src/components/searchInput';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y } from 'swiper/modules';
+import 'swiper/css';
+import styles from './styles.module.css';
+import {
+  GROUPS,
+  LEVELS,
+  START_TILES,
+  TOPICS,
+} from './config';
+
+// Variant B of the guides index page (layout experiment).
+// Search on top, then quickstart tiles for new readers and one row of small
+// guide cards per topic that swipes sideways. A search or filter shows the
+// matching guides as the same cards in a grid. Filters sit in a sidebar, as on the current page.
+
+const TITLE = 'Guides';
+const INTRO = 'Step-by-step walkthroughs for getting real things done with dbt.';
+
+const URL_PARAMS = { level: 'level', topic: 'topic' };
+
+const readParam = (key) => {
+  if (typeof window === 'undefined') return [];
+  const value = new URLSearchParams(window.location.search).get(key);
+  return value ? value.split(',').filter(Boolean) : [];
+};
+
+function FilterGroup({ legend, options, selected, counts, onToggle }) {
+  return (
+    <fieldset className={styles.filterGroup}>
+      <legend className={styles.filterLegend}>{legend}</legend>
+      <div className={styles.filterOptions}>
+        {options.map((option) => (
+          <label key={option} className={styles.filterOption}>
+            <input
+              type="checkbox"
+              checked={selected.includes(option)}
+              onChange={() => onToggle(option)}
+            />
+            <span className={styles.filterName}>{option}</span>
+            <span className={styles.filterCount}>{counts[option] || 0}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+// One guide as a small card. Topics and search or filter results both use it,
+// so a guide looks the same wherever it shows up.
+function GuideCard({ guide, band }) {
+  return (
+    <Link
+      to={`/guides/${guide.id}`}
+      className={styles.card}
+      data-guides-band={band}
+    >
+      <span className={styles.cardTitle}>{guide.title}</span>
+      {guide.description && (
+        <span className={styles.cardText}>{guide.description}</span>
+      )}
+      {guide.level && <span className={styles.level}>{guide.level}</span>}
+    </Link>
+  );
+}
+
+// One topic: a heading and one row of guide cards. Topics with more cards
+// than fit swipe sideways, or move with the arrow buttons, so the page stays
+// short. Uses Swiper, like the site's other carousels.
+function TopicSection({ section }) {
+  const [swiper, setSwiper] = useState(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+
+  const syncEdges = (instance) =>
+    setEdges({ start: instance.isBeginning, end: instance.isEnd });
+
+  const canMove = !(edges.start && edges.end);
+
+  return (
+    <div className={styles.topic} id={`guides-topic-${section.key}`}>
+      <div className={styles.topicHeader}>
+        <div>
+          <h3>{section.title}</h3>
+          {section.blurb && <p className={styles.topicBlurb}>{section.blurb}</p>}
+        </div>
+        <div className={styles.topicNav}>
+          <span className={styles.topicCount}>
+            {section.guides.length} guides
+          </span>
+          {canMove && (
+            <>
+              <button
+                type="button"
+                className={styles.arrow}
+                aria-label={`Previous ${section.title} guides`}
+                disabled={edges.start}
+                onClick={() => swiper?.slidePrev()}
+              >
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button
+                type="button"
+                className={styles.arrow}
+                aria-label={`Next ${section.title} guides`}
+                disabled={edges.end}
+                onClick={() => swiper?.slideNext()}
+              >
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+      <Swiper
+        className={styles.row}
+        modules={[A11y]}
+        spaceBetween={12}
+        // A sliver of the next card shows on small screens as a hint to swipe.
+        slidesPerView={1.15}
+        breakpoints={{
+          640: { slidesPerView: 2.15, slidesPerGroup: 2 },
+          997: { slidesPerView: 3, slidesPerGroup: 3 },
+        }}
+        onSwiper={(instance) => {
+          setSwiper(instance);
+          syncEdges(instance);
+        }}
+        onSlideChange={syncEdges}
+        onReachBeginning={syncEdges}
+        onReachEnd={syncEdges}
+        onFromEdge={syncEdges}
+        onBreakpoint={syncEdges}
+        onResize={syncEdges}
+      >
+        {section.guides.map((guide) => (
+          <SwiperSlide key={guide.id} className={styles.slide}>
+            <GuideCard guide={guide} band="all" />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  );
+}
+
+function GuidesVariantB({ quickstartData }) {
+  const { siteConfig } = useDocusaurusContext();
+  const metaTitle = `${TITLE}${siteConfig?.title ? ` | ${siteConfig.title}` : ''}`;
+
+  const [search, setSearch] = useState('');
+  const [levels, setLevels] = useState([]);
+  const [topics, setTopics] = useState([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Normalize guide data once. Group, topics, and order come from each
+  // guide's own frontmatter: guide_group, guide_topics, guide_order.
+  const guides = useMemo(() => {
+    const groupKeys = GROUPS.map((group) => group.key);
+    return (
+      quickstartData
+        // Skip files without an id, like the page's own _config.md.
+        .filter(({ data }) => data?.id)
+        .map(({ data }) => ({
+          id: data.id,
+          title: data.title,
+          description: data.description || data.hoverSnippet || '',
+          level: data.level || '',
+          // A missing or unknown group lands in "More guides".
+          group: groupKeys.includes(data.guide_group) ? data.guide_group : 'other',
+          topics: Array.isArray(data.guide_topics) ? data.guide_topics : [],
+          // No order means last in the group.
+          order: data.guide_order ?? Number.MAX_SAFE_INTEGER,
+        }))
+        .sort(
+          (a, b) =>
+            groupKeys.indexOf(a.group) - groupKeys.indexOf(b.group) ||
+            a.order - b.order
+        )
+    );
+  }, [quickstartData]);
+
+  const byId = useMemo(
+    () => Object.fromEntries(guides.map((guide) => [guide.id, guide])),
+    [guides]
+  );
+
+  // Read filters from the URL on load so filtered views can be shared.
+  useEffect(() => {
+    const urlLevels = readParam(URL_PARAMS.level).filter((v) => LEVELS.includes(v));
+    const urlTopics = readParam(URL_PARAMS.topic).filter((v) => TOPICS.includes(v));
+    setLevels(urlLevels);
+    setTopics(urlTopics);
+  }, []);
+
+  // Keep the URL in sync with the selected filters.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    params.delete(URL_PARAMS.level);
+    params.delete(URL_PARAMS.topic);
+    if (levels.length) params.set(URL_PARAMS.level, levels.join(','));
+    if (topics.length) params.set(URL_PARAMS.topic, topics.join(','));
+    const query = params.toString();
+    const next = `${window.location.pathname}${query ? `?${query}` : ''}`;
+    if (next !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState({}, '', next);
+    }
+  }, [levels, topics]);
+
+  const counts = useMemo(() => {
+    const level = {};
+    const topic = {};
+    guides.forEach((guide) => {
+      level[guide.level] = (level[guide.level] || 0) + 1;
+      guide.topics.forEach((t) => {
+        topic[t] = (topic[t] || 0) + 1;
+      });
+    });
+    return { level, topic };
+  }, [guides]);
+
+  const shown = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return guides.filter(
+      (guide) =>
+        (!term ||
+          `${guide.title} ${guide.description}`.toLowerCase().includes(term)) &&
+        (levels.length === 0 || levels.includes(guide.level)) &&
+        (topics.length === 0 || guide.topics.some((t) => topics.includes(t)))
+    );
+  }, [guides, search, levels, topics]);
+
+  const sections = GROUPS.map((group) => ({
+    ...group,
+    guides: guides.filter((guide) => guide.group === group.key),
+  })).filter((section) => section.guides.length > 0);
+
+  const toggle = (setter) => (value) =>
+    setter((current) =>
+      current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value]
+    );
+
+  const clearAll = () => {
+    setSearch('');
+    setLevels([]);
+    setTopics([]);
+  };
+
+  const activeFilters = levels.length + topics.length;
+  const hasFilters = Boolean(search.trim()) || activeFilters > 0;
+
+  return (
+    <Layout>
+      <Head>
+        <title>{metaTitle}</title>
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={INTRO} />
+        {/* Experiment page: keep it out of search engines and point to the real page. */}
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href={`${siteConfig.url}/guides`} />
+      </Head>
+
+      {/* Same hero and search box as the current guides page. */}
+      <Hero
+        heading={TITLE}
+        subheading={INTRO}
+        showGraphic={false}
+        customStyles={{ marginBottom: 0, minHeight: 0 }}
+        classNames={styles.hero}
+        lightBackground={true}
+      >
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder="Search guides..."
+          classNames={styles.search}
+          aria-label="Search guides"
+        />
+      </Hero>
+
+      <div className={`${styles.container} ${styles.page}`}>
+        {/* Filters sit beside the guides. On small screens they fold behind a button. */}
+        <aside className={styles.filters} aria-label="Filters">
+          <div className={styles.filtersHeader}>
+            <h2>Filter by</h2>
+            <button
+              type="button"
+              className={`${styles.button} ${styles.filtersToggle}`}
+              aria-expanded={filtersOpen}
+              aria-controls="guides-filters"
+              onClick={() => setFiltersOpen((open) => !open)}
+            >
+              {filtersOpen ? 'Hide filters' : 'Show filters'}
+              {activeFilters > 0 ? ` (${activeFilters})` : ''}
+            </button>
+          </div>
+          <div
+            id="guides-filters"
+            className={`${styles.filtersBody} ${filtersOpen ? styles.filtersBodyOpen : ''}`}
+          >
+            <FilterGroup
+              legend="Level"
+              options={LEVELS}
+              selected={levels}
+              counts={counts.level}
+              onToggle={toggle(setLevels)}
+            />
+            <FilterGroup
+              legend="Topic"
+              options={TOPICS}
+              selected={topics}
+              counts={counts.topic}
+              onToggle={toggle(setTopics)}
+            />
+            <button
+              type="button"
+              className={styles.button}
+              onClick={clearAll}
+              disabled={!hasFilters}
+            >
+              Clear all filters
+            </button>
+          </div>
+        </aside>
+
+        <div className={styles.main}>
+        {hasFilters ? (
+          <section aria-labelledby="guides-results">
+            <h2 id="guides-results" className={styles.resultCount} aria-live="polite">
+              Showing {shown.length} of {guides.length} guides
+            </h2>
+            {shown.length === 0 ? (
+              <p>No guides match. Clear a filter or try a different search.</p>
+            ) : (
+              <ul className={styles.cards}>
+                {shown.map((guide) => (
+                  <li key={guide.id}>
+                    <GuideCard guide={guide} band="results" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : (
+          <>
+            <section className={styles.startBand} aria-labelledby="guides-start">
+              <h2 id="guides-start">New to dbt? Pick a quickstart</h2>
+              <div className={styles.tiles}>
+                {START_TILES.filter((tile) => byId[tile.id]).map((tile) => (
+                  <Link
+                    key={tile.id}
+                    to={`/guides/${tile.id}`}
+                    className={styles.tile}
+                    data-guides-band="start"
+                  >
+                    <span className={styles.tileName}>{tile.name}</span>
+                    <span className={styles.tileNote}>{tile.note}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section aria-labelledby="guides-topics">
+              <h2 id="guides-topics" className={styles.topicsHeading}>
+                Browse by topic
+              </h2>
+              <div className={styles.topics}>
+                {sections.map((section) => (
+                  <TopicSection key={section.key} section={section} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default GuidesVariantB;

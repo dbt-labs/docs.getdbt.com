@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Databricks"
 id: "databricks"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Databricks']
+guide_order: 3
 level: 'Beginner'
 icon: 'databricks'
 hide_table_of_contents: true

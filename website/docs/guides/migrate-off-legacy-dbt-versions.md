@@ -1,6 +1,9 @@
 ---
 title: "Migrate off legacy dbt versions"
 id: migrate-off-legacy-dbt-versions
+guide_group: 'migrate'
+guide_topics: ['Migration']
+guide_order: 8
 description: "Use the Legacy dbt versions dashboard to move environments and jobs off legacy dbt versions to the dbt v1 Latest release track."
 hoverSnippet: "Move your environments and jobs off legacy dbt versions to the v1 Latest release track."
 icon: 'guides'

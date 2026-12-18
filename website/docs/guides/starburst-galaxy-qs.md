@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Starburst Galaxy"
 id: "starburst-galaxy"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 8
 level: 'Beginner'
 icon: 'starburst'
 hide_table_of_contents: true

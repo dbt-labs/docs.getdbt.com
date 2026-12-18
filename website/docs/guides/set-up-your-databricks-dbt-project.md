@@ -1,6 +1,9 @@
 ---
 title: Set up your dbt project with Databricks
 id: set-up-your-databricks-dbt-project
+guide_group: 'platform'
+guide_topics: ['Databricks']
+guide_order: 1
 description: "Learn more about setting up your dbt project with Databricks."
 displayText: Setting up your dbt project with Databricks
 hoverSnippet: Learn how to set up your dbt project with Databricks.

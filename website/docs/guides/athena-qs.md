@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Amazon Athena"
 id: "athena"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 7
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Beginner'
 icon: 'athena'

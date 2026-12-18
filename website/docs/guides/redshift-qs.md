@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Redshift"
 id: redshift
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 4
 level: 'Beginner'
 icon: 'redshift'
 hide_table_of_contents: true

@@ -1,6 +1,9 @@
 ---
 title: 'Move to the dbt platform: Get started'
 id: dbt-migration-1
+guide_group: 'migrate'
+guide_topics: ['Migration']
+guide_order: 1
 description: "Learn how to move to the dbt platform and what you need to get started."
 hoverSnippet: "Learn how to move to the dbt platform."
 icon: 'guides'

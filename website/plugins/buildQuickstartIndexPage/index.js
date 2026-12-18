@@ -71,6 +71,17 @@ module.exports = function buildQuickstartIndexPage() {
         exact: true,
       });
 
+      // Variant B of the guides index page (layout experiment).
+      // Same data, different layout. Not linked from anywhere and set to noindex.
+      addRoute({
+        path: `/guides-b`,
+        component: '@site/src/components/guidesVariantB/index.js',
+        modules: {
+          quickstartData,
+        },
+        exact: true,
+      });
+
     },
   };
 }

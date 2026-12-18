@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Microsoft Fabric"
 id: "microsoft-fabric"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Other data platforms']
+guide_order: 5
 level: 'Beginner'
 icon: 'fabric'
 hide_table_of_contents: true
