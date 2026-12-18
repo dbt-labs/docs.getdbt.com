@@ -43,6 +43,10 @@ Project admins can't access account service principals, because an account servi
 
 A service principal proves who it is with an authentication method. Each method is its own credential, and you can revoke it without touching the principal's permissions.
 
+Right now, that method is [service tokens](/docs/dbt-apis/service-tokens). Your tool sends a token with each request, and you can add multiple tokens to one service principal.
+
+{/* Bring this table back when we add more authentication methods.
+
 <SimpleTable>
 
 | Method | How it works |
@@ -50,6 +54,8 @@ A service principal proves who it is with an authentication method. Each method 
 | [Service tokens](/docs/dbt-apis/service-tokens) | Your tool sends a token with each request. You can add multiple tokens to one service principal. |
 
 </SimpleTable>
+
+*/}
 
 ## Create a service principal
 
@@ -138,9 +144,21 @@ You can view all project-scoped service principals on the **Project scoped** tab
 
 </Tabs>
 
+### Edit a service principal
+
+Edit a service principal to change its name or permissions.
+
+1. Open the service principal and click **Edit**.
+2. Change the name or permissions.
+3. Click **Save**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-details.png" width="85%" title="The service principal details page. Click Edit to make changes"/>
+
+New permissions apply to all of its tokens on the next request. Tokens aren't revoked or reissued, so check them before you add permissions.
+
 ## Add a service token
 
-Add a service token so your tool can log in as the service principal.
+Add a service token so your tool can log in as the service principal. Refer to [service tokens](/docs/dbt-apis/service-tokens) for more about how tokens work.
 
 1. Open the service principal. The **Service tokens** table shows each token's name, when it was last used, and when it expires.
 2. Click **Edit**, then **New service token**.
@@ -153,18 +171,6 @@ Add a service token so your tool can log in as the service principal.
 dbt only shows the token once. If you lose it, you need to revoke it and create a new one.
 :::
 
-
-## Edit a service principal
-
-Edit a service principal to change its name or permissions.
-
-1. Open the service principal and click **Edit**.
-2. Change the name or permissions.
-3. Click **Save**.
-
-<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-details.png" width="85%" title="The service principal details page. Click Edit to make changes"/>
-
-New permissions apply to all of its tokens on the next request. Tokens aren't revoked or reissued, so check them before you add permissions.
 
 ## Revoke a token or delete a service principal
 
@@ -182,19 +188,23 @@ Revoke a token when you no longer need it or it's been exposed. Or delete the se
 
 Revoking a token doesn't affect the service principal or its other tokens.
 
+To rotate a token without downtime, add a new token, update your tool to use it, then revoke the old one. Set an expiration on your tokens so they don't stay valid forever.
+
 :::caution You can't undo deleting a service principal
 All of its service tokens become invalid, and anything using them breaks.
 :::
 
-## Managed service principals
+## Good to know
+
+### Managed service principals
 
 A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't view, edit, or delete it. Its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
 
-## Existing service tokens
+### Existing service tokens
 
 Your existing service tokens keep working with no changes. dbt already converted their permissions to service principal permissions.
 
-## Audit log
+### Audit log
 
 The [audit log](/docs/platform/manage-access/audit-log#service-principals) records when a service principal is created, renamed, or deleted, when its permissions change, and when a service token is issued or revoked.
 
