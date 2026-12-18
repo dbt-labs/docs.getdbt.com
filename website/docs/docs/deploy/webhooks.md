@@ -105,7 +105,7 @@ curl -H 'Authorization: 123' -X POST https://<your-webhook-endpoint>
 ```
 
 ## Inspect HTTP requests 
-When working with webhooks, it’s good practice to use tools like [RequestBin](https://requestbin.com/) and [Requestly](https://requestly.io/). These tools allow you to inspect your HTML requests, response payloads, and response headers so you can debug and test webhooks before incorporating them into your systems. 
+When working with webhooks, it’s good practice to use tools like [RequestBin](https://requestbin.com/), [Requestly](https://requestly.io/), or [Hookdeck Inspect](https://inspect.hookdeck.com/webhooks/dbt-cloud). These tools allow you to inspect your HTTP requests, response payloads, and response headers so you can debug and test webhooks before incorporating them into your systems. 
 
 ## Examples of JSON payloads
 
