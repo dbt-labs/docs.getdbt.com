@@ -66,8 +66,8 @@ Create an account-scoped or project-scoped service principal, then assign it the
 <TabItem value="account" label="Account-scoped">
 
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
-2. Click **Service principals**. The **Account scoped** tab lists your account service principals.
-3. Click **Create service principal**.
+2. Expand **API tokens** and click **Service principals**.
+3. Select the **Account scoped** tab, which lists your account service principals, and click **Create service principal**.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**, assign a **Project**, and set the **Environment write access**. Click **Add permission set** to add another row.
   - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) principals with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for select permission sets, including **Job Creator**.
@@ -107,8 +107,10 @@ Create an account-scoped or project-scoped service principal, then assign it the
 <TabItem value="project" label="Project scoped">
 
 1. From <Constant name="dbt" />, click your account name in the left side menu and select **Account settings**.
-2. Click **Projects** and select the project.
-3. Under **Service principals**, click **Create service principal**. A banner confirms the service principal will be project scoped.
+2. Start a new service principal in one of two ways:
+   - Expand **API tokens**, click **Service principals**, and select the **Project scoped** tab. Click **Create service principal**, then select the **Project**.
+   - Click **Projects** and select the project. Under **Service principals**, click **Create service principal**. The project is already attached.
+3. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name**.
 5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
   -  Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
@@ -133,6 +135,8 @@ Create an account-scoped or project-scoped service principal, then assign it the
     Project creators can only grant these permission sets: Analyst, Job Creator, Job Runner, Job Viewer, Metadata Only, Semantic Layer Only, and Stakeholder.
 
 6. Click **Save**.
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-select-project.png" width="85%" title="Select a project when you create from the Project scoped tab"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
 
@@ -165,7 +169,7 @@ Add a service token so your tool can log in as the service principal. Refer to [
 3. Enter a name for the token and choose when it expires. Refer to [Set a token expiration](/docs/dbt-apis/service-tokens#set-a-token-expiration) for the options.
 4. Copy the token and store it somewhere safe.
 
-<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-add-token.png" width="85%" title="A service principal with no service tokens"/>
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-no-tokens.png" width="85%" title="A new service principal with no service tokens"/>
 
 :::caution Store your token somewhere safe
 dbt only shows the token once. If you lose it, you need to revoke it and create a new one.
@@ -178,11 +182,13 @@ Revoke a token when you no longer need it or it's been exposed. Or delete the se
 
 1. Open the service principal and click **Edit**.
 2. Choose what to remove:
-   - **Revoke a token:** Click the trash can icon next to the service token.
-   - **Delete the service principal:** Click **Delete**, then click **Yes, delete it** in the confirmation.
+   - **Revoke a token:** Click the trash can icon next to the service token, then click **Confirm delete** in the confirmation.
+   - **Delete the service principal:** Click **Delete** at the top right, then click **Yes, delete it** in the confirmation.
 3. For a revoked token, click **Save**.
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token or add a new one"/>
+
+<Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-token-confirmation.png" width="60%" title="Confirm deleting a service token"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
 
