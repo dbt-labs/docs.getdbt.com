@@ -11,7 +11,7 @@ In <Constant name="dbt" />, both [jobs](/docs/deploy/jobs) and [environments](/d
 
 ## Environments
 
-Navigate to the settings page of an environment, then click **Edit**. Click the **dbt version** dropdown bar and make your selection. You can select a [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing updates (recommended), or a legacy version of <Constant name="core" />. Be sure to save your changes before navigating away.
+Navigate to the settings page of an environment, then click **Edit**. Click the **dbt version** dropdown bar and make your selection. You can select a [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing updates (recommended), or a legacy version of <Constant name="dbtv1" />. Be sure to save your changes before navigating away.
 
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/example-environment-settings.png" width="90%" title="Example environment settings in dbt"/>
 
@@ -127,11 +127,11 @@ Each job in <Constant name="dbt" /> can be configured to inherit parameters from
 
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/choosing-dbt-version/job-settings.png" width="200%" title="Settings of a dbt job"/>
 
-The example job seen in the screenshot above belongs to the environment "Prod". It inherits the dbt version of its environment as shown by the **Inherited from ENVIRONMENT_NAME (DBT_VERSION)** selection. You may also manually override the dbt version of a specific job to be any of the current <Constant name="core" /> releases supported by Cloud by selecting another option from the dropdown.
+The example job seen in the screenshot above belongs to the environment "Prod". It inherits the dbt version of its environment as shown by the **Inherited from ENVIRONMENT_NAME (DBT_VERSION)** selection. You may also manually override the dbt version of a specific job to be any of the current <Constant name="dbtv1" /> releases supported by Cloud by selecting another option from the dropdown.
 
 ## Supported versions
 
-dbt Labs has always encouraged users to upgrade <Constant name="core" /> versions whenever a new minor version is released. We released our first major version of dbt - `dbt 1.0` - in December 2021. Alongside this release, we updated our policy on which versions of <Constant name="core" /> we will support in the <Constant name="dbt_platform" />.
+dbt Labs has always encouraged users to upgrade <Constant name="dbtv1" /> versions whenever a new minor version is released. We released our first major version of dbt - `dbt 1.0` - in December 2021. Alongside this release, we updated our policy on which versions of <Constant name="dbtv1" /> we will support in the <Constant name="dbt_platform" />.
 
 > **Starting with v1.0, all subsequent minor versions are available in <Constant name="dbt" />. Versions are actively supported, with patches and bug fixes, for 1 year after their initial release. At the end of the 1-year window, we encourage all users to upgrade to a newer version for better ongoing maintenance and support.**
 
@@ -139,7 +139,7 @@ We provide different support levels for different versions, which may include ne
 
 <Snippet path="core-version-support" />
 
-We'll continue to update the following release table so that users know when we plan to stop supporting different versions of <Constant name="core" /> in <Constant name="dbt" />.
+We'll continue to update the following release table so that users know when we plan to stop supporting different versions of <Constant name="dbtv1" /> in <Constant name="dbt" />.
 
 <Snippet path="core-versions-table" />
 
@@ -151,7 +151,7 @@ Starting with v1.0, <Constant name="dbt" /> will ensure that you're always using
   - auto-upgrading users to the subsequent minor version when critical support ends
 --->
 
-For more on version support and future releases, see [Understanding <Constant name="core" /> versions](/docs/dbt-versions).
+For more on version support and future releases, see [Understanding <Constant name="dbtv1" /> versions](/docs/dbt-versions).
 
 ### Need help upgrading?
 
@@ -162,14 +162,14 @@ If you want more advice on how to upgrade your dbt projects, check out our [migr
 Once you know what code changes you'll need to make, you can start implementing them. We recommend you:
 - Create a separate dbt project, "Upgrade project", to test your changes before making them live in your main dbt project.
 - In your "Upgrade project", connect to the same repository you use for your production project.
-- Set the development environment [settings](/docs/dbt-versions/upgrade-dbt-platform-version) to run the latest version of <Constant name="core" />.
+- Set the development environment [settings](/docs/dbt-versions/upgrade-dbt-platform-version) to run the latest version of <Constant name="dbtv1" />.
 - Check out a branch `dbt-version-upgrade`, make the appropriate updates to your project, and verify your dbt project compiles and runs with the new version in the <Constant name="studio_ide" />.
-  - If upgrading directly to the latest version results in too many issues, try testing your project iteratively on successive minor versions. There are years of development and a few breaking changes between distant versions of <Constant name="core" /> (for example, 1.0 --> 1.10). The likelihood of experiencing problems upgrading between successive minor versions is much lower, which is why upgrading regularly is recommended.
+  - If upgrading directly to the latest version results in too many issues, try testing your project iteratively on successive minor versions. There are years of development and a few breaking changes between distant versions of <Constant name="dbtv1" /> (for example, 1.0 --> 1.10). The likelihood of experiencing problems upgrading between successive minor versions is much lower, which is why upgrading regularly is recommended.
 - Once you have your project compiling and running on the latest version of dbt in the development environment for your `dbt-version-upgrade` branch, try replicating one of your production jobs to run off your branch's code.
-- You can do this by creating a new deployment environment for testing, setting the custom branch to 'ON' and referencing your `dbt-version-upgrade` branch. You'll also need to set the dbt version in this environment to the latest <Constant name="core" /> version.
+- You can do this by creating a new deployment environment for testing, setting the custom branch to 'ON' and referencing your `dbt-version-upgrade` branch. You'll also need to set the dbt version in this environment to the latest <Constant name="dbtv1" /> version.
 
 <Lightbox src="/img/docs/dbt-platform/platform-configuring-dbt-platform/platform-upgrading-dbt-versions/upgrade-environment.png" width="90%" title="Setting your testing environment" />
 
 - Then add a job to the new testing environment that replicates one of the production jobs your team relies on.
   - If that job runs smoothly, you should be all set to merge your branch into main. 
-  - Then change your development and deployment environments in your main dbt project to run off the newest version of <Constant name="core" />.
+  - Then change your development and deployment environments in your main dbt project to run off the newest version of <Constant name="dbtv1" />.

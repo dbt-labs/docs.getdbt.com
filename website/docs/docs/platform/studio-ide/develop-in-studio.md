@@ -75,7 +75,7 @@ The <Constant name="studio_ide" /> comes with **CodeGenCodeLens**, a powerful fe
 
 ### dbt YAML validation
 
-The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="dbtv2" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="core" />.
+The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="dbtv2" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="dbtv1" />.
 
 If a warning looks wrong but <Constant name="dbt" /> commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec).
 

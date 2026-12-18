@@ -112,8 +112,43 @@ function applyFilter(root, areas, selected) {
     c.heading.style.display = all || c.visible ? '' : 'none';
   });
 
+  showMonthCounts(entries);
   syncToc(getSiblings(root), selected.length === 1 ? 'H4' : null);
 }
+
+// Adds a running count next to each month heading, such as "12 updates". An
+// update is a top-level bullet under the month, so nested bullets don't count.
+// Only the bullets on screen are counted, so the number follows the selected
+// area. The count is added in the browser, so it stays out of the markdown
+// that agents get, and the CSS module hides it in the table of contents.
+const COUNT_CLASS = 'rn-count';
+function showMonthCounts(entries) {
+  const counts = new Map();
+  entries.forEach(({ el, month, container }) => {
+    if (container) {
+      if (container.heading.tagName === 'H2') counts.set(container.heading, 0);
+      return;
+    }
+    if (!month || el.style.display === 'none' || !/^[OU]L$/.test(el.tagName)) return;
+    const bullets = Array.from(el.children).filter((child) => child.tagName === 'LI');
+    counts.set(month.heading, counts.get(month.heading) + bullets.length);
+  });
+  counts.forEach((count, heading) => {
+    let badge = heading.querySelector(`.${COUNT_CLASS}`);
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = COUNT_CLASS;
+      heading.appendChild(badge);
+    }
+    badge.textContent = `${count} ${count === 1 ? 'update' : 'updates'}`;
+  });
+}
+
+const clearMonthCounts = (root) =>
+  getSiblings(root).forEach((el) => {
+    const badge = el.tagName === 'H2' && el.querySelector(`.${COUNT_CLASS}`);
+    if (badge) badge.remove();
+  });
 
 // Weekly layout, used by the single-tenant page. Weeks are dated `##` headings,
 // the note types (New, Enhancements, Fixes, Behavior changes) are `###`
@@ -285,7 +320,11 @@ export default function ReleaseNotesFilter({
 
   useEffect(() => {
     const root = rootRef.current;
-    return () => root && apply(root, []);
+    return () => {
+      if (!root) return;
+      apply(root, []);
+      clearMonthCounts(root);
+    };
   }, [areas, weekly]);
 
   // One area at a time. "All" clears the selection. The choice goes in the URL

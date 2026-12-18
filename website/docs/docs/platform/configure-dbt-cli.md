@@ -61,7 +61,7 @@ To set environment variables in the <Constant name="platform_cli" /> for your db
 
 ## Use the dbt platform CLI
 
-The <Constant name="platform_cli" /> uses the same set of [dbt commands](/reference/dbt-commands) and [MetricFlow commands](/docs/build/metricflow-commands) as <Constant name="core" /> to execute the commands you provide. For example, use the [`dbt environment`](/reference/commands/dbt-environment?version=2.0) command to view your <Constant name="dbt" /> configuration details. With the <Constant name="platform_cli" />, you can:
+The <Constant name="platform_cli" /> uses the same set of [dbt commands](/reference/dbt-commands) and [MetricFlow commands](/docs/build/metricflow-commands) as <Constant name="dbtv1" /> to execute the commands you provide. For example, use the [`dbt environment`](/reference/commands/dbt-environment?version=2.0) command to view your <Constant name="dbt" /> configuration details. With the <Constant name="platform_cli" />, you can:
 
 - Run [multiple invocations in parallel](/reference/dbt-commands) and ensure [safe parallelism](/reference/dbt-commands#parallel-execution).
 - Automatically defer build artifacts to your project's production environment.
@@ -78,11 +78,11 @@ As a tip, most command-line tools have a `--help` flag to show available command
 
 :::info
 
-SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone <Constant name="core"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
+SQLFluff is not natively compatible with dbt v2. You can run SQLFluff locally using the standalone <Constant name="dbtv1"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)
 
 :::
 
-If you use <Constant name="core" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
+If you use <Constant name="dbtv1" />, you can invoke [SQLFluff](https://sqlfluff.com/), which is a modular and configurable SQL linter that warns you of complex functions, syntax, formatting, and compilation errors. Many of the same flags that you can pass to SQLFluff are available from the <Constant name="platform_cli" />.
 
 The available SQLFluff commands are: 
 

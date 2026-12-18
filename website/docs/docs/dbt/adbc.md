@@ -15,7 +15,7 @@ This document provides technical guidance for dbt partners and vendors on how to
 
 <Constant name="dbtv2" /> represents a major evolution in the dbt engine with minimal changes to the authoring layer. Built in Rust, <Constant name="dbtv2" /> delivers speed, language understanding, and seamless integration with numerous data warehouses. A key aspect of the new engine is its adoption of ADBC &mdash; a modern, open standard from the Apache Arrow project that simplifies columnar data interchange across platforms.
 
-Historically, <Constant name="core" />  adapters required bespoke connection logic for each data platform. <Constant name="dbtv2" /> improves on this model with a unified ADBC driver layer that offers several key advantages:
+Historically, <Constant name="dbtv1" />  adapters required bespoke connection logic for each data platform. <Constant name="dbtv2" /> improves on this model with a unified ADBC driver layer that offers several key advantages:
 
 - **Standardization**: ADBC standardizes common platform features across a single interface.
 - **Performance**: Drivers leverage Arrow's columnar memory format for efficient query execution with minimal transformations.

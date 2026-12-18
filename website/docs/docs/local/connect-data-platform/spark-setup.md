@@ -192,7 +192,7 @@ For detailed configuration options, refer to the [Spark configuration](/referenc
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Apache Spark to <Constant name="core" />
+# Connect Apache Spark to <Constant name="dbtv1" />
 
 <Snippet path="warehouse-setups-cloud-callout" />
 <Snippet path="dbt-databricks-for-databricks" />
@@ -387,7 +387,7 @@ To connect to Apache Spark running on an Amazon EMR cluster, you will need to ru
 
 ### Supported functionality
 
-Most <Constant name="core" /> functionality is supported, but some features are only available
+Most <Constant name="dbtv1" /> functionality is supported, but some features are only available
 on Delta Lake (Databricks).
 
 Delta-only features:

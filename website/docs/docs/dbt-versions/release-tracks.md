@@ -48,7 +48,7 @@ The **v2 Fallback** release track provides an emergency rollback option for acco
 2. Click the **Revert to Fallback** release track button in the <Constant name="dbt_platform" /> interface. This is not accessible through environment settings.
 3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
 
-Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (<Constant name="dbtv2" />) / "v1 Compatible" (<Constant name="core" />) once the issue is resolved.
+Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "v2 Extended" or "v2 Stable" (<Constant name="dbtv2" />) / "v1 Compatible" (<Constant name="dbtv1" />) once the issue is resolved.
 <DocCarousel slidesPerView={1}>
 
 <Lightbox src="/img/docs/dbt-versions/rollback.png" width="80%" title="v2 Fallback release track button in dbt platform"/>
@@ -61,12 +61,12 @@ Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to h
 
 <VersionBlock lastVersion="1.99">
 
-### <Constant name="core" /> release tracks {#dbt-v1-release-tracks}
+### <Constant name="dbtv1" /> release tracks {#dbt-v1-release-tracks}
 
 | Release track | Description | Plan availability | API value |
 | ------------- | ----------- | ----------------- | --------- |
-| **v1 Latest** | Provides a continuous release of the latest functionality in the <Constant name="dbt_platform" /> .<br /><br />Includes early access to new features of the dbt framework before they're available in <Constant name="core" />. | All plans | `latest` |
-| **v1 Compatible** | Provides a monthly release aligned with the most recent open source versions of <Constant name="core" /> and adapters, plus functionality exclusively available in the dbt platform.<br /><br />See [v1 Compatible track changelog](/docs/dbt-versions/compatible-track-changelog) for more information. |  Starter, Enterprise, Enterprise+ | `compatible` |
+| **v1 Latest** | Provides a continuous release of the latest functionality in the <Constant name="dbt_platform" /> .<br /><br />Includes early access to new features of the dbt framework before they're available in <Constant name="dbtv1" />. | All plans | `latest` |
+| **v1 Compatible** | Provides a monthly release aligned with the most recent open source versions of <Constant name="dbtv1" /> and adapters, plus functionality exclusively available in the dbt platform.<br /><br />See [v1 Compatible track changelog](/docs/dbt-versions/compatible-track-changelog) for more information. |  Starter, Enterprise, Enterprise+ | `compatible` |
 | **v1 Extended** | The previous month's **v1 Compatible** release. | Enterprise, Enterprise+ | `extended` |
 | **v1 Fallback** | The previous month's **v1 Extended** release. | Enterprise+ | `fallback` |
 
@@ -75,7 +75,7 @@ Switching to **v2 Fallback** alerts the dbt Support team, who may reach out to h
 We recommend that all new projects run dbt v2. Projects still on v1 release tracks are eligible for upgrade to v2 and projects on legacy versions of v1.x should [migrate to release tracks](/guides/migrate-off-legacy-dbt-versions).
 
 - **v1 Latest**: Choose this release track to continuously receive new features, fixes, performance improvements — latest & greatest dbt. This is the default for all customers on <Constant name="dbt" />.
-- **v1 Compatible** and **v1 Extended**: Choose one of these release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of <Constant name="core" />.
+- **v1 Compatible** and **v1 Extended**: Choose one of these release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of <Constant name="dbtv1" />.
 
 </VersionBlock>
 
@@ -131,15 +131,15 @@ To configure an environment in the [dbt Admin API](/docs/dbt-apis/admin-api) or 
 - Leave all environments on the **v1 Latest** release track (default configuration)
 
 **Hybrid** &mdash; Starter, Enterprise, Enterprise+
-- Prioritize ongoing compatibility between <Constant name="dbt" /> and <Constant name="core" /> for development & deployment using both products in the same dbt projects
+- Prioritize ongoing compatibility between <Constant name="dbt" /> and <Constant name="dbtv1" /> for development & deployment using both products in the same dbt projects
 - Configure all environments to use the **v1 Compatible** release track
-- Understand that new features will not be available until they are first released in <Constant name="core" /> OSS (several months after the **v1 Latest** release track)
+- Understand that new features will not be available until they are first released in <Constant name="dbtv1" /> OSS (several months after the **v1 Latest** release track)
 
 **Cautious** &mdash; Enterprise, Enterprise+, Business Critical
 - Prioritize "bake in" time for new features & fixes
 - Configure development & test environments to use the **v1 Compatible** release track
 - Configure pre-production & production environments to use the **v1 Extended** release track
-- Understand that new features will not be available until _a month after_ they are first released in <Constant name="core" /> OSS and the v1 Compatible track. Developers (on **v1 Compatible**) will get access to new features before they can leverage those capabilities in production (on **v1 Extended**), and must be mindful of the additional delay.
+- Understand that new features will not be available until _a month after_ they are first released in <Constant name="dbtv1" /> OSS and the v1 Compatible track. Developers (on **v1 Compatible**) will get access to new features before they can leverage those capabilities in production (on **v1 Extended**), and must be mindful of the additional delay.
 
 **Virtual Private dbt or Single Tenant**
 - Changes to all release tracks roll out as part of <Constant name="dbt" /> instance upgrades once per week
@@ -167,7 +167,7 @@ If you're on version v1.3-v1.7, you need to follow the path for your project(s) 
 
 <Expandable alt_header="What are other known issues when upgrading from older v1 versions?" >
 
-If you are upgrading from a very old unsupported version of <Constant name="core" />, you may run into one of these edge cases after the upgrade to a newer version:
+If you are upgrading from a very old unsupported version of <Constant name="dbtv1" />, you may run into one of these edge cases after the upgrade to a newer version:
 
 - [v1.3] Customers with non-dbt `.py` files defined within their project directories, such as `models/`. Since v1.3, dbt expects these files be valid [Python models](/docs/build/python-models). The customer needs to move these files out of their `models/` directory, or ignore them via `.dbtignore`
 - [v1.5] Customers who have `--m` in their job definitions, instead of `-m` or `--models`. This autocompletion (`--m[odels]` for `--models`) has never been officially documented or supported. It was an implicit behavior of argparse (CLI library used in dbt-core v1.0-1.4) that is not supported by `click` (the CLI library used in dbt-core since v1.5+).

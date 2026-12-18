@@ -21,13 +21,13 @@ This section clarifies where you can use [Jinja](/docs/build/jinja-macros), nest
 
 <VersionBlock lastVersion="1.99">
 
-- You can use Jinja in almost every YAML file in dbt. The [`dependencies.yml` file](/docs/build/packages#use-cases) is the main exception: <Constant name="core" /> does not support Jinja in that file.
+- You can use Jinja in almost every YAML file in dbt. The [`dependencies.yml` file](/docs/build/packages#use-cases) is the main exception: <Constant name="dbtv1" /> does not support Jinja in that file.
 
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">
 
-- You can use Jinja in almost every YAML file in dbt, including `dependencies.yml` on the <Constant name="dbtv2" />. If your project must also run on <Constant name="core" />, use `packages.yml` for Jinja-based package specs instead to maintain backwards compatibility.
+- You can use Jinja in almost every YAML file in dbt, including `dependencies.yml` on the <Constant name="dbtv2" />. If your project must also run on <Constant name="dbtv1" />, use `packages.yml` for Jinja-based package specs instead to maintain backwards compatibility.
 
 </VersionBlock>
 
@@ -35,7 +35,7 @@ This section clarifies where you can use [Jinja](/docs/build/jinja-macros), nest
   - In `dbt_project.yml`, `packages.yml`, and `profiles.yml` files, you must pass `vars` through the CLI using `--vars`, not defined inside the `vars:` block in the YAML file. This is because these files are parsed before Jinja is rendered.
 - You can use `env_var()` in all YAML files that support Jinja. Only `profiles.yml` and `packages.yml` support environment variables for secure values (using the `DBT_ENV_SECRET_` prefix). These are masked in logs and intended for credentials or secrets.
 
-For additional information, check out [<Constant name="core" />'s context docs](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/context/README.md).
+For additional information, check out [<Constant name="dbtv1" />'s context docs](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/context/README.md).
 
 ## Package tips
 

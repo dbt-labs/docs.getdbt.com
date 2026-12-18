@@ -18,7 +18,7 @@ The `LOG_FORMAT` and `LOG_FORMAT_FILE` configs specify how dbt's logs should be 
 
 The `LOG_FORMAT` and `LOG_FORMAT_FILE` configs specify how dbt's logs should be formatted. Shared options are `text`, `json`, and `default`. The `otel` option is available for `LOG_FORMAT` only (console output). Setting `--log-format-file otel` has no effect.
 
-The `otel` format streams [OpenTelemetry](https://opentelemetry.io/)-style structured telemetry to the console. It uses a different schema than <Constant name="core" />'s `json` logs. For JSONL files, Parquet export, OTLP, and how this maps to <Constant name="core" /> structured logging, refer to [<Constant name="dbtv2" /> telemetry and observability](/reference/telemetry-observability).
+The `otel` format streams [OpenTelemetry](https://opentelemetry.io/)-style structured telemetry to the console. It uses a different schema than <Constant name="dbtv1" />'s `json` logs. For JSONL files, Parquet export, OTLP, and how this maps to <Constant name="dbtv1" /> structured logging, refer to [<Constant name="dbtv2" /> telemetry and observability](/reference/telemetry-observability).
 
 <File name='Usage'>
 

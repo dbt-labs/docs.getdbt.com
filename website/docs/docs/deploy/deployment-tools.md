@@ -31,7 +31,7 @@ Installing the [<Constant name="dbt" /> Provider](https://airflow.apache.org/doc
 
 <TabItem value="airflowcore" label="dbt v1">
 
-Invoking <Constant name="core" /> jobs through the [BashOperator](https://registry.astronomer.io/providers/apache-airflow/modules/bashoperator). In this case, be sure to install dbt into a virtual environment to avoid issues with conflicting dependencies between Airflow and dbt.
+Invoking <Constant name="dbtv1" /> jobs through the [BashOperator](https://registry.astronomer.io/providers/apache-airflow/modules/bashoperator). In this case, be sure to install dbt into a virtual environment to avoid issues with conflicting dependencies between Airflow and dbt.
 
 </TabItem>
 </Tabs>
@@ -62,7 +62,7 @@ Cron is a decent way to schedule bash commands. However, while it may seem like 
 
 ## Dagster
 
-If your organization uses [Dagster](https://dagster.io/), you can use the [dagster_dbt](https://docs.dagster.io/_apidocs/libraries/dagster-dbt) library to integrate dbt commands into your pipelines. This library supports the execution of dbt through <Constant name="dbt" /> or <Constant name="core" />. Running dbt from Dagster automatically aggregates metadata about your dbt runs. Refer to the [example pipeline](https://dagster.io/blog/dagster-dbt) for details.
+If your organization uses [Dagster](https://dagster.io/), you can use the [dagster_dbt](https://docs.dagster.io/_apidocs/libraries/dagster-dbt) library to integrate dbt commands into your pipelines. This library supports the execution of dbt through <Constant name="dbt" /> or <Constant name="dbtv1" />. Running dbt from Dagster automatically aggregates metadata about your dbt runs. Refer to the [example pipeline](https://dagster.io/blog/dagster-dbt) for details.
 
 ## Databricks workflows 
 
@@ -72,7 +72,7 @@ For more info, refer to the guide on [Databricks workflows and <Constant name="d
 
 ## Kestra
 
-If your organization uses [Kestra](http://kestra.io/), you can leverage the [dbt plugin](https://kestra.io/plugins/plugin-dbt) to orchestrate <Constant name="dbt" /> and <Constant name="core" /> jobs. Kestra's user interface (UI) has built-in [Blueprints](https://kestra.io/docs/user-interface-guide/blueprints), providing ready-to-use workflows. Navigate to the Blueprints page in the left navigation menu and [select the dbt tag](https://demo.kestra.io/ui/blueprints/community?selectedTag=36) to find several examples of scheduling <Constant name="core" /> commands and <Constant name="dbt" /> jobs as part of your data pipelines. After each scheduled or ad-hoc workflow execution, the Outputs tab in the Kestra UI allows you to download and preview all dbt build artifacts. The Gantt and Topology view additionally render the metadata to visualize dependencies and runtimes of your dbt models and tests. The <Constant name="dbt" /> task provides convenient links to easily navigate between Kestra and <Constant name="dbt" /> UI.
+If your organization uses [Kestra](http://kestra.io/), you can leverage the [dbt plugin](https://kestra.io/plugins/plugin-dbt) to orchestrate <Constant name="dbt" /> and <Constant name="dbtv1" /> jobs. Kestra's user interface (UI) has built-in [Blueprints](https://kestra.io/docs/user-interface-guide/blueprints), providing ready-to-use workflows. Navigate to the Blueprints page in the left navigation menu and [select the dbt tag](https://demo.kestra.io/ui/blueprints/community?selectedTag=36) to find several examples of scheduling <Constant name="dbtv1" /> commands and <Constant name="dbt" /> jobs as part of your data pipelines. After each scheduled or ad-hoc workflow execution, the Outputs tab in the Kestra UI allows you to download and preview all dbt build artifacts. The Gantt and Topology view additionally render the metadata to visualize dependencies and runtimes of your dbt models and tests. The <Constant name="dbt" /> task provides convenient links to easily navigate between Kestra and <Constant name="dbt" /> UI.
 
 ## Orchestra
 
@@ -91,7 +91,7 @@ The following is an example of viewing lineage in Orchestra for dbt jobs:
 
 ## Prefect
 
-If your organization uses [Prefect](https://www.prefect.io/), the way you will run your jobs depends on the dbt version you're on, and whether you're orchestrating <Constant name="dbt" /> or <Constant name="core" /> jobs. Refer to the following variety of options:
+If your organization uses [Prefect](https://www.prefect.io/), the way you will run your jobs depends on the dbt version you're on, and whether you're orchestrating <Constant name="dbt" /> or <Constant name="dbtv1" /> jobs. Refer to the following variety of options:
 
 <Lightbox src="/img/docs/running-a-dbt-project/prefect_dag_dbt_cloud.jpg" width="75%" title="Prefect DAG using a dbt job run flow"/> 
 

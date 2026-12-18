@@ -6,7 +6,7 @@ sidebar_label: "require resource names without plus prefix"
 
 :::info <Constant name="dbtv2" />-only flag
 
-This behavior change flag is specific to <Constant name="dbtv2" /> and has no equivalent in <Constant name="core" />.
+This behavior change flag is specific to <Constant name="dbtv2" /> and has no equivalent in <Constant name="dbtv1" />.
 
 :::
 

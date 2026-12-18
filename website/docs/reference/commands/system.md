@@ -13,7 +13,7 @@ import V2ReleaseChannels from '/snippets/_v2-release-channels.md';
 
 `dbt system update` and `dbt system uninstall` are only supported for [CDN installations](/docs/local/install-dbt) of <Constant name="dbtv2" />. If you installed <Constant name="dbtv2" /> via Pip, Homebrew, or Winget, you'll need to update or uninstall dbt from those tools.
 
-<Constant name="core" /> has no equivalent.
+<Constant name="dbtv1" /> has no equivalent.
 
 ## Usage
 

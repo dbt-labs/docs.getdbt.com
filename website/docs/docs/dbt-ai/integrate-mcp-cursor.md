@@ -17,7 +17,7 @@ After setting up your MCP server, you connect it to Cursor. Log in to Cursor and
 
 Choose your setup based on your workflow:
 - OAuth for <Constant name="dbt_platform" /> connections
-- CLI only if using <Constant name="core" /> or <Constant name="dbtv2" /> locally. 
+- CLI only if using <Constant name="dbtv1" /> or <Constant name="dbtv2" /> locally. 
 - Configure environment variables if you're using them in your <Constant name="dbt_platform" /> account.
 
 ### OAuth or CLI
@@ -28,9 +28,9 @@ Click one of the following application links with Cursor open to automatically c
 
 <TabItem value="CLI only (dbt v1 and dbt v2)">
 
-Self-hosted configuration for users who only want to use dbt commands with <Constant name="core" /> or <Constant name="dbtv2" /> (no <Constant name="dbt_platform" /> features).
+Self-hosted configuration for users who only want to use dbt commands with <Constant name="dbtv1" /> or <Constant name="dbtv2" /> (no <Constant name="dbt_platform" /> features).
 
-[Add <Constant name="core" /> or <Constant name="dbtv2" /> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
+[Add <Constant name="dbtv1" /> or <Constant name="dbtv2" /> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
 
 After clicking:
 1. Update `DBT_ENGINE_PROJECT_DIR` with the full path to your dbt project (the folder containing `dbt_project.yml`).

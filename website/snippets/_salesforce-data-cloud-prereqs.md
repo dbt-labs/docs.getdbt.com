@@ -35,6 +35,6 @@ Then, configure the OAuth settings for the app:
 7. On the **Policies** tab, select **Edit**.
 8. Under **OAuth Policies** > **Plugin Policies** > **Permitted Users**, select **Admin approved users are pre-authorized**.
    A list of **Select Profiles and Select Permission Sets** appears.
-9. Selct the profiles and permission sets that should have access to the external client app.
+9. Select the profiles and permission sets that should have access to the external client app.
 10. Under **App Authorization**, set **IP Relaxation** to **Relax IP Restrictions**.
 11. Click **Save**.

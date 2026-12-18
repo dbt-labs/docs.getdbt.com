@@ -9,4 +9,4 @@ If you're using <Constant name="dbt" /> to deploy your project and have a [Start
 
 Access <Constant name="catalog" /> in <Constant name="dbt" /> by clicking the **Catalog** link in the navigation. Read-only users can access the documentation for your project &mdash; for license availability by plan, refer to [dbt pricing](https://www.getdbt.com/pricing).
 
-<Constant name="dbt" /> developer plan and <Constant name="core" /> users can use [dbt Docs](/docs/explore/build-and-view-your-docs#dbt-docs), which generates basic documentation but it doesn't offer the same speed, metadata, or visibility as <Constant name="catalog" />. 
+<Constant name="dbt" /> developer plan and <Constant name="dbtv1" /> users can use [dbt Docs](/docs/explore/build-and-view-your-docs#dbt-docs), which generates basic documentation but it doesn't offer the same speed, metadata, or visibility as <Constant name="catalog" />. 

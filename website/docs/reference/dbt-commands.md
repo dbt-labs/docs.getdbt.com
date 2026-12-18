@@ -5,9 +5,9 @@ title: "dbt Command reference"
 You can run dbt using the following tools:
 
 - In your browser with the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio)
-- On the command line interface using the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation), or self-hosted dbt &mdash; either [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2.0) or [<Constant name="core" />](/docs/local/install-dbt?version=1.0).
+- On the command line interface using the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation), or self-hosted dbt &mdash; either [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2.0) or [<Constant name="dbtv1" />](/docs/local/install-dbt?version=1.0).
 
-A key distinction is that <Constant name="platform_cli" /> and <Constant name="studio_ide" /> are designed to support safe parallel execution of dbt commands, leveraging <Constant name="dbt_platform" />'s infrastructure and its comprehensive [features](/docs/platform/about-platform/dbt-platform-features). In contrast, <Constant name="core" /> _doesn't support_ safe parallel execution for multiple invocations in the same process. Learn more in the [parallel execution](#parallel-execution) section.
+A key distinction is that <Constant name="platform_cli" /> and <Constant name="studio_ide" /> are designed to support safe parallel execution of dbt commands, leveraging <Constant name="dbt_platform" />'s infrastructure and its comprehensive [features](/docs/platform/about-platform/dbt-platform-features). In contrast, <Constant name="dbtv1" /> _doesn't support_ safe parallel execution for multiple invocations in the same process. Learn more in the [parallel execution](#parallel-execution) section.
 
 ## Parallel execution
 
@@ -39,7 +39,7 @@ Commands marked ❌ indicate write commands, commands marked ✅ indicate read c
 |---------|-------------| :-----------------:| ------------------------------------------ |
 | [build](/reference/commands/build) | Builds and tests all selected resources. |  ❌ | All tools <br /> All [supported versions](/docs/dbt-versions) |
 | cancel | Cancels the most recent invocation. | N/A | <Constant name="platform_cli" /> <br /> Requires [dbt v1.6 or higher](/docs/dbt-versions) |
-| [check](/reference/commands/check) | Runs checks against the [dbt Information Schema](/docs/build/dbt-information-schema) | ✅ | <Constant name="core_v2" /> and later |
+| [check](/reference/commands/check) | Runs checks against the [dbt Information Schema](/docs/build/dbt-information-schema) | ✅ | <Constant name="dbtv2" /> and later |
 | [clean](/reference/commands/clean) | Deletes artifacts present in the dbt project |  ✅ | All tools <br /> All [supported versions](/docs/dbt-versions) |
 | [clone](/reference/commands/clone) | Clones selected models from the specified state |  ❌ | All tools <br /> Requires [dbt v1.6 or higher](/docs/dbt-versions) |
 | [compile](/reference/commands/compile) | Compiles (but does not run) the models in a project |  ✅ | All tools <br /> All [supported versions](/docs/dbt-versions) |
@@ -50,7 +50,7 @@ Commands marked ❌ indicate write commands, commands marked ✅ indicate read c
 | [format](/reference/commands/format?version=2.0) | Formats SQL files in a project according to the layout rules in your `.sqlfluff` config. Also available as `fmt` | ✅ | All tools <br /> <Constant name="dbtv2" /> only |
 | [freshness](/reference/commands/freshness) | Checks whether sources and models with freshness configured meet your staleness thresholds | ✅ | All tools <br /> Requires [dbt v2.0 or higher](/docs/dbt-versions) |
 | help | Displays help information for any command | N/A | All tools <br /> All [supported versions](/docs/dbt-versions) |
-| [init](/reference/commands/init) | Initializes a new dbt project |   ✅ | <Constant name="dbtv2" /> <br /> <Constant name="core" /><br /> All [supported versions](/docs/dbt-versions) |
+| [init](/reference/commands/init) | Initializes a new dbt project |   ✅ | <Constant name="dbtv2" /> <br /> <Constant name="dbtv1" /><br /> All [supported versions](/docs/dbt-versions) |
 | [invocation](/reference/commands/invocation?version=2.0) | Enables users to debug long-running sessions by interacting with active invocations.|  N/A | <Constant name="platform_cli" /> <br /> Requires [dbt v1.5 or higher](/docs/dbt-versions) |
 | [lint](/reference/commands/lint?version=2.0) | Lints SQL files in a project for style, correctness, and convention violations | ✅ | All tools <br /> <Constant name="dbtv2" /> only |
 | [list](/reference/commands/list) | Lists resources defined in a dbt project |  ✅ | All tools <br /> All [supported versions](/docs/dbt-versions) |
@@ -68,4 +68,4 @@ Commands marked ❌ indicate write commands, commands marked ✅ indicate read c
 | [test](/reference/commands/test) | Executes tests defined in a project  |  ✅ | All tools <br /> All [supported versions](/docs/dbt-versions) <br /> <Constant name="dbtv2" /> flag `--warn-error` not yet supported  |
 | [wizard](/docs/dbt-ai/wizard-cli-reference) | Starts an agentic dbt development session with <Constant name="wizard"/> from the command line | N/A |  [All supported versions](/docs/dbt-versions) |
 
-Note, use the [`--version`](/reference/commands/version) flag to display the installed <Constant name="core" /> or <Constant name="platform_cli" /> version. (Not applicable for the <Constant name="studio_ide" />). Available on all [supported versions](/docs/dbt-versions).
+Note, use the [`--version`](/reference/commands/version) flag to display the installed <Constant name="dbtv1" /> or <Constant name="platform_cli" /> version. (Not applicable for the <Constant name="studio_ide" />). Available on all [supported versions](/docs/dbt-versions).

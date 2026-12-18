@@ -232,7 +232,7 @@ These skills are for migration projects rather than everyday sessions:
 
 | Skill | What it does |
 |-------|-------------|
-| `migrating-dbt-core-to-v2` | Migrate dbt projects from <Constant name="core" /> to <Constant name="dbtv2" /> |
+| `migrating-dbt-core-to-v2` | Migrate dbt projects from <Constant name="dbtv1" /> to <Constant name="dbtv2" /> |
 | `migrating-dbt-project-across-platforms` | Migrate dbt projects across data platforms |
 </SimpleTable>
 

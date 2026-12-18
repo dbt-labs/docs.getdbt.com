@@ -63,7 +63,7 @@ iomete:
 
 ## Supported Functionality
 
-Most <Constant name="core" /> functionality is supported. 
+Most <Constant name="dbtv1" /> functionality is supported. 
 
 Iceberg specific improvements.
 1. Joining the results of `show tables` and `show views`.

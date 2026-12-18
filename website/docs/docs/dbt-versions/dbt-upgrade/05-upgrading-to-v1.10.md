@@ -11,14 +11,14 @@ availability:
 ## Resources 
 
 - <Constant name="dbt" /> [v1.10 changelog](https://github.com/dbt-labs/dbt/blob/1.10.latest/CHANGELOG.md)
-- [<Constant name="core" /> CLI Installation guide](/docs/local/install-dbt)
+- [<Constant name="dbtv1" /> CLI Installation guide](/docs/local/install-dbt)
 - [dbt platform upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 
 ## What to know before upgrading
 
 dbt Labs is committed to providing backward compatibility for all versions 1.x. Any behavior changes will be accompanied by a [behavior change flag](/reference/global-configs/behavior-changes#behavior-change-flags) to provide a migration window for existing projects. If you encounter an error upon upgrading, please let us know by [opening an issue](https://github.com/dbt-labs/dbt/issues/new).
 
-<Constant name="dbt" /> provides the functionality from new versions of <Constant name="core" /> via [release tracks](/docs/dbt-versions/dbt-release-tracks) with automatic upgrades. If you have selected the **v1 Latest** release track in <Constant name="dbt" />, you already have access to all the features, fixes, and other functionality that is included in <Constant name="dbt" /> v1.10! If you have selected the **v1 Compatible** release track, you will have access in the next monthly **v1 Compatible** release after the <Constant name="dbt" /> v1.10 final release.
+<Constant name="dbt" /> provides the functionality from new versions of <Constant name="dbtv1" /> via [release tracks](/docs/dbt-versions/dbt-release-tracks) with automatic upgrades. If you have selected the **v1 Latest** release track in <Constant name="dbt" />, you already have access to all the features, fixes, and other functionality that is included in <Constant name="dbt" /> v1.10! If you have selected the **v1 Compatible** release track, you will have access in the next monthly **v1 Compatible** release after the <Constant name="dbt" /> v1.10 final release.
 
 ## New and changed features and functionality
 
@@ -89,7 +89,7 @@ This move is only necessary for fragments defined outside of the main YAML struc
 
 ### Parsing `catalogs.yml`
 
-<Constant name="core" /> can now parse the `catalogs.yml` file. This is an important milestone in the journey to supporting external catalogs for Iceberg tables, as it enables write integrations. You'll be able to provide a config specifying a catalog integration for your producer model:
+<Constant name="dbtv1" /> can now parse the `catalogs.yml` file. This is an important milestone in the journey to supporting external catalogs for Iceberg tables, as it enables write integrations. You'll be able to provide a config specifying a catalog integration for your producer model:
 
 For example:
 
@@ -123,12 +123,12 @@ models:
 
 Check out our [docs on external catalog support](/docs/build/iceberg/about-catalogs) today! We'll have more information about this in the coming weeks, but this is an exciting step in journey to cross-platform support. 
 
-### Integrating <Constant name="core" /> artifacts with dbt projects
+### Integrating <Constant name="dbtv1" /> artifacts with dbt projects
 
-With [hybrid projects](/docs/deploy/hybrid-projects), <Constant name="core"/> users working in the command line interface (CLI) can execute runs that seamlessly upload [artifacts](/reference/artifacts/dbt-artifacts) into <Constant name="dbt"/>. This enhances hybrid <Constant name="core"/>/<Constant name="dbt"/> deployments by:
+With [hybrid projects](/docs/deploy/hybrid-projects), <Constant name="dbtv1"/> users working in the command line interface (CLI) can execute runs that seamlessly upload [artifacts](/reference/artifacts/dbt-artifacts) into <Constant name="dbt"/>. This enhances hybrid <Constant name="dbtv1"/>/<Constant name="dbt"/> deployments by:
 
-- Fostering collaboration between <Constant name="dbt"/> + <Constant name="core"/> users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to models defined in <Constant name="core"/> projects. This feature unifies <Constant name="dbt"/> + <Constant name="core"/> workflows for a more connected dbt experience.
-- Giving <Constant name="dbt"/> and <Constant name="core"/> users insights into their models and assets in [<Constant name="catalog"/>](/docs/explore/explore-projects). To view <Constant name="catalog"/>, you must have a [developer or read-only license](/docs/platform/manage-access/seats-and-users).
+- Fostering collaboration between <Constant name="dbt"/> + <Constant name="dbtv1"/> users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to models defined in <Constant name="dbtv1"/> projects. This feature unifies <Constant name="dbt"/> + <Constant name="dbtv1"/> workflows for a more connected dbt experience.
+- Giving <Constant name="dbt"/> and <Constant name="dbtv1"/> users insights into their models and assets in [<Constant name="catalog"/>](/docs/explore/explore-projects). To view <Constant name="catalog"/>, you must have a [developer or read-only license](/docs/platform/manage-access/seats-and-users).
 
 Hybrid projects are available as a private beta to [<Constant name="dbt"/> Enterprise accounts](https://www.getdbt.com/pricing). Contact your account representative to register your interest in the beta.
 
@@ -158,7 +158,7 @@ What does this mean for you?
 
 1. If your project (or dbt package) encounters a new deprecation warning in `v1.10`, plan to update your invalid code soon. Although it’s just a warning for now, in a future version, dbt will enforce stricter validation of the inputs in your project. Check out the [`dbt-autofix` tool](https://github.com/dbt-labs/dbt-autofix) to autofix many of these!
 2. In the future, the [`meta` config](/reference/resource-configs/meta) will be the only place to put custom user-defined attributes. Everything else will be strongly typed and strictly validated. If you have an extra attribute you want to include in your project, or a model config you want to access in a custom materialization, you must nest it under `meta` moving forward.
-3. If you are using the [`—-warn-error` flag](/reference/global-configs/warnings) (or `--warn-error-options '{"error": "all"}'`) to promote all warnings to errors, this will include new deprecation warnings coming to <Constant name="core" />. If you don’t want these to be promoted to errors, the `--warn-error-options` flag gives you more granular control over exactly which types of warnings are treated as errors. You can set `"warn": ["Deprecations"]` (new as of `v1.10`) to continue treating the deprecation warnings as warnings.
+3. If you are using the [`—-warn-error` flag](/reference/global-configs/warnings) (or `--warn-error-options '{"error": "all"}'`) to promote all warnings to errors, this will include new deprecation warnings coming to <Constant name="dbtv1" />. If you don’t want these to be promoted to errors, the `--warn-error-options` flag gives you more granular control over exactly which types of warnings are treated as errors. You can set `"warn": ["Deprecations"]` (new as of `v1.10`) to continue treating the deprecation warnings as warnings.
 4. The `--models` / `--model` / `-m` flag was renamed to `--select` / `--s` way back in <Constant name="dbt" /> v0.21 (Oct 2021). Silently skipping this flag means ignoring your command's selection criteria, which could mean building your entire DAG when you only meant to select a small subset. For this reason, the `--models` / `--model` / `-m` flag **will raise a warning** in <Constant name="dbt" /> v1.10, and an error in <Constant name="dbtv2" />. Please update your job definitions accordingly.
 
 #### Custom inputs

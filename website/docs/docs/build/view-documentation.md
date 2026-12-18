@@ -10,7 +10,7 @@ You can view documentation in three complementary ways, depending on your needs:
 
 | Option | Description | Availability |
 |------|-------------|--------------|
-| [**dbt Docs (Legacy)**](#dbt-docs) | Generates a static website with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). | <Constant name="core" /> or <Constant name="dbt" /> Developer plans |
+| [**dbt Docs (Legacy)**](#dbt-docs) | Generates a static website with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). | <Constant name="dbtv1" /> or <Constant name="dbt" /> Developer plans |
 | [**dbt Docs v2**](#dbt-docs-v2) | A modern, performant open-source catalog built for data consumers. Includes a redesigned UI, large-project performance, Semantic Layer metadata, and column-level lineage (<Constant name="dbtv2" />), served as a static site you can host anywhere. | <Constant name="dbtv2" /> (local only) |
 | [**<Constant name="catalog" />**](/docs/explore/explore-projects) | The premier documentation experience in <Constant name="dbt" />. Builds on dbt Docs to provide a dynamic, real-time interface with rich [metadata](/docs/explore/explore-projects#generate-metadata), customizable views, deep insight into your project and resources, and collaborative tools. | <Constant name="dbt" /> Starter, Enterprise, or Enterprise+ plans |
 
@@ -91,7 +91,7 @@ This writes a `site/` directory (the app, hashed assets, and a copy of the index
 
 ### dbt Docs (Legacy)
 
-dbt Docs provides valuable insights into your <Constant name="core" /> or <Constant name="dbt" /> Developer plan projects. The interface enables you to navigate to the documentation for specific models. That might look something like this:
+dbt Docs provides valuable insights into your <Constant name="dbtv1" /> or <Constant name="dbt" /> Developer plan projects. The interface enables you to navigate to the documentation for specific models. That might look something like this:
 
 <Lightbox src="/img/docs/building-a-dbt-project/testing-and-documentation/f2221dc-Screen_Shot_2018-08-14_at_6.29.55_PM.png" title="Auto-generated documentation for a dbt model"/>
 

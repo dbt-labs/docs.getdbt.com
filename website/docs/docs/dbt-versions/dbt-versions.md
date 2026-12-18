@@ -100,15 +100,15 @@ dbt v2 2.0.0
 - [<Constant name="dbtv2"/> releases](/docs/dbt/dbt-releases): View current versions and release history.
 - [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt): Learn about <Constant name="dbtv2" /> features and migration.
 
-## <Constant name="core" /> versioning
+## <Constant name="dbtv1" /> versioning
 
-The <Constant name="core"/> engine uses semantic versioning for the 1.x release series. To install or update <Constant name="core"/>, see [Install dbt](/docs/local/install-dbt?version=1).
+The <Constant name="dbtv1"/> engine uses semantic versioning for the 1.x release series. To install or update <Constant name="dbtv1"/>, see [Install dbt](/docs/local/install-dbt?version=1).
 
 <Snippet path="core-version-support" />
 
 <Snippet path="core-versions-table" />
 
-### How <Constant name="core" /> uses semantic versioning {#how-dbt-v1-uses-semantic-versioning}
+### How <Constant name="dbtv1" /> uses semantic versioning {#how-dbt-v1-uses-semantic-versioning}
 
 dbt follows [semantic versioning](https://semver.org/):
 
@@ -151,8 +151,8 @@ Refer to [Supported data platforms](/docs/supported-data-platforms) for the full
 
 ### Further reading
 
-- [Choosing a <Constant name="core" /> version in <Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version): Learn how to use <Constant name="core" /> versions in <Constant name="dbt" />.
-- [Install <Constant name="core" />](/docs/local/install-dbt?version=1): Install or update <Constant name="core" />.
+- [Choosing a <Constant name="dbtv1" /> version in <Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version): Learn how to use <Constant name="dbtv1" /> versions in <Constant name="dbt" />.
+- [Install <Constant name="dbtv1" />](/docs/local/install-dbt?version=1): Install or update <Constant name="dbtv1" />.
 - [`require-dbt-version`](/reference/project-configs/require-dbt-version) and [`dbt_version`](/reference/dbt-jinja-functions/dbt_version): Restrict your project to work with a specific range of versions.
 
 ## End-of-life versions
@@ -163,7 +163,7 @@ On <Constant name="legacy_deprecation_date" />, <Constant name="dbt" /> versions
 
 :::
 
-Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [<Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version), [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2), or [<Constant name="core" />](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
+Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [<Constant name="dbt" />](/docs/dbt-versions/upgrade-dbt-platform-version), [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2), or [<Constant name="dbtv1" />](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
 
 ## Current version support
 

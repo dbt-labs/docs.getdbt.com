@@ -9,7 +9,7 @@ pagination_prev: null
 
 import SaoDeprecated from '/snippets/_sao-deprecated.md';
 
-<Constant name="dbtv2" /> provides a comprehensive observability system that replaces [<Constant name="core" />'s structured logging](/reference/events-logging#structured-logging). Built on [OpenTelemetry](https://opentelemetry.io/) conventions and backed by a stable protobuf schema, it enables deep integration with orchestrators, observability platforms, and custom tooling.
+<Constant name="dbtv2" /> provides a comprehensive observability system that replaces [<Constant name="dbtv1" />'s structured logging](/reference/events-logging#structured-logging). Built on [OpenTelemetry](https://opentelemetry.io/) conventions and backed by a stable protobuf schema, it enables deep integration with orchestrators, observability platforms, and custom tooling.
 
 For shared CLI logging configs such as `--log-format` and `--log-level`, refer to [Logs](/reference/global-configs/logs).
 
@@ -271,11 +271,11 @@ export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
 dbtf build --export-to-otlp
 ```
 
-## Mapping to <Constant name="core" /> concepts
+## Mapping to <Constant name="dbtv1" /> concepts
 
-If you're familiar with <Constant name="core" />'s structured logging, here's how <Constant name="dbtv2" /> telemetry maps:
+If you're familiar with <Constant name="dbtv1" />'s structured logging, here's how <Constant name="dbtv2" /> telemetry maps:
 
-| <Constant name="core" />            | <Constant name="dbtv2" /> telemetry                     |
+| <Constant name="dbtv1" />            | <Constant name="dbtv2" /> telemetry                     |
 | ----------------------------------- | -------------------------------------------------------- |
 | `invocation_id`                     | `trace_id` (same value, different format)                |
 | `run_results.json` status           | `node_outcome` + `skip_reason` or `test_outcome`         |
@@ -284,7 +284,7 @@ If you're familiar with <Constant name="core" />'s structured logging, here's ho
 
 ### Node status mapping
 
-| <Constant name="core" /> status | <Constant name="dbtv2" /> outcome                       |
+| <Constant name="dbtv1" /> status | <Constant name="dbtv2" /> outcome                       |
 | ------------------------------- | -------------------------------------------------------- |
 | `success`                       | `node_outcome: success`                                  |
 | `error`                         | `node_outcome: error`                                    |
@@ -293,9 +293,9 @@ If you're familiar with <Constant name="core" />'s structured logging, here's ho
 | `warn` (tests)                  | `node_outcome: success`, `test_outcome: warned`          |
 | `fail` (tests)                  | `node_outcome: success`, `test_outcome: failed`          |
 
-Note that <Constant name="core" />'s `fail` status maps to <Constant name="dbtv2" />'s `node_outcome: success` because <Constant name="dbtv2" /> distinguishes between "the test ran successfully and found data issues" versus "the test couldn't run." This separation enables more precise alerting and retry logic.
+Note that <Constant name="dbtv1" />'s `fail` status maps to <Constant name="dbtv2" />'s `node_outcome: success` because <Constant name="dbtv2" /> distinguishes between "the test ran successfully and found data issues" versus "the test couldn't run." This separation enables more precise alerting and retry logic.
 
-<Constant name="dbtv2" /> adds `skip_reason: cached` for nodes reused via [dbt State](/docs/deploy/dbt-state-about), which has no <Constant name="core" /> equivalent.
+<Constant name="dbtv2" /> adds `skip_reason: cached` for nodes reused via [dbt State](/docs/deploy/dbt-state-about), which has no <Constant name="dbtv1" /> equivalent.
 
 <SaoDeprecated />
 
@@ -332,7 +332,7 @@ Each telemetry record contains envelope fields plus event-specific `attributes`:
 
 ## Schema stability
 
-Unlike <Constant name="core" />'s structured logging, <Constant name="dbtv2" /> telemetry is backed by a public protobuf schema with strict compatibility guarantees:
+Unlike <Constant name="dbtv1" />'s structured logging, <Constant name="dbtv2" /> telemetry is backed by a public protobuf schema with strict compatibility guarantees:
 
 - **Additive only** &mdash; New fields and event types may be added, but existing fields are never removed or changed.
 - **Forward compatible** &mdash; Your integrations will continue to work as the schema evolves.

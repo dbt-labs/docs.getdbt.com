@@ -2,7 +2,7 @@
 <!--
 Describe your changes and why you're making them. If related to an open issue or a pull request on dbt Core or another repository, then link to them here! 
 
-To learn more about the writing conventions used in the dbt Labs docs, see the [Content style guide](https://github.com/dbt-labs/docs.getdbt.com/blob/current/contributing/content-style-guide.md).
+To learn more about the writing conventions used in the dbt docs, see the [Content style guide](https://github.com/dbt-labs/docs.getdbt.com/blob/current/contributing/content-style-guide.md).
 -->
 
 ## Checklist

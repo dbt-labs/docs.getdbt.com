@@ -71,7 +71,7 @@ dbt docs generate --static
 
 `dbt docs serve` starts a webserver on port 8080 to serve your documentation locally and opens the documentation site in your default browser. The webserver is rooted in your `target/` directory. Run `dbt docs generate` before `dbt docs serve` because the `generate` command produces a [catalog metadata artifact](/reference/artifacts/catalog-json) that the `serve` command depends on. You will see an error message if the catalog is missing.
 
-Use `dbt docs serve` if you're developing locally with the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) or [<Constant name="core" />](/docs/local/install-dbt). The [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio) doesn't support this command.
+Use `dbt docs serve` if you're developing locally with the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) or [<Constant name="dbtv1" />](/docs/local/install-dbt). The [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio) doesn't support this command.
 
 **Usage:**
 
@@ -106,7 +106,7 @@ dbt docs serve --port 8001
 You may specify a different host using the `--host` flag.
 
 :::info Note
-The `--host` flag is only available in the [<Constant name="core"/>](/docs/local/install-dbt). It's not supported in the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation).
+The `--host` flag is only available in the [<Constant name="dbtv1"/>](/docs/local/install-dbt). It's not supported in the [<Constant name="platform_cli" />](/docs/platform/dbt-cli-installation).
 :::
 
 **Example**:
@@ -142,7 +142,7 @@ Instead of loading a static `manifest.json` in the browser, v2 produces Parquet 
 dbt docs generate
 ```
 
-By default, dbt writes the site into your `target/` directory (`target/index.html`, `target/assets/`, and the index under `target/index/`), matching the layout of <Constant name="core_v1" />. You can serve `index.html` from `target/` the same way you did in v1, so a self-hosted pipeline that runs `dbt docs generate && mv target public` keeps working.
+By default, dbt writes the site into your `target/` directory (`target/index.html`, `target/assets/`, and the index under `target/index/`), matching the layout of <Constant name="dbtv1" />. You can serve `index.html` from `target/` the same way you did in v1, so a self-hosted pipeline that runs `dbt docs generate && mv target public` keeps working.
 
 Use `--output-dir` to write a self-contained copy of the site to a different directory:
 

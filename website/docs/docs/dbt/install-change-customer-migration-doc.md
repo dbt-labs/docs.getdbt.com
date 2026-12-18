@@ -7,7 +7,7 @@ unlisted: true
 
 Starting February 2, 2027, `pip` and `uv` will install dbt v2 by default when you install these packages without pinning a version.
 
-- If you install `dbt-snowflake`, `dbt-bigquery`, or `dbt-redshift`, with or without `dbt-core`, you’ll get the full version of dbt v2 instead of <Constant name="core" />. It includes all adapters.
+- If you install `dbt-snowflake`, `dbt-bigquery`, or `dbt-redshift`, with or without `dbt-core`, you’ll get the full version of dbt v2 instead of <Constant name="dbtv1" />. It includes all adapters.
 - If you install `dbt-core` on its own, you’ll get dbt OSS (`dbt-oss`), the Apache 2.0–licensed subset of dbt v2.
 
 If you pin your dbt version, nothing changes for you. This is an install change, not a new release. <Constant name="dbtv2" /> includes every adapter, so these packages no longer need to pull in v1. The packages stay backward compatible, so your existing commands keep working.
@@ -27,7 +27,7 @@ You don't need to take action or make any updates at this time if:
 
 - Your installs are pinned to an exact version (`==`) or capped below 2 (`<2`)
 - Your environments are already installed, until you reinstall them or upgrade without a pin. For example, `pip install --upgrade dbt-snowflake` moves an existing environment to <Constant name="dbtv2" />.
-- You use any other adapter. Other adapters keep installing <Constant name="core" />.
+- You use any other adapter. Other adapters keep installing <Constant name="dbtv1" />.
 - You're on the <Constant name="dbt_platform" /> only (not using a hybrid setup with a local installation of dbt v1). Environments there run on [release tracks](/docs/dbt-versions/dbt-release-tracks), not pip installs. 
 - You use homebrew, winget, or the standalone installer. These install the native `dbt` binary, which doesn't change.
 
@@ -80,7 +80,7 @@ uv tool install dbt
 
 ## Other adapters
 
-Only `dbt-snowflake`, `dbt-bigquery`, and `dbt-redshift` change. Every other adapter continues installing <Constant name="core" />.
+Only `dbt-snowflake`, `dbt-bigquery`, and `dbt-redshift` change. Every other adapter continues installing <Constant name="dbtv1" />.
 
 - **Databricks and DuckDB:** Are generally available in dbt v2. To use v2, run `pip install dbt`. The `dbt-databricks` and `dbt-duckdb` packages are the v1 adapters.
 - **Postgres, Spark, Athena, and third-party adapters:** Still install v1. Pin both packages for predictable installs. For example, `pip install dbt-core==VERSION_1 dbt-postgres==ADAPTER_VERSION_1`.

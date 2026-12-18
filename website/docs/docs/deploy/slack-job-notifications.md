@@ -14,6 +14,10 @@ Get job run updates from <Constant name="dbt_platform" /> in Slack. Choose which
 
 You need a <Constant name="dbt_platform" /> account and a Slack workspace that allows app installation. A <Constant name="dbt" /> account admin connects the workspace. Your workspace may also require approval from a Slack admin.
 
+:::info The official <Constant name="dbt_platform" /> app in the Slack Marketplace
+The integration uses the official [<Constant name="dbt_platform" /> app in the Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), where you can review its permissions before you connect.
+:::
+
 1. [Sign in to your dbt platform account](/docs/platform/about-platform/login).
 2. Open **Account settings** and select **Integrations**.
 3. In the **OAuth** section, select **Link** next to **Slack**.

@@ -58,7 +58,7 @@ config:
 
 <VersionBlock firstVersion="1.12">
 
-:::note <Constant name="core" /> flag
+:::note <Constant name="dbtv1" /> flag
 
 The v2 parser flag only applies to dbt v1.12 and higher 1.x versions. If you're already on v2, the flag has no impact.
 

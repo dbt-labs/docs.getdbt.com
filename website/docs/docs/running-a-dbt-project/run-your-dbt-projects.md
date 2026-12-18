@@ -43,7 +43,7 @@ For more details, see [About dbt plans](https://www.getdbt.com/pricing).
 
 ### Self-hosted dbt development {#dbt-local-development}
 
-You can run dbt locally with <Constant name="dbtv2" /> or the <Constant name="core" /> engine:
+You can run dbt locally with <Constant name="dbtv2" /> or the <Constant name="dbtv1" /> engine:
 - [Install dbt](/docs/local/install-dbt) &mdash; Get <Constant name="dbtv2" /> from the command line
 - [Install the dbt VS Code extension](/docs/about-dbt-extension) &mdash; Combines <Constant name="dbtv2" /> performance with visual features like autocomplete, inline errors, and lineage. Includes [<Term id="lsp" /> features](/docs/about-dbt-lsp) and suitable for users with <Constant name="dbt_platform"/> projects or running dbt locally without a <Constant name="dbt_platform" /> project. _Recommended for local development._
 - [Install the <Constant name="platform_cli" />](/docs/platform/dbt-cli-installation) &mdash; The <Constant name="dbt_platform" /> CLI, which allows you to run dbt commands against your <Constant name="dbt_platform" /> development environment from your local command line. Requires a <Constant name="dbt_platform" /> project.

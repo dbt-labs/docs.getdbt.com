@@ -62,7 +62,7 @@ To get started, in VS Code:
 
     <Expandable alt_header="Self-hosted MCP (CLI only)">
 
-    For users who only want to use dbt commands with <Constant name="core" /> or <Constant name="dbtv2" />
+    For users who only want to use dbt commands with <Constant name="dbtv1" /> or <Constant name="dbtv2" />
 
     ```json
     {

@@ -141,7 +141,7 @@ Find Redshift-specific configuration information in the [Redshift adapter refere
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Redshift to <Constant name="core" />
+# Connect Redshift to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
@@ -179,7 +179,7 @@ For your tcp_keepalive inputs, we recommend taking a look at the [Redshift docum
 ## Authentication Parameters
 
 
-The authentication methods that <Constant name="core" /> supports on Redshift are: 
+The authentication methods that <Constant name="dbtv1" /> supports on Redshift are: 
 
 - `Database` &mdash; Password-based authentication (default, will be used if `method` is not provided)
 - `IAM User` &mdash; IAM User authentication via AWS Profile

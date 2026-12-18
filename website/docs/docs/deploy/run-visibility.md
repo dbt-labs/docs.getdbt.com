@@ -55,7 +55,7 @@ For in-progress steps, <Constant name="dbt_platform" /> only displays the tail o
 
 <VersionBlock lastVersion="1.99">
 
-When a job on <Constant name="core" /> finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
+When a job on <Constant name="dbtv1" /> finishes, selecting a step opens the **System logs**. At the top, a summary shows how many errors, warnings, deprecations, skips, and successes appear in that step’s output.
 
 <Lightbox src="/img/docs/dbt-platform/deployment/system-logs.png" width="80%" title="System logs summary" />
 

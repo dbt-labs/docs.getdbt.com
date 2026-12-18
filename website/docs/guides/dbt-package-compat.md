@@ -31,7 +31,7 @@ In this guide, we'll go over:
 
 This guide is for any dbt package maintainer, like [`dbt-utils`](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/), that's looking to upgrade their package to be compatible with <Constant name="dbtv2"/>. Updating your package ensures users have the latest version of your package, your package stays trusted on dbt package hub, and users benefit from the latest features and bug fixes. 
 
-A user stores their package in a `packages.yml` or `dependencies.yml` file. If a package excludes `2.0.0`, <Constant name="dbtv2"/> warns today and errors in a future release, matching <Constant name="core"/> behavior. 
+A user stores their package in a `packages.yml` or `dependencies.yml` file. If a package excludes `2.0.0`, <Constant name="dbtv2"/> warns today and errors in a future release, matching <Constant name="dbtv1"/> behavior. 
 
 This guide assumes you're using the command line and Git to make changes in your package repository. If you're interested in creating a new package from scratch, we recommend using the [dbt package guide](/guides/building-packages) to get started.
 
@@ -107,7 +107,7 @@ Only update the [`require-dbt-version` config](/reference/project-configs/requir
     ```yaml
     require-dbt-version: [">=1.10.0,<3.0.0"] 
     ```
-    This signals that your package supports both <Constant name="core"/> and <Constant name="dbtv2"/>. 
+    This signals that your package supports both <Constant name="dbtv1"/> and <Constant name="dbtv2"/>. 
     dbt uses this release metadata to mark your package with a <Constant name="dbtv2"/>-compatible badge in the [dbt package hub](https://hub.getdbt.com/). Packages without this metadata don't
     display the <Constant name="dbtv2"/>-compatible badge.
 
@@ -159,7 +159,7 @@ The following are some frequently asked questions about upgrading your package t
 
 Updating your package ensures users have the latest version of your package, your package stays trusted on dbt package hub, and users benefit from the latest features and bug fixes. <Constant name="dbtv2"/>-compatible packages display a badge in the dbt package hub.
 
-If a package excludes `2.0.0`, <Constant name="dbtv2"/> will warn today and error in a future release, matching <Constant name="core"/> behavior. 
+If a package excludes `2.0.0`, <Constant name="dbtv2"/> will warn today and error in a future release, matching <Constant name="dbtv1"/> behavior. 
 
 </Expandable>
 

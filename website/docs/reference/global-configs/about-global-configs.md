@@ -10,7 +10,7 @@ In dbt, "flags" (also called "global configs" and often configured with [environ
 
 Flags control things like the visual output of logs, whether to treat specific warning messages as errors, or whether to "fail fast" after encountering the first error. Flags are "global" configs because they are available for all dbt commands and they can be set in multiple places.
 
-You can use flags with the <Constant name="dbtv2"/> or <Constant name="core"/> engine through the CLI during local development or in <Constant name="dbt_platform"/>.
+You can use flags with the <Constant name="dbtv2"/> or <Constant name="dbtv1"/> engine through the CLI during local development or in <Constant name="dbt_platform"/>.
 
 There is a significant overlap between dbt's flags and dbt's command line options, but there are differences:
 - Certain flags can only be set in [`dbt_project.yml`](/reference/dbt_project.yml) and cannot be overridden for specific invocations by using CLI options.

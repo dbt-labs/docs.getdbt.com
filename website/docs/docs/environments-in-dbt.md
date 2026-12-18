@@ -14,7 +14,7 @@ In software engineering, environments are used to enable engineers to develop an
 
 In traditional software engineering, different environments often use completely separate architecture. For example, the dev and prod versions of a website may use different servers and databases. <Term id="data-warehouse">Data warehouses</Term> can also be designed to have separate environments &mdash; the _production_ environment refers to the relations (for example, schemas, tables, and <Term id="view">views</Term>) that your end users query (often through a BI tool).
 
-Configure environments to tell <Constant name="dbt" /> or <Constant name="core" /> how to build and execute your project in development and production:
+Configure environments to tell <Constant name="dbt" /> or <Constant name="dbtv1" /> how to build and execute your project in development and production:
 
 <div className="grid--2-col">
 

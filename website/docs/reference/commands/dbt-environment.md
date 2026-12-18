@@ -6,7 +6,7 @@ availability: platform_login
 ---
 
 :::info 
-The <Constant name="platform_cli" /> provides the `dbt environment` command for environment and connection details. If you're using <Constant name="dbtv2" /> or <Constant name="core" />, use `dbt debug` to inspect profile, target, and connection &mdash; or use `dbtf debug` if you have both <Constant name="core" />/<Constant name="dbtv2" /> and platform CLIs and want to inspect <Constant name="dbtv2" />.
+The <Constant name="platform_cli" /> provides the `dbt environment` command for environment and connection details. If you're using <Constant name="dbtv2" /> or <Constant name="dbtv1" />, use `dbt debug` to inspect profile, target, and connection &mdash; or use `dbtf debug` if you have both <Constant name="dbtv1" />/<Constant name="dbtv2" /> and platform CLIs and want to inspect <Constant name="dbtv2" />.
 
 :::
 
