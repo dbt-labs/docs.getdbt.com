@@ -53,7 +53,7 @@ Use this style of gradual typing to start with lightweight validation, then incr
 
 Baseline mode introduces several fundamental behavior changes compared to the previous binary (off/on) approach:
 
-- **No downloading of remote schemas** &mdash; Baseline mode does not fetch schemas from the warehouse.
+- **No downloading of remote schemas** &mdash; Baseline mode does not fetch schemas from the warehouse.<VersionBlock firstVersion="2.1"> In dbt v2.1+, you can also [declare schemas locally in YAML](#declaring-schemas-locally).</VersionBlock>
 - **Unit tests work without strict mode** &mdash; Previously, unit tests required static analysis to be fully on. In baseline mode, they work out of the box.
 - **No unsafe introspection warnings** &mdash; We no longer warn about unsafe introspection, though we'd still love to help you assess it in the future.
 
@@ -248,9 +248,15 @@ This applies to both kinds of custom materializations:
 
 dbt v2 infers your model’s columns from its SQL, without looking inside your materialization code. Custom `create` statements, merge logic, or grants are fine _if_ they only change how a model is built and they leave the columns unchanged. But if your materialization adds or renames columns, or changes their data types, dbt’s inferred schema won’t match the table in your warehouse.
 
-This mainly affects `strict`, which needs accurate upstream schemas for type checking, unlike `baseline`. If you use `strict`, set `static_analysis: off` on models that use a schema-changing materialization:
+This mainly affects `strict` mode, which uses the inferred schema to validate column types in downstream models.
 
-<File name='models/my_schema_changing_model.sql'>
+<VersionBlock firstVersion="2.1">
+
+To give dbt an accurate schema, you can [declare the columns in YAML](#declaring-schemas-locally) or disable static analysis on the affected model.
+
+To disable static analysis on the affected model:
+
+<File name="models/my_schema_changing_model.sql">
 
 ```sql
 {{ config(
@@ -262,6 +268,27 @@ select ...
 ```
 
 </File>
+
+</VersionBlock>
+
+<VersionBlock lastVersion="2.0">
+
+If you use `strict`, set `static_analysis: off` on models that use a schema-changing materialization:
+
+<File name="models/my_schema_changing_model.sql">
+
+```sql
+{{ config(
+    materialized='my_custom_load',
+    static_analysis='off'
+) }}
+
+select ...
+```
+
+</File>
+
+</VersionBlock>
 
 Because `off` cascades, every downstream model also loses static analysis. To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
 
@@ -370,6 +397,18 @@ For more information, including CLI examples and an optional environment variabl
 With baseline mode enabled by default, static analysis is less likely to block your runs. You should only disable it if <Constant name="dbtv2" /> cannot parse SQL that is valid for your database of choice.
 
 This is a very rare occurrence. If you encounter this situation, please [open an issue](https://github.com/dbt-labs/dbt/issues) with an example of the failing SQL so we can update our parsers.
+
+<VersionBlock firstVersion="2.1">
+
+import LocalSetup from '/snippets/_static-analysis-config-local-setup.md';
+
+## Declaring schemas locally <Lifecycle status="beta" />
+
+By default, dbt reads column schemas from the warehouse for sources, and infers them from SQL for models and snapshots. If your team runs CI without warehouse credentials, or if your project adds columns using post-hooks or custom materializations, you can declare column names and data types in YAML and use those as the source of truth.
+
+<LocalSetup />
+
+</VersionBlock>
 
 import AboutFusion from '/snippets/_about-v2.md';
 
