@@ -402,9 +402,9 @@ models:
 
 ### Include an image from your repo in your descriptions
 
-This section applies to <Constant name="core" /> users only. Including an image from your repository ensures your images are version-controlled. 
+This section applies to <Constant name="dbtv1" /> users only. Including an image from your repository ensures your images are version-controlled. 
 
-Both <Constant name="dbt" /> and <Constant name="core" /> users can [include an image from the web](#include-an-image-from-the-web-in-your-descriptions), which offers dynamic content, reduced repository size, accessibility, and ease of collaboration.
+Both <Constant name="dbt" /> and <Constant name="dbtv1" /> users can [include an image from the web](#include-an-image-from-the-web-in-your-descriptions), which offers dynamic content, reduced repository size, accessibility, and ease of collaboration.
 
 To include an image in your model's `description` field:
 
@@ -446,7 +446,7 @@ If mixing images and text, also consider using a docs block.
 
 ### Include an image from the web in your descriptions
 
-This section applies to <Constant name="dbt" /> and <Constant name="core" /> users. Including an image from the web offers dynamic content, reduced repository size, accessibility, and ease of collaboration.
+This section applies to <Constant name="dbt" /> and <Constant name="dbtv1" /> users. Including an image from the web offers dynamic content, reduced repository size, accessibility, and ease of collaboration.
 
 To include images from the web, specify the image URL in your model's `description` field:
 

@@ -171,7 +171,7 @@ IT licenses can receive job notifications but can't [configure them](/docs/platf
 
 ### Set up the Slack integration
 
-The account-level Slack integration uses the official <Constant name="dbt_platform" /> Slack app, which is separate from the [user-linked Slack integration](#slack-notifications). 
+The account-level Slack integration uses the official [<Constant name="dbt_platform" /> Slack app](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), which is separate from the [user-linked Slack integration](#slack-notifications). 
 
 To use Slack notifications, you must unlink the old Slack app and then connect the official app: 
 
@@ -314,7 +314,7 @@ dbt will now add the **dbt-cloud-integration app** to your Microsoft Entra tenan
   - `Channel.ReadBasic.All`
 
 :::info
-The `dbt-cloud-integration` app is a multi-tenant Microsoft Entra app that dbt Labs already owns. You don't need to pre-register anything in your tenant. Approving the consent prompt during **Link** registers the app as an Enterprise Application in your tenant. This follows the same pattern as other multi-tenant SaaS apps, for example Slack or Zoom.
+The `dbt-cloud-integration` app is a multi-tenant Microsoft Entra app that dbt already owns. You don't need to pre-register anything in your tenant. Approving the consent prompt during **Link** registers the app as an Enterprise Application in your tenant. This follows the same pattern as other multi-tenant SaaS apps, for example Slack or Zoom.
 :::
 
 ### Troubleshooting the Teams link

@@ -159,7 +159,7 @@ Not directly, but contracts are [assigned to models](/docs/mesh/govern/model-con
 
 <DetailsToggle alt_header="Can I make a model “public” only for specific team(s) to use?">
 
-This is not currently possible, but something we hope to enable in the near future. If you’re interested in this functionality, please reach out to your dbt Labs account team.
+This is not currently possible, but something we hope to enable in the near future. If you’re interested in this functionality, please reach out to your Fivetran account team.
 
 </DetailsToggle>
 
@@ -292,14 +292,14 @@ The [<Constant name="dbt" /> CLI](/docs/platform/dbt-cli-installation) allows us
 
 <DetailsToggle alt_header="Can I upgrade Mesh projects to v2 incrementally?">
 
-Yes! You can upgrade select projects to <Constant name="fusion_engine" /> while keeping others on <Constant name="core" />.
+Yes! You can upgrade select projects to <Constant name="dbtv2" /> while keeping others on <Constant name="dbtv1" />.
 
-- <Constant name="fusion" /> projects can reference public models from <Constant name="core" /> projects
-- <Constant name="core" /> projects can reference public models from <Constant name="fusion" /> projects
+- <Constant name="dbtv2" /> projects can reference public models from <Constant name="dbtv1" /> projects
+- <Constant name="dbtv1" /> projects can reference public models from <Constant name="dbtv2" /> projects
 
-This works because dbt Mesh uses a publication artifact (not the manifest) to resolve cross-project references, and this artifact is identical between <Constant name="core" /> and <Constant name="fusion" />.
+This works because dbt Mesh uses a publication artifact (not the manifest) to resolve cross-project references, and this artifact is identical between <Constant name="dbtv1" /> and <Constant name="dbtv2" />.
 
-You can upgrade dbt Mesh projects to <Constant name="fusion" /> in any order and there's no requirement to start with upstream or downstream projects first.
+You can upgrade dbt Mesh projects to <Constant name="dbtv2" /> in any order and there's no requirement to start with upstream or downstream projects first.
 
 :::note Feature optimization
 
