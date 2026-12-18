@@ -1122,6 +1122,7 @@ const sidebarSettings = {
       items: [
         "docs/dbt-versions/release-notes",
         "docs/dbt-versions/dbt-platform-release-notes-gen",
+        "docs/dbt-versions/2025-single-tenant-release-notes",
         "docs/dbt-versions/compatible-track-changelog",
         "docs/dbt-versions/2025-release-notes",
         "docs/dbt-versions/2024-release-notes",
