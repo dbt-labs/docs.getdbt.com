@@ -323,7 +323,10 @@ var siteSettings = {
       ],
     },
   },
-  clientModules: [require.resolve("./src/clientModules/resizeTransitionStopper.js")],
+  clientModules: [
+    require.resolve("./src/clientModules/resizeTransitionStopper.js"),
+    require.resolve("./src/clientModules/collapsibleHeadings"),
+  ],
   presets: [
     [
       "@docusaurus/preset-classic",
