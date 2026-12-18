@@ -3,6 +3,7 @@ datatype: [directorypath]
 description: "Read this guide to understand the snapshot-paths configuration in dbt."
 default_value: [snapshots]
 ---
+
 <File name='dbt_project.yml'>
 
 ```yml
@@ -13,7 +14,7 @@ snapshot-paths: [directorypath]
 
 ## Definition
 
-Optionally specify a custom list of directories where [snapshots](/docs/build/snapshots) are located. 
+Use the optional `snapshot-paths` config to tell dbt which directories contain your [snapshots](/docs/build/snapshots). This is useful when snapshots live outside the default `snapshots` directory.
 
 In <Constant name="dbt" /> v1.9+, you can co-locate your snapshots with models if they are [defined using the latest YAML syntax](/docs/build/snapshots). 
 
@@ -40,7 +41,10 @@ absolute="/Users/username/project/snapshots"
     snapshot-paths: ["/Users/username/project/snapshots"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `snapshot-paths`:
+
 ### Use a subdirectory named `archives` instead of `snapshots`
 
 <File name='dbt_project.yml'>

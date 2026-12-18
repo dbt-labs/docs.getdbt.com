@@ -12,7 +12,8 @@ seed-paths: [directorypath]
 </File>
 
 ## Definition
-Optionally specify a custom list of directories where [seed](/docs/build/seeds) files are located.
+
+Use the optional `seed-paths` config to tell dbt which directories contain your [seed](/docs/build/seeds) files. This is useful when seeds live outside the default `seeds` directory, in more than one directory, or in the same directory as models.
 
 ## Default
 
@@ -38,6 +39,9 @@ absolute="/Users/username/project/seed"
     ```
 
 ## Examples
+
+The following examples show how to use `seed-paths`:
+
 ### Use a directory named `custom_seeds` instead of `seeds`
 
 <File name='dbt_project.yml'>

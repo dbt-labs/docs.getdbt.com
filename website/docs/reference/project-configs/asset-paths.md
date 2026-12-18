@@ -13,7 +13,8 @@ asset-paths: [directorypath]
 </File>
 
 ## Definition
-Optionally specify a custom list of directories to copy to the `target` directory as part of the `docs generate` command. This is useful for rendering images in your repository in your project documentation.
+
+Use the optional `asset-paths` config to list directories whose files dbt copies to the `target` directory when you run `docs generate`. This is useful when you want images from your repository to render in your project documentation.
 
 
 ## Default
@@ -39,7 +40,10 @@ absolute="/Users/username/project/assets"
     asset-paths: ["/Users/username/project/assets"]
     ```
 
-## Examples
+## Example
+
+The following example shows how to use `asset-paths`:
+
 ### Compile files in the `assets` subdirectory as part of `docs generate`
 
 <File name='dbt_project.yml'>
