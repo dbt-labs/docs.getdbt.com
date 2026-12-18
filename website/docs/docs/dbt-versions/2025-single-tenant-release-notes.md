@@ -78,7 +78,7 @@ Release notes are grouped by date for single-tenant environments.
 ### Enhancements
 
 - **dbt platform**
-  - **Large list pagination**: Settings's Projects and Credentials now paginate after 25 rows (with search boxes and skeleton states), keeping navigation responsive for large deployments.
+  - **Large list pagination**: The Projects and Credentials pages in Settings now paginate after 25 rows (with search boxes and skeleton states), keeping navigation responsive for large deployments.
 - **Metadata Explorer**
   - **Model context and lineage polish**: Model panels now show materialization type, lineage renders metadata strips only when content exists, and upstream public-model columns load automatically for better cross-project visibility.
   - **Freshness clarity and Studio navigation**: Source tiles respect the `meta5161ExpiredUnconfiguredSources` flag (showing warn/error thresholds) and "Open in IDE" links now point at `/studio/{accountId}/projects/{projectId}` to drop users directly into dbt Studio.
