@@ -643,7 +643,7 @@ Release notes are grouped by date for single-tenant environments.
 
 - **Corrected Azure DevOps account linking error**: The error for a missing Azure DevOps account link now shows the correct message: "Missing Azure user; link your Azure DevOps account in your personal profile."
 
-- **Malformed OAuth client requests return 400**: Malformed OAuth client registration requests (for example, sending a JSON array instead of an object) now return HTTP 400 Bad Request instead of HTTP 500 Internal Server Error.
+- **Malformed OAuth client requests return 400**: An OAuth client registration request with a malformed body, like a JSON array instead of an object, now returns `HTTP 400 Bad Request`. It used to return an `HTTP 500 Internal Server Error`.
 
 ### Behavior change
 
