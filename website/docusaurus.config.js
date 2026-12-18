@@ -93,13 +93,13 @@ var siteSettings = {
       //debug: true,
     },
     announcementBar: {
-      id: "connect-ai-trusted-context-webinar",
-      content: "Connect AI to your data with trusted context. Join us for a live virtual event on December 16th to learn how dbt and Fivetran give AI the context and semantics needed to make answers reliable.",
+      id: "ask-the-experts-semantic-layer-webinar",
+      content: "Ask the experts: The dbt Semantic Layer for agents and what's new in MetricFlow. Save your seat for January 13th!",
       isCloseable: true,
     },
     announcementBarActive: true,
     announcementBarLink:
-      "https://www.getdbt.com/resources/webinars/connect-ai-to-your-data-with-trusted-context?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_connect-ai-to-your-data_aw&utm_content=themed-webinar&utm_term=all_all",
+      "https://www.getdbt.com/resources/webinars/ask-the-experts-semantic-layer?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_ask-the-experts-dbt-sl_aw&utm_content=themed-webinar&utm_term=all_all",
     prism: {
       theme: (() => {
         var theme = themes.nightOwl;
