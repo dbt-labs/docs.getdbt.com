@@ -11,11 +11,15 @@ availability:
   minPlan: enterprise
 ---
 
+import ServicePrincipalAuditEvents from '/snippets/_service-principal-audit-events.md';
+
 # dbt audit log
 
 To review actions performed by people in your account, <Constant name="dbt" /> provides logs of audited user and system events in real time. The audit log appears as events happen and includes details such as who performed the action, what the action was, and when it was performed. You can use these details to troubleshoot access issues, perform security audits, or analyze specific events. You can also [query and export audit log events through the API](#using-the-api).
 
 You must be an **Account admin**, **Account viewer**, or **Security admin** to access the audit log, and this feature is only available on Enterprise plans.
+
+The audit log also records when [service principals](/docs/dbt-apis/service-principals) and their service tokens are created, changed, or deleted, and shows actions taken by service principals you create as the `ACTOR_SERVICE_PRINCIPAL` actor type. Refer to [service principal events](#service-principals).
 
 The <Constant name="dbt" /> audit log stores all the events that occurred in your account in real time, including:
 
@@ -106,6 +110,10 @@ These events cover the lifecycle of OAuth clients registered in **Account settin
 | --------------------- | --------------------- | ------------------------------------------ |
 | Service Token Created | service_token.created | New Service Token was successfully created |
 | Service Token Revoked | service_token.revoked | Service Token was revoked                  |
+
+### Service principals
+
+<ServicePrincipalAuditEvents />
 
 ### Group
 

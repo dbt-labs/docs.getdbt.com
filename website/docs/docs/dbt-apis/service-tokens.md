@@ -1,7 +1,8 @@
 ---
-title: "Service account tokens"
+title: "Service tokens"
 id: "service-tokens"
-description: "Service account tokens help you define permissions for securing access to your dbt account and its projects."
+sidebar_label: "Service tokens"
+description: "Create and manage service tokens used by a service principal to log in to dbt. "
 availability:
   surface: platform
   access: paid_plan
@@ -10,11 +11,11 @@ availability:
 
 import TokenExpiration from '/snippets/_token-expiration.md';
 
-# Service account tokens
+# Service tokens
 
-Service account tokens enable you to securely authenticate with the <Constant name="dbt" /> API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to [personal access tokens](user-tokens), service account tokens belong to an account rather than a user.
+A service token is a credential used by a [service principal](/docs/dbt-apis/service-principals) to authenticate with <Constant name="dbt" /> APIs. The service principal holds the permissions, and the token is the credential your tool sends. While similar to [personal access tokens](user-tokens), service tokens belong to an account rather than a user.
 
-You can use service account tokens for system-level integrations that do not run on behalf of any one user. Assign any permission sets available in <Constant name="dbt" /> to your service account token, which can vary slightly depending on your plan:
+You can use service tokens for system-level integrations that do not run on behalf of any one user. The permission sets available can vary slightly depending on your plan:
 
 * Enterprise and Enterprise+ plans can apply any permission sets available to service tokens.
 * Developer and Starter plans can apply  <Constant name="semantic_layer" /> permissions set to service tokens.
@@ -22,7 +23,7 @@ You can use service account tokens for system-level integrations that do not run
 
 You can assign as many permission sets as needed to one token. For more on permissions sets, see "[Enterprise Permissions](/docs/platform/manage-access/enterprise-permissions)."
 
-## Generate service account tokens
+## Generate service tokens {#generate-service-account-tokens}
 
 You can generate service tokens if you have a Developer [license](/docs/platform/manage-access/seats-and-users) and account admin [permissions](/docs/platform/manage-access/about-user-access#permission-sets). To create a service token in <Constant name="dbt" />, follow these steps:
 
@@ -42,13 +43,13 @@ You can generate service tokens if you have a Developer [license](/docs/platform
   newToken="a new token with the same permissions"
 />
 
-## Permissions for service account tokens
+## Permissions for service tokens {#permissions-for-service-account-tokens}
 
-You can assign service account tokens to any permission set available in <Constant name="dbt" />. When you assign a permission set to a token, you will also be able to choose whether to grant those permissions to all projects in the account or to specific projects.
+You can assign any permission set available in <Constant name="dbt" />. When you assign a permission set to a token, you will also be able to choose whether to grant those permissions to all projects in the account or to specific projects.
 
-### Team plans using service account tokens
+### Team plans using service tokens {#team-plans-using-service-account-tokens}
 
-The following permissions can be assigned to a service account token on a Team plan. Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles. 
+The following permissions can be assigned to a service token on a Team plan. Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles. 
 
 - Account Admin &mdash; Account Admin service tokens have full `read + write` access to an account, so please use them with caution.  A Team plan refers to this permission set as an "Owner role."
 - Billing Admin
@@ -58,7 +59,7 @@ The following permissions can be assigned to a service account token on a Team p
 - Read-only 
 - <Constant name="semantic_layer" /> Only 
 
-### Enterprise plans using service account tokens
+### Enterprise plans using service tokens {#enterprise-plans-using-service-account-tokens}
 
 Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles. 
 
