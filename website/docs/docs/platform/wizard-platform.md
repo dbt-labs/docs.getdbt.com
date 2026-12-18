@@ -44,7 +44,7 @@ You can teach <Constant name="wizard" /> your team's conventions with [skills](/
 - Generate documentation, semantic models, tests, and metrics
 - Build or refactor models from plain-language prompts
 - Review file changes as diffs before you save them
-- Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), either approving each file change or letting <Constant name="wizard" /> edit automatically
+- Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), from approving each file change to allowing <Constant name="wizard" /> edit files and run commands automatically without prompts.
 - Ask questions of production data in [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes), including [read-only users](/docs/platform/wizard-read-only-users) with no development access
 - Follow along in the wayfinder bar, which shows your current project and branch and guides you through Git tasks like committing files or creating a branch
 - [Debug job failures](#debug-job-failures) by clicking **Debug with Wizard** on a failed [run](/docs/deploy/run-visibility), or by asking in chat

@@ -19,7 +19,7 @@ Expand a row to see the full decision details. Not all analyses apply to every r
 </SimpleTable>
 
 :::note Data retention
-State explanations are retained for seven days. After that, the **Explain** tab still loads, but detailed explanations are no longer available.
+State explanations are retained for 35 days. After that, the **Explain** tab still loads, but detailed explanations are no longer available.
 :::
 
 <Lightbox src="/img/docs/dbt-platform/deployment/explain-tab.png" title="Explain tab showing the decision breakdown" />
