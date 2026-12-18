@@ -6,6 +6,7 @@ level: 'Beginner'
 icon: 'athena'
 hide_table_of_contents: true
 tags: ['Amazon','Athena', 'dbt platform','Quickstart']
+quickstart_interactive: true
 ---
 
 <div style={{maxWidth: '900px'}}>

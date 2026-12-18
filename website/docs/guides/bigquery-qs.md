@@ -6,6 +6,7 @@ level: 'Beginner'
 icon: 'bigquery'
 hide_table_of_contents: true
 tags: ['BigQuery', 'Platform', 'Quickstart']
+quickstart_interactive: true
 product_badge: "dbt v2 compatible"
 agent_guidance:
   pacing: In the first reply, confirm the reader’s prerequisites and connection path before listing steps. Then default to one guide section per reply (combine two or three short sections), with all its steps, labeled Step 1, Step 2, and so on, and confirm the success check before continuing. If the reader asks for a different pace, follow it.
