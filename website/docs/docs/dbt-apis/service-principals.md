@@ -194,11 +194,13 @@ Revoke a token when you no longer need it or it's been exposed. Or delete the se
    - **Delete the service principal:** Click **Delete** at the top right, then click **Yes, delete it** in the confirmation.
 3. For a revoked token, click **Save**.
 
+<DocCarousel slidesPerView={1}>
+
 <Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token or add a new one"/>
 
-<Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-token-confirmation.png" width="60%" title="Confirm deleting a service token"/>
-
 <Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
+
+</DocCarousel>
 
 Revoking a token doesn't affect the service principal or its other tokens.
 
