@@ -8,7 +8,7 @@ description: "Outbound network access requirements for dbt v2, including adapter
 
 # dbt v2 networking requirements
 
-<Constant name="fusion" /> requires outbound HTTPS access to several endpoints depending on your usage. This page describes each requirement and provides guidance for enterprise environments that restrict outbound traffic.
+<Constant name="dbtv2" /> requires outbound HTTPS access to several endpoints depending on your usage. This page describes each requirement and provides guidance for enterprise environments that restrict outbound traffic.
 
 The following table summarizes all endpoints. See each section below for details.
 
@@ -20,7 +20,7 @@ The following table summarizes all endpoints. See each section below for details
 
 ## Adapter drivers {#adapter-drivers}
 
-The <Constant name="fusion" /> binary does _not_ bundle database drivers. Instead, <Constant name="fusion" /> automatically downloads the correct [ADBC](https://arrow.apache.org/adbc/) driver for your data platform the first time you run a dbt command (such as `dbt run`, `dbt debug`, or `dbt compile`). <Constant name="fusion" /> detects which driver you need based on your `profiles.yml` configuration and downloads it from the dbt CDN. <Constant name="fusion" /> distributes all checksums with the binary itself to guarantee authenticity of the downloaded drivers.
+The <Constant name="dbtv2" /> binary does _not_ bundle database drivers. Instead, <Constant name="dbtv2" /> automatically downloads the correct [ADBC](https://arrow.apache.org/adbc/) driver for your data platform the first time you run a dbt command (such as `dbt run`, `dbt debug`, or `dbt compile`). <Constant name="dbtv2" /> detects which driver you need based on your `profiles.yml` configuration and downloads it from the dbt CDN. <Constant name="dbtv2" /> distributes all checksums with the binary itself to guarantee authenticity of the downloaded drivers.
 
 Adapter driver downloads require outbound HTTPS access to the dbt CDN:
 
@@ -29,7 +29,7 @@ Adapter driver downloads require outbound HTTPS access to the dbt CDN:
 | **Adapter drivers** | `https://public.cdn.getdbt.com` | Downloads ADBC adapter driver libraries (`.dylib`, `.so`, `.dll`) on first use or when running `dbt system install-drivers` |
 
 :::info
-<Constant name="fusion" /> handles driver download automatically on first use. The `dbt system install-drivers` command downloads **all** supported drivers (Snowflake, BigQuery, Postgres, Databricks, Redshift, and DuckDB) at once. This is useful if you work across multiple data platforms and want to pre-cache every driver before going offline or switching projects.
+<Constant name="dbtv2" /> handles driver download automatically on first use. The `dbt system install-drivers` command downloads **all** supported drivers (Snowflake, BigQuery, Postgres, Databricks, Redshift, and DuckDB) at once. This is useful if you work across multiple data platforms and want to pre-cache every driver before going offline or switching projects.
 :::
 
 ### Enterprise proxy considerations
@@ -45,11 +45,11 @@ If you cannot change your proxy configuration, see [Restricted network installat
 
 ### Restricted network installation
 
-If your environment cannot access `public.cdn.getdbt.com` for adapter driver downloads, you can pre-build a bundle of the <Constant name="fusion" /> binary and the adapter drivers into a single `.tar.gz` or Docker image and host it on an internally approved fileshare.
+If your environment cannot access `public.cdn.getdbt.com` for adapter driver downloads, you can pre-build a bundle of the <Constant name="dbtv2" /> binary and the adapter drivers into a single `.tar.gz` or Docker image and host it on an internally approved fileshare.
 
 When you assemble a bundle for air-gapped or firewall-restricted machines:
 
-1. Use the [version compatibility matrix](/docs/dbt-versions/dbt-version-compatibility#compatibility-matrix) to choose a <Constant name="fusion" /> version that matches the dbt VS Code extension your users run.
+1. Use the [version compatibility matrix](/docs/dbt-versions/dbt-version-compatibility#compatibility-matrix) to choose a <Constant name="dbtv2" /> version that matches the dbt VS Code extension your users run.
 2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](/docs/dbt-versions/dbt-version-compatibility#verify-binaries-for-manual-and-air-gapped-installs).
 3. Point the dbt VS Code extension at the bundled binary with the `dbt.fusionPath` setting. Refer to [dbt extension settings](/docs/configure-dbt-extension#dbt-extension-settings).
 
@@ -57,7 +57,7 @@ For supported adapters, refer to [v2 requirements](/docs/dbt-versions/dbt-upgrad
 
 ## Telemetry {#telemetry}
 
-<Constant name="fusion" /> sends anonymous usage statistics to help improve the product. If the telemetry endpoint is unreachable (for example, blocked by a firewall or proxy), <Constant name="fusion" /> logs errors on each invocation.
+<Constant name="dbtv2" /> sends anonymous usage statistics to help improve the product. If the telemetry endpoint is unreachable (for example, blocked by a firewall or proxy), <Constant name="dbtv2" /> logs errors on each invocation.
 
 | Resource | URL | Purpose |
 | --- | --- | --- |
@@ -67,9 +67,9 @@ To suppress these errors without allowlisting the URL, disable telemetry using t
 
 ## Manifest downloads (dbt platform only) <Lifecycle status="managed" /> {#manifest-downloads} 
 
-For [<Constant name="dbt_platform" />](/docs/platform/about-platform/dbt-platform-features) customers using <Constant name="fusion" /> locally, <Constant name="fusion" /> downloads production manifests from <Constant name="dbt_platform" /> to enable features like [deferral](/reference/node-selection/defer) and [cross-project references](/docs/mesh/govern/project-dependencies). The [cloud storage provider](/docs/platform/about-platform/access-regions-ip-addresses) hosting your <Constant name="dbt_platform" /> cell serves these manifests via **pre-signed URLs**.
+For [<Constant name="dbt_platform" />](/docs/platform/about-platform/dbt-platform-features) customers using <Constant name="dbtv2" /> locally, <Constant name="dbtv2" /> downloads production manifests from <Constant name="dbt_platform" /> to enable features like [deferral](/reference/node-selection/defer) and [cross-project references](/docs/mesh/govern/project-dependencies). The [cloud storage provider](/docs/platform/about-platform/access-regions-ip-addresses) hosting your <Constant name="dbt_platform" /> cell serves these manifests via **pre-signed URLs**.
 
-The specific hostnames depend on your <Constant name="dbt_platform" /> deployment region and the underlying cloud provider. To ensure <Constant name="fusion" /> can download manifests, allowlist the appropriate storage domain for your region:
+The specific hostnames depend on your <Constant name="dbt_platform" /> deployment region and the underlying cloud provider. To ensure <Constant name="dbtv2" /> can download manifests, allowlist the appropriate storage domain for your region:
 
 | Cloud provider | URL pattern | Example |
 | --- | --- | --- |
