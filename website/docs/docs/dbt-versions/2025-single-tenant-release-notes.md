@@ -5,7 +5,6 @@ id: "2025-single-tenant-release-notes"
 sidebar_label: "2025 single-tenant release notes"
 pagination_next: null
 pagination_prev: null
-unlisted: true
 availability:
   surface: platform
 ---
