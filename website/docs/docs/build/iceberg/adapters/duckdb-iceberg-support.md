@@ -337,7 +337,7 @@ You can supply these configs, nested under `config.duckdb`, for `horizon`, `unit
 | `warehouse` | Required for `horizon`; required for any Amazon S3 Tables catalog (both the `endpoint_type: S3_TABLES` and the explicit `endpoint` write path) | Warehouse identifier passed as the `ATTACH` source. |
 | `secret` | Optional | Name of a DuckDB secret from `profiles.yml` to use for authentication. |
 | `attach_as` | Optional | Overrides the DuckDB attach alias. Defaults to the catalog's `name`. |
-| `default_region` | Optional | AWS region, when applicable. |
+| `default_region` | Optional | AWS region, when applicable. No default; if omitted, DuckDB decides. |
 | `default_schema` | Optional | Default schema/namespace within the catalog. |
 | `max_table_staleness` | Optional | How long DuckDB may serve cached metadata before refreshing. |
 | `authorization_type` | Optional | `OAUTH2`, `SIGV4`, or `NONE`. Can't be combined with `endpoint_type`. Required as `SIGV4` when writing to S3 Tables. |
