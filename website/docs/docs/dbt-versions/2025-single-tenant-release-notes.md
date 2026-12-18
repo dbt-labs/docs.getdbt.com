@@ -121,7 +121,7 @@ Release notes are grouped by date for single-tenant environments.
 
 ### Enhancements
 
-- **AI codegen API**: Streaming middleware enforces request-scoped instrumentation across every AI endpoint, offload warehouse calls using threads, and expose human-readable tool names while gating keyword search behind feature flag for approved tenants.
+- **AI codegen API**: Streaming middleware enforces request-scoped instrumentation across every AI endpoint, offloads warehouse calls using threads, and exposes human-readable tool names while gating keyword search behind a feature flag for approved tenants.
 
 - **dbt platform**
   - **Operations clarity**: Environment profile drawers link directly to connection settings and treat Snowflake fields as optional, while Compare Changes and run-step drawers now explain whether steps failed or were skipped so troubleshooting is faster.
