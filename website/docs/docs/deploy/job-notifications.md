@@ -175,10 +175,10 @@ The account-level Slack integration uses the official [<Constant name="dbt_platf
 
 1. In **Account settings**, open **Integrations**.
 2. In the **OAuth** section, click **Link** next to Slack. If Slack is marked **Legacy**, follow the [migration steps](#migrating-legacy-slack-notification-settings).
+    <Lightbox src="/img/docs/dbt-platform/Link-your-Slack-Profile.png" width="85%" title="Link for the Slack app"/>
 3. In Slack, choose your workspace, review the permissions, and click **Allow**.
 4. When you return to **Integrations**, confirm that Slack shows your workspace name.
 
-    <Lightbox src="/img/docs/dbt-platform/Link-your-Slack-Profile.png" width="85%" title="Link for the Slack app"/>
 
 ### Logged in to Slack
 
