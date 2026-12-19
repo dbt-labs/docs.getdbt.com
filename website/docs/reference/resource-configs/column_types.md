@@ -45,7 +45,7 @@ seeds:
 
 If you have previously run `dbt seed`, you'll need to run `dbt seed --full-refresh` for the changes to take effect.
 
-Note that you will need to use the fully directory path of a seed when configuring `column_types`. For example, for a seed file at `seeds/marketing/utm_mappings.csv`, you will need to configure it like so:
+Note that in `dbt_project.yml` you need to use the full folder path to the seed when configuring `column_types`. For example, for a seed file at `seeds/marketing/utm_mappings.csv`, you will need to configure it like so:
 
 <File name='dbt_project.yml'>
 
@@ -55,8 +55,23 @@ seeds:
     marketing:
       utm_mappings:
         +column_types:
-          ...
+          utm_source: varchar(32)
+          utm_campaign: varchar(64)
+```
 
+</File>
+
+In a seed properties file, reference the seed by its name, which is the CSV file name, instead of its folder path. The properties file can live next to the seed:
+
+<File name='seeds/marketing/properties.yml'>
+
+```yml
+seeds:
+  - name: utm_mappings
+    config:
+      column_types:
+        utm_source: varchar(32)
+        utm_campaign: varchar(64)
 ```
 
 </File>
