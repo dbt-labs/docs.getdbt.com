@@ -56,7 +56,7 @@ Check out the [supported incremental strategies by adapter](/docs/build/incremen
 
 ## Example
 
-A `sessions` model aggregates and enriches data that comes from two other models:
+A `sessions` model joins page views to customer data from two upstream models:
 - `page_views` is a large, time-series table. It contains many rows, new records almost always arrive after existing ones, and existing records rarely update. It uses the `page_view_start` column as its `event_time`.
 - `customers` is a relatively small dimensional table. Customer attributes update often, and not in a time-based manner — that is, older customers are just as likely to change column values as newer customers. The customers model doesn't configure an `event_time` column.
 
@@ -85,7 +85,15 @@ We run the `sessions` model for October 1, 2024, and then again for October 2. I
 
 <TabItem value="Model definition">
 
-The [`event_time`](/reference/resource-configs/event-time) for the `sessions` model is set to `session_start`, which marks the beginning of a user’s session on the website. This setting allows dbt to combine multiple page views (each tracked by their own `page_view_start` timestamps) into a single session. This way, `session_start` differentiates the timing of individual page views from the broader timeframe of the entire user session.
+The [`event_time`](/reference/resource-configs/event-time) for the `sessions` model is `session_start`, which this example takes from each page view's `page_view_start`. <Constant name="dbt" /> uses `event_time` to set each batch's time window and to replace that window in the target table. It doesn't group rows.
+
+This example left joins each page view to its customer, if one exists, so it returns one row per page view. To get one row per session, add the grouping to the model's SQL.
+
+:::caution[Batch window filtering]
+
+<Constant name="dbt" /> filters `page_views` to each batch's window. When a visit runs past midnight with `batch_size='day'`, its page views fall into two batches. Make sure you account for this when writing your grouping logic.
+
+:::
   
 <File name="models/sessions.sql">
 
