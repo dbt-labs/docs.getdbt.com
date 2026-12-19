@@ -272,3 +272,38 @@ models:
 </File>
 </TabItem>
 </Tabs>
+
+#### Run hooks inside and outside the transaction
+
+dbt has a third helper macro, `in_transaction`, that runs a hook inside the model's transaction. A hook written as a plain string already runs inside the transaction, so `in_transaction` is mostly useful for readability when you mix hooks that run inside and outside the transaction.
+
+Together, `before_begin`, `in_transaction`, and `after_commit` let you run SQL at four points around your model:
+
+1. `before_begin` in a `pre_hook`: before the model is built, outside its transaction.
+2. `in_transaction` in a `pre_hook`: before the model is built, inside its transaction.
+3. `in_transaction` in a `post_hook`: after the model is built, inside its transaction.
+4. `after_commit` in a `post_hook`: after the model is built and its transaction is committed.
+
+<File name='models/<modelname>.sql'>
+
+```sql
+{{
+  config(
+    pre_hook=[
+      before_begin("SQL-statement"),
+      in_transaction("SQL-statement")
+    ],
+    post_hook=[
+      in_transaction("SQL-statement"),
+      after_commit("SQL-statement")
+    ]
+  )
+}}
+
+select ...
+
+```
+
+</File>
+
+Statements from steps 2 and 3 are part of the model's transaction, so they're rolled back if the model fails.
