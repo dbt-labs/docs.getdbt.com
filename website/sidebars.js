@@ -1634,6 +1634,7 @@ const sidebarSettings = {
             "reference/resource-configs/runtime-version",
             "reference/resource-configs/entry-point",
             "reference/resource-configs/packages",
+            "reference/resource-configs/external_libraries",
             "reference/resource-configs/quote_args",
             "reference/resource-properties/returns",
             "reference/resource-properties/function-arguments",
