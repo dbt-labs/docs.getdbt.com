@@ -63,6 +63,11 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
     - [datediff](#datediff)
     - [date\_trunc](#date_trunc)
     - [last\_day](#last_day)
+    - [date\_spine](#date_spine)
+    - [get\_intervals\_between](#get_intervals_between)
+  - [Series functions](#series-functions)
+    - [generate\_series](#generate_series)
+    - [get\_powers\_of\_two](#get_powers_of_two)
   - [Date and time parts](#date-and-time-parts)
   - [SQL expressions](#sql-expressions)
 
@@ -117,6 +122,12 @@ Please make sure to take a look at the [SQL expressions section](#sql-expression
 - [datediff](#datediff)
 - [date_trunc](#date_trunc)
 - [last_day](#last_day)
+- [date_spine](#date_spine)
+- [get_intervals_between](#get_intervals_between)
+
+[**Series functions**](#series-functions)
+- [generate_series](#generate_series)
+- [get_powers_of_two](#get_powers_of_two)
 
 ## Data type functions
 
@@ -973,6 +984,115 @@ cast(
     date_trunc('year', '2016-03-09') + ((interval '10 year') * (1))
  + ((interval '10 day') * (-1))
         as date)
+```
+
+### date_spine
+__Args__:
+
+ * `datepart`: [date or time part](#date-and-time-parts).
+ * `start_date`: date/time [expression](#sql-expressions).
+ * `end_date`: date/time [expression](#sql-expressions).
+
+This macro returns a `select` statement that produces one row per `datepart` interval, starting at `start_date`. The spine includes `start_date` but not `end_date`. The output column is named `date_<datepart>`, for example `date_day` or `date_month`.
+
+To decide how many rows to generate, `date_spine` calls [get_intervals_between](#get_intervals_between), which runs a query against your data platform when the model is compiled. Because of this, `start_date` and `end_date` must be expressions your data platform can evaluate on their own, like literals or functions such as `current_date`, not column names.
+
+The `dbt_utils` package has its own version of this macro. If you don't otherwise need `dbt_utils`, you can call `dbt.date_spine` instead.
+
+**Usage**:
+
+```sql
+{{ dbt.date_spine("day", "cast('2024-01-01' as date)", "cast('2024-02-01' as date)") }}
+{{ dbt.date_spine("month", "cast('2024-01-01' as date)", "current_date") }}
+```
+
+The first example returns 31 rows in a `date_day` column, from `2024-01-01` through `2024-01-31`.
+
+### get_intervals_between
+__Args__:
+
+ * `start_date`: date/time [expression](#sql-expressions).
+ * `end_date`: date/time [expression](#sql-expressions).
+ * `datepart`: [date or time part](#date-and-time-parts).
+
+This macro returns the number of `datepart` intervals between `start_date` and `end_date`, as a number you can use in Jinja. Unlike most macros on this page, it doesn't return SQL. It runs `select {{ dbt.datediff(start_date, end_date, datepart) }}` against your data platform and returns the result. If the query returns nothing (for example, while dbt is parsing your project and not executing queries), it returns `1`.
+
+[date_spine](#date_spine) uses this macro to size its output.
+
+**Usage**:
+
+```sql
+{% set day_count = dbt.get_intervals_between("cast('2024-01-01' as date)", "cast('2024-02-01' as date)", "day") %}
+```
+
+**Sample output**:
+
+```
+31
+```
+
+## Series functions
+
+### generate_series
+__Args__:
+
+ * `upper_bound`: a positive integer
+
+This macro returns a `select` statement that produces one row for each integer from `1` to `upper_bound`, in a column named `generated_number`. It builds the rows by cross joining a two-row table with itself, so it works on data platforms that don't have a native `generate_series` function.
+
+The `dbt_utils` package has its own version of this macro. If you don't otherwise need `dbt_utils`, you can call `dbt.generate_series` instead.
+
+**Usage**:
+
+```sql
+{{ dbt.generate_series(10) }}
+```
+
+**Sample Output (PostgreSQL)**:
+
+```sql
+with p as (
+    select 0 as generated_number union all select 1
+), unioned as (
+
+select
+    p0.generated_number * power(2, 0)
+  + p1.generated_number * power(2, 1)
+  + p2.generated_number * power(2, 2)
+  + p3.generated_number * power(2, 3)
+  + 1
+    as generated_number
+from
+    p as p0
+    cross join p as p1
+    cross join p as p2
+    cross join p as p3
+
+)
+
+select *
+from unioned
+where generated_number <= 10
+order by generated_number
+```
+
+### get_powers_of_two
+__Args__:
+
+ * `upper_bound`: a positive integer
+
+This macro returns the smallest exponent `n` (from 1 to 99) where `2^n` is greater than or equal to `upper_bound`. [generate_series](#generate_series) uses it to decide how many cross joins it needs. It raises a compilation error if `upper_bound` is `0` or less.
+
+**Usage**:
+
+```sql
+{{ dbt.get_powers_of_two(10) }}
+```
+
+**Sample output**:
+
+```
+4
 ```
 
 ## Date and time parts
