@@ -13,7 +13,7 @@ availability:
 # Hybrid setup
 
 <IntroText>
-Set up Hybrid projects to upload <Constant name="core" /> artifacts into <Constant name="dbt" /> for better collaboration and visibility.
+Set up Hybrid projects to upload <Constant name="dbtv1" /> artifacts into <Constant name="dbt" /> for better collaboration and visibility.
 </IntroText>
 
 :::tip Available in public preview
@@ -22,26 +22,26 @@ Hybrid projects is available in public preview to [<Constant name="dbt" /> Enter
 
 ## Set up Hybrid projects
 
-In a hybrid project, you use <Constant name="core" /> locally and can upload artifacts of that <Constant name="core" /> project to <Constant name="dbt" /> for central visibility, cross-project referencing, and easier collaboration. 
+In a hybrid project, you use <Constant name="dbtv1" /> locally and can upload artifacts of that <Constant name="dbtv1" /> project to <Constant name="dbt" /> for central visibility, cross-project referencing, and easier collaboration. 
 
-This setup requires connecting your <Constant name="core" /> project to a <Constant name="dbt" /> project and configuring a few environment variables and access settings. 
+This setup requires connecting your <Constant name="dbtv1" /> project to a <Constant name="dbt" /> project and configuring a few environment variables and access settings. 
 
-Follow these steps to set up a <Constant name="dbt" /> Hybrid project and upload <Constant name="core" /> artifacts into <Constant name="dbt" />:
+Follow these steps to set up a <Constant name="dbt" /> Hybrid project and upload <Constant name="dbtv1" /> artifacts into <Constant name="dbt" />:
 
 <!--no toc --> 
     - [Make <Constant name="dbt" /> models public](#make-dbt-models-public) (optional)
     - [Create hybrid project](#create-hybrid-project)
     - [Generate service token and artifact upload values](#generate-service-token-and-artifact-upload-values)
-    - [Configure <Constant name="core" /> project and upload artifacts](#configure-dbt-project-and-upload-artifacts)
+    - [Configure <Constant name="dbtv1" /> project and upload artifacts](#configure-dbt-project-and-upload-artifacts)
     - [Review artifacts in <Constant name="dbt" />](#review-artifacts-in-dbt-cloud)
 
 Make sure to enable the hybrid projects toggle in <Constant name="dbt" />’s **Account settings** page.
 
 ### Make <Constant name="dbt" /> models public (optional) {#make-dbt-models-public}
 
-This step is optional and only needed if you want to share your <Constant name="core" /> models with other <Constant name="dbt" /> projects using the [cross-project referencing](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) feature.
+This step is optional and only needed if you want to share your <Constant name="dbtv1" /> models with other <Constant name="dbt" /> projects using the [cross-project referencing](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) feature.
 
-Before connecting your <Constant name="core" /> project to a <Constant name="dbt" /> project, make sure models that you want to share have `access: public` in their model configuration. This setting makes those models visible to other <Constant name="dbt" /> projects for better collaboration, such as [cross-project referencing](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref).
+Before connecting your <Constant name="dbtv1" /> project to a <Constant name="dbt" /> project, make sure models that you want to share have `access: public` in their model configuration. This setting makes those models visible to other <Constant name="dbt" /> projects for better collaboration, such as [cross-project referencing](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref).
 
 1. The easiest way to set this would be in your `dbt_project.yml` file, however you can also set this in the following places:
    - `dbt_project.yml` (project-level)
@@ -60,19 +60,19 @@ Before connecting your <Constant name="core" /> project to a <Constant name="dbt
    ```
    </File>
 
-2. After defining `access: public`, rerun a dbt execution in the <Constant name="core" /> command line interface (CLI) (like `dbt run`) to apply the change.
+2. After defining `access: public`, rerun a dbt execution in the <Constant name="dbtv1" /> command line interface (CLI) (like `dbt run`) to apply the change.
 
 3. For more details on how to set this up, see [access modifier](/docs/mesh/govern/model-access#access-modifiers) and [`access` config](/reference/resource-configs/access). 
 
 ### Create hybrid project
 
-Create a hybrid project in <Constant name="dbt" /> to allow you to upload your <Constant name="core" /> artifacts to <Constant name="dbt" />. 
+Create a hybrid project in <Constant name="dbt" /> to allow you to upload your <Constant name="dbtv1" /> artifacts to <Constant name="dbt" />. 
 
-A [<Constant name="dbt" /> account admin](/docs/platform/manage-access/enterprise-permissions#permission-sets) should perform the following steps and share the artifacts information with a <Constant name="core" /> user:
+A [<Constant name="dbt" /> account admin](/docs/platform/manage-access/enterprise-permissions#permission-sets) should perform the following steps and share the artifacts information with a <Constant name="dbtv1" /> user:
 
 1. To create a new project in <Constant name="dbt" />, navigate to **Account home**.
 2. Click on **+New project**. 
-3. Fill out the **Project name**. Name the project something that allows you to recognize it's a <Constant name="core" /> project. 
+3. Fill out the **Project name**. Name the project something that allows you to recognize it's a <Constant name="dbtv1" /> project. 
    - You don't need to set up a [data warehouse](/docs/supported-data-platforms) or [<Constant name="git" /> connection](/docs/platform/git/configure-git), however to upgrade the hybrid project to a full <Constant name="dbt" /> project, you'd need to set up data warehouse and <Constant name="git" /> connection.
 4. Select the **Advanced settings** toggle and then select the **Hybrid development** checkbox. Click **Continue**.
    - The hybrid project will have a visible **Hybrid** indicator in the project list to help you identify it.
@@ -83,12 +83,12 @@ A [<Constant name="dbt" /> account admin](/docs/platform/manage-access/enterpris
 <Lightbox src="/img/docs/deploy/hp-existing-project.jpg" width="80%" title="Hybrid project for an existing project" />
 
 ### Generate service token and artifact upload values
-A <Constant name="dbt" /> admin should perform these steps to generate a [service token](/docs/dbt-apis/service-tokens#enterprise-plans-using-service-account-tokens) (with both **Job Runner** _and_ **Job Viewer** permissions) and copy the values needed to configure a <Constant name="core" /> project so it's ready to upload generated artifacts to <Constant name="dbt" />.
+A <Constant name="dbt" /> admin should perform these steps to generate a [service token](/docs/dbt-apis/service-tokens#enterprise-plans-using-service-account-tokens) (with both **Job Runner** _and_ **Job Viewer** permissions) and copy the values needed to configure a <Constant name="dbtv1" /> project so it's ready to upload generated artifacts to <Constant name="dbt" />.
 
-The <Constant name="dbt" /> admin should share the values with a <Constant name="core" /> user.
+The <Constant name="dbt" /> admin should share the values with a <Constant name="dbtv1" /> user.
 
 1. Go to the Hybrid project environment you created in the previous step by navigating to **Deploy** > **Environments** and selecting the environment.
-2. Select the **Artifact upload** button and copy the following values, which the <Constant name="core" /> user will need to reference in their <Constant name="core" />'s `dbt_project.yml` configuration:
+2. Select the **Artifact upload** button and copy the following values, which the <Constant name="dbtv1" /> user will need to reference in their <Constant name="dbtv1" />'s `dbt_project.yml` configuration:
    - **[Tenant URL](/docs/platform/about-platform/access-regions-ip-addresses)**
    - **Account ID**
    - **Environment ID**
@@ -97,11 +97,11 @@ The <Constant name="dbt" /> admin should share the values with a <Constant name=
      - Note if you don't see the **Create service token** button, it's likely you don't have the necessary permissions to create a service token. Contact your <Constant name="dbt" /> admin to either get the necessary permissions or create the service token for you.
 <Lightbox src="/img/docs/deploy/hp-artifact-upload.png" title="Generate hybrid project service token" />
 
-3. Make sure to copy and save the values as they're needed to configure your <Constant name="core" /> project in the next step. Once the service token is created, you can't access it again.
+3. Make sure to copy and save the values as they're needed to configure your <Constant name="dbtv1" /> project in the next step. Once the service token is created, you can't access it again.
 
 ### Configure dbt project and upload artifacts
 
-Once you have the values from the previous step, you can prepare your <Constant name="core" /> project for artifact upload by following these steps:
+Once you have the values from the previous step, you can prepare your <Constant name="dbtv1" /> project for artifact upload by following these steps:
 
 1. Check your dbt version by running `dbt --version` and you should see the following:
    ```bash
@@ -109,8 +109,8 @@ Once you have the values from the previous step, you can prepare your <Constant 
       - installed: 1.11.0
       - latest:    1.11.0 - Up to date!
    ```
-2. If you don't have the [latest supported version](/docs/dbt-versions), [upgrade](/docs/local/install-dbt?version=1#change-dbt-core-versions) your <Constant name="core" /> project by running `python -m pip install --upgrade dbt-core`.
-3. Set the following environment variables in your <Constant name="core" /> project by running the following commands in the CLI. Replace the `your_account_id`, `your_environment_id`, and `your_token` with the actual values in the [previous step](#generate-service-token-and-artifact-upload-values).
+2. If you don't have the [latest supported version](/docs/dbt-versions), [upgrade](/docs/local/install-dbt?version=1#change-dbt-core-versions) your <Constant name="dbtv1" /> project by running `python -m pip install --upgrade dbt-core`.
+3. Set the following environment variables in your <Constant name="dbtv1" /> project by running the following commands in the CLI. Replace the `your_account_id`, `your_environment_id`, and `your_token` with the actual values in the [previous step](#generate-service-token-and-artifact-upload-values).
 
    ```bash
    export DBT_CLOUD_ACCOUNT_ID=your_account_id
@@ -122,7 +122,7 @@ Once you have the values from the previous step, you can prepare your <Constant 
    - Set the environment variables in whatever way you use them in your project.
    - To unset an environment variable, run `unset environment_variable_name`, replacing `environment_variable_name` with the actual name of the environment variable.
 
-4. In your local <Constant name="core" /> project, add the following items you copied in the [previous section](/docs/deploy/hybrid-setup#enable-artifact-upload) to the <Constant name="core" />'s `dbt_project.yml` file:
+4. In your local <Constant name="dbtv1" /> project, add the following items you copied in the [previous section](/docs/deploy/hybrid-setup#enable-artifact-upload) to the <Constant name="dbtv1" />'s `dbt_project.yml` file:
    - `tenant_hostname`
    ```yaml
    name: "jaffle_shop"
@@ -146,7 +146,7 @@ Once you have the values from the previous step, you can prepare your <Constant 
 6. After the run completes, you should see a `Artifacts uploaded successfully to artifact ingestion API: command run completed successfully` message and a run in <Constant name="dbt" /> under your production environment.
 
 ### Review artifacts in the dbt platform
-Now that you've uploaded <Constant name="core" /> artifacts into the <Constant name="dbt_platform" /> and executed a `dbt run`, you can view the artifacts job run:
+Now that you've uploaded <Constant name="dbtv1" /> artifacts into the <Constant name="dbt_platform" /> and executed a `dbt run`, you can view the artifacts job run:
 1. Navigate to **Deploy**
 2. Click on **Jobs** and then the **Runs** tab.
 3. You should see a job run with the status **Success** with a `</> Artifact ingestion` indicator.
@@ -157,8 +157,8 @@ Now that you've uploaded <Constant name="core" /> artifacts into the <Constant n
 ## Benefits of using Hybrid projects
 
 
-Now that you've integrated <Constant name="core" /> artifacts with your <Constant name="dbt" /> project, you can now:
+Now that you've integrated <Constant name="dbtv1" /> artifacts with your <Constant name="dbt" /> project, you can now:
 
 
-- Collaborate with <Constant name="dbt" /> users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to dbt models that live in <Constant name="core" /> projects.
-- <Constant name="core" /> users can navigate to [<Constant name="catalog" />](/docs/explore/explore-projects) and view their models and assets. To view <Constant name="catalog" />, you must have a [read-only seat](/docs/platform/manage-access/seats-and-users).
+- Collaborate with <Constant name="dbt" /> users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to dbt models that live in <Constant name="dbtv1" /> projects.
+- <Constant name="dbtv1" /> users can navigate to [<Constant name="catalog" />](/docs/explore/explore-projects) and view their models and assets. To view <Constant name="catalog" />, you must have a [read-only seat](/docs/platform/manage-access/seats-and-users).
