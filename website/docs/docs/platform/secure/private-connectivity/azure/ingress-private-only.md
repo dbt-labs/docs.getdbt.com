@@ -21,7 +21,7 @@ A private-only single-tenant <Constant name="dbt_platform" /> instance has no pu
 :::info Before you start
 This guide is for **private-only** instances. Your access URL contains `.private.` (for example, `<account_prefix>.<routing_label>.private.dbt.com`). If your access URL is `<account_prefix>.<instance_label>.dbt.com`, your instance is dual-ingress: use [Azure Private Link for single-tenant ingress](/docs/platform/secure/private-connectivity/azure/azure-ingress) instead.
 
-Ingress Private Link is available only for single-tenant deployments, and dbt provisions it for your instance. Multi-tenant ingress isn't currently supported (refer to the [Azure private connectivity matrix](/docs/platform/secure/private-connectivity/azure/azure-overview)). To scope it and receive your Private Link service details, contact your **dbt Labs account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
+Ingress Private Link is available only for single-tenant deployments, and dbt provisions it for your instance. Multi-tenant ingress isn't currently supported (refer to the [Azure private connectivity matrix](/docs/platform/secure/private-connectivity/azure/azure-overview)). To scope it and receive your Private Link service details, contact your **Fivetran account team or Solutions Architect**. If you don't have a single-tenant deployment yet, [contact our sales team](mailto:sales@getdbt.com).
 :::
 
 ## Roles
@@ -56,7 +56,7 @@ Unlike some Private Link services, Azure doesn't create DNS records for a custom
 - A single-tenant <Constant name="dbt_platform" /> instance with ingress Private Link enabled by dbt.
 - The **Private Link service resource ID or alias** for your instance, from dbt (for example, `<service_name>.<guid>.<region>.azure.privatelinkservice`).
 - Your **access URL** (`<account_prefix>.<routing_label>.private.dbt.com`).
-- The **Azure subscription ID** where you create the private endpoint. Share it with your dbt Labs account team before you start.
+- The **Azure subscription ID** where you create the private endpoint. Share it with your Fivetran account team before you start.
 - An Azure virtual network and subnet where workloads that call <Constant name="dbt" /> run (or that your on-premises network can reach).
 - Permissions in your subscription to create private endpoints, private DNS zones, virtual network links, and DNS records.
 
