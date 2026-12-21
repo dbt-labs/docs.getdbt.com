@@ -51,8 +51,6 @@ select ...
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='models/properties.yml'>
 
 ```yaml
@@ -63,8 +61,6 @@ models:
 ```
 
 </File>
-
-</VersionBlock>
 
 </TabItem>
 
@@ -82,8 +78,6 @@ seeds:
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='seeds/properties.yml'>
 
 ```yaml
@@ -94,8 +88,6 @@ seeds:
 ```
 
 </File>
-
-</VersionBlock>
 
 </TabItem>
 
@@ -112,8 +104,6 @@ snapshots:
 
 </File>
 
-<VersionBlock firstVersion="1.9">
-
 <File name='snapshots/properties.yml'>
 
 ```yaml
@@ -125,8 +115,6 @@ snapshots:
 ```
 
 </File>
-
-</VersionBlock>
 
 <File name='snapshots/<filename>.sql'>
 
@@ -508,9 +496,9 @@ models:
 
 ### Disable Semantic Layer resources from a package
 
-Some packages may define <Constant name="semantic_layer" /> resources (semantic models, metrics, saved queries) using an older specification that isn’t compatible with <Constant name="fusion_engine" />. 
+Some packages may define <Constant name="semantic_layer" /> resources (semantic models, metrics, saved queries) using an older specification that isn’t compatible with <Constant name="dbtv2" />. 
 
-To use these packages with <Constant name="fusion" /> while keeping your own semantic layer definitions, disable the package’s semantic layer resources in the relevant YAML file.
+To use these packages with <Constant name="dbtv2" /> while keeping your own semantic layer definitions, disable the package’s semantic layer resources in the relevant YAML file.
 
 <File name='dbt_project.yml'>
 

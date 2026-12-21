@@ -75,7 +75,7 @@ In self-managed deployments, you can also use dbt State with `state:*` selectors
 dbt State requires a <Constant name="dbt_platform" /> account for authentication, even if you run dbt locally or in a non-interactive environment.
 
 - **Existing <Constant name="dbt_platform" /> users**: Your dbt State credentials are the same as your platform credentials, and dbt State has access to your platform environments and jobs.
-- **New to <Constant name="dbt_platform" />**: Create an account from the [dbt platform sign-up page](http://us1.dbt.com/register?_dbtsrc=dbt-state). For dbt v2 and v1 users, you can start the account creation workflow from the CLI by running `dbt login` (v1.13/v2) or `dbt run`/`dbt build` (dbt v1.7–1.12), which opens the sign-up page where you can create an account. All [account plans](https://www.getdbt.com/pricing) are supported.
+- **New to <Constant name="dbt_platform" />**: Create an account from the [dbt platform sign-up page](http://us1.dbt.com/register?_dbtsrc=dbt-state). For dbt v2 and v1 users, you can start the account creation workflow from the CLI by running `dbt login` (v1.13/v2) or `dbt run`/`dbt build` (dbt v1.9–1.12), which opens the sign-up page where you can create an account. All [account plans](https://www.getdbt.com/pricing) are supported.
 
 For setup steps, refer to [Set up dbt State](/docs/deploy/dbt-state-setup).
 
@@ -92,6 +92,7 @@ For setup steps, refer to [Set up dbt State](/docs/deploy/dbt-state-setup).
 <FAQ path="State/last-updated-timestamp" />
 <FAQ path="State/model-change-calculation" />
 <FAQ path="State/views-rebuilt" />
+<FAQ path="State/ephemeral-models" />
 <FAQ path="State/server-failure" />
 <FAQ path="State/multiple-projects" />
 <FAQ path="State/non-prod-environment" />

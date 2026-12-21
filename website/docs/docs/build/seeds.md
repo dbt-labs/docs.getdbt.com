@@ -86,7 +86,7 @@ Inference for dates and timestamps differs between versions:
 <SimpleTable>
 | Version | A value like `2022-10-01 00:00:00.00` loads as |
 | ------- | ------------------------------------------- |
-| <Constant name="core_v1" /> | Text (`varchar`) |
+| <Constant name="dbtv1" /> | Text (`varchar`) |
 | v2 | A date or timestamp type |
 </SimpleTable>
 If a model parses a seed's date column as text, for example with `to_date(col, 'format')`, it can fail on v2. Remove the text parsing, or set `column_types` to keep the column as text and run `dbt seed --full-refresh`. Refer to [Upgrading to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#seeds-infer-date-and-timestamp-columns) for an example.
