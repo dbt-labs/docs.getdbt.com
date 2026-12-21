@@ -14,13 +14,13 @@ import CoreVersionDeprecation from '/snippets/_core-version-deprecation-callout.
 
 <Constant name="dbt" /> v1.6 has three significant areas of focus:
 1. Next milestone of [multi-project deployments](https://github.com/dbt-labs/dbt/discussions/6725): improvements to contracts, groups/access, versions; and building blocks for cross-project `ref`
-1. Semantic layer re-launch: <Constant name="core" /> and [MetricFlow](/docs/build/about-metricflow) integration
+1. Semantic layer re-launch: <Constant name="dbtv1" /> and [MetricFlow](/docs/build/about-metricflow) integration
 1. Mechanisms to support mature deployment at scale (`dbt clone` and `dbt retry`)
 
 ## Resources
 
 - [Changelog](https://github.com/dbt-labs/dbt/blob/1.6.latest/CHANGELOG.md)
-- [<Constant name="core" /> installation guide](/docs/local/install-dbt)
+- [<Constant name="dbtv1" /> installation guide](/docs/local/install-dbt)
 - [Cloud upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 - [Release schedule](https://github.com/dbt-labs/dbt/issues/7481)
 
@@ -41,7 +41,7 @@ If your dbt project defines metrics, you must migrate to dbt v1.6 because the YA
 - <Constant name="dbt" /> v1.6 does not support Python 3.7, which reached End Of Life on June 23. Support Python versions are 3.8, 3.9, 3.10, and 3.11.
 - As part of the [dbt Semantic layer](/docs/use-dbt-semantic-layer/dbt-sl) re-launch, the spec for `metrics` has changed significantly.
 - The manifest schema version is now v10.
-- dbt Labs is ending support for Homebrew installation of <Constant name="core" /> and adapters. See [the discussion](https://github.com/dbt-labs/dbt/discussions/8277) for more details.
+- dbt Labs is ending support for Homebrew installation of <Constant name="dbtv1" /> and adapters. See [the discussion](https://github.com/dbt-labs/dbt/discussions/8277) for more details.
 
 ### For consumers of dbt artifacts (metadata)
 

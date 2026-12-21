@@ -82,7 +82,7 @@ This behavior ensures consistency between the dbt state and the actual warehouse
 ## Efficient testing in state-aware orchestration
 
 :::info Private beta feature
-State-aware orchestration features in the <Constant name="dbt_platform" /> are only available in <Constant name="fusion" />. Contact your account manager to enable <Constant name="fusion" /> in your account. 
+State-aware orchestration features in the <Constant name="dbt_platform" /> are only available in <Constant name="dbtv2" />. Contact your account manager to enable <Constant name="dbtv2" /> in your account. 
 :::
 
 Data quality can get degraded in two ways: 
@@ -92,7 +92,7 @@ Data quality can get degraded in two ways:
 
 Running dbt’s out-of-the-box [data tests](/docs/build/data-tests) (`unique`, `not_null`, `accepted_values`, `relationships`) on every build helps catch data errors before they impact business decisions. Catching these errors often requires having multiple tests on every model and running tests even when not necessary. If nothing relevant has changed, repeated test executions don’t improve coverage and only increase cost.
 
-With <Constant name="fusion" />, dbt gains an understanding of the SQL code based on the logical plan for the compiled code. dbt then can determine when a test must run again, or when a prior upstream test result can be reused.
+With <Constant name="dbtv2" />, dbt gains an understanding of the SQL code based on the logical plan for the compiled code. dbt then can determine when a test must run again, or when a prior upstream test result can be reused.
 
 Efficient testing in state-aware orchestration reduces warehouse costs by avoiding redundant data tests and combining multiple tests into one run. This feature includes two optimizations:
     
