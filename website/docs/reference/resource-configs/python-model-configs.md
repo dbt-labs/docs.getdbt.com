@@ -39,7 +39,7 @@ Read any config back inside your model with `dbt.config.get()`.
 
 <SnowflakePythonParams />
 
-For more details and a more comprehensive list, refer to [Snowflake configurations](/reference/resource-configs/snowflake-configs#additional-parameters).
+For more details and a more comprehensive list, refer to [Snowflake configurations](/reference/resource-configs/snowflake-python-model-configuration#additional-parameters).
 
 </TabItem>
 
@@ -58,7 +58,8 @@ For more details and a more comprehensive list, refer to [Snowflake configuratio
 | `packages` | `<list>` | `[]` | Packages to install on the cluster. |
 | `index_url` | `<string>` | `None` (uses PyPI) | URL to install `packages` from. |
 | `additional_libs` | `<list>` | `[]` | Libraries to attach to the job. |
-| `access_control_list` | `<list>` | none | Access control for the job. |
+| `access_control_list` | `<list>` | `[]` | Who can view or manage the Databricks job that runs this Python model. |
+| `notebook_access_control_list` | `<list>` | `[]` | Permissions on the Databricks notebook that dbt creates from this Python model on each run. Each entry grants a user, group, or service principal a permission level: `CAN_READ`, `CAN_RUN`, `CAN_EDIT`, or `CAN_MANAGE`. |
 | `python_job_config` | `<dictionary>` | `{}` | Extra job and workflow settings. |
 
 </SimpleTable>
@@ -79,7 +80,7 @@ Not every parameter works with every submission method. For more details and a m
 | `dataproc_region` | `<string>` | none | Google Cloud region where Dataproc is enabled. |
 | `gcs_bucket` | `<string>` | none | Cloud Storage bucket for job artifacts. |
 | `compute_region` | `<string>` | none | Region of the job. |
-| `notebook_template_id` | `<integer>` | none | Colab Enterprise runtime template. |
+| `notebook_template_id` | `<string>` | none | Colab Enterprise runtime template ID. |
 | `packages` | `<list>` | none | Packages to `pip install`. `bigframes` only. |
 | `timeout` | `<integer>` | none | Maximum run time in seconds. |
 | `enable_list_inference` | `<boolean>` | `True` | Let PySpark read multiple records in one operation. |

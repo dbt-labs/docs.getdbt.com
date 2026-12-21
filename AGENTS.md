@@ -55,7 +55,7 @@ Use this section if you're drafting, editing, or reviewing content in this repo.
 
 ### Project overview
 
-- **Framework**: Docusaurus 3.7.0, deployed on Vercel
+- **Framework**: Docusaurus 3.10.2, deployed on Vercel
 - **PR base branch**: `current`
 - **Content format**: Markdown (`.md`) and MDX (`.mdx`)
 
@@ -109,7 +109,7 @@ These rules are **mandatory** — incorrect branding is the most common docs err
 | **dbt v2** | Always lowercase `dbt` | Formerly "Fusion" / "dbt Fusion engine" / "dbt Core 2.0". dbt versions ≥ 2.x. Write `dbt v2` in a header or at the start of a sentence; use bare `v2` inline |
 | **dbt OSS** | Hard-coded literal, no `<Constant>` | The Apache 2.0 open-source distribution of v2. Use instead of vague phrasings like "the open source layer/portions of v2". Not a synonym for dbt v2, which also covers the proprietary distribution |
 | **dbt platform** | Not "dbt Cloud" | The cloud-based platform (formerly dbt Cloud) |
-| **dbt Labs** | The company | When docs say "we," this is who "we" is |
+| **Fivetran** | The company | Use for support and account management, terms, privacy, and billing. Don't use "dbt Labs" as the company name. When docs say "we" about the product or the team that works on it, that is dbt |
 
 #### Feature proper nouns (capitalize these)
 
@@ -121,12 +121,12 @@ All other features (models, environments, configs, settings) are common nouns.
 
 ```jsx
 <Constant name="dbt_platform" />   // → "dbt platform"
-<Constant name="fusion" />         // → "dbt v2"
-<Constant name="core" />           // → "dbt v1"
+<Constant name="dbtv2" />         // → "dbt v2"
+<Constant name="dbtv1" />           // → "dbt v1"
 <Constant name="studio_ide" />     // → "Studio IDE"
 ```
 
-Use the **specific** constant (`core` / `fusion`) when a reader needs to know which
+Use the **specific** constant (`dbtv1` / `dbtv2`) when a reader needs to know which
 version a sentence refers to. Use `<Constant name="dbt" />` as the default and when the statement is product-agnostic.
 
 Refer to `website/constants.js` for constant names.
@@ -146,7 +146,7 @@ Refer to `website/constants.js` for constant names.
 - **Placeholder text**: `SCREAMING_SNAKE_CASE` (no brackets, no angular brackets)
 - **Avoid**: Latin abbreviations (i.e., e.g., etc.) — use "that is," "for example," "and more"
 - **UI elements**: Bold the element name — "Click **Submit**" (not "Click the **Submit** button")
-- **Links**: Never "Click here" — use descriptive text, for example use "refer to the [dbt Labs, Inc. product documentation](https://docs.getdbt.com/)"
+- **Links**: Never "Click here" — use descriptive text, for example use "refer to the [dbt product documentation](https://docs.getdbt.com/)"
 
 Full guide: `contributing/content-style-guide.md`
 
@@ -162,6 +162,21 @@ Full guide: `contributing/content-style-guide.md`
 | Cookbook | "How to [verb] [topic]" | "How to calculate ARR using metrics" |
 
 Full guide: `contributing/content-types.md`
+
+### Release notes
+
+dbt platform release notes live in one file: `website/docs/docs/dbt-versions/release-notes.md`. Don't create a new file for a release note.
+
+- Months are `##` headings (`## November 2026`), newest first.
+- Inside a month, notes are grouped by product area. Each area is a `####` heading with a month-qualified anchor, for example `#### Catalog {#catalog-november-2026}`.
+- Add the bullet under the matching area heading in the current month. If the month doesn't have that area yet, add the heading, keeping areas in the order they appear in `website/release-note-areas.json`.
+- Pick the area from `website/release-note-areas.json`. It lists every area with a one-line definition, plus the docs paths and product names that point to it. If nothing fits, use **dbt platform**.
+- If you can't tell which area fits, add the bullet directly under the month heading. The `File release notes by area` workflow (`.github/scripts/file_release_notes.py`) moves it under an area when the note has a docs link or product name, and otherwise asks in a pull request comment.
+- Under **dbt AI and agents**, Wizard notes go under a `##### Wizard` or `##### Wizard Desktop` sub-heading.
+- Start each bullet with `**New:**`, `**Enhancement:**`, `**Fix:**`, or `**Behavior change:**`.
+- Inside an area, keep notes in that order: New (including lifecycle labels such as Beta and Preview), Enhancement, Fix, then Behavior change. Put a new note first among the notes of its type.
+- Don't use `###` for areas. The RSS feed creates an item for every `##` and `###` heading in this file, so a new `###` heading notifies subscribers. `###` is only for event sections, such as summit announcements.
+- Don't rename or re-level existing `##` or `###` headings, for the same reason.
 
 ### Frontmatter
 
@@ -216,8 +231,8 @@ Managed in `website/dbt-versions.js`. First entry = latest/default.
 Show/hide content based on selected version:
 
 ```jsx
-<VersionBlock firstVersion="1.5" lastVersion="1.9">
-Content only visible for versions 1.5 through 1.9
+<VersionBlock firstVersion="1.11" lastVersion="1.99">
+Content only visible for versions 1.11 through 1.99
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">
@@ -322,6 +337,7 @@ Terms defined in `website/docs/terms/hover-terms.md`.
 <Lifecycle status="preview" />
 <Lifecycle status="private_preview" />
 <Lifecycle status="beta" />
+<Lifecycle status="community_maintained" />
 ```
 Source for statuses: `website/src/components/lifeCycle/index.js`. GA is not used as a status — when a feature graduates to general availability, **remove the `<Lifecycle>` tag entirely** rather than looking for a "GA" value. If you're reviewing or updating an existing page, check whether a lingering Preview/Beta tag is actually still accurate.
 

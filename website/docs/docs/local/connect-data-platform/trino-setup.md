@@ -5,7 +5,7 @@ description: "Read this guide to learn about the Starburst/Trino warehouse setup
 id: "trino-setup"
 meta:
   maintained_by: Starburst Data, Inc.
-  authors: Marius Grama, Przemek Denkiewicz, Michiel de Smet, Damian Owsianny
+  authors: Starburst Team
   github_repo: 'starburstdata/dbt-trino'
   pypi_package: 'dbt-trino'
   min_core_version: 'v0.20.0'
@@ -27,7 +27,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 ## Connecting to Starburst/Trino
 
-To connect to a data platform with <Constant name="core" />, create appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Starburst/Trino clusters. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more information, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml). 
+To connect to a data platform with <Constant name="dbtv1" />, create appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Starburst/Trino clusters. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more information, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml). 
 
 The parameters for setting up a connection are for Starburst Enterprise, Starburst Galaxy, and Trino clusters. Unless specified, "cluster" will mean any of these products' clusters.
 
@@ -73,7 +73,7 @@ The following profile fields are optional to set up. They let you configure your
 
 ## Authentication parameters
 
-The authentication methods that <Constant name="core" /> supports are: 
+The authentication methods that <Constant name="dbtv1" /> supports are: 
 
 - `ldap` &mdash; LDAP (username and password)  
 - `kerberos` &mdash; Kerberos
@@ -316,7 +316,7 @@ sandbox-galaxy:
 
 <TabItem value="none">
 
-You don't need to set up authentication (`method: none`), however, dbt Labs strongly discourages people from using it in any real application. Its use case is only for toy purposes (as in to play around with it), like local examples such as running Trino and dbt entirely within a single Docker container.
+You don't need to set up authentication (`method: none`), however, dbt strongly discourages people from using it in any real application. Its use case is only for toy purposes (as in to play around with it), like local examples such as running Trino and dbt entirely within a single Docker container.
 
 #### Example profiles.yml for no authentication
 

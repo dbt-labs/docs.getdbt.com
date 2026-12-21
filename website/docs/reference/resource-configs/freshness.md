@@ -169,8 +169,6 @@ For details about the return type, refer to the [Databricks `convert_timezone` f
 
 #### Using `loaded_at_query`
 
-<VersionBlock firstVersion="1.10">
-
 ```yaml
 sources:
   - name: jaffle_shop
@@ -186,8 +184,6 @@ sources:
           freshness:
             warn_after: {count: 12, period: hour}
 ```
-
-</VersionBlock>
 
 <VersionBlock lastVersion="1.99">
 

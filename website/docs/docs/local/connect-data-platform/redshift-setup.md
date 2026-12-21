@@ -23,11 +23,15 @@ import RedshiftIdentifierCase from '/snippets/_redshift-identifier-case.md';
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Redshift to <Constant name="fusion" />
+# Connect Redshift to <Constant name="dbtv2" />
+
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
+
+<SetUpPagesV2 meta={frontMatter.meta} />
 
 You can configure the Redshift adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
-The Redshift adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The Redshift adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Password
 - IAM profile
 - IAM Identity Center (browser)
@@ -40,7 +44,7 @@ import FusionRedshiftWarehousePerms from '/snippets/_v2-warehouse-permissions-re
 
 For example SQL grants in Redshift, refer to [Redshift permissions](/reference/database-permissions/redshift-permissions).
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 - **Host:** The hostname of your Redshift cluster
@@ -137,14 +141,12 @@ Find Redshift-specific configuration information in the [Redshift adapter refere
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Redshift to <Constant name="core" />
-
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/redshift-setup?version=2" /> connection also available.
+# Connect Redshift to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
 
-<SetUpPages meta={frontMatter.meta} />
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/redshift-setup?version=2" />
 
 ## Configurations
 
@@ -161,7 +163,7 @@ import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
 | `autocreate`  | false | Optional, default `False`. Creates user if they do not exist |
 | `db_groups`  | ['ANALYSTS'] | Optional. A list of existing database group names that the DbUser joins for the current session |
 | `ra3_node`  | true | Optional, default `False`. Enables cross-database sources. Kept for backward compatibility; use `datasharing` for new projects instead. |
-| `datasharing` <Lifecycle status="beta" /> | true | Optional, default `False`. Enables cross-database and cross-cluster access for [Redshift Datasharing](https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html). Available in `dbt-redshift` v1.11.0rc1 and later. |
+| `datasharing` | true | Optional, default `False`. Enables cross-database and cross-cluster access for [Redshift Datasharing](https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html). Available in `dbt-redshift` v1.11.0rc1 and later. |
 | `autocommit`  | true | Optional, default `True`. Enables autocommit after each statement |
 | `retries`  | 1 | Number of retries (on each statement) |
 | `retry_all`  | true | Allows dbt to retry all statements in a query|
@@ -177,7 +179,7 @@ For your tcp_keepalive inputs, we recommend taking a look at the [Redshift docum
 ## Authentication Parameters
 
 
-The authentication methods that <Constant name="core" /> supports on Redshift are: 
+The authentication methods that <Constant name="dbtv1" /> supports on Redshift are: 
 
 - `Database` &mdash; Password-based authentication (default, will be used if `method` is not provided)
 - `IAM User` &mdash; IAM User authentication via AWS Profile
@@ -367,7 +369,7 @@ profile-to-my-RS-target:
 
 To run certain macros with autocommit, load the profile with autocommit using the `--profile` flag. For more context, please refer to this [PR](https://github.com/dbt-labs/dbt-redshift/pull/475/files).
 
-### `datasharing` <Lifecycle status="beta" />
+### `datasharing`
 
 <RedshiftDatasharing />
 

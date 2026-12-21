@@ -33,7 +33,7 @@ dbt system update
 ```
 
 :::note
-`dbtf system update` installs <Constant name="fusion" /> globally &mdash; it updates your `PATH` in `~/.zshrc` and creates a `dbtf` alias. To manage multiple versions or isolate your install, use separate shell profiles or virtual environments.
+`dbtf system update` installs <Constant name="dbtv2" /> globally &mdash; it updates your `PATH` in `~/.zshrc` and creates a `dbtf` alias. To manage multiple versions or isolate your install, use separate shell profiles or virtual environments.
 :::
 
 </Expandable>
@@ -95,7 +95,7 @@ Run the following command to verify your installation:
 dbt --version
 ```
 
-You can use `dbt` or its <Constant name="fusion" /> alias `dbtf` (handy if you already have another dbt CLI installed). Default install path:
+You can use `dbt` or its <Constant name="dbtv2" /> alias `dbtf` (handy if you already have another dbt CLI installed). Default install path:
 
 - macOS/Linux: `$HOME/.local/bin/dbt`
 - Windows: `C:\Users\<username>\.local\bin\dbt.exe`

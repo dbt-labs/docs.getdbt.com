@@ -87,20 +87,6 @@ dbt ls --select "+exposure:*" --resource-type source    # list all source tables
 
 ### file
 
-<VersionBlock lastVersion="1.10">
-
-The `file` method can be used to select a model by its filename, including the file extension (`.sql`).
-
-```bash
-# These are equivalent
-dbt run --select "file:some_model.sql"
-dbt run --select "some_model.sql"
-dbt run --select "some_model"
-```
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 The `file` method can be used to select a model or a function by its filename, including the file extension (`.sql`).
 
 ```bash
@@ -117,8 +103,6 @@ dbt build --select "my_function"
 # To build all models that use the function
 dbt build --select "my_function+"
 ```
-</VersionBlock>
-
 ### fqn
 
 The `fqn` method is used to select nodes based off their "fully qualified names" (FQN) within the dbt graph. The default output of [`dbt list`](/reference/commands/list) is a listing of FQN. The default FQN format is composed of the project name, subdirectories within the path, and the file name (without extension) separated by periods.
@@ -170,27 +154,6 @@ Since `this` always refers to the current project, using `package:this` ensures 
 
 ### path
 
-<VersionBlock lastVersion="1.10">
-The `path` method is used to select models/sources defined at or under a specific path.
-Model definitions are in SQL/Python files (not YAML), and source definitions are in YAML files.
-While the `path` prefix is not explicitly required, it may be used to make
-selectors unambiguous.
-
-
-  ```bash
-  # These two selectors are equivalent
-  dbt run --select "path:models/staging/github"
-  dbt run --select "models/staging/github"
-
-  # These two selectors are equivalent
-  dbt run --select "path:models/staging/github/stg_issues.sql"
-  dbt run --select "models/staging/github/stg_issues.sql"
-  ```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 The `path` method is used to select models, sources, or functions defined at or under a specific path.
 Model definitions are in SQL/Python files (not YAML), and source definitions are in YAML files. Functions are defined in SQL files. While the `path` prefix is not explicitly required, it may be used to make
 selectors unambiguous.
@@ -210,23 +173,7 @@ selectors unambiguous.
   dbt build --select "functions/my_function.sql"
   ```
 
-</VersionBlock>
-
 ### resource_type
-
-<VersionBlock lastVersion="1.10">
-
-Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, and so on). This is similar to the `--resource-type` flag used by the `dbt build`, `dbt test`, `dbt clone`, and `dbt list` [commands](/reference/dbt-commands#available-commands).
-
-```bash
-dbt build --select "resource_type:exposure"    # build all resources upstream of exposures
-dbt list --select "resource_type:test"         # list all tests in your project
-dbt list --select "resource_type:source"       # list all sources in your project
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
 
 Use the `resource_type` method to select nodes of a particular type (`model`, `test`, `exposure`, `function`, and so on). This is similar to the `--resource-type` flag used by the `dbt build`, `dbt test`, `dbt clone`, and `dbt list` [commands](/reference/dbt-commands#available-commands).
 
@@ -236,8 +183,6 @@ dbt build --select "resource_type:function"    # build all functions in your pro
 dbt list --select "resource_type:test"         # list all tests in your project
 dbt list --select "resource_type:source"       # list all sources in your project
 ```
-
-</VersionBlock>
 
 ### result
 
@@ -331,31 +276,17 @@ The following dbt commands produce `sources.json` artifacts whose results can be
 After issuing one of the above commands, you can reference the source freshness results by adding a selector to a subsequent command as follows: 
 
 
-<VersionBlock lastVersion="1.10">
-
-```bash
-# You can also set the DBT_STATE environment variable instead of the --state flag.
-dbt source freshness # must be run again to compare current to previous state
-dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
-```
-
-</VersionBlock>
-
-<VersionBlock firstVersion="1.11">
-
 ```bash
 # You can also set the DBT_ENGINE_STATE environment variable instead of the --state flag.
 dbt source freshness # must be run again to compare current to previous state
 dbt build --select "source_status:fresher+" --state path/to/prod/artifacts
 ```
 
-</VersionBlock>
-
 ### state
 
 **N.B.** [State-based selection](/reference/node-selection/state-selection) is a powerful, complex feature. Read about [known caveats and limitations](/reference/node-selection/state-comparison-caveats) to state comparison.
 
-The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](/reference/artifacts/manifest-json). The file path of the comparison manifest _must_ be specified via the `--state` flag or <VersionBlock lastVersion="1.10">`DBT_STATE`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_STATE`</VersionBlock> environment variable.
+The `state` method is used to select nodes by comparing them against a previous version of the same project, which is represented by a [manifest](/reference/artifacts/manifest-json). The file path of the comparison manifest _must_ be specified via the `--state` flag or `DBT_ENGINE_STATE` environment variable.
 
 `state:new`: There is no node with the same `unique_id` in the comparison manifest
 

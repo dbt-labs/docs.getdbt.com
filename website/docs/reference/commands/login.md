@@ -28,9 +28,9 @@ Refer to [VS Code extension features](/docs/dbt-extension-features#feature-avail
 
 ## Before you log in
 
-A free <Constant name="dbt_platform" /> account carries your access across all your dbt tools &mdash; the CLI, the VS Code extension, and dbt State &mdash; so you only log in once. No credit card required.
+A <Constant name="dbt_platform" /> account carries your access across all your dbt tools &mdash; the CLI, the VS Code extension, and dbt State &mdash; so you only log in once. All [account plans](https://www.getdbt.com/pricing) are supported.
 
-Run `dbt login` to create a free account, or log in to an existing one. Logging in is simply how dbt confirms your access to dbt platform-based capabilities in your local development environment.
+Run `dbt login` to create an account, or log in to an existing one. Logging in is simply how dbt confirms your access to dbt platform-based capabilities in your local development environment.
 
 Note that this is separate from [<Constant name="dbt_platform"/> user license types](/docs/platform/manage-access/seats-and-users?version=2.0) (such as Developer or Analyst), which controls what you can do _inside_ <Constant name="dbt_platform" />.
 
@@ -49,7 +49,7 @@ Refer to [VS Code extension features](/docs/dbt-extension-features#feature-avail
   3. Click **Continue**.
   4. Verify your e-mail address. 
 
-In <Constant name="fusion_engine" />, after platform authentication, the CLI checks your configuration and responds accordingly:
+In <Constant name="dbtv2" />, after platform authentication, the CLI checks your configuration and responds accordingly:
 
 <SimpleTable>
 
@@ -104,7 +104,7 @@ In non-interactive environments (such as CI/CD jobs, scheduled jobs, or external
 
 Unlike interactive `dbt login`, service tokens don't expire, so there's nothing to refresh. Rotate them yourself in <Constant name="dbt_platform" /> when you need to.
 
-Set the following [environment variables](/docs/build/environment-variables#special-environment-variables) so dbt can authenticate and provide that access:
+Set the following [environment variables](/docs/environment-variables#special-environment-variables) so dbt can authenticate and provide that access:
 
 <SimpleTable>
 
@@ -134,8 +134,8 @@ export DBT_CLOUD_PROJECT_ID=67890
 **I run jobs in <Constant name="dbt_platform" /> (scheduled deploys, CI jobs in the product)**
 
 1. Do not run `dbt login` in the job. <Constant name="dbt_platform" /> runs dbt for you using credentials from the deployment environment.
-2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/build/environment-variables#setting-and-overriding-environment-variables) and deployment credentials for that environment.
-3. Use the `DBT_ENV_SECRET_` prefix for sensitive values referenced in your project with `env_var()`. Refer to [Handling secrets](/docs/build/environment-variables#handling-secrets).
+2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/environment-variables#setting-and-overriding-environment-variables) and deployment credentials for that environment.
+3. Use the `DBT_ENV_SECRET_` prefix for sensitive values referenced in your project with `env_var()`. Refer to [Handling secrets](/docs/environment-variables#handling-secrets).
 
 **I need a token for an API integration (not for `dbt login`)**
 
@@ -163,8 +163,8 @@ Once you log in, dbt keeps you signed in automatically &mdash; you usually won't
 You stay signed in as long as you use dbt at least once every 7 days. If you're inactive for longer than that, dbt might ask you to log in again in your next session to ensure security.
 
 If your access expires, run `dbt login` to sign back in.
-- No dbt account yet? Create a free one with `dbt login` &mdash; it's the best way to use the [full set of features](/docs/dbt-extension-features#feature-availability) and get the most out of the extension. 
-- Not ready to run `dbt login`? No worries &mdash; continue using the vast majority of features.
+- No dbt account yet? Create a free one with `dbt login` to use dbt platform-based capabilities, such as the **Catalog** tab. Refer to [feature availability](/docs/dbt-extension-features#feature-availability) for details.
+- Not ready to run `dbt login`? No worries &mdash; <Term id="lsp" /> and other editor features work without a login.
 
 If you're not sure where you stand, run [`dbt license info`](#troubleshooting) to check your status.
 
@@ -263,7 +263,7 @@ Status: unauthenticated
 
 ### dbt license info
 
-dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="fusion" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
+dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="dbtv2" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
 
 ```shell
 dbt license info
@@ -316,7 +316,7 @@ The output shows your current status. Use the following table to interpret it:
 :::note If you just registered a new account
 If you created a new <Constant name="dbt_platform" /> account but haven't verified your email yet, dbt warns you on each run during a short grace period.
 
-After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use the vast majority of features like code error diagnostics and Jinja LSP go-to ref definition, [and more](/docs/dbt-extension-features#feature-availability).
+After the grace period ends, dbt platform-based capabilities stop working until you verify. You can still use features that don't need a <Constant name="dbt_platform" /> account, including all <Term id="lsp" /> features and code error diagnostics. Refer to [feature availability](/docs/dbt-extension-features#feature-availability) for details.
 
 Check your inbox for the verification email, or [contact dbt Support](/docs/dbt-support) if you need it resent.
 :::

@@ -16,12 +16,27 @@ const products = [
   {
     name: "v2",
     displayName: "",
-    subProducts: [
-      {
-        name: "v2",
-        version: "2.0",
-      },
-    ],
+    // List newest first; the first entry is treated as the current/latest track.
+    // `stage` drives the lifecycle tag shown in the menu: "alpha" | "rc" | "beta" | "Preview"
+    // (omit for a stable/GA release). Update as a version moves through its cycle.
+    get subProducts() {
+      const specific = [
+        {
+          name: "dbt v2.1",
+          version: "2.1",
+          stage: "beta",
+        },
+        {
+          name: "dbt v2.0",
+          version: "2.0",
+        },
+      ];
+      return [
+        // Group-level selection — always mirrors the latest specific entry above
+        { name: "v2", EOLDate: specific[0].EOLDate, version: specific[0].version },
+        ...specific,
+      ];
+    },
   },
   {
     name: "v1",
@@ -108,9 +123,10 @@ exports.versions = products.flatMap((product) =>
 exports.versionedPages = [
   { page: "docs/build/ossie-semantic-models", firstVersion: "1.12", lastVersion: "1.99" },
   { page: "docs/dbt-ai/package-skills", firstVersion: "2.0" },
+  { page: "docs/dbt-ai/dbt-evals/overview", firstVersion: "2.1" },
+  { page: "docs/dbt-ai/dbt-evals/config", firstVersion: "2.1" },
   { page: "reference/project-configs/skill-paths", firstVersion: "2.0" },
   { page: "docs/dbt/fusion", firstVersion: "2.0" },
-  { page: "docs/dbt/dbt-availability", firstVersion: "2.0" },
   { page: "docs/dbt/dbt-readiness", firstVersion: "2.0" },
   { page: "docs/dbt/new-concepts", firstVersion: "2.0" },
   { page: "docs/dbt/supported-features", firstVersion: "2.0" },
@@ -126,7 +142,10 @@ exports.versionedPages = [
   { page: "docs/local/dbt-networking-requirements", firstVersion: "2.0" },
   { page: "docs/build/about-static-analysis", firstVersion: "2.0" },
   { page: "reference/resource-configs/compute", firstVersion: "2.0" },
+  { page: "reference/resource-configs/snowflake-interactive-tables", firstVersion: "1.12" },
+  { page: "reference/resource-configs/snowflake-semantic-views", lastVersion: "1.99" },
   { page: "reference/commands/lint", firstVersion: "2.0" },
+  { page: "reference/commands/format", firstVersion: "2.0" },
   { page: "reference/commands/dbt-environment", firstVersion: "2.0" },
   { page: "reference/commands/invocation", firstVersion: "2.0" },
   { page: "reference/commands/system", firstVersion: "2.0" },
@@ -180,6 +199,7 @@ exports.versionedPages = [
   { page: "docs/local/connect-data-platform/mysql-setup", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/oracle-setup", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/postgres-setup", lastVersion: "1.99" },
+  { page: "docs/local/connect-data-platform/redis-setup", firstVersion: "1.10", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/risingwave-setup", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/rockset-setup", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/sail-setup", lastVersion: "1.99" },
@@ -196,6 +216,7 @@ exports.versionedPages = [
   { page: "docs/local/connect-data-platform/ydb-setup", lastVersion: "1.99" },
   { page: "docs/local/connect-data-platform/yellowbrick-setup", lastVersion: "1.99" },
   { page: "reference/global-configs/cache", lastVersion: "1.99" },
+  { page: "reference/resource-configs/redis-configs", firstVersion: "1.10", lastVersion: "1.99" },
   { page: "reference/global-configs/fast-test-edges", lastVersion: "1.99" },
   { page: "reference/global-configs/sqlparse", firstVersion: "1.11" },
   { page: "reference/global-configs/user-settings", firstVersion: "1.13" },

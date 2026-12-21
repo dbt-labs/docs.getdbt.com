@@ -93,7 +93,7 @@ function Home() {
                   title="Get started with dbt"
                   tag="Guide"
                   body="Get up and running quickly with our dbt quickstart guides."
-                  link="/docs/get-started-dbt"
+                  link="/docs/quickstarts"
                   icon="settings"
                 />
                 <Card
@@ -151,13 +151,6 @@ function Home() {
                   body="Every time a job runs, state-aware orchestration automatically determines which models to build by detecting changes in code or data."
                   link="/docs/deploy/state-aware-about"
                   icon="deploy"
-                />
-                <Card
-                  headingLevel={3}
-                  title="dbt Insights"
-                  body="dbt Insights in dbt empowers users to seamlessly explore and query data with an intuitive, context-rich interface."
-                  link="/docs/explore/dbt-insights"
-                  icon="insights"
                 />
                 <Card
                   headingLevel={3}

@@ -10,7 +10,8 @@ availability:
   access: paid_plan
   minPlan: starter
 ---
- 
+
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
 
 # Discover data with Catalog
 
@@ -20,7 +21,7 @@ With <Constant name="catalog" />, you can view your project's [resources](/docs/
 
 </IntroText>
 
-Use <Constant name="catalog" /> to navigate and manage your projects within <Constant name="dbt" /> to help you and other data developers, analysts, and consumers discover and leverage your dbt resources. <Constant name="catalog" /> integrates with the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio), [dbt <Constant name="insights" />](/docs/explore/dbt-insights), [<Constant name="orchestrator" />](/docs/deploy/deployments), and [<Constant name="canvas" />](/docs/platform/canvas) to help you develop or view your dbt resources.
+Use <Constant name="catalog" /> to navigate and manage your projects within <Constant name="dbt" /> to help you and other data developers, analysts, and consumers discover and leverage your dbt resources. <Constant name="catalog" /> integrates with the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio) and [<Constant name="orchestrator" />](/docs/deploy/deployments) to help you develop or view your dbt resources.
 
 ## Prerequisites
 
@@ -34,12 +35,12 @@ import Generatemetadata from '/snippets/_generate-metadata.md';
 <Generatemetadata /> 
 
 :::tip
-If your organization works in both <Constant name="core" /> and Cloud, you can unify these workflows by automatically uploading <Constant name="core" /> artifacts into dbt Cloud and viewing them in <Constant name="catalog" /> for a more connected dbt experience. To learn more, visit [hybrid projects](/docs/deploy/hybrid-projects).
+If your organization works in both <Constant name="dbtv1" /> and Cloud, you can unify these workflows by automatically uploading <Constant name="dbtv1" /> artifacts into dbt Cloud and viewing them in <Constant name="catalog" /> for a more connected dbt experience. To learn more, visit [hybrid projects](/docs/deploy/hybrid-projects).
 :::
 
 ## Catalog overview 
 
-:::info [Global navigation](/docs/explore/global-navigation) <Lifecycle status='self_service,managed,managed_plus' />
+:::info [Global navigation](/docs/explore/global-navigation)
 
 <Constant name="catalog" /> introduces the ability to widen your search by including dbt resources (models, seeds, snapshots, sources, exposures, and more) across your entire account. This broadens the results returned and gives you greater insight into all the assets across your dbt projects. Learn more in [Global navigation](/docs/explore/global-navigation) or in our [video overview](https://www.loom.com/share/ae93b3d241cd439fbe5f98f5e6872113?).
 
@@ -218,6 +219,12 @@ Under the **Models** option, you can filter on model properties (access or mater
 
 </Expandable>
 
+### Wizard summary <Lifecycle status="preview" /> {#wizard-summary}
+
+<WizardSummaryCatalogSearch />
+
+For more information about <Constant name="wizard" />, refer to [About dbt Wizard in dbt platform](/docs/platform/wizard-platform#wizard-summary-in-catalog).
+
 ### Example of keyword search
 
 Example of results from searching on the keyword `customers` and applying the filters models, description, and code. [Data health signals](/docs/explore/data-health-signals) are visible to the right of the model name in the search results.
@@ -233,7 +240,7 @@ From the sidebar, you can browse your project's resources, its file tree, and th
 
 ## Integrated tool access
 
-Users with a [developer license](/docs/platform/manage-access/about-user-access#license-based-access-control) or an analyst seat\* can open a resource directly from the <Constant name="catalog" /> in the <Constant name="studio_ide" /> to view its model files, in <Constant name="insights" /> to query it, or in <Constant name="canvas" /> for visual editing.
+Users with a [developer license](/docs/platform/manage-access/about-user-access#license-based-access-control) or an analyst seat\* can open a resource directly from the <Constant name="catalog" /> in the <Constant name="studio_ide" /> to view its model files.
 
 \* The [Analyst license type](/docs/platform/manage-access/about-user-access?version=1.12#licenses) is not available for new purchase.
 

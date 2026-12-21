@@ -7,11 +7,76 @@ availability:
   access: free
 ---
 
-Select the **v1 Compatible** and **v1 Extended** release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of <Constant name="core" />.
+Select the **v1 Compatible** and **v1 Extended** release tracks if you need a less-frequent release cadence, the ability to test new dbt releases before they go live in production, and/or ongoing compatibility with the latest open source releases of <Constant name="dbtv1" />.
 
-Each monthly **v1 Compatible** release includes functionality matching up-to-date open source versions of <Constant name="core" /> and adapters at the time of release.
+Each monthly **v1 Compatible** release includes functionality matching up-to-date open source versions of <Constant name="dbtv1" /> and adapters at the time of release.
 
 For more information, see [release tracks](/docs/dbt-versions/dbt-release-tracks).
+
+## November 2026
+
+Release date: November 16, 2026
+
+### dbt platform
+
+#### Features
+
+- Add the `state_decision_id` attribute to `RunResult`.
+
+#### Fixes
+
+- Pass git package URLs, revisions, and subdirectories to git after `--` in `dbt deps`.
+- Recognize supported dbt State configurations on snapshots and data tests during JSON schema validation.
+- Unquote and lowercase `unique_key` in compare results so it matches the sample record field names for quoted or uppercase primary key columns.
+
+#### Dependencies
+
+- Raise the `dbt-databricks` upper bound from `<1.13` to `<1.14` so the lockfile can resolve `dbt-databricks` 1.13.0, the first release whose `dbt-core` bound (`<1.12.7`) admits `dbt-core` 1.12.6.
+- Raise the `dbt-protos` minimum to 1.0.565 so `RunResultMsg` carries `state_decision_id`.
+
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
+
+```
+dbt-core==1.12.6
+
+# shared interfaces
+dbt-adapters==1.24.5
+dbt-common==1.38.0
+dbt-extractor==0.6.0
+dbt-semantic-interfaces==0.9.0
+dbt-sl-sdk[sync]==0.13.4
+dbt-state==2.62.10
+
+# adapters
+dbt-athena==1.11.1
+dbt-bigquery==1.12.3
+dbt-databricks==1.13.0
+dbt-fabric==1.9.4
+dbt-postgres==1.11.0
+dbt-redshift==1.11.2
+dbt-snowflake==1.12.5
+dbt-spark==1.10.3
+dbt-synapse==1.8.5
+dbt-teradata==1.12.1
+dbt-trino==1.11.0
+```
+
+Changelogs:
+- [dbt-core 1.12.6](https://github.com/dbt-labs/dbt/blob/1.12.latest/CHANGELOG.md)
+- [dbt-adapters 1.24.5](https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-adapters/CHANGELOG.md)
+- [dbt-common 1.38.0](https://github.com/dbt-labs/dbt-common/blob/main/CHANGELOG.md)
+- [dbt-state 2.62.10](https://github.com/dbt-labs/dbt-state)
+- [dbt-athena 1.11.1](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-athena/CHANGELOG.md)
+- [dbt-bigquery 1.12.3](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-bigquery/CHANGELOG.md)
+- [dbt-databricks 1.13.0](https://github.com/databricks/dbt-databricks/blob/main/CHANGELOG.md)
+- [dbt-fabric 1.9.4](https://github.com/microsoft/dbt-fabric/releases/tag/v1.9.4)
+- [dbt-postgres 1.11.0](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-postgres/CHANGELOG.md)
+- [dbt-redshift 1.11.2](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-redshift/CHANGELOG.md)
+- [dbt-snowflake 1.12.5](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-snowflake/CHANGELOG.md)
+- [dbt-spark 1.10.3](https://github.com/dbt-labs/dbt-adapters/blob/stable/dbt-spark/CHANGELOG.md)
+- [dbt-synapse 1.8.5](https://github.com/microsoft/dbt-synapse/blob/v1.8.latest/CHANGELOG.md)
+- [dbt-teradata 1.12.1](https://github.com/Teradata/dbt-teradata/releases/tag/v1.12.1)
+- [dbt-trino 1.11.0](https://github.com/starburstdata/dbt-trino/blob/master/CHANGELOG.md)
 
 ## October 2026
 
@@ -39,8 +104,8 @@ Release date: October 15, 2026
 - Fix OpenTelemetry hook spans: name them by hook and transaction phase, skip calls that run no hooks, and add node context and status.
 - Send the `x-ms-blob-type: BlockBlob` header and accept `201 Created` when uploading artifacts to an Azure Blob Storage signed URL, so artifact ingestion no longer fails with `400 MissingRequiredHeader` on Azure-hosted regions. Upload errors now include the storage provider's error code alongside the status code.
 - Resolve a function's `unrendered_config` from the `functions:` project config block instead of falling through to `models:`, so model-level defaults no longer appear in function configs and make functions compare as modified under `state:modified`.
-- Backport v2 parser fixes: default `--v2-parser` to the bundled <Constant name="fusion" /> binary instead of `dbt-core-experimental-parser`, re-parse adapter macros from the installed adapter package after loading a <Constant name="fusion" />-generated manifest (ports dbt-core#15529), and rediscover the built-in generic test macros so they aren't left undefined at test-compile time (ports dbt-core#15925).
-- Capture and re-emit <Constant name="fusion" /> parser subprocess output through dbt-core's event system instead of letting it pass through to raw stdout and stderr, re-leveling each line by its JSON-compatible severity when available.
+- Backport v2 parser fixes: default `--v2-parser` to the bundled <Constant name="dbtv2" /> binary instead of `dbt-core-experimental-parser`, re-parse adapter macros from the installed adapter package after loading a <Constant name="dbtv2" />-generated manifest (ports dbt-core#15529), and rediscover the built-in generic test macros so they aren't left undefined at test-compile time (ports dbt-core#15925).
+- Capture and re-emit <Constant name="dbtv2" /> parser subprocess output through dbt-core's event system instead of letting it pass through to raw stdout and stderr, re-leveling each line by its JSON-compatible severity when available.
 - Validate that a resolved package installation path stays within the configured `packages-install-path`.
 - Fix `Dimension` to satisfy the `metricflow-semantic-interfaces` protocol and bump the `metricflow` floor to 0.213.0.
 
@@ -49,7 +114,7 @@ Release date: October 15, 2026
 - Bump the `dbt-core-experimental-parser` lower bound to 2.0.0b1.
 - Require `sqlparse>=0.5.5,<0.7.0`. Version 0.6.0 is the fixed release for CVE-2026-54284, CVE-2026-59893, CVE-2026-59894, and CVE-2026-71491 (parser denial-of-service).
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.12.5
@@ -97,7 +162,7 @@ Changelogs:
 
 Release date: August 18, 2026
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.12.0
@@ -155,7 +220,7 @@ Release date: July 21, 2026
 
 - Pin `pyathena` to v3.35 and older
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.11.12
@@ -203,7 +268,7 @@ Release date: June 15, 2026
 
 ### dbt cloud-based platform
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.11.11
@@ -257,7 +322,7 @@ Release date: April 21, 2026
 
 ### dbt cloud-based platform
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.11.8
@@ -317,7 +382,7 @@ Release date: February 27, 2026
 ### Dependencies
 - Update dbt-databricks upper bound to 1.12
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.11.6
@@ -369,7 +434,7 @@ Release date: January 22, 2026
 - Add debug log for local md5 hash for dbt v2 conformance
 - Resolve Click CLI UserWarning regarding --target and --profile usage in Advanced CI
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.19
@@ -417,7 +482,7 @@ Release date: December 9, 2025
 
 ### dbt cloud-based platform
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.15
@@ -472,7 +537,7 @@ Release date: November 11, 2025
 - Make source schema recording cache thread-safe
 - Record column schemas for deferred relations and unselected dependencies
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.15
@@ -524,7 +589,7 @@ Release date: October 23, 2025
 ### Under the Hood
 - Add instrumentation to adapter methods for reliable debugging traces at the adapter boundary
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.13
@@ -571,7 +636,7 @@ Changelogs:
 
 Release date: September 10, 2025
 
-This compatible release includes functionality from the following versions of <Constant name="core" /> OSS:
+This compatible release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.11
@@ -618,10 +683,10 @@ Changelogs:
 
 Release date: August 12, 2025
 
-### Notable <Constant name="core" /> OSS changes
+### Notable <Constant name="dbtv1" /> OSS changes
 
 This compatible upgrade brings in a minor update to `dbt-core`, from `dbt-core==1.9.8` to `dbt-core==1.10.8`. Some noteworthy changes from this minor version include:
-- Introduction of several new [deprecations](/reference/deprecations) that warn about project incompatibilities between <Constant name="core" /> and v2.
+- Introduction of several new [deprecations](/reference/deprecations) that warn about project incompatibilities between <Constant name="dbtv1" /> and v2.
 - Support for defining `meta` and `tags` within `config` of columns and exposures, as well as defining `freshness` within `config` of sources. These changes lead to manifest.json minor schema evolutions which may cause an intermittent increase in false positives during `state:modified` comparisons.
 
 ### dbt cloud-based platform 
@@ -640,7 +705,7 @@ This compatible upgrade brings in a minor update to `dbt-core`, from `dbt-core==
 - Disable telemetry client logger
 - Update semantic layer SDK to 0.11
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.10.8
@@ -693,7 +758,7 @@ Compatible releases will resume in August 2025.
 
 Release date: June 12, 2025
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 
 ```
 dbt-core==1.9.8
@@ -753,7 +818,7 @@ These changes reflect capabilities that are only available in the dbt platform.
 
 - Create JSON schemas for PublicationArtifact and ResolvedProjectsArtifact
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.4
 
@@ -804,7 +869,7 @@ These changes reflect capabilities that are only available in dbt Cloud.
 
 - Add secondary profiles to profile.py
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.4
 
@@ -847,7 +912,7 @@ Changelogs:
 
 Release date: March 11, 2025
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.3
 
@@ -904,7 +969,7 @@ These changes reflect capabilities that are only available in <Constant name="db
 - Fix error messages for SL query.
 - Semantic Layer commands now respect `--favor-state` when running with `--defer`.
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.2
 
@@ -958,7 +1023,7 @@ These changes reflect capabilities that are only available in <Constant name="db
 
 - Use `meta.dbt_cloud_id` to `build unique_id` for manually defined exposure for merging against a duplicated exposure.
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.1
 
@@ -1000,7 +1065,7 @@ Changelogs:
 
 Release date: December 12, 2024
 
-This release includes functionality from the following versions of <Constant name="core" /> OSS:
+This release includes functionality from the following versions of <Constant name="dbtv1" /> OSS:
 ```
 dbt-core==1.9.0
 

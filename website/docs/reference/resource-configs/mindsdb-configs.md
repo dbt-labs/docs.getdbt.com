@@ -1,8 +1,11 @@
 ---
 title: "MindsDB configurations"
+sidebar_label: "MindsDB"
 description: "Configure MindsDB-specific settings for dbt models, including authentication and connection options."
 id: "mindsdb-configs"
 ---
+
+This page covers how to connect to MindsDB in `profiles.yml`, and how to create a predictor in a model's `config()` block.
 
 ## Authentication
 

@@ -14,7 +14,6 @@ The <Constant name="dbt" /> integrated development environment (<Constant name="
 The <Constant name="studio_ide" /> offers several [keyboard shortcuts](/docs/platform/studio-ide/keyboard-shortcuts) and [editing features](/docs/platform/studio-ide/ide-user-interface#editing-features) for faster and efficient development and governance:
 
 - Agentic development: [<Constant name="wizard" />](/docs/dbt-ai/wizard-ide) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster. 
-  - [dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide) is separate from <Constant name="wizard" /> and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in <Constant name="studio_ide" />, <Constant name="canvas" />, and <Constant name="insights" />. 
 - Auto-completion: Suggests tables, arguments, and columns as you type.
 - Code [formatting and linting](/docs/platform/studio-ide/lint-format): Standardizes and fixes SQL code.
 - Navigation tools: Jump to lines, find and replace text, and navigate project files.
@@ -76,7 +75,7 @@ The <Constant name="studio_ide" /> comes with **CodeGenCodeLens**, a powerful fe
 
 ### dbt YAML validation
 
-The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="fusion_engine" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="core" />.
+The <Constant name="studio_ide" /> uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the <Constant name="dbtv2" /> specification and apply across [<Constant name="dbt_platform" /> release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running <Constant name="dbtv1" />.
 
 If a warning looks wrong but <Constant name="dbt" /> commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec).
 
@@ -87,7 +86,7 @@ If a warning looks wrong but <Constant name="dbt" /> commands succeed, trust you
 With <Constant name="wizard" />, you can:
 
 - **Build and refactor models:** Describe what you want to create or change, then review the proposed diff before any files are updated.
-- **Validate changes as you work:** Compile changes with <Constant name="fusion_engine" /> and run them against your warehouse to catch issues early.
+- **Validate changes as you work:** Compile changes with <Constant name="dbtv2" /> and run them against your warehouse to catch issues early.
 - **Understand downstream impact:** See affected models, tests, and metrics _before_ making changes.
 - **Generate YAML resources:** Create documentation, tests, semantic models, and metrics from the Studio IDE console.
 
@@ -95,9 +94,6 @@ For data practitioners, this means less time context-switching between files, le
 
 To get started, refer to [dbt Wizard in the Studio IDE](/docs/dbt-ai/wizard-ide).
 
-import CopilotWizardDifferences from '/snippets/_copilot-wizard-diff.md';
-
-<CopilotWizardDifferences/>
 ## Get started with the Studio IDE
 
 In order to start experiencing the great features of the <Constant name="studio_ide" />, you need to first set up a [<Constant name="dbt" /> development environment](/docs/dbt-platform-environments). In the following steps, we outline how to set up user credentials and access the <Constant name="studio_ide" />. If you're creating a new project, you will automatically configure this during the project setup. 
@@ -152,12 +148,10 @@ Nice job, you're ready to start developing and building models 🎉!
 - **Build, compile, and run projects** &mdash; You can *build*, *compile*, *run*, and *test* dbt projects using the command bar or **Build** button. Use the **Build** button to quickly build, run, or test the model you're working on. The <Constant name="studio_ide" /> will update in real time when you run models, tests, seeds, and operations.
   - If a model or test fails, <Constant name="dbt" /> makes it easy for you to view and download the run logs for your dbt invocations to fix the issue.
   - Use dbt's [rich model selection syntax](/reference/node-selection/syntax) to [run dbt commands](/reference/dbt-commands) directly within <Constant name="dbt" />.
-  - Leverage [environments variables](/docs/build/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
+  - Leverage [environments variables](/docs/environment-variables#special-environment-variables) to dynamically use the <Constant name="git" /> branch name. For example, using the branch name as a prefix for a development schema.
   - Run [MetricFlow commands](/docs/build/metricflow-commands) to create and manage metrics in your project with the [<Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/dbt-sl).
 
 - **Develop with <Constant name="wizard" />:** [<Constant name="wizard" />](/docs/platform/wizard-platform) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster. 
-
-    [dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide) is separate from <Constant name="wizard" /> and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in <Constant name="studio_ide" />, <Constant name="canvas" />, and <Constant name="insights" />. 
 
 - **Build and view your project's docs** &mdash; The <Constant name="studio_ide" /> makes it possible to [build and view](/docs/explore/build-and-view-your-docs) documentation for your dbt project while your code is still in development. With this workflow, you can inspect and verify what your project's generated documentation will look like before your changes are released to production.
 
