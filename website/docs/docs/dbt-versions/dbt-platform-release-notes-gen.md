@@ -5,6 +5,7 @@ id: "dbt-platform-release-notes-gen"
 sidebar: "dbt single-tenant release notes"
 pagination_next: null
 pagination_prev: null
+unlisted: true
 availability:
   surface: platform
 ---
