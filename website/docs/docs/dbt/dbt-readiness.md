@@ -30,7 +30,7 @@ The **v1 Latest** [release track](/docs/dbt-versions/dbt-release-tracks) has all
 
 ### Resolve all deprecation warnings
 
-You must resolve deprecations while your projects are on a <Constant name="core" /> release track, as they result in warnings that will become errors once you upgrade to <Constant name="dbtv2" />. The autofix tool can automatically resolve many deprecations (such as moving arbitrary configs into the meta dictionary). For a full list of deprecations and how to resolve them, refer to [Deprecations](/reference/deprecations). 
+You must resolve deprecations while your projects are on a <Constant name="dbtv1" /> release track, as they result in warnings that will become errors once you upgrade to <Constant name="dbtv2" />. The autofix tool can automatically resolve many deprecations (such as moving arbitrary configs into the meta dictionary). For a full list of deprecations and how to resolve them, refer to [Deprecations](/reference/deprecations). 
 
 Start a new branch to begin resolving deprecation warnings using one of the following methods:
 

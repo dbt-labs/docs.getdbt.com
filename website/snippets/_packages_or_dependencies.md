@@ -12,13 +12,13 @@ However, you may be able to consolidate both into a single `dependencies.yml` fi
 The `dependencies.yml` file can contain both types of dependencies: "package" and "project" dependencies.
 - [Package dependencies](/docs/build/packages#how-do-i-add-a-package-to-my-project) lets you add source code from someone else's dbt project into your own, like a library.
 - Project dependencies provide a different way to build on top of someone else's work in dbt.
-- For private Git packages that need Jinja (for example the [Git token method](/docs/build/packages#git-token-method)), use `packages.yml` on <Constant name="core" />, which supports Jinja in package specs. <Constant name="dbtv2" /> also supports Jinja in `dependencies.yml`, but use `packages.yml` if the project must also run on <Constant name="core" />. Refer to [Jinja support by file type](/reference/jinja-file-support). 
+- For private Git packages that need Jinja (for example the [Git token method](/docs/build/packages#git-token-method)), use `packages.yml` on <Constant name="dbtv1" />, which supports Jinja in package specs. <Constant name="dbtv2" /> also supports Jinja in `dependencies.yml`, but use `packages.yml` if the project must also run on <Constant name="dbtv1" />. Refer to [Jinja support by file type](/reference/jinja-file-support). 
 
 For private packages without Jinja tokens, you can use [native private packages](/docs/build/packages#native-private-packages) in `packages.yml` or `dependencies.yml`.
 
 If your dbt project doesn't require Jinja in package specifications, you can rename `packages.yml` to `dependencies.yml`. If you need Jinja in package specs (for example an environment variable or the [Git token method](/docs/build/packages#git-token-method)):
-- On <Constant name="core" />, keep using `packages.yml`. <Constant name="core" /> does not render Jinja in `dependencies.yml`.
-- On the <Constant name="dbtv2" />, you can use Jinja in `dependencies.yml`. It is recommended to use `packages.yml` if the project must also run on <Constant name="core" />.
+- On <Constant name="dbtv1" />, keep using `packages.yml`. <Constant name="dbtv1" /> does not render Jinja in `dependencies.yml`.
+- On the <Constant name="dbtv2" />, you can use Jinja in `dependencies.yml`. It is recommended to use `packages.yml` if the project must also run on <Constant name="dbtv1" />.
 
 Refer to [Jinja support by file type](/reference/jinja-file-support) for the full matrix. Use the following toggles to understand the differences and determine when to use `dependencies.yml` or `packages.yml` (or both). Refer to the [FAQs](#faqs) for more info.
 

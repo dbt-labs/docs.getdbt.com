@@ -182,7 +182,7 @@ export const Feedback = () => {
       <div className={styles.feedbackFooter}>
         <div className={styles.feedbackLinks}>
           <Link
-            href="https://www.getdbt.com/cloud/privacy-policy"
+            href="https://www.fivetran.com/legal/privacy"
             target="_blank"
             rel="noopener noreferrer"
           >

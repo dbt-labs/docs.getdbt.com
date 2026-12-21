@@ -51,7 +51,7 @@ We recommend [defining both lower and upper bounds](#pin-to-a-range), such as `"
 ## dbt v2 compatibility
 The `require-dbt-version` also signals whether a project or package supports the [<Constant name="dbtv2"/>](/docs/introduction) (`2.0.0` and higher).
 
-- If it excludes `2.0.0`, <Constant name="dbtv2"/> will warn today and error in a future release, matching <Constant name="core"/> behavior.
+- If it excludes `2.0.0`, <Constant name="dbtv2"/> will warn today and error in a future release, matching <Constant name="dbtv1"/> behavior.
 - You can [bypass version checks](#disabling-version-checks) with `--no-version-check`. 
 
 Refer to [pin to a range](#pin-to-a-range) for more info on how to define a version range.

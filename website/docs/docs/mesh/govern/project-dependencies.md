@@ -158,7 +158,7 @@ To avoid causing downtime for downstream developers, you should define and trigg
 By default, <Constant name="dbt" /> picks the upstream environment for a cross-project `ref` using the production and staging rules detailed in the previous section. To customize which upstream environment is used, edit the `dependencies.yml` file in the _downstream_ project and add the `mesh_environment_routing` field under each upstream project you want to route. You don't change anything in the upstream project. The `ref` in your model code remains unchanged.
 
 :::note Availability
-Environment routing is available on the <Constant name="dbt_platform" /> <Constant name="core" /> Latest and Compatible, and on <Constant name="dbtv2" /> Stable and Nightly [release tracks](/docs/dbt-versions/dbt-release-tracks). It ships to the Extended tracks in November 2026.
+Environment routing is available on the <Constant name="dbt_platform" /> <Constant name="dbtv1" /> Latest and Compatible, and on <Constant name="dbtv2" /> Stable and Nightly [release tracks](/docs/dbt-versions/dbt-release-tracks). It ships to the Extended tracks in November 2026.
 :::
 
 #### How routing works
