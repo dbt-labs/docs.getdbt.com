@@ -100,9 +100,9 @@ catalogs:
     # materializing the data to an external location, and metadata to that data catalog
     write_integrations: 
       - name: databricks_glue_write_integration
-          external_volume: databricks_external_volume_prod
-          table_format: iceberg
-          catalog_type: unity 
+        external_volume: databricks_external_volume_prod
+        table_format: iceberg
+        catalog_type: unity 
 
 ```
 
