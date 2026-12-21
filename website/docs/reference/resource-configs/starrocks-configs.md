@@ -1,5 +1,6 @@
 ---
 title: "Starrocks configurations"
+sidebar_label: "Starrocks"
 id: "starrocks-configs"
 description: "Starrocks Configurations - Read this in-depth guide to learn about configurations in dbt."
 ---

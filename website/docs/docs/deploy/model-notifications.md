@@ -23,7 +23,7 @@ Create configuration YAML files in your project for dbt to send notifications ab
 
 ## Prerequisites
 - Your <Constant name="dbt" /> administrator has [enabled the appropriate account setting](#enable-access-to-model-notifications) for you.
-- Your deployment environment(s) must be on a [release track](/docs/dbt-versions/dbt-release-tracks) instead of a legacy <Constant name="core" /> version.
+- Your deployment environment(s) must be on a [release track](/docs/dbt-versions/dbt-release-tracks) instead of a legacy <Constant name="dbtv1" /> version.
 
 ## Configure groups
 

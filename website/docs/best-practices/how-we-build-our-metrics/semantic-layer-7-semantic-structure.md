@@ -11,7 +11,7 @@ import NewSLYAMLCallout from '/snippets/_new-sl-yaml-callout.md';
 
 ## Files and Folders
 
-The first thing you need to establish is how you’re going to consistently structure your code. There are two recommend best practices to choose from:
+The first thing you need to establish is how you’re going to consistently structure your code. There are two recommended best practices to choose from:
 
 - 🏡 **Co-locate your semantic layer code** in a one-YAML-file-per-marts-model system.
   - Puts documentation, data tests, unit tests, semantic models, and metrics into a unified file that corresponds to a dbt-modeled mart.
