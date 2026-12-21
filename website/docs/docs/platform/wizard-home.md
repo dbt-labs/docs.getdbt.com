@@ -44,7 +44,7 @@ The <Constant name="wizard" /> home tab is complementary to the [<Constant name=
 
 If <Constant name="wizard" /> stops responding, your account may have used up its usage credits. Refer to [Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing).
 
-## What you can do
+## Use dbt Wizard in the home tab
 
 Use <Constant name="wizard" /> in the home tab to:
 
@@ -56,41 +56,6 @@ Use <Constant name="wizard" /> in the home tab to:
 - **Run validation workflows**: Execute compile and build checks to validate proposed changes before they're persisted.
 - **Ask questions of production data**: Use [Explore mode](#agent-modes) to query governed metrics and models in plain language, and see the SQL or metric definition behind every answer. This is the main surface for [read-only users](/docs/platform/wizard-read-only-users).
 - **Choose your model**: Select the dbt <Term id="managed" /> model you'd like to work with from the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
-
-:::tip Best practices for using dbt Wizard
-Refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows &mdash; including [debugging a failed job](/best-practices/how-to-use-wizard/wizard-5-debug-failed-job), which applies directly to the home tab.
-:::
-
-## Agent modes {#agent-modes}
-
-<WizardAgentModes />
-
-## Ask questions in Explore mode 
-
-Explore mode in the <Constant name="wizard"/> home tab lets you ask questions of your production data in plain language. <Constant name="wizard" /> in Explore mode answers and explains but never changes your project. This option is great for exploratory data analysis and getting a quick understanding of your data.
-
-Explore mode queries with your personal warehouse credentials. If you don't have any, it falls back to the project's [analytics credential](/docs/platform/wizard-read-only-users#set-up-analytics-credentials), a shared credential an admin sets up on Snowflake, BigQuery, Redshift, or Databricks connections. This is how [read-only users](/docs/platform/wizard-read-only-users) query without their own credentials. If neither exists, <Constant name="wizard" /> asks you to set up credentials or contact an admin.
-
-Explore mode answers are grounded in what your project defines, so it needs metadata or <Constant name="semantic_layer" /> definitions to answer against. For what makes answers better, refer to [Set your team up for good answers](/docs/platform/wizard-read-only-users#set-your-team-up-for-good-answers).
-
-<WizardExploreUsage />
-
-In the home tab, click **Open** on a result to view the visualization in the right-hand context sidebar, and download the data from there.
-
-<Lightbox src="/img/docs/dbt-platform/wizard-home-explore-viz.png" width="95%" title="Explore mode in the dbt Wizard home tab, with a plain-language summary, a chart, and Chart/Table/SQL toggles." />
-
-## Inline preview mode
-
-A core part of the home tab experience is **inline preview mode**, which gives you multiple ways to review and validate agent-generated changes directly in the workflow without switching to a separate tool.
-
-The preview experience includes:
-
-- **Enhanced SQL diffs**: Review proposed code changes side by side before accepting them.
-- **Structural DAG visualizations**: Inspect transformations as operator-level DAG views that break logic into familiar patterns — joins, filters, aggregations, and projections — making it easier to understand how a model changed beyond the raw SQL.
-- **Execution-aware validation feedback**: See results from compile and build checks inline, so you can assess both the proposed implementation and how the transformation behaves in practice.
-- **Jump to related surfaces**: From the preview, open a model directly in <Constant name="catalog" /> to explore metadata and lineage, or open the file in <Constant name="studio_ide" /> to iterate manually when needed.
-
-## When to use the home tab or Studio IDE
 
 The home tab and <Constant name="studio_ide" /> support different parts of the development workflow:
 
@@ -107,17 +72,54 @@ The home tab and <Constant name="studio_ide" /> support different parts of the d
 
 For most development workflows, you can move between the two surfaces freely. Use the home tab to investigate and generate, and drop into <Constant name="studio_ide" /> when you need direct control.
 
-## Debug job failures {#debug-job-failures}
+:::tip Best practices for using dbt Wizard
+Refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) for recommended workflows &mdash; including [debugging a failed job](/best-practices/how-to-use-wizard/wizard-5-debug-failed-job), which applies directly to the home tab.
+:::
 
-<WizardDebugFailedRuns />
+### Review changes with inline preview {#inline-preview-mode}
 
-## Background chats
+A core part of the home tab experience is **inline preview mode**, which gives you multiple ways to review and validate agent-generated changes directly in the workflow without switching to a separate tool.
+
+The preview experience includes:
+
+- **Enhanced SQL diffs**: Review proposed code changes side by side before accepting them.
+- **Structural DAG visualizations**: Inspect transformations as operator-level DAG views that break logic into familiar patterns — joins, filters, aggregations, and projections — making it easier to understand how a model changed beyond the raw SQL.
+- **Execution-aware validation feedback**: See results from compile and build checks inline, so you can assess both the proposed implementation and how the transformation behaves in practice.
+- **Jump to related surfaces**: From the preview, open a model directly in <Constant name="catalog" /> to explore metadata and lineage, or open the file in <Constant name="studio_ide" /> to iterate manually when needed.
+
+### Choose a model
+
+<WizardModelPicker />
+
+### Background chats
 
 <WizardBackgroundChats />
 
-## Choose a model
+## Agent modes {#agent-modes}
 
-<WizardModelPicker />
+<WizardAgentModes />
+
+**Explore only** works differently from the other three modes and the [next section](#ask-questions-in-explore-mode) explains it in a bit more detail.
+
+### Ask about your data {#ask-questions-in-explore-mode}
+
+Explore mode queries with your personal warehouse credentials. If you don't have any, it falls back to the project's [analytics credential](/docs/platform/wizard-read-only-users#set-up-analytics-credentials), a shared credential an admin sets up. This is how [read-only users](/docs/platform/wizard-read-only-users) query without their own credentials. If neither exists, <Constant name="wizard" /> asks you to set up credentials or contact an admin.
+
+Explore mode answers are grounded in what your project defines, so it needs metadata or <Constant name="semantic_layer" /> definitions to answer against. For what makes answers better, refer to [Set your team up for good answers](/docs/platform/wizard-read-only-users#set-your-team-up-for-good-answers).
+
+<WizardExploreUsage />
+
+In the home tab, click **Open** on a result to view the visualization in the right-hand context sidebar, and download the data from there.
+
+<Lightbox src="/img/docs/dbt-platform/wizard-home-explore-viz.png" width="95%" title="Explore mode in the dbt Wizard home tab, with a plain-language summary, a chart, and Chart/Table/SQL toggles." />
+
+## Common workflows
+
+Here are some common tasks you can do with <Constant name="wizard" />.
+
+### Debug job failures {#debug-job-failures}
+
+<WizardDebugFailedRuns />
 
 ## Related docs
 
