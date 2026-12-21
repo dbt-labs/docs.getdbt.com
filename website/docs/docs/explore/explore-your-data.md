@@ -24,12 +24,6 @@ availability: platform_login
     icon="dbt-bit"/>
 
 <Card
-    title="dbt Insights"
-    body="Query data and perform exploratory data analysis using dbt Insights."
-    link="/docs/explore/dbt-insights"
-    icon="dbt-bit"/>
-
-<Card
     title="Documentation"
     body="Document your dbt projects so stakeholders, engineers, and analysts can understand your resources and lineage from start to finish."
     link="/docs/explore/build-and-view-your-docs"
@@ -42,5 +36,5 @@ Some features are only available on [selected plans](https://www.getdbt.com/pric
 ## Related docs
 
 - [<Constant name="dbt" /> plans and pricing](https://www.getdbt.com/pricing/)
-- [Quickstart guides](/docs/get-started-dbt)
+- [Quickstart guides](/docs/quickstarts)
 - [Reference material](/reference/references-overview)

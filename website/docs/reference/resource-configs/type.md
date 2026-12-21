@@ -17,7 +17,7 @@ functions:
 
 </File>
 
-In the future, we're considering adding support for `table` type. Refer to [this issue](https://github.com/dbt-labs/dbt/issues/11917) to track the progress and provide any feedback.
+In the future, we're considering adding support for `table` type. Refer to [this issue](https://github.com/dbt-labs/dbt/issues/12492) to track the progress and provide any feedback.
 
 ## Definition
 
@@ -39,6 +39,7 @@ Support for `type` differs based on the warehouse and language (SQL or Python) y
 | dbt-databricks	| ✅	| ❌	| ❌	| ❌ |
 | dbt-postgres	| ✅	| ❌	| ❌	| ❌ |
 | dbt-redshift	| ✅	| ❌	| ❌	| ❌ |
+| dbt-trino	| ✅	| ❌	| ❌	| ❌ |
 
 ### scalar (default)
 
@@ -50,7 +51,7 @@ A scalar function returns a single value for each row of input. This is the most
 - Data transformation (converting formats, cleaning strings)
 - Custom calculations (complex mathematical operations)
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 functions:
@@ -80,7 +81,7 @@ Aggregate functions are currently supported only for:
 - Calculating totals or averages for groups of data (for example, total sales per customer)
 - Aggregating data over time (for example, daily, monthly, or yearly totals)
 
-<File name='functions/schema.yml'>
+<File name='functions/properties.yml'>
 
 ```yml
 functions:

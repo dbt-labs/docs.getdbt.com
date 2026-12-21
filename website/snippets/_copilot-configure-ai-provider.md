@@ -2,13 +2,13 @@ import OpenAiProjectRegion from '/snippets/_open-ai-project-region.md';
 
 dbt Copilot supports fewer providers than <Constant name="wizard" />, including bring your own key (BYOK) on Starter, Enterprise, and Enterprise+ plans:
 
-- dbt Labs-<Term id="managed" /> OpenAI API key
+- dbt <Term id="managed" /> OpenAI API key
 - BYOK OpenAI API key
 - BYOK Azure OpenAI API key
 
 Snowflake Cortex, AWS Bedrock, Azure AI Foundry, and Anthropic aren't supported for dbt Copilot.
 
-dbt Copilot is available for inline assistance in <Constant name="studio_ide" />, <Constant name="canvas" />, and <Constant name="insights" />. Configure it separately from <Constant name="wizard" /> if your team uses these inline AI experiences.
+dbt Copilot is available for inline assistance in <Constant name="studio_ide" />. Configure it separately from <Constant name="wizard" /> if your team uses this inline AI experience.
 
 **To configure a provider:**
 
@@ -21,7 +21,7 @@ dbt Copilot is available for inline assistance in <Constant name="studio_ide" />
 
   <TabItem value="dbtlabs" label="dbt Labs OpenAI">
 
-  1. Select the toggle for **dbt Labs** to use dbt Labs' managed OpenAI key.
+  1. Select the toggle for **dbt Labs** to use dbt's managed OpenAI key.
   2. Click **Save**.
 
   <Lightbox src="/img/docs/dbt-platform/account-integration-dbtlabs.png" width="85%" title="Example of the dbt Labs integration page" />

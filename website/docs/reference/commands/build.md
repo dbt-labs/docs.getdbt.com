@@ -7,6 +7,7 @@ id: "build"
 import SnapshotFullRefresh from '/snippets/_snapshot-full-refresh.md';
 import InfoSchemaStaticAnalysis from '/snippets/_info-schema-static-analysis.md';
 import InfoSchemaIntro from '/snippets/_info-schema-intro.md';
+import InfoSchemaDefaultIntro from '/snippets/_info-schema-default-intro.md';
 
 The `dbt build` command will:
 - run [models](/docs/build/models)
@@ -21,7 +22,7 @@ In DAG order, for selected resources or an entire project.
 
 **Artifacts:** The `build` task will write a single [manifest](/reference/artifacts/manifest-json) and a single [run results artifact](/reference/artifacts/run-results-json). The run results will include information about all models, tests, seeds, and snapshots that were selected to build, combined into one file.
 
-<VersionBlock firstVersion="2.0">
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
 
 <InfoSchemaIntro label="dbt Information Schema:" />
 
@@ -33,6 +34,18 @@ dbt build --generate-info-schema
 
 ```shell
 dbt build --generate-info-schema --static-analysis strict
+```
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+<InfoSchemaDefaultIntro label="dbt Information Schema:" command="dbt build" />
+
+<InfoSchemaStaticAnalysis />
+
+```shell
+dbt build --static-analysis strict
 ```
 
 </VersionBlock>

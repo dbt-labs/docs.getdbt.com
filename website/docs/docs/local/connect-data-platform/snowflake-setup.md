@@ -20,15 +20,20 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Snowflake to <Constant name="fusion" />
+# Connect Snowflake to <Constant name="dbtv2" />
 
-You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
-The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+<SetUpPagesV2 meta={frontMatter.meta} />
+
+You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+
+The Snowflake adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Password 
 - Key pair
 - Single sign-on (SSO)
 - Password with MFA
+- Workload Identity Federation
 
 :::note
 [Snowflake is deprecating single-access password login](https://docs.snowflake.com/en/user-guide/security-mfa-rollout). Individual developers should use MFA or SSO instead of password authentication. Password-based login remains supported for service users (Snowflake user type: `LEGACY_SERVICE`).
@@ -52,7 +57,7 @@ The information required for configuring the Snowflake adapter can be found conv
 
 <Lightbox src="/img/v2/connect-adapters/snowflake-account-details.png" width="60%" title="Sample config file in Snowflake." />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -188,6 +193,57 @@ default:
 
 </TabItem>
 
+<TabItem value="Workload Identity Federation">
+
+Workload Identity Federation (WIF) lets you authenticate to Snowflake from a cloud workload using that platform's identity. Snowflake maps that identity to a service user, so you don't store a password or key. You can use an OpenID Connect (OIDC) token, such as one issued to a GitHub Actions workflow, or a native identity from AWS, Azure, or GCP.
+
+Before you configure dbt, create a Snowflake service user with workload identity. For that setup, refer to the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/workload-identity-federation).
+
+To authenticate with WIF, configure the following fields in your `profiles.yml` file:
+
+<SimpleTable>
+
+| Config | Required? | Description |
+| ------ | --------- | ----------- |
+| `method` | Yes | Set to `workload_identity`. |
+| `workload_identity_provider` | Yes | The identity provider. Must be one of `OIDC`, `AWS`, `AZURE`, or `GCP`. |
+| `token` | No | Required for OIDC; pass it with `env_var()`. Omit this field for AWS, Azure, or GCP. |
+| `workload_identity_entra_resource` | No | Azure only. Leave this unset unless Snowflake expects a custom Entra app as the token audience. Set it to that app's application ID URI (for example `api://APPLICATION_ID`). |
+
+</SimpleTable>
+
+Do not set the `authenticator` field. Setting both `method` and `authenticator` will prevent the profile from working.
+
+The `user` field is optional. Snowflake uses the service user mapped to this cloud identity.
+
+The following example uses OIDC:
+
+<File name="profiles.yml">
+
+```yml
+default:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      threads: 16
+      account: ACCOUNT_ID  # Snowflake account identifier
+      role: USER_ROLE  # Snowflake role to assume
+      database: DATABASE_NAME  # Snowflake database
+      warehouse: WAREHOUSE_NAME  # Snowflake warehouse
+      schema: SCHEMA_NAME  # dbt schema
+
+      method: workload_identity
+      workload_identity_provider: OIDC  # Or AWS, AZURE, or GCP
+      token: "{{ env_var('SNOWFLAKE_TOKEN') }}"  # OIDC token
+```
+
+</File>
+
+For AWS, Azure, or GCP, use the same configuration, but change the `workload_identity_provider` value and omit `token`. AWS, Azure, and GCP only work when dbt is running in that cloud environment.
+
+</TabItem>
+
 </Tabs>
 
 ## More information
@@ -198,13 +254,11 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Snowflake to <Constant name="core" />
-
-<ProductCard text="dbt v2 compatible" url="/docs/local/connect-data-platform/snowflake-setup?version=2" /> connection also available.
+# Connect Snowflake to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
-<SetUpPages meta={frontMatter.meta}/>
+<SetUpPages meta={frontMatter.meta} v2Url="/docs/local/connect-data-platform/snowflake-setup?version=2" />
 
 import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 
@@ -215,8 +269,6 @@ import SnowflakeColumn from '/snippets/_snowflake-column-size.md';
 ### User / Password authentication
 
 Snowflake can be configured using basic user/password authentication as shown below.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -283,8 +335,6 @@ my-snowflake-db:
       reuse_connections: True # default: True if client_session_keep_alive is False, otherwise None
 ```
 
-</VersionBlock>
-
 **Note:** To avoid receiving Duo push notifications for every model build, enable [MFA token caching](https://docs.snowflake.com/en/user-guide/security-mfa#label-mfa-token-caching) in your Snowflake warehouse by running `alter account set allow_client_mfa_caching = true;` with the ACCOUNTADMIN role.
 
 ### Key pair authentication
@@ -292,8 +342,6 @@ my-snowflake-db:
 To use key pair authentication, specify the `private_key_path` in your configuration, avoiding the use of a `password`. If needed, you can add a `private_key_passphrase`. **Note**: Unencrypted private keys are accepted, so add a passphrase only if necessary. However, for dbt v1.5 and v1.6, configurations using a private key in PEM format (for example, keys enclosed with BEGIN and END tags) are not supported. In these versions, you must use the `private_key_path` to reference the location of your private key file.
 
 dbt can specify a `private_key` directly as a string instead of a `private_key_path`. This `private_key` string can be in either Base64-encoded DER format, representing the key bytes, or in plain-text PEM format. Refer to [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth) for more info on how they generate the key.
-
-<VersionBlock firstVersion="1.9">
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -330,9 +378,9 @@ my-snowflake-db:
 
 </File>
 
-#### <Constant name="fusion_engine" /> key formats
+#### <Constant name="dbtv2" /> key formats
 
-<Constant name="fusion" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="fusion" />. Using older key formats may cause authentication failures.
+<Constant name="dbtv2" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="dbtv2" />. Using older key formats may cause authentication failures.
 
 If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8` error, then your private key is in the wrong format. You have two options:
 
@@ -391,8 +439,6 @@ my-snowflake-db:
 
 </File>
 
-</VersionBlock>
-
 **Note**: To avoid authentication prompts for every dbt connection (which can result in dozens of SSO tabs opening), enable [connection caching](https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-use#using-connection-caching-to-minimize-the-number-of-prompts-for-authentication-optional) in your Snowflake warehouse by running `alter account set allow_id_token = true;` with the ACCOUNTADMIN role.
 
 
@@ -420,6 +466,58 @@ my-snowflake-db:
       token: [OAuth refresh token]
 ```
 
+<VersionBlock firstVersion="1.12">
+
+### Workload Identity Federation
+
+Workload Identity Federation (WIF) lets you authenticate to Snowflake from a cloud workload using that platform's identity. Snowflake maps that identity to a service user, so you don't store a password or key. You can use an OpenID Connect (OIDC) token, such as one issued to a GitHub Actions workflow, or a native identity from AWS, Azure, or GCP.
+
+Before you configure dbt, create a Snowflake service user with workload identity. For that setup, refer to the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/workload-identity-federation).
+
+To authenticate with WIF, configure the following fields in your `profiles.yml` file:
+
+<SimpleTable>
+
+| Config | Required? | Description |
+| ------ | --------- | ----------- |
+| `authenticator` | Yes | Set to `workload_identity`. |
+| `workload_identity_provider` | Yes | The identity provider. Must be one of `OIDC`, `AWS`, `AZURE`, or `GCP`. |
+| `token` | No | Required for OIDC; pass it with `env_var()`. Omit this field for AWS, Azure, or GCP. |
+| `workload_identity_entra_resource` | No | Azure only. Leave this unset unless Snowflake expects a custom Entra app as the token audience. Set it to that app's application ID URI (for example `api://APPLICATION_ID`). |
+| `platform_detection_timeout_seconds` | No | Set to a positive value when you use AWS, Azure, or GCP so the connector can detect the cloud environment. Defaults to `0.0`, which skips detection. |
+
+</SimpleTable>
+
+The `user` field is optional. Snowflake uses the service user mapped to this cloud identity.
+
+The following example uses OIDC:
+
+<File name='~/.dbt/profiles.yml'>
+
+```yaml
+my-snowflake-db:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ACCOUNT_ID  # Snowflake account identifier
+      role: USER_ROLE  # Snowflake role to assume
+      database: DATABASE_NAME  # Snowflake database
+      warehouse: WAREHOUSE_NAME  # Snowflake warehouse
+      schema: SCHEMA_NAME  # dbt schema
+      threads: 1
+
+      authenticator: workload_identity
+      workload_identity_provider: OIDC  # Or AWS, AZURE, or GCP
+      token: "{{ env_var('SNOWFLAKE_TOKEN') }}"  # OIDC token
+```
+
+</File>
+
+For AWS, Azure, or GCP, use the same configuration, but change the `workload_identity_provider` value and omit `token`.
+
+</VersionBlock>
+
 ## Configurations
 
 The "base" configs for Snowflake targets are shown below. Note that you should also specify auth-related configs specific to the authentication method you are using as described above.
@@ -429,7 +527,7 @@ The "base" configs for Snowflake targets are shown below. Note that you should a
 | Config | Required? | Description |
 | ------ | --------- | ----------- |
 | account | Yes | The account to connect to as per [Snowflake's documentation](https://docs.snowflake.com/en/user-guide/intro-regions.html#specifying-region-information-in-your-account-hostname). See notes [below](#account) |
-| user | Yes | The user to log in as |
+| user | Yes | The user to log in as. Optional for Workload Identity Federation. |
 | database | Yes | The database that dbt should create models in |
 | warehouse | Yes | The warehouse to use when building models |
 | schema | Yes | The schema to build models into by default. Can be overridden with [custom schemas](/docs/build/custom-schemas) |
@@ -461,7 +559,7 @@ The Snowflake connector uses the `platform_detection_timeout_seconds` parameter 
 
 
 - Set to `0.0` (default) to disable cloud platform detection for faster connections.
-- Set to a positive value only if you're using WIF authentication, which requires the connector to detect the cloud environment.
+- Set to a positive value if you're using WIF with AWS, Azure, or GCP, which requires the connector to detect the cloud environment.
 
 ### query_tag
 
@@ -476,13 +574,53 @@ During node execution (such as model and test), dbt opens connections against a 
 
 The `retry_on_database_errors` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters errors of type snowflake.connector.errors.DatabaseError. These retries can be helpful for handling errors of type "JWT token is invalid" when using key pair authentication.
 
-By default, `retry_on_database_errors` is set to `False` when using <Constant name="core" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
+By default, `retry_on_database_errors` is set to `False` when using <Constant name="dbtv1" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
 
 However, in the <Constant name="dbt_platform" />, this setting is automatically set to `True`, unless the user explicitly configures it. 
 
 ### retry_all
 
 The `retry_all` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters any error.
+
+<VersionBlock firstVersion="1.12" lastVersion="1.99">
+
+## Binary values in query results {#binary-values-in-query-results}
+
+This section applies when your macros read `BINARY` columns from the results of [`run_query`](/reference/dbt-jinja-functions/run_query) or a [statement block](/reference/dbt-jinja-functions/statement-blocks).
+
+This section applies only if your Snowflake account or session uses the JSON result format. The default format is Arrow, so most users are not affected. You use JSON only if someone sets the `PYTHON_CONNECTOR_QUERY_RESULT_FORMAT` parameter to `JSON`.
+
+Starting in dbt-snowflake v1.12.5, dbt-snowflake supports a newer major version of the Snowflake Python connector, which dbt-snowflake installs as a dependency. This version changes how `BINARY` values look in your macros when the result format is JSON:
+<SimpleTable>
+| Result format | dbt-snowflake v1.12.4 and earlier | dbt-snowflake v1.12.5 and later |
+| ------------- | ------------------------------- | ----------------------------- |
+| Arrow (default) | `bytearray` | `bytearray` |
+| JSON | `bytes` | `bytearray` |
+</SimpleTable>
+If you use the JSON format, a `BINARY` value that you print or use in a string in Jinja changes. For example, `b'abc'` becomes `bytearray(b'abc')`. A macro that parses this text can stop working.
+
+To avoid this, cast the column to text in your SQL query. Do not parse the Python text. Use `to_varchar` with the `HEX` format. The result is the same in all versions of dbt-snowflake and in both result formats:
+
+<File name='macros/get_file_hashes.sql'>
+
+```jinja2
+{% macro get_file_hashes() %}
+  {% set query %}
+    select to_varchar(file_hash, 'HEX') as file_hash
+    from {{ ref('stg_files') }}
+  {% endset %}
+
+  {% set results = run_query(query) %}
+  {% if execute %}
+    {{ return(results.columns[0].values()) }}
+  {% endif %}
+  {{ return([]) }}
+{% endmacro %}
+```
+
+</File>
+
+</VersionBlock>
 
 </VersionBlock>
 

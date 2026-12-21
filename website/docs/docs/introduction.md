@@ -1,7 +1,7 @@
 ---
 title: "What is dbt?"
 id: "introduction"
-sidebar_label: "About dbt"
+sidebar_label: "What is dbt?"
 description: "dbt transforms raw warehouse data into trusted data products and brings purpose-built AI to every stage of the analytics development lifecycle."
 pagination_next: null
 pagination_prev: null
@@ -32,7 +32,7 @@ Refer to the [Licensing FAQs](https://www.getdbt.com/licenses-faq) for more info
 
 The current generation of dbt is written in Rust with a native understanding of SQL across multiple engine dialects. That comprehension lets dbt catch errors before they reach your warehouse and powers editor features like autocomplete and inline errors as you type.
 
-v2 is the default experience when you [install dbt](/docs/local/install-dbt). It builds on the Apache 2.0 open-source runtime CLI foundation for the dbt framework. dbt is free to use, with some capabilities unlocked when you sign in with any <Constant name="dbt_platform" /> account.
+v2 is the default experience when you [install dbt](/docs/local/install-dbt). It builds on the Apache 2.0 open-source runtime CLI foundation for the dbt framework. dbt is free to use, with some dbt platform-based capabilities available when you sign in with any <Constant name="dbt_platform" /> account.
 
 ### Enhance your development workflows
 
@@ -66,12 +66,12 @@ Learn more about [dbt platform features](/docs/platform/about-platform/dbt-platf
 
 [Install dbt](/docs/local/install-dbt) to run v2 locally from the command line, powered by an open-source runtime.
 
-For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [`dbt login`](/reference/commands/login?version=2.0) to unlock additional capabilities and create a free <Constant name="dbt_platform" /> account.
+For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [`dbt login`](/reference/commands/login?version=2.0) to access dbt platform-based capabilities and create a free <Constant name="dbt_platform" /> account.
 
 To get started quickly, try the [dbt quickstart](/guides/dbt).
 
 Other ways to run self-hosted dbt:
-- [<Constant name="core_v1" />](/docs/local/install-dbt?version=1.0): The original Python-based CLI. 
+- [<Constant name="dbtv1" />](/docs/local/install-dbt?version=1.0): The original Python-based CLI. 
 - [dbt OSS](/docs/local/install-dbt-v2):  The free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
 
 To contribute to the open-source project, refer to the [GitHub repo](https://github.com/dbt-labs/dbt).
@@ -94,5 +94,6 @@ As a dbt user, your main focus will be on writing models (select queries) that r
 - [What is a dbt project?](/docs/build/projects)
 - [Supported features matrix](/docs/dbt/supported-features)
 - [AI and agents](/docs/dbt-ai/about-dbt-ai)
+- [Release notes](/docs/dbt-versions/release-notes)
 - [Licensing](/docs/dbt-licensing)
-- [v2 license agreement](https://www.getdbt.com/dbt-fusion-engine-license-agreement)
+- [v2 license agreement](https://www.getdbt.com/dbt-product-license-agreement)

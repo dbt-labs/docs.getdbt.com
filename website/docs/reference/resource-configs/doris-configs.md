@@ -1,8 +1,13 @@
 ---
 title: "Doris/SelectDB configurations"
+sidebar_label: "Doris/SelectDB"
 description: "Doris/SelectDB Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "doris-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Doris and SelectDB" summary="view, table, and incremental materializations." />
 
 ## Models
 

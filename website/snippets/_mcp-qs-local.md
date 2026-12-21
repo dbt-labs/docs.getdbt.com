@@ -3,7 +3,7 @@ This quickstart walks you through connecting dbt MCP server to your local dbt pr
 
 If you'd like to connect to <Constant name="dbt_platform"/> with the CLI, see the [OAuth quickstart](/docs/dbt-ai/mcp-quickstart-oauth).
 
-To connect to <Constant name="wizard" />, see the [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart).
+To connect to <Constant name="wizard" />, see the [dbt Wizard overview](/docs/platform/wizard-overview#get-started).
 
 :::tip No clone required
 You don't need to clone the dbt-mcp repository. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uvx dbt-mcp` — it fetches and runs dbt-mcp for you.
@@ -108,7 +108,7 @@ claude mcp add dbt \
 
 Click the link below with Cursor open to auto-configure:
 
-[Add <Constant name="core"/> or <Constant name="fusion"/> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
+[Add <Constant name="dbtv1"/> or <Constant name="dbtv2"/> to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=dbt&config=eyJlbnYiOnsiREJUX1BST0pFQ1RfRElSIjoiL3BhdGgvdG8veW91ci9kYnQvcHJvamVjdCIsIkRCVF9QQVRIIjoiL3BhdGgvdG8veW91ci9kYnQvZXhlY3V0YWJsZSJ9LCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJkYnQtbWNwIl19)
 
 After clicking:
 1. Update `DBT_PROJECT_DIR` with the full path to your dbt project.

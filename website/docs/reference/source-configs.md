@@ -4,19 +4,19 @@ description: "Learn how to use source configurations in dbt."
 id: source-configs
 ---
 
-import ConfigGeneral from '/snippets/_config-description-general.md';
+<IntroText>
+
+Sources are the raw tables in your warehouse that dbt reads from. Configs control things like whether a source is enabled, freshness checks, and metadata. You can set source configs only in YAML: in `dbt_project.yml` or in a source's properties file.
+
+</IntroText>
 
 ## Available configurations
 
-<VersionBlock firstVersion="1.9">
-
-Sources configurations support [`enabled`](/reference/resource-configs/enabled), [`event_time`](/reference/resource-configs/event-time), and [`meta`](/reference/resource-configs/meta)
-
-</VersionBlock>
+Sources use [general configurations](#general-configurations), which work across most resource types.
 
 ### General configurations
 
-<ConfigGeneral />
+General configurations apply across multiple resource types.
 
 <Tabs
   groupId="config-languages"
@@ -31,8 +31,6 @@ Sources configurations support [`enabled`](/reference/resource-configs/enabled),
 
 <File name='dbt_project.yml'>
 
-<VersionBlock firstVersion="1.9">
-
 ```yaml
 sources:
   [<resource-path>](/reference/resource-configs/resource-path):
@@ -46,8 +44,6 @@ sources:
       key: value
 
 ```
-</VersionBlock>
-
 </File>
 
 </TabItem>
@@ -56,8 +52,6 @@ sources:
 <TabItem value="property-yaml">
 
 <File name='models/properties.yml'>
-
-<VersionBlock firstVersion="1.9">
 
 ```yaml
 
@@ -82,8 +76,6 @@ sources:
           [meta](/reference/resource-configs/meta): {<dictionary>}
 
 ```
-</VersionBlock>
-
 </File>
 
 </TabItem>
@@ -101,8 +93,6 @@ You can disable sources imported from a package to prevent them from rendering i
 
   <File name='dbt_project.yml'>
 
-  <VersionBlock firstVersion="1.9">
-
   ```yaml
   sources:
     your_project_name:
@@ -113,7 +103,6 @@ You can disable sources imported from a package to prevent them from rendering i
             +event_time: my_time_field
   ```
 
-  </VersionBlock>
   </File>
 
 
@@ -121,12 +110,12 @@ You can disable sources imported from a package to prevent them from rendering i
 
 The following examples show how to configure sources in your dbt project.
 
-&mdash; [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package) <br />
-&mdash; [Conditionally enable a single source](#conditionally-enable-a-single-source) <br />
-&mdash; [Disable a single source from a package](#disable-a-single-source-from-a-package) <br />
-&mdash; [Configure a source with an `event_time`](#configure-a-source-with-an-event_time) <br />
-&mdash; [Configure meta to a source](#configure-meta-to-a-source) <br />
-&mdash; [Configure source freshness](#configure-source-freshness) <br />
+- [Disable all sources imported from a package](#disable-all-sources-imported-from-a-package)
+- [Conditionally enable a single source](#conditionally-enable-a-single-source)
+- [Disable a single source from a package](#disable-a-single-source-from-a-package)
+- [Configure a source with an `event_time`](#configure-a-source-with-an-event_time)
+- [Configure meta to a source](#configure-meta-to-a-source)
+- [Configure source freshness](#configure-source-freshness)
 
 #### Disable all sources imported from a package
 To apply a configuration to all sources included from a [package](/docs/build/packages),
@@ -216,8 +205,6 @@ sources:
 
 #### Configure a source with an `event_time`
 
-<VersionBlock firstVersion="1.9">
-
 To configure a source with an `event_time`, specify the `event_time` field in the source configuration. This field is used to represent the actual timestamp of the event, rather than something like a loading date.
 
 For example, if you had a source table called `clickstream` in the `events` source, you can use the timestamp for each event in the `event_timestamp` column as follows:
@@ -234,8 +221,6 @@ sources:
 
 In this example, the `event_time` is set to `event_timestamp`, which has the exact time each clickstream event happened.
 Not only is this required for the [incremental microbatching strategy](/docs/build/incremental-microbatch), but when you compare data across [CI and production](/docs/deploy/advanced-ci#speeding-up-comparisons) environments, dbt will use `event_timestamp` to filter and match data by this event-based timeframe, ensuring that only overlapping timeframes are compared.
-
-</VersionBlock>
 
 #### Configure meta to a source
 

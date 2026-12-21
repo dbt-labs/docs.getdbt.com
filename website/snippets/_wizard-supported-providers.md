@@ -1,4 +1,4 @@
-<Constant name="wizard" /> supports [<Term id="managed" /> models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) (billed by dbt Labs, no key to manage) and [bring-your-own-key (BYOK)](/docs/dbt-ai/wizard-byok) models (billed directly by your provider).
+<Constant name="wizard" /> supports [<Term id="managed" /> models](/docs/dbt-ai/pricing-billing/overview#dbt-managed-providers) (billed by Fivetran, no key to manage) and [bring-your-own-key (BYOK)](/docs/dbt-ai/wizard-byok) models (billed directly by your provider).
 
 Here are the following AI providers supported depending on where you work. Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) for the full list of available models. 
 
@@ -19,7 +19,9 @@ Here are the following AI providers supported depending on where you work. Refer
 
 </TabItem>
 
-<TabItem value="local" label="Locally (CLI)">
+<TabItem value="local" label="Locally (Desktop and CLI)">
+
+Wizard Desktop and the Wizard CLI share the same providers and config.
 
 <SimpleTable>
 

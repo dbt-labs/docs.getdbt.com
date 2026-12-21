@@ -60,6 +60,11 @@
   ],
   "redirects": [
     {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-dbt-utils-v1.0",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
+      "permanent": true
+    },
+    {
       "source": "/docs/deploy/dbt-state-enable-jobs",
       "destination": "/docs/deploy/dbt-state-enable-env-jobs",
       "permanent": true
@@ -67,6 +72,11 @@
     {
       "source": "/reference/resource-properties/freshness",
       "destination": "/reference/resource-configs/freshness",
+      "permanent": true
+    },
+    {
+      "source": "/reference/resource-configs/infer-configs",
+      "destination": "/docs/local/connect-data-platform/infer-setup?version=1",
       "permanent": true
     },
     {
@@ -91,7 +101,12 @@
     },
     {
       "source": "/docs/fusion/fusion-availability",
-      "destination": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt/dbt-availability",
+      "destination": "/docs/dbt/supported-features",
       "permanent": true
     },
     {
@@ -196,6 +211,46 @@
     },
     {
       "source": "/docs/dbt-versions/core-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.6",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.6",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.5",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.5",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.4",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.4",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.3",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.3",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.2",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.2",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.1",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.1",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.0",
+      "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.0",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-versions/core-upgrade/upgrading-to-dbt-utils-v1.0",
       "destination": "/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-dbt-utils-v1.0",
       "permanent": true
     },
@@ -362,6 +417,16 @@
     {
       "source": "/docs/platform/wizard-chat-in-studio",
       "destination": "/docs/dbt-ai/wizard-ide",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-ai/wizard-migrate",
+      "destination": "/docs/dbt-ai/wizard-skills",
+      "permanent": true
+    },
+    {
+      "source": "/docs/dbt-ai/wizard-quickstart",
+      "destination": "/docs/platform/wizard-overview#get-started",
       "permanent": true
     },
     {
@@ -2391,7 +2456,7 @@
     },
     {
       "source": "/quickstarts",
-      "destination": "/docs/get-started-dbt",
+      "destination": "/docs/quickstarts",
       "permanent": true
     },
     {
@@ -3415,8 +3480,18 @@
       "permanent": true
     },
     {
+      "source": "/docs/build/environment-variables",
+      "destination": "/docs/environment-variables",
+      "permanent": true
+    },
+    {
+      "source": "/docs/local/configure-environment-variables",
+      "destination": "/docs/environment-variables#local-environment-variables",
+      "permanent": true
+    },
+    {
       "source": "/docs/dbt-cloud/using-dbt-cloud/cloud-environment-variables",
-      "destination": "/docs/build/environment-variables",
+      "destination": "/docs/environment-variables",
       "permanent": true
     },
     {
@@ -5587,6 +5662,11 @@
     {
       "source": "/docs/deploy/dbt-state-lag-tolerance",
       "destination": "/docs/deploy/dbt-state-setup#configuring-lag-tolerance",
+      "permanent": true
+    },
+    {
+      "source": "/docs/get-started-dbt",
+      "destination": "/docs/quickstarts",
       "permanent": true
     }
   ]

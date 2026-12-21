@@ -45,7 +45,7 @@ Always use these exact names (case-sensitive):
 
 | Product | Usage | Notes |
 |---------|-------|-------|
-| dbt | Default reference | The product and the provider. Use for general features that don't need version gating (like for v1) or new default features going forward with v2 |
+| dbt | Default reference | The product and the team that works on it. Use for general features that don't need version gating (like for v1) or new default features going forward with v2 |
 | dbt v1 | Versions ≤1.x (formerly "dbt Core" or "dbt Core v1.x") | Always lowercase "dbt". Write "dbt v1" in a header or at the start of a sentence; use bare "v1" inline |
 | dbt v2 | Versions ≥2.x (formerly "Fusion" / "dbt Fusion engine" / "dbt Core 2.0") | Always lowercase "dbt". Write "dbt v2" in a header or at the start of a sentence; use bare "v2" inline |
 | dbt OSS | The Apache 2.0 open-source distribution of v2 | Hard-code the literal text — there is no `<Constant>` for it. Not a synonym for dbt v2, which also covers the proprietary distribution |
@@ -54,11 +54,21 @@ Always use these exact names (case-sensitive):
 
 Plan tiers (capitalize): Developer, Starter, Enterprise, Enterprise+
 
+### Company name
+
+dbt is part of Fivetran. Choose the name based on what the sentence is about:
+
+| Topic | Use | Example |
+|-------|-----|---------|
+| The product, features, roadmap, or the team that builds it | dbt | "dbt reviews and merges community adapter PRs." |
+| Support, account management, terms, privacy, and billing | Fivetran | "Contact Fivetran support to change your billing plan." |
+
+Don't use "dbt Labs" as the company name. When you can't tell which applies, default to dbt.
+
 ### dbt features
 
 **Capitalize these product names:**
 - Studio IDE
-- Canvas
 - Insights
 - Catalog
 - dbt Mesh
@@ -70,6 +80,7 @@ Plan tiers (capitalize): Developer, Starter, Enterprise, Enterprise+
 - dbt Charts
 - Lake Compute
 - dbt Information Schema
+- Wizard Desktop
 
 **Do not capitalize these features:**
 - dbt platform
@@ -422,7 +433,7 @@ Explain placeholders in the preceding paragraph. For example, you'd explain CLUS
 | ❌ Avoid | ✅ Use |
 |----------|--------|
 | `https://some.site.com` | [Some site](https://some.site.com) |
-| [Click here](url) | [dbt Labs docs](url) |
+| [Click here](url) | [dbt docs](url) |
 | Visit our website | Read the [setup guide](/docs/setup) |
 
 **Acceptable verbs:** visit, read, refer to
@@ -646,11 +657,11 @@ For `signup_link`, keep `utm_source=ai_assistant` and `utm_medium=docs_md` the s
 
 ## Contributing
 
-Your feedback helps drive us forward. At dbt Labs, we want you to get involved if you see areas in the documentation that need improvement. That might include becoming a docs contributor or simply filing a GitHub issue so we know where to look. We have an incredible community of contributors, and our documents reflect that.
+Your feedback helps drive us forward. At dbt, we want you to get involved if you see areas in the documentation that need improvement. That might include becoming a docs contributor or simply filing a GitHub issue so we know where to look. We have an incredible community of contributors, and our documents reflect that.
 
 Your feedback improves these docs. To contribute:
 - File a [GitHub issue](https://github.com/dbt-labs/docs.getdbt.com/issues)
 - Submit a pull request
 - Join the community discussions
 
-This style guide evolves as we identify improvements. The dbt Labs technical writing team reviews all contributions.
+This style guide evolves as we identify improvements. The dbt technical writing team reviews all contributions.

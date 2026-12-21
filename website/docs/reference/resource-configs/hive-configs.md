@@ -1,5 +1,6 @@
 ---
 title: "Cloudera Hive configurations"
+sidebar_label: "Cloudera Hive"
 description: "Cloudera Hive Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "hive-configs"
 ---
