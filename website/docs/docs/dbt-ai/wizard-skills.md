@@ -7,17 +7,17 @@ tags: [AI, Wizard]
 availability: local_all
 ---
 
-# Use skills with <Constant name="wizard" /> CLI <Lifecycle status="beta"/>
+# Use skills with <Constant name="wizard" /> CLI <Lifecycle status="public_preview"/>
 
 <IntroText>
 Skills are reusable instructions that help <Constant name="wizard" /> follow your team's SQL conventions, naming rules, modeling patterns, and workflows without repeating them in every prompt.
 </IntroText>
 
-<Constant name="wizard" /> also includes built-in skills from [dbt Agent skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt Labs. These are always available, no setup needed.
+<Constant name="wizard" /> also includes built-in skills from [dbt Agent skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt. These are always available, no setup needed.
 
 When you initialize <Constant name="wizard" /> in a project, it can also detect existing Claude Code skills in the current directory.
 
-For general project context (`AGENTS.md`, `CLAUDE.md`), refer to [Migrate to dbt Wizard](/docs/dbt-ai/wizard-migrate) — <Constant name="wizard" /> reads those instruction files out of the box.
+You don't need a skill for general project context. <Constant name="wizard" /> reads instruction files like `AGENTS.md` and `CLAUDE.md` out of the box. Refer to [Project context files](#project-context-files) for which file it uses.
 
 ## Locations and precedence
 
@@ -56,6 +56,29 @@ The following table summarizes where <Constant name="wizard" /> looks for skills
 </SimpleTable>
 
 Avoid duplicate skill names across locations. If you need to replace a built-in or imported skill, create the replacement in an intended project or user location and remove or rename the older copy.
+
+## Project context files
+
+Use skills for reusable workflows, and an instruction file for general project context, like conventions that apply to every session. <Constant name="wizard" /> reads common instruction files automatically, so if you already use Claude Code, you don't need to move anything over.
+
+In each directory, <Constant name="wizard" /> uses the first file in the following table that has content, and skips the rest:
+
+<SimpleTable>
+
+| Order | File | What Wizard does |
+| --- | --- | --- |
+| 1 | `AGENTS.override.md` | Checks this first for local override instructions |
+| 2 | `AGENTS.md` | Uses this as the primary project instruction file |
+| 3 | `CLAUDE.md` | Uses this as a fallback when the directory has no `AGENTS.md` |
+| 4 | `.claude/CLAUDE.md` | Uses this as another fallback instruction file |
+
+</SimpleTable>
+
+A few things to know:
+
+- If a directory has both `AGENTS.md` and `CLAUDE.md`, <Constant name="wizard" /> uses only `AGENTS.md`. An empty `AGENTS.md` doesn't count, so <Constant name="wizard" /> falls back to `CLAUDE.md`.
+- <Constant name="wizard" /> checks every directory from your project root (the directory that contains `.git`) down to your current working directory, and combines the files it finds for the session.
+- To create a starter `AGENTS.md`, run `/init` in a <Constant name="wizard" /> session.
 
 ## Skills from dbt packages
 
@@ -182,7 +205,7 @@ If a project skill and a global skill use the same name, the project skill takes
 
 ## Built-in dbt skills
 
-<Constant name="wizard"/> ships with skills from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt Labs and the community. These capture analytics engineering knowledge for common workflows and are always available. The agent loads the relevant skill automatically when your prompt matches its use case.
+<Constant name="wizard"/> ships with skills from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), maintained by dbt and the community. These capture analytics engineering knowledge for common workflows and are always available. The agent loads the relevant skill automatically when your prompt matches its use case.
 
 The following skills all ship bundled with <Constant name="wizard"/>. You don't call them directly as the agent loads whichever one best matches your prompt. Refer to the [dbt Agent Skills repository](https://github.com/dbt-labs/dbt-agent-skills) for installation in other AI clients, contributing new skills, and the latest catalog.
 
@@ -209,7 +232,7 @@ These skills are for migration projects rather than everyday sessions:
 
 | Skill | What it does |
 |-------|-------------|
-| `migrating-dbt-core-to-v2` | Migrate dbt projects from <Constant name="core" /> to <Constant name="fusion_engine" /> |
+| `migrating-dbt-core-to-v2` | Migrate dbt projects from <Constant name="dbtv1" /> to <Constant name="dbtv2" /> |
 | `migrating-dbt-project-across-platforms` | Migrate dbt projects across data platforms |
 </SimpleTable>
 

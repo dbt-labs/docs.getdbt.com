@@ -1,8 +1,13 @@
 ---
 title: "Postgres configurations"
+sidebar_label: "Postgres"
 description: "Postgres Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "postgres-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Postgres" summary="incremental strategies, unlogged tables, indexes, and materialized views." />
 
 ## Incremental materialization strategies
 

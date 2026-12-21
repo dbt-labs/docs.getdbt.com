@@ -12,10 +12,11 @@ availability: platform_usage
 
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardTrialBilling from '/snippets/_wizard-trial-billing.md';
-import CopilotWizardDifferences from '/snippets/_copilot-wizard-diff.md';
 import WizardVideoCourse from '/snippets/_wizard-video-course.md';
+import WizardSummaryCatalogSearch from '/snippets/_wizard-summary-catalog-search.md';
+import WizardDebugFailedRuns from '/snippets/_wizard-debug-failed-runs.md';
 
-# About dbt Wizard in dbt platform <Lifecycle status="preview" />
+# About dbt Wizard in dbt platform <Lifecycle status="beta" />
 
 <IntroText>
 <Constant name="wizard" /> is dbt's AI agent in <Constant name="dbt_platform" />, helping teams investigate, change, validate, and ship trusted dbt work with warehouse-aware grounding.
@@ -33,9 +34,9 @@ AI features are being enabled by default. They're already on for new accounts an
 - **[Studio IDE](/docs/dbt-ai/wizard-ide):** Work with <Constant name="wizard" /> alongside the code editor, console, and file explorer.
 - **[Terminal (CLI)](/docs/dbt-ai/wizard-cli):** Use the same agent from your terminal, with or without a <Constant name="dbt_platform" /> account.
 - **[Wizard Desktop](/docs/dbt-ai/wizard-desktop):** A native app for building and validating data, with rich data visualizations, data diffs, and lineage rendered alongside the chat.
+- **[Catalog search](/docs/explore/explore-projects#wizard-summary):** Open the full <Constant name="catalog" /> search results page to see the **Wizard summary** based on your search. To follow up in <Constant name="wizard" />, select a topic under **Continue asking about**.
 
 You can teach <Constant name="wizard" /> your team's conventions with [skills](/docs/dbt-ai/wizard-platform-skills), hand off bigger jobs to [subagents](/docs/dbt-ai/wizard-platform-subagents), or connect your project to other AI tools with the [<Constant name="dbt_platform" /> MCP server](/docs/dbt-ai/wizard-platform-mcp).
-
 
 ## What you can do
 
@@ -43,9 +44,10 @@ You can teach <Constant name="wizard" /> your team's conventions with [skills](/
 - Generate documentation, semantic models, tests, and metrics
 - Build or refactor models from plain-language prompts
 - Review file changes as diffs before you save them
-- Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), either approving each file change or letting <Constant name="wizard" /> edit automatically
+- Run end-to-end tasks in [agent mode](/docs/dbt-ai/wizard-ide#agent-modes), from approving each file change to allowing <Constant name="wizard" /> edit files and run commands automatically without prompts.
 - Ask questions of production data in [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes), including [read-only users](/docs/platform/wizard-read-only-users) with no development access
 - Follow along in the wayfinder bar, which shows your current project and branch and guides you through Git tasks like committing files or creating a branch
+- [Debug job failures](#debug-job-failures) by clicking **Debug with Wizard** on a failed [run](/docs/deploy/run-visibility), or by asking in chat
 - Get consistent output from [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills), which encode dbt best practices out of the box
 
 For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases).
@@ -83,6 +85,16 @@ If <Constant name="wizard" /> isn't available, confirm that your plan is eligibl
 
 <WizardVideoCourse />
 
+## Debug job failures {#debug-job-failures}
+
+<WizardDebugFailedRuns />
+
+## Wizard summary in Catalog <Lifecycle status="preview" /> {#wizard-summary-in-catalog}
+
+<WizardSummaryCatalogSearch />
+
+For search filters and other Catalog search features, refer to [Discover data with Catalog](/docs/explore/explore-projects#search-resources).
+
 ## Trial and usage credits
 
 Every prompt you send to <Constant name="wizard" /> uses AI model tokens. What you pay for those tokens depends on your plan and whether you use a <Constant name="dbt" /> Labs-<Term id="managed" /> model or your own key. If you [bring your own key](/docs/platform/wizard-byok-platform), your AI provider bills you directly and your usage doesn't draw from your consumption pool.
@@ -97,14 +109,7 @@ To choose a provider or bring your own key, refer to [Manage AI features](/docs/
 
 <Constant name="dbt_platform" /> also has AI features that work separately from <Constant name="wizard" />:
 
-- [dbt Copilot](/docs/dbt-ai/copilot-overview) generates SQL, documentation, tests, and semantic models in one click in <Constant name="studio_ide" /> or <Constant name="insights" />.
-- The [dbt Support Assistant](/docs/dbt-support?version=2#ask-dbt-support-assistant) answers product questions and helps you open a ticket. Contact the [dbt Support team](mailto:support@getdbt.com) for more info.
-
-<Expandable alt_header="What's the difference between dbt Wizard and dbt Copilot?">
-
-<CopilotWizardDifferences />
-
-</Expandable>
+The [dbt Support Assistant](/docs/dbt-support?version=2#ask-dbt-support-assistant) answers product questions and helps you open a ticket. Contact the [dbt Support team](mailto:support@getdbt.com) for more info.
 
 ## Related docs
 

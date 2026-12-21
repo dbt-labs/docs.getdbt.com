@@ -235,7 +235,7 @@ There are a few things you need to know before you configure RBAC for SSO users:
 - New SSO users join any groups with the **Add all new users by default** option enabled. By default, the `Everyone` and `Member` groups have this option enabled. Disable this option across all groups for the best RBAC experience.
 - You must have the appropriate SSO groups configured in the group details SSO section. If the SSO group name does not match _exactly_, users will not be placed in the group correctly. 
   <Lightbox src="/img/docs/dbt-platform/dbt-platform-enterprise/access-control/sso-window-details.png" width="60%" title="The Group details SSO section with a group configured." />
-- dbt Labs recommends that your <Constant name="dbt" /> group names match the IdP group names.
+- dbt recommends that your <Constant name="dbt" /> group names match the IdP group names.
 
 Let's say you have a new employee being onboarded into your organization using [Okta](/docs/platform/manage-access/set-up-sso-okta) as the IdP and <Constant name="dbt" /> groups with SSO mappings. In this scenario, users are working on `The Big Project` and a new analyst named `Euclid Ean` is joining the group.
 
@@ -327,6 +327,8 @@ Yes. If a group has no [SSO mappings](#sso-mappings), it stays unmanaged &mdash;
 
 Add an SSO mapping to an unmanaged group and it becomes managed: from then on, <Constant name="dbt" /> adjusts membership at sign-in based on the user's IdP groups.
 
+SSO mappings apply per group, so you can mix mapped and manually managed groups in the same account. Any manual change to a mapped group is overridden the next time the user signs in.
+
 </Expandable>
 
 <Expandable alt_header="Can I configure a user's license type based on IdP attributes?">
@@ -345,7 +347,7 @@ Don't try to edit your own user, as this isn't allowed for security reasons. You
 
 Each <Constant name="dbt" /> plan has a base number of Developer and Read-Only licenses. You can add or remove licenses by modifying the number of users in your account settings. 
   - If you're on an Enterprise or Enterprise+ plan and have the correct [permissions](/docs/platform/manage-access/enterprise-permissions), you can add or remove developers by adjusting your developer user seat count in **Account settings** -> **Users**.
-  - If you're on a Starter plan and have the correct [permissions](/docs/platform/manage-access/self-service-permissions), you can add or remove developers by making two changes: adjust your developer user seat count AND your developer billing seat count in **Account settings** -> **Users** and then in **Account settings** -> **Billing**.
+  - If you're on a Starter plan and have the correct [permissions](/docs/platform/manage-access/self-service-permissions), you can add or remove developers by making two changes: invite or delete users in **Account settings** > **Users**, and change your billable seat count on **Billing details** in **Account settings** (under **Billing & Usage**, labeled **Billing** on some accounts, then **Overview** if it appears).
 
 For detailed steps, refer to [Users and licenses](/docs/platform/manage-access/seats-and-users#licenses).
 

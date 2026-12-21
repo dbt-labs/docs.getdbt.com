@@ -31,11 +31,13 @@ Behavior change flags go through three phases of development:
 2. **Mature (enabled by default):** The default value of the flag is switched to the new behavior by default. You can still preserve the old behavior, but you may see deprecation warnings.
 3. **Removed (generally enabled):** The old behavior is removed from the dbt codebase(s). Most flags are supported indefinitely, but there is no commitment to supporting them forever. If a flag is removed, there will be significant advance warning.
 
-### Introduced in <Constant name="core_v1" />
+In dbt v2, flag lifecycle changes follow the [prerelease stages](/docs/dbt-versions#prerelease-stages) of each minor version. New flags are introduced as opt-in by default. A flag's default can change to the new behavior only during an alpha prerelease, never during beta or release candidate. By the time a minor version reaches beta, its flag defaults are settled, so you have advance notice before general availability (GA).
 
-This table outlines which month of the **v1 Latest** release track in <Constant name="dbt" /> and which version of <Constant name="core" /> contains the behavior change's introduction (disabled by default) or maturity (enabled by default). Flags marked 2.0 in the **Removed** column are removed in dbt v2 and the new behavior is always enabled.
+### Introduced in <Constant name="dbtv1" />
 
-| Flag | **v1 Latest**: Intro | **v1 Latest**: Maturity | <Constant name="core" />: Intro | <Constant name="core" />: Maturity |  Removed |
+This table outlines which month of the **v1 Latest** release track in <Constant name="dbt" /> and which version of <Constant name="dbtv1" /> contains the behavior change's introduction (disabled by default) or maturity (enabled by default). Flags marked 2.0 in the **Removed** column are removed in dbt v2 and the new behavior is always enabled.
+
+| Flag | **v1 Latest**: Intro | **v1 Latest**: Maturity | <Constant name="dbtv1" />: Intro | <Constant name="dbtv1" />: Maturity |  Removed |
 |-----------------------------------------------------------------|------------------|---------------------|-----------------|--------------------|----|
 | [require_explicit_package_overrides_for_builtin_materializations](/reference/global-configs/behavior-flags/require_explicit_package_overrides_for_builtin_materializations) | 2024.04 | 2024.06 | 1.6.14, 1.7.14 | 1.8.0 | 2.0 |
 | [require_resource_names_without_spaces](/reference/global-configs/behavior-flags/require_resource_names_without_spaces) | 2024.05 | 2025.05 | 1.8.0 | 1.10.0 | 2.0 |
@@ -58,12 +60,13 @@ This table outlines which month of the **v1 Latest** release track in <Constant 
 | [allow_jinja_file_extensions](/reference/global-configs/behavior-flags/allow_jinja_file_extensions) | 2026.5 | - | 1.12.0 | - | - |
 | [latest_version_pointer_enabled_by_default](/reference/global-configs/behavior-flags/latest_version_pointer_enabled_by_default) | 2026.5 | - | 1.12.0 | - | - |
 
-### Introduced in <Constant name="fusion" /> {#introduced-in-dbt-v2}
+### Introduced in <Constant name="dbtv2" /> {#introduced-in-dbt-v2}
 
-The following flags are specific to <Constant name="fusion" /> and have no equivalent in <Constant name="core" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
+The following flags are specific to <Constant name="dbtv2" /> and have no equivalent in <Constant name="dbtv1" />. They are configured the same way — in the `flags:` block of `dbt_project.yml`.
 
 | Flag | Adapter | Default | Introduced | Becomes default |
 |---|---|---|---|---|
+| [use_v2_empty_sql_rewrite](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) | Snowflake, BigQuery, Databricks, Redshift, Apache Spark, DuckDB | `false` | 2.1.0b1 | Not yet set |
 | [require_resource_names_without_plus_prefix](/reference/global-configs/behavior-flags/require_resource_names_without_plus_prefix) | All | `false` | 2.0.0-preview.208 | Not yet set |
 | [use_catalogs_v2](/docs/build/iceberg/catalogs-yml?version=2#new-spec-recommended) | All | `true` | 2.0.0-preview.174 | 2.0.0 |
 | bigquery_noop_alter_relation_comment | BigQuery | `false` | 2.0.0-preview.124 | Not yet set |
@@ -91,7 +94,7 @@ This table outlines which version of the dbt adapter contains the behavior chang
 
 <Expandable alt_header="How do I implement behavior change flags in my project?" >
 
-The following example displays the current flags and their current default values in the latest <Constant name="dbt" /> and <Constant name="core" /> versions. To opt out of a specific behavior change, set the value of the flag to `false` in `dbt_project.yml`. You will continue to see warnings for legacy behaviors you've opted out of, until you either:
+The following example displays the current flags and their current default values in the latest <Constant name="dbt" /> and <Constant name="dbtv1" /> versions. To opt out of a specific behavior change, set the value of the flag to `false` in `dbt_project.yml`. You will continue to see warnings for legacy behaviors you've opted out of, until you either:
 
 - Resolve the issue (by switching the flag to `true`)
 - Silence the warnings using the `warn_error_options.silence` flag

@@ -25,10 +25,11 @@ Key:
 | Account-level permission | Account Admin | Billing admin | Cost Insights Admin | Cost Insights Viewer | Manage marketplace apps | Notification Manager | Project creator | Security admin | Account Viewer |
 |:-------------------------|:-------------:|:-------------:|:-------------------:|:--------------------:|:-----------------------:|:--------------------:|:---------------:|:--------------:|:------:|
 | Account settings<sup>*</sup>        | W             | -             | -                   | -                    | -                       | -                    | R               | R              | R      |
+| App integrations (OAuth) | W             | -             | -                   | -                    | -                       | R                    | W               | W              | R      |
 | Audit logs               | R             | -             | -                   | -                    | -                       | -                    | -               | R              | R      |
 | Auth provider            | W             | -             | -                   | -                    | -                       | -                    | -               | W              | R      |
 | Billing                  | W             | W             | -                   | -                    | -                       | -                    | -               | -              | R      |
-| Connections              | W             | -             | R<sup>**</sup>       | R                    | -                       | R                    | W               | -              | -      |
+| Connections              | W             | -             | R<sup>**</sup>       | R                    | -                       | R                    | W               | -              | R      |
 | Cost Insights            | R             | -             | R                   | R                    | -                       | -                    | R               | -              | R      |
 | Groups                   | W             | -             | -                   | -                    | -                       | -                    | R               | W              | R      |
 | Invitations              | W             | -             | -                   | -                    | -                       | -                    | W               | W              | R      |
@@ -40,11 +41,13 @@ Key:
 | Project (create)         | W             | -             | -                   | -                    | -                       | -                    | W               | -              | -      |
 | Public models            | R             | R             | -                   | -                    | -                       | -                    | R               | R              | R      |
 | Service tokens           | W             | -             | -                   | -                    | -                       | -                    | -               | R              | R      |
-| Webhooks                 | W             | -             | -                   | -                    | -                       | -                    | -               | -              | -      |
+| Webhooks<sup>***</sup>   | W             | -             | -                   | -                    | -                       | W                    | -               | R              | R      |
 
 <sup>*</sup>Permission sets with write (**W**) access to Account settings can modify account-level settings. The **Notification Manager** permission set has dedicated write access to **Job notifications** (Slack, Microsoft Teams, and email) without requiring full Account settings access.
 
 <sup>**</sup>**Cost Insights Admin** can edit [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials) and [Cost Insights](/docs/explore/set-up-cost-insights) settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
+
+<sup>***</sup>Read (**R**) access to **Webhooks** lets you view webhook subscriptions. Testing a webhook and viewing its deliveries require write (**W**) access.
 
 ::::note Credentials access
 Users can access the **Credentials** page under **Your profile** when they have `develop_access` or `user_credential_write` on at least one project.
@@ -85,6 +88,7 @@ Key:
 | Account-level permission | Admin | Analyst | Analyst read | Cost Insights Admin | Cost Insights Viewer | Database admin | Developer | Git Admin | Job admin | Job creator | Job runner | Job viewer | Metadata (Discovery API only) | Semantic Layer | Stakeholder/Read-Only | Team admin |
 |--------------------------|:-----:|:-------:|:------------:|:-------------------:|:--------------------:|:--------------:|:---------:|:---------:|:---------:|:-----------:|:----------:|:----------:|:-----------------------------:|:--------------:|:---------------------:|:----------:|
 | Account settings         |   R   |    -    |      R       |          -          |          -           |       R        |     -     |     R     |     -     |      -      |     -      |     -      |               -               |       -        |           R           |     R      |
+| App integrations (OAuth) |   R   |    R    |      -       |          -          |          -           |       R        |     R     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Auth provider            |   -   |    -    |      -       |          -          |          -           |       -        |     -     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Billing                  |   -   |    -    |      -       |          -          |          -           |       -        |     -     |     -     |     -     |      -      |     -      |     -      |               -               |       -        |           -           |     -      |
 | Connections              |   R   |    R    |      R       |    R<sup>*</sup>    |          R           |       R        |     R     |     R     |     R     |      R      |     -      |     -      |               -               |       R        |           R           |     R      |

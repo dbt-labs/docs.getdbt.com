@@ -12,7 +12,7 @@ All dbt projects should be managed in version control. Git branches should be cr
 
 :::info <Constant name="git" /> guide
 
-We've codified our best practices in <Constant name="git" />, in our [<Constant name="git" /> guide](https://github.com/dbt-labs/corp/blob/main/git-guide.md).
+If you host your dbt project on GitHub, the [GitHub flow guide](https://docs.github.com/en/get-started/using-github/github-flow) shows how to create a branch, open a pull request, and review changes before merging.
 
 :::
 
@@ -189,7 +189,7 @@ where created_at >= dateadd('day', -3, current_date)
 {% endif %}
 ```
 
-Another option is to use the [environment variable `DBT_CLOUD_INVOCATION_CONTEXT`](/docs/build/environment-variables#dbt-platform-context). This environment variable provides metadata about the execution context of dbt. The possible values are `prod`, `dev`, `staging`, and `ci`.
+Another option is to use the [environment variable `DBT_CLOUD_INVOCATION_CONTEXT`](/docs/environment-variables#dbt-platform-context). This environment variable provides metadata about the execution context of dbt. The possible values are `prod`, `dev`, `staging`, and `ci`.
 
 **Example usage**:
 

@@ -10,19 +10,19 @@ availability: local_all
 import WizardSupportedProviders from '/snippets/_wizard-supported-providers.md';
 import WizardFeedbackCallout from '/snippets/_wizard-feedback-callout.md';
 
-# Configure BYOK for <Constant name="wizard" /> <Lifecycle status="beta"/>
+# Configure BYOK for <Constant name="wizard" /> <Lifecycle status="public_preview"/>
 
 <IntroText>
-You can use the <Constant name="wizard" /> CLI with bring-your-own-key (BYOK), which means you supply your own credentials from a supported AI provider instead of using dbt Labs' infrastructure.
+You can use the <Constant name="wizard" /> CLI with bring-your-own-key (BYOK), which means you supply your own credentials from a supported AI provider instead of using dbt's infrastructure.
 </IntroText>
 
-The following BYOK instructions on this page apply to the CLI only. For <Constant name="dbt_platform" /> BYOK setup, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform). 
+The following BYOK instructions on this page apply to the CLI only. For <Constant name="wizard" /> Desktop, refer to [Configure BYOK in Wizard Desktop](/docs/dbt-ai/wizard-desktop-byok). For <Constant name="dbt_platform" /> BYOK setup, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
 
-If you'd rather skip that upkeep, the [dbt Labs-<Term id="managed" /> option](/docs/platform/manage-dbt-ai#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing).
+If you'd rather skip that upkeep, the [dbt <Term id="managed" /> option](/docs/platform/manage-dbt-ai#configure-ai-provider) is ready to use with no setup, and comes with [trial and monthly usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing).
 
 The "key" in BYOK is whatever credential your chosen provider uses to authenticate API requests &mdash; an API key for OpenAI or Anthropic, a bearer token for AWS Bedrock, or a token/PAT for Snowflake Cortex. When you configure a provider with that credential, <Constant name="wizard" /> calls the provider's API directly using it, so:
 
-- Usage costs appear on your provider account, not your dbt Labs account.
+- Usage costs appear on your provider account, not your dbt account.
 - Token costs are billed by whichever provider you choose.
 
 <WizardSupportedProviders defaultSurface="local" />
@@ -212,7 +212,7 @@ To persist provider credentials, use one of the following options:
 
 ## Choose an AI model
 
-<Constant name="wizard" /> CLI uses dbt Labs-managed models out of the box. You can switch to a BYOK model in the following ways:
+<Constant name="wizard" /> CLI uses dbt-managed models out of the box. You can switch to a BYOK model in the following ways:
 
 <SimpleTable>
 | Method | Description | Example |
@@ -246,7 +246,7 @@ To set a default Bedrock model, add the model ID to `~/.dbt/wizard/config.toml`:
 model = "BEDROCK_MODEL_ID"
 ```
 
-### Snowflake Cortex <Lifecycle status="preview"/>
+### Snowflake Cortex <Lifecycle status="beta"/>
 
 Snowflake Cortex BYOK support in the CLI is in preview. Availability and setup steps may change. Ensure your Snowflake account has the privileges required for Cortex large language model (LLM) functions. Refer to the [Snowflake Cortex documentation](https://docs.snowflake.com/en/user-guide/snowflake-cortex/overview).
 
@@ -294,7 +294,7 @@ To set a default Snowflake Cortex model, add the model ID to `~/.dbt/wizard/conf
 model = "SNOWFLAKE_CORTEX_MODEL_ID"
 ```
 
-### Databricks Unity AI Gateway <Lifecycle status="beta"/>
+### Databricks Unity AI Gateway <Lifecycle status="preview"/>
 
 <Constant name="wizard" /> connects to Databricks through the [Unity Catalog AI Gateway](https://docs.databricks.com/aws/en/ai-gateway/), so you bring your own models served from your Databricks workspace. Make sure the [serving endpoints](https://docs.databricks.com/en/machine-learning/model-serving/index.html) you plan to use are deployed and that your Databricks token has permission to query them.
 
