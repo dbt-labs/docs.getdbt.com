@@ -53,7 +53,7 @@ models:
 ```yml
 semantic_models:
   - name: orders
-     model: ref('orders')
+    model: ref('orders')
 ```
 
 </div>

@@ -161,7 +161,7 @@ select * from joined
 
 ```yml
 semantic_models:
-   - name: order_item
+    - name: order_item
       defaults:
          agg_time_dimension: ordered_at
       description: |
