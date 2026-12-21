@@ -14,6 +14,31 @@ import VersionContext from '../../stores/VersionContext'
 import pageVersionCheck from '../../utils/page-version-check';
 import categoryVersionCheck from '../../utils/category-version-check';
 
+const WEEKLY_SINGLE_TENANT_PATH = '/docs/dbt-versions/dbt-platform-release-notes-gen';
+const SINGLE_TENANT_2025_DOC_ID = 'docs/dbt-versions/2025-single-tenant-release-notes';
+
+// Both single-tenant pages are unlisted. Docusaurus hides an unlisted child
+// unless that child is the current page, which also hides the nest. When the
+// weekly page is open, show the 2025 child so the nest is visible to someone
+// who already has the weekly link.
+function showSingleTenantArchiveOnWeeklyPage(item, activePath) {
+  if (item.type !== 'category' || !activePath) {
+    return item;
+  }
+  const path = activePath.split('?')[0].replace(/\/$/, '');
+  if (path !== WEEKLY_SINGLE_TENANT_PATH) {
+    return item;
+  }
+  return {
+    ...item,
+    items: item.items.map((child) =>
+      child.type === 'link' && child.docId === SINGLE_TENANT_2025_DOC_ID
+        ? {...child, unlisted: false}
+        : child,
+    ),
+  };
+}
+
 export default function DocSidebarItem({item, ...props}) {
 
   // dbt Custom
@@ -34,13 +59,15 @@ export default function DocSidebarItem({item, ...props}) {
       return null
   }
 
-  switch (item.type) {
+  const sidebarItem = showSingleTenantArchiveOnWeeklyPage(item, props.activePath);
+
+  switch (sidebarItem.type) {
     case 'category':
-      return <DocSidebarItemCategory item={item} {...props} />;
+      return <DocSidebarItemCategory item={sidebarItem} {...props} />;
     case 'html':
-      return <DocSidebarItemHtml item={item} {...props} />;
+      return <DocSidebarItemHtml item={sidebarItem} {...props} />;
     case 'link':
     default:
-      return <DocSidebarItemLink item={item} {...props} />;
+      return <DocSidebarItemLink item={sidebarItem} {...props} />;
   }
 }
