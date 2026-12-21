@@ -15,7 +15,7 @@ import CoreVersionDeprecation from '/snippets/_core-version-deprecation-callout.
 ### Resources
 
 - [Changelog](https://github.com/dbt-labs/dbt/blob/1.4.latest/CHANGELOG.md)
-- [<Constant name="core" /> CLI Installation guide](/docs/local/install-dbt)
+- [<Constant name="dbtv1" /> CLI Installation guide](/docs/local/install-dbt)
 - [Cloud upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 
 **Final release:** January 25, 2023
@@ -45,7 +45,7 @@ The high-level changes are:
 - Add support for Incremental Predicates (if applicable)
 - Make use of new adapter-zone tests
 
-For more detailed information and to ask any questions, please visit [<Constant name="core" />/discussions/6624](https://github.com/dbt-labs/dbt/discussions/6624).
+For more detailed information and to ask any questions, please visit [<Constant name="dbtv1" />/discussions/6624](https://github.com/dbt-labs/dbt/discussions/6624).
 
 ## New and changed documentation
 
