@@ -343,11 +343,12 @@ The full list lives in website/release-note-areas.json.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-october-2026}
 
-- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
+- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
 - **New:** Admins can now set the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. 
 Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 - **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
 - **New:** You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
+- **Enhancement:** ID parameters and ID fields in the [Administrative API](/docs/dbt-apis/admin-api) v2 and v3 OpenAPI specs now use `format: int64`. If you generate a client from those specs, regenerate it so ID values use a 64-bit integer type.
 - **Enhancement:** **Longer email verification window**: Email verification short codes now expire after 10 minutes instead of 5, giving you more time to complete account verification.
 - **Enhancement:** You can now sort columns, search by connection name, and filter by connection type, credentials, and connection method (private link or OAuth).
 - **Enhancement:** The GET, POST, and PATCH endpoints for Microsoft Entra applications now return `client_id` and `tenant_id` in their responses, giving you visibility into your Azure DevOps (ADO) integration configuration.
@@ -429,6 +430,7 @@ Admins can check their settings and update the default as needed. This is availa
 - **Enhancement:** When a GitLab host is unreachable, affected API endpoints now return HTTP 503 with the message "GitLab is unavailable, please try again." instead of an unclear failure. This applies when you create a repository or list GitLab groups.
 - **Fix:** Cross-account write attempts now return HTTP 403 Forbidden instead of a generic 500 Internal Server Error, so you get a clear rejection when the account doesn't match.
 - **Fix:** The error for a missing Azure DevOps account link now shows the correct message: "Missing Azure user; link your Azure DevOps account in your personal profile."
+- **Fix:** An OAuth client registration request with a malformed body, like a JSON array instead of an object, now returns `HTTP 400 Bad Request`. It used to return an `HTTP 500 Internal Server Error`.
 - **Behavior change:** Creating accounts using `POST /api/v2/accounts/` is now blocked for service tokens, account-scoped personal access tokens (PATs), and OAuth access tokens. Service tokens and account-scoped user API tokens receive HTTP 400; OAuth access tokens receive HTTP 403, with explicit error messages in each case.
 
 #### Cost Insights {#cost-insights-september-2026}
