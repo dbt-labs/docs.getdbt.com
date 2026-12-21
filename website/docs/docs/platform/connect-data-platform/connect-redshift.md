@@ -12,9 +12,9 @@ availability:
  
 <Constant name="dbt_platform" /> supports connecting to Redshift. 
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
-import FusionRedshiftWarehousePerms from '/snippets/_fusion-warehouse-permissions-redshift.md';
+import FusionRedshiftWarehousePerms from '/snippets/_v2-warehouse-permissions-redshift.md';
 
 <FusionRedshiftWarehousePerms />
 
@@ -60,7 +60,7 @@ You will need to create an IAM User, generate an [access key](https://docs.aws.a
 | Profile field | Example | Description |
 | ------------- | ------- | ------------ |
 | `method` |IAM| use IAM to authenticate via IAM User authentication |
-| `cluster_id` | CLUSTER_ID| Required for IAM authentication only for provisoned cluster, not for Serverless |
+| `cluster_id` | CLUSTER_ID| Required for IAM authentication only for provisioned cluster, not for Serverless |
 | `user`   | username | User querying the database, ignored for Serverless (but still required) |
 | `region`  | us-east-1 | Region of your Redshift instance | 
 | `access_key_id` | ACCESS_KEY_ID | IAM user [access key id](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey) |
@@ -71,7 +71,7 @@ You will need to create an IAM User, generate an [access key](https://docs.aws.a
 
 #### Example Extended Attributes for IAM User on Redshift Serverless
 
-To avoid pasting secrets in extended attributes, leverage [environment variables](/docs/build/environment-variables#handling-secrets):
+To avoid pasting secrets in extended attributes, leverage [environment variables](/docs/environment-variables#handling-secrets):
 
 <File name='~/.dbt/profiles.yml'>
 
@@ -85,7 +85,7 @@ secret_access_key: '{{ env_var(''DBT_ENV_SECRET_ACCESS_KEY'') }}'
 
 </File>
 
-Both `DBT_ENV_ACCESS_KEY_ID` and `DBT_ENV_SECRET_ACCESS_KEY` will need [to be assigned](/docs/build/environment-variables) for every environment leveraging extended attributes as such.
+Both `DBT_ENV_ACCESS_KEY_ID` and `DBT_ENV_SECRET_ACCESS_KEY` will need [to be assigned](/docs/environment-variables) for every environment leveraging extended attributes as such.
 
 ### Connecting using an SSH Tunnel
 

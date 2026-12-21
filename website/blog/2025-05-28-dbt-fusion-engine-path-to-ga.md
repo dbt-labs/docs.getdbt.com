@@ -2,7 +2,7 @@
 title: "Path to GA: How the dbt Fusion engine rolls out from beta to production"
 description: "We're moving quickly to enable as many teams as possible to start using the new dbt Fusion engine. Check out our roadmap and learn how to follow our progress."
 slug: dbt-fusion-engine-path-to-ga
-image: /img/blog/2025-05-28-dbt-fusion-engine-path-to-ga/indicative-timeline.png
+image: /img/blog/2025-05-28-dbt-v2-engine-path-to-ga/indicative-timeline.png
 authors: [jeremy_cohen, joel_labes]
 tags: [data ecosystem]
 hide_table_of_contents: false
@@ -33,7 +33,7 @@ The most popular dbt Labs packages (`dbt_utils`, `audit_helper`, `dbt_external_t
 
 So when is Fusion going to be GA? We're targeting later this year for full feature parity, but we're also hoping to approach it asymptotically — meaning that many existing dbt users ca start adopting Fusion much sooner.
 
-During the beta period, you may run into unanticipated (and anticipated) issues when trying to run your project on Fusion. Please share any issues in the [dbt-fusion](https://github.com/dbt-labs/dbt-fusion) repository or on Slack in [#dbt-fusion-engine](https://getdbt.slack.com/archives/C088YCAB6GH), and we'll do our best to to unblock you.
+During the beta period, you may run into unanticipated (and anticipated) issues when trying to run your project on Fusion. Please share any issues in the [dbt-fusion](https://github.com/dbt-labs/dbt-fusion) repository or on Slack in [#dbt-fusion-engine](https://getdbt.slack.com/archives/C088YCAB6GH), and we'll do our best to unblock you.
 
 ## Can I use Fusion for my dbt project today?
 
@@ -78,7 +78,7 @@ The short answer: Fusion's new adapter format could be extended to support commu
 
 The longer answer: Fusion now downloads necessary drivers (part of the adapter stack) on-demand. This dynamic linking requires the drivers to be signed by dbt Labs, meaning that we need to have a system in place to review contributions of new drivers and ensure their security.
 
-In the meantime, if you want to migrate a supported project to the dbt Fusion engine but have a dependency on another project using a custom adapter, you can use a [Hybrid project](/docs/deploy/hybrid-setup) to have <Constant name="core" /> execute the unsupported part of the pipeline and then publish artifacts for downstream projects to consume.
+In the meantime, if you want to migrate a supported project to the dbt Fusion engine but have a dependency on another project using a custom adapter, you can use a [Hybrid project](/docs/deploy/hybrid-setup) to have <Constant name="dbtv1" /> execute the unsupported part of the pipeline and then publish artifacts for downstream projects to consume.
 
 ## Requirement for GA: Feature coverage
 
@@ -125,7 +125,7 @@ It's worth noting that *resolution* doesn't necessarily mean identical behaviour
 
 Here's a point-in-time snapshot of how we expect to tackle the known remaining work. Please refer to the [repository's issues page](https://github.com/dbt-labs/dbt-fusion/issues) as the source of truth:
 
-<Lightbox src="/img/blog/2025-05-28-dbt-fusion-engine-path-to-ga/indicative-timeline.png" title="An indication of the dbt Fusion engine's path to GA" width="100%" />
+<Lightbox src="/img/blog/2025-05-28-dbt-v2-engine-path-to-ga/indicative-timeline.png" title="An indication of the dbt Fusion engine's path to GA" width="100%" />
 
 ### Surprise unimplemented features
 

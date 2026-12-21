@@ -25,7 +25,7 @@ Remote MCP is a good fit when:
 - You need <Constant name="semantic_layer"/>, Administrative, and Discovery APIs access without a local dbt project.
 
 :::info Self-hosted development requires self-hosted MCP
-Self-hosted development and agentic workflows (for example, running dbt commands like `dbt run` or `dbt build` from your AI assistant) require the **self-hosted** MCP server. Remote MCP does not support the self-hosted <Constant name="core" /> or <Constant name="fusion" /> CLI or local project access. Use [Connect to <Constant name="dbt_platform"/>](/docs/dbt-ai/mcp-quickstart-oauth) or [Run self-hosted dbt](/docs/dbt-ai/mcp-quickstart-cli) for those workflows.
+Self-hosted development and agentic workflows (for example, running dbt commands like `dbt run` or `dbt build` from your AI assistant) require the **self-hosted** MCP server. Remote MCP does not support the self-hosted <Constant name="dbtv1" /> or <Constant name="dbtv2" /> CLI or local project access. Use [Connect to <Constant name="dbt_platform"/>](/docs/dbt-ai/mcp-quickstart-oauth) or [Run self-hosted dbt](/docs/dbt-ai/mcp-quickstart-cli) for those workflows.
 :::
 
 ## Set up remote MCP
@@ -50,11 +50,15 @@ Obtain the following information from <Constant name="dbt_platform"/>:
 <SimpleTable>
 | Type | Info | 
 | ---- | ---- |
-| **[OAuth (remote)](/docs/dbt-ai/setup-remote-mcp#oauth-remote-mcp)** |  No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`. <br /><br /> Available in public beta for Starter, Enterprise, and Enterprise+ accounts. |
+| **[OAuth (remote)](/docs/dbt-ai/setup-remote-mcp#oauth-remote-mcp)** |  No API tokens in your client config. Requires an OAuth-capable MCP client. Supports `execute_sql`. <br /><br /> Available for Starter, Enterprise, and Enterprise+ accounts. |
 | **Token-based** | PAT or service token in the `Authorization` header. Works with any client and is required for shared/CI setups. For `execute_sql`, you must use a PAT (service tokens do not work). |
 </SimpleTable>
 
 <MCPRemoteOauthBetaCallout />
+
+:::tip Read-only users
+Read-only users can query metrics through remote MCP using a shared [analytics credential](/docs/platform/wizard-read-only-users#set-up-analytics-credentials) without having to log in to <Constant name="dbt_platform"/> to set up their own warehouse credentials. Refer to [Read-only users and warehouse credentials](/docs/dbt-ai/setup-remote-mcp#read-only-users-and-warehouse-credentials).
+:::
 
 ### 4. Get your MCP URL and IDs
 
@@ -143,7 +147,7 @@ Add this to `mcp.json` (run **MCP: Open Workspace Folder MCP Configuration** fro
 Set the server `url` to `https://YOUR_DBT_HOST_URL/api/ai/v1/mcp/` and add the required headers:
 
 - **Required:** `Authorization` (value `Token YOUR_TOKEN` or `Bearer YOUR_TOKEN`), `x-dbt-prod-environment-id`
-- **For `execute_sql` with token-based auth or <Constant name="fusion" /> tools:** Also add `x-dbt-dev-environment-id` and `x-dbt-user-id`
+- **For `execute_sql` with token-based auth or <Constant name="dbtv2" /> tools:** Also add `x-dbt-dev-environment-id` and `x-dbt-user-id`
 - Use numeric IDs in headers, not full URLs copied from your browser.
 
 <Tabs groupId="client">

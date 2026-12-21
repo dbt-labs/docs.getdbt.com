@@ -15,10 +15,7 @@ snapshot-paths: [directorypath]
 
 Optionally specify a custom list of directories where [snapshots](/docs/build/snapshots) are located. 
 
-<VersionBlock firstVersion="1.9">
 In <Constant name="dbt" /> v1.9+, you can co-locate your snapshots with models if they are [defined using the latest YAML syntax](/docs/build/snapshots). 
-</VersionBlock>
-
 
 ## Default
 By default, dbt will search for snapshots in the `snapshots` directory. For example, `snapshot-paths: ["snapshots"]`. 

@@ -36,12 +36,12 @@ For full installation instructions, including adapter-specific setup, refer to [
 <VersionBlock lastVersion="1.99">
 
 :::tip Ready for the current version?
-v2 is the current generation of dbt and the recommended choice for most users &mdash; it's faster, adds richer developer tooling, and is free to use with <Constant name="fusion" />. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
+v2 is the current generation of dbt and the recommended choice for most users &mdash; it's faster, adds richer developer tooling, and is free to use with <Constant name="dbtv2" />. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 :::
 
-## Install <Constant name="core_v1" />
+## Install <Constant name="dbtv1" />
 
-<Constant name="core_v1" /> is the Python-based distribution and remains maintained. For full installation instructions, refer to [Install dbt](/docs/local/install-dbt?version=1.0).
+<Constant name="dbtv1" /> is the Python-based distribution and remains maintained. For full installation instructions, refer to [Install dbt](/docs/local/install-dbt?version=1.0).
 
 </VersionBlock>
 
@@ -51,13 +51,13 @@ The [dbt VS Code extension](/docs/about-dbt-extension) lets you develop dbt proj
 
 ## dbt Wizard
 
-[<Constant name="wizard" />](/docs/dbt-ai/wizard-quickstart) is a natural next step for local dbt development. It works with <Constant name="dbt" /> and adds an AI agent that understands your full project through dbt's [native metadata engine](/docs/dbt-ai/about-dbt-ai), a structured index of your [lineage](/docs/explore/explore-projects), model health, test coverage, and semantic definitions.
+[<Constant name="wizard" />](/docs/platform/wizard-overview#get-started) is a natural next step for local dbt development. It works with <Constant name="dbt" /> and adds an AI agent that understands your full project through the [dbt Information Schema](/docs/build/dbt-information-schema), a structured view of your [lineage](/docs/explore/explore-projects), model health, test coverage, and semantic definitions.
 
 - **Build and refactor from natural language:** Describe the change, get a reviewable diff, approve before anything is written.
 - **Validate in a tight loop:** Every proposed change compiles and runs against your warehouse, catching issues before production.
 - **Navigate with full project context:** Traverse the [DAG](/docs/explore/explore-projects), surface downstream impact, and keep tests and YAML in sync as models evolve.
 
-For data practitioners, <Constant name="wizard" /> adds an AI layer that knows your project, not just your code. Refer to the [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
+For data practitioners, <Constant name="wizard" /> adds an AI layer that knows your project, not just your code. Refer to the [dbt Wizard overview](/docs/platform/wizard-overview#get-started) to get started.
 
 ## dbt MCP server
 

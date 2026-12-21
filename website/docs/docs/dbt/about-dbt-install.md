@@ -6,8 +6,8 @@ id: about-dbt-install
 
 # About self-hosted dbt v2 installation
 
-import FusionLifecycle from '/snippets/_fusion-lifecycle-callout.md'
-import FusionPrereqs from '/snippets/_fusion-prereqs.md';
+import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md'
+import FusionPrereqs from '/snippets/_v2-prereqs.md';
 
 <FusionLifecycle />
 
@@ -15,7 +15,7 @@ import FusionPrereqs from '/snippets/_fusion-prereqs.md';
 
 ## Getting started
 
-If you're ready to get started, choose one of the following options. To learn more about which tool is best for you, see the [v2 availability](/docs/dbt/dbt-availability) page.
+If you're ready to get started, choose one of the following options. To learn more about which tool is best for you, see the [v2 availability](/docs/dbt/supported-features) page.
 
 <div className="grid--3-col">
 

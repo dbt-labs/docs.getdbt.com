@@ -90,7 +90,7 @@ You can send dbt job [notification emails](#configure-email-notifications) direc
 ## Slack notifications (user) {#slack-notifications}
 You can receive Slack alerts about jobs by setting up the Slack integration and then configuring the <Constant name="dbt" /> Slack notification settings. <Constant name="dbt" /> integrates with Slack via OAuth to ensure secure authentication.
 
-This is the current Slack integration available for all users and set at the user level, not to be confused with the [Slack notifications at the account level](#slack-notifications-account) feature.
+This Slack integration is set at the user level, not to be confused with the [Slack notifications at the account level](#slack-notifications-account) feature.
 
 :::note 
 Virtual Private Cloud (VPC) admins must [contact support](mailto:support@getdbt.com) to complete the Slack integration.
@@ -171,17 +171,14 @@ IT licenses can receive job notifications but can't [configure them](/docs/platf
 
 ### Set up the Slack integration
 
-The account-level Slack integration uses the official <Constant name="dbt_platform" /> Slack app, which is separate from the [user-linked Slack integration](#slack-notifications). 
+The account-level Slack integration uses the official [<Constant name="dbt_platform" /> Slack app](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform), which is separate from the [user-linked Slack integration](#slack-notifications). 
 
-To use Slack notifications, you must unlink the old Slack app and then connect the new official app: 
-
-1. Go to **Account settings** > **Integrations** > **OAuth**.
-2. Click the **X** icon next to Slack and select **Unlink**.
-3. In the same OAuth section, click **Link** to connect the official Slack app.
-
-Until you do this, the account-level Slack option will not appear.
-
+1. In **Account settings**, open **Integrations**.
+2. In the **OAuth** section, click **Link** next to Slack. If Slack is marked **Legacy**, follow the [migration steps](#migrating-legacy-slack-notification-settings).
     <Lightbox src="/img/docs/dbt-platform/Link-your-Slack-Profile.png" width="85%" title="Link for the Slack app"/>
+3. In Slack, choose your workspace, review the permissions, and click **Allow**.
+4. When you return to **Integrations**, confirm that Slack shows your workspace name.
+
 
 ### Logged in to Slack
 
@@ -217,6 +214,8 @@ That's it! Your Slack channel is now set up to receive dbt job notifications at 
 
 ### Migrating legacy Slack notification settings
 
+If Slack is marked **Legacy** in **Account settings** > **Integrations** > **OAuth**, confirm that your Slack admin can approve the account-level app. Click the **X** icon next to the legacy connection, select **Unlink**, and then [connect the account-level app](#set-up-the-slack-integration-1).
+
 If you previously configured Slack notifications with the legacy integration, you may see a migration banner on the **Slack notifications** page.
 
 <Lightbox src="/img/docs/deploy/migrating-legacy-slack-notifications.png" width="100%" title="Example of the Slack migration banner"/>
@@ -226,8 +225,6 @@ The banner appears when all of the following are true:
 - You have notification settings from a previous Slack integration.
 - Your account is connected to the <Constant name="dbt_platform" /> app.
 - You have not yet configured Slack notifications with the <Constant name="dbt_platform" /> app.
-
-Before migrating, you must unlink the legacy Slack integration and link the <Constant name="dbt_platform" /> app. Unlinking the legacy integration is a manual step, and only one Slack app can be linked at a time.
 
 :::info
 The <Constant name="dbt_platform" /> Slack app sends job notifications to _public_ only channels in your workspace. Private channels aren't supported.
@@ -312,6 +309,21 @@ dbt will now add the **dbt-cloud-integration app** to your Microsoft Entra tenan
   - `ChannelMessage.Send`
   - `ChannelMessage.Read.All`
   - `Channel.ReadBasic.All`
+
+:::info
+The `dbt-cloud-integration` app is a multi-tenant Microsoft Entra app that dbt already owns. You don't need to pre-register anything in your tenant. Approving the consent prompt during **Link** registers the app as an Enterprise Application in your tenant. This follows the same pattern as other multi-tenant SaaS apps, for example Slack or Zoom.
+:::
+
+### Troubleshooting the Teams link
+
+If the **Link** flow fails with `AADSTS90094: Admin consent is required`, your Microsoft Entra tenant restricts user consent for third-party apps.
+
+To resolve this, have an Entra admin (Cloud Application Administrator or Global Administrator) do one of the following:
+
+- Complete the **Link** step themselves and approve the consent prompt.
+- Grant admin consent for the `dbt-cloud-integration` app from **Enterprise applications** in the Entra admin center.
+
+After admin consent is granted, retry the **Link** flow in <Constant name="dbt_platform" />. For more information, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/answers/questions/5637987/corporate-account-apps-registration-error-aadsts90).
 
 ### Configure Teams notifications
 

@@ -1,8 +1,8 @@
 ---
 title: "Migrate off legacy dbt versions"
 id: migrate-off-legacy-dbt-versions
-description: "A quickstart for moving environments and jobs off legacy dbt versions to a dbt v1 release track."
-hoverSnippet: "Move your environments and jobs off legacy dbt versions to a release track."
+description: "Use the Legacy dbt versions dashboard to move environments and jobs off legacy dbt versions to the dbt v1 Latest release track."
+hoverSnippet: "Move your environments and jobs off legacy dbt versions to the v1 Latest release track."
 icon: 'guides'
 hide_table_of_contents: true
 tags: ['Migration', 'dbt v1', 'dbt platform', 'Upgrade']
@@ -10,89 +10,144 @@ keywords: ['legacy dbt version', 'release track', 'migrate dbt version', 'upgrad
 level: 'Beginner'
 ---
 
-Legacy <Constant name="dbt" /> versions v1.3–v1.7 are being deprecated on <Constant name="legacy_deprecation_date" />. To keep your work running and supported, move your environments and jobs to a [<Constant name="core" /> release track](/docs/dbt-versions/dbt-release-tracks) now. A release track keeps you on a supported version automatically and prepares your project for [<Constant name="fusion_engine" />](/docs/introduction) later.
+Legacy <Constant name="dbt" /> versions v1.3–v1.7 are being deprecated on <Constant name="legacy_deprecation_date" />. To keep your work running and supported, move your environments and jobs to the **v1 Latest** [<Constant name="dbt" /> release track](/docs/dbt-versions/dbt-release-tracks) now. A release track keeps you on a supported version automatically.
 
-:::info The single-hop path
+:::info Migrating to v1 Latest
 
-Move to a <Constant name="core" /> release track now; move to <Constant name="fusion" /> later. Migrating first to a supported release track lowers your migration risk and gets you on a supported version faster.
+This guide and the **Legacy dbt versions** dashboard migrate you to the **v1 Latest** release track only. The tooling doesn't support migrating directly to <Constant name="dbtv2" />. If you want to move to v2, you can do so yourself after you finish this migration. Refer to [Upgrading to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2).
 
 :::
 
 Your project code, connections, and history stay accessible throughout.
 
-## Identify projects using legacy versions
+The fastest way to migrate is the **Legacy dbt versions** dashboard in your account settings. It inventories every project, environment, and job on a legacy version, and lets you upgrade code with <Constant name="wizard" /> and upgrade environments and jobs from one place. This guide walks through that workflow. Manual upgrade alternatives are at the end of the guide.
 
-What you migrate is driven by a job's effective version: the version pinned on the job if one is set, otherwise the version its environment inherits.
+## Legacy dbt versions dashboard
 
-1. Navigate to **Orchestration** > **Environments** and note any environment whose **dbt version** is v1.3–v1.7. The current version is displayed below the environment name. 
-2. Open the jobs in your supported environments and check for any job with a **version override** pinned to v1.3–v1.7.
+1. In your **Account settings**, click **Legacy dbt versions**. You need permission to manage the account's projects and environments.
+2. Review **At a glance**. Each tile (**Projects**, **Environments**, and **Jobs**) shows how many are **Supported** (on a currently supported release track) and how many are **Unsupported** (on a legacy version, v1.3–v1.7). The tiles are informational only.
 
-Find the row that matches each environment, then follow the linked steps.
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/legacy-versions-dashboard.png" width="90%" title="The Legacy dbt versions dashboard" />
 
-| Environment version | Job version | What you do |
-|---------------------|-------------|-------------|
-| Legacy (v1.3–v1.7) | Inherits from environment, or pinned to a legacy version | [Migrate the environment to a release track](#migrate-an-environment-to-a-release-track) |
-| Legacy (v1.3–v1.7) | At least one job pinned to a supported version | [Migrate the environment to a release track](#migrate-an-environment-to-a-release-track); the supported jobs are retained |
-| Supported | One or more jobs pinned to a legacy version | [Update the job's version](#update-a-jobs-version); the environment is untouched |
-| Legacy and **dormant** (unused 12+ months) | — | [Delete the environment](#delete-a-dormant-environment), or migrate it if you still need it |
+3. Scroll to **Projects and environments**. Each project is listed with its environments, and each environment shows:
+   - **dbt version**: the version it's currently on.
+   - **Jobs**: the number of unsupported jobs over the total number of jobs.
+   - **Last runs**: the date and time of the most recent job run, or **No runs recorded**.
 
-If you don't migrate a legacy environment or clear a legacy job, it's cleaned up when legacy versions are retired: a legacy environment (and its jobs) is deleted, a legacy environment that already has a job on a supported version is **updated** with only the legacy jobs removed, and a supported environment with legacy-pinned jobs keeps the environment and loses **only those jobs**.
+   The **All environments** tab lists everything still on a legacy version. The **Upgraded** tab lists environments with an active trial, which you can revert or make permanent.
+
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/projects-and-environments.png" width="90%" title="Projects and environments on legacy versions" />
+
+4. Use the following table to decide what to do with each environment.
+
+If you don't upgrade a legacy environment or clear a legacy job, it's cleaned up when legacy versions are retired on <Constant name="legacy_deprecation_date" />: a legacy environment (and its jobs) is deleted, a legacy environment that already has a job on a supported version is **updated** with only the legacy jobs removed, and a supported environment with legacy-pinned jobs keeps the environment and loses **only those jobs**.
+
+
+| Environment | Jobs | What you do |
+|-------------|------|-------------|
+| Legacy (v1.3–v1.7) | Inherit the environment's version or are pinned to a legacy version | [Upgrade the project's code](/guides/migrate-off-legacy-dbt-versions?step=3&version=2), then [upgrade the environment](/guides/migrate-off-legacy-dbt-versions?step=4&version=2) |
+| Supported | One or more jobs pinned to a legacy version | [Update the jobs](/guides/migrate-off-legacy-dbt-versions?step=5&version=2) from **View jobs** |
+| Legacy and **dormant** (unused 12+ months) | — | [Delete the environment](/guides/migrate-off-legacy-dbt-versions?step=2&version=2), or upgrade it if you still need it |
 
 ## Delete a dormant environment
 
-Before you migrate a project off a deprecated version, consider whether it's needed at all. If a legacy environment has been dormant for a year or more, you probably no longer need it, so delete it.
+Before you migrate a project off a deprecated version, consider whether it's needed at all. If a legacy environment has been dormant for a year or more (the **Last runs** column shows **No runs recorded** or an old date), you probably no longer need it, so delete it. The dashboard doesn't delete environments, so do this from the environment's settings.
 
 import DeleteEnvironment from '/snippets/_delete-environment.md';
 
 <DeleteEnvironment />
 
-## Migrate an environment to a release track
+## Upgrade a project's code with dbt Wizard
 
-Start with a development or test environment. Moving it to a release track first lets you find and fix any compatibility issues in your project before you touch your other environments.
+Upgrading a release track can surface deprecation warnings and incompatibilities that weren't visible on your legacy version. Fix these in your project code before you upgrade the project's environments.
 
-1. Navigate to the Settings page of the environment, then click **Edit**.
-2. Click the **dbt version** dropdown and select a [release track](/docs/dbt-versions/dbt-release-tracks) (**v1 Latest** is recommended).
-3. Save your changes.
+On the dashboard, each project has an **Upgrade with dbt Wizard** button. <Constant name="wizard" /> understands your project's lineage, tests, contracts, and run results, so it can resolve the deprecations and compatibility issues that a script alone can't. For more information, refer to [About dbt Wizard](/docs/platform/wizard-overview).
 
-You can also set the version through the [Admin API](/docs/dbt-apis/admin-api) or Terraform. Refer to [Upgrade versions in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version) for the full walkthrough.
+1. On the **Legacy dbt versions** dashboard, find the project and click **Upgrade with dbt Wizard**.
+2. Read the confirmation window, which explains how the migration runs:
+   - <Constant name="studio_ide" /> is pinned to the **Latest** release track for the project, so checks like `dbt parse` test your changes against the release track rather than the legacy version you're leaving. If <Constant name="studio_ide" /> is open for the project, it restarts. Saved files are preserved, but anything in progress is lost, including a running dbt command, unsaved editor changes, and the current <Constant name="wizard" /> conversation.
+   - <Constant name="wizard" /> loads any skills in your project (`SKILL.md` files under a `skills/` folder). A project skill with the same name as a built-in one replaces it, which can change how the migration runs. Consider removing or renaming custom skills first.
+   - <Constant name="wizard" /> works on a new branch and leaves the changes uncommitted for you to review. It doesn't change your environments or jobs.
 
-Once the environment is on the new version, fix any compatibility issues it surfaces before you migrate the rest of your environments and jobs.
+   <Constant name="wizard" /> migrates your project code to the v1 **Latest** release track.
+   
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/wizard-upgrade-confirmation.png" width="60%" title="The dbt Wizard migration confirmation" />
 
-## Fix compatibility issues in your project
+3. Click **Start migration**.
+4. Review the changes <Constant name="wizard" /> made. Treat them like any other contributor's: review the diff, run your CI checks, then commit and merge.
 
-Moving to a release track can surface deprecation warnings that weren't visible on your legacy version. Resolve these in your project code before you migrate your remaining environments, either by hand or with autofix.
+For better results, ask <Constant name="wizard" /> to triage deprecations by type before it edits, to check upstream and downstream impact for macros and packages that many models depend on, and to compile and build the affected models after each batch of fixes. Ask it to summarize what changed and why so reviewers can follow along in your pull request.
 
-### Autofix (recommended) {#autofix}
+Once the migration is merged, [upgrade the project's environments](#upgrade-environments).
 
-Autofix runs the [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) script to resolve many deprecation warnings for you. It's available from both the Studio IDE and the VS Code extension.
+## Upgrade environments {#upgrade-environments}
 
-#### Studio IDE
+Start with development or test environments. Moving them to a release track first lets you find any remaining issues before you touch production. The upgrade has two stages. First, you start a trial, in which your jobs run on **v1 Latest** and you can revert the change. Then, after you verify that your jobs run successfully, you [make the upgrade permanent](#make-the-upgrade-permanent).
 
-1. Open the environment in the [Studio IDE](/docs/platform/studio-ide/develop-in-studio).
-2. Select **[Check & fix deprecations](/docs/platform/studio-ide/autofix-deprecations)** from the IDE's three-dot menu to find and resolve deprecation warnings.
-3. Click **Commit and sync** to commit the changes to your project repository.
+### Start a trial
 
-#### dbt VS Code extension
+1. On the **Legacy dbt versions** dashboard, find the environment and click **Start trial**. To start a trial for several environments at once, select the checkboxes next to the environments (or a whole project) and click **Start trial** above the list.
+2. Read the confirmation window and click **Start trial**. The trial period is when your jobs run on **v1 Latest**. You can revert the trial. Starting a trial:
+   - Moves the environment to the **v1 Latest** release track. Eligible runs use **v1 Latest**, including jobs explicitly pinned below v1.8. Job pins on supported versions and explicit per-run version overrides keep priority.
+   - Takes effect on each job's next run. It doesn't start runs, unpause jobs, or verify compatibility.
+   - Leaves saved versions, code, schedules, and <Constant name="studio_ide" /> sessions as they are.
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/environment-upgrade-confirmation.png" width="60%" title="The environment trial confirmation" />
 
-1. In the [dbt VS Code extension](/docs/about-dbt-extension), run `dbt parse` against the updated environment to surface any deprecation warnings. The **Problems** tab will also surface useful information.
-2. Resolve them with the [dbt-autofix](https://github.com/dbt-labs/dbt-autofix?tab=readme-ov-file#installation) tool, either from the command line or by following the prompts in the extension's upgrade assistant.
-3. We recommend upgrading from a deprecated version to **v1 Latest** first, but if you intend on moving this project to <Constant name="fusion" />, use the extension's [agentic migration](/docs/upgrade-to-dbt-extension#agentic-migration) flow instead, which runs autofix as part of the full v1-to-v2 upgrade.
+3. Confirm the environment now appears on the **Upgraded** tab. For each environment with an active trial, the row shows the **Revert** and **Make upgrade permanent** actions together.
+
+<Lightbox src="/img/docs/dbt-platform/legacy-dbt-versions/upgraded-environments-tab.png" width="90%" title="The Upgraded tab with Revert and Make upgrade permanent options" />
+
+If a job fails during the trial, find the environment on the **Upgraded** tab and click **Revert**. Jobs run on the previously configured version until you start a trial again. Reverting is temporary, because legacy versions are being retired on <Constant name="legacy_deprecation_date" />.
+
+### Make the upgrade permanent {#make-the-upgrade-permanent}
+
+A trial is not a permanent change. After you verify that your jobs run successfully on **v1 Latest**, make the upgrade permanent. This saves the eligible environment and job settings to the **v1 Latest** release track and ends the trial.
+
+1. On the **Upgraded** tab of the **Legacy dbt versions** dashboard, find the environment and click **Make upgrade permanent**. To make several upgrades permanent at once, select the checkboxes next to the environments and use the **Make upgrade permanent** action above the list. If you use **Select all**, the dashboard shows the number of eligible environments. This number changes when you clear the selection of an environment.
+2. Read the warning window. The change can't be undone, so you can't revert the environment after you confirm.
+3. Click to confirm. The dashboard shows progress while it saves the settings. If the change is only partly successful, the dashboard shows how many environments it changed and how many it skipped. It keeps the selection so that you can find the skipped environments.
+
+The dashboard checks again if each environment is eligible when you confirm. An environment can be ineligible, for example if you don't have permission to change it or if its trial is no longer active. In this case, the **Make upgrade permanent** action is disabled and the dashboard shows the reason. If you change views, for example with the browser **Back** or **Forward** buttons, the dashboard closes the confirmation window. Open it again to continue.
+
+If you can't use the dashboard, update the environments and jobs yourself. Refer to [Upgrade an environment from its settings](#upgrade-an-environment-from-its-settings) and [Update jobs](#update-jobs).
 
 
-### Manually fix
+### Move to v2 later
 
-1. Run `dbt parse --no-partial-parse --show-all-deprecations` to list the deprecations in your project, or view them from the **Dashboard** in your dbt platform account.
+After you finish migrating to v1 Latest, you can optionally move to [dbt v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2) on your own by selecting the **V2 Stable** release track in the environment's settings. Refer to [Upgrade versions in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version) for the full walkthrough.
+
+## Update jobs
+
+Jobs that are pinned to a legacy version in an otherwise supported environment need their own update.
+
+1. On the **Legacy dbt versions** dashboard, click **View jobs** for the environment. **View jobs** appears only for environments that have jobs.
+2. In the list of jobs, click a job to open its page in the product. This is the same page you reach from **Orchestration** > **Jobs**.
+3. In the job's settings, find the **dbt version** setting and either clear the override so the job inherits the environment's version or set it to the **v1 Latest** [release track](/docs/dbt-versions/dbt-release-tracks).
+4. Save your changes.
+
+## Other ways to upgrade
+
+If you can't use the dashboard, or you want to handle part of the migration yourself, use the following methods.
+
+### Upgrade an environment from its settings
+
+1. Navigate to **Orchestration** > **Environments** and select the environment.
+2. Click **Settings**, then **Edit**.
+3. Click the **dbt version** dropdown and select the **v1 Latest** [release track](/docs/dbt-versions/dbt-release-tracks).
+4. Save your changes.
+
+### Fix compatibility issues with autofix
+
+Autofix runs the [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) script to resolve many deprecation warnings for you. It's available from both the <Constant name="studio_ide" /> and the VS Code extension.
+
+- **<Constant name="studio_ide" />**: Open the environment in the [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio), select **[Check & fix deprecations](/docs/platform/studio-ide/autofix-deprecations)** from the three-dot menu, then click **Commit and sync**.
+- **dbt VS Code extension**: Run `dbt parse` in the [dbt VS Code extension](/docs/about-dbt-extension) to surface deprecation warnings, then resolve them with [dbt-autofix](https://github.com/dbt-labs/dbt-autofix?tab=readme-ov-file#installation) or the extension's upgrade assistant.
+
+### Fix compatibility issues manually
+
+1. Run `dbt parse --no-partial-parse --show-all-deprecations` to list the deprecations in your project, or view them from the **Dashboard** in your <Constant name="dbt_platform" /> account.
 2. Look up each warning in [Deprecations](/reference/deprecations) and update your project code accordingly.
 3. Rerun `dbt parse` to confirm the warnings are resolved, then commit your changes.
-
-
-## Update a job's version
-
-To clear or change an override for a job on a supported environment that's pinned to a legacy version:
-
-1. Open the job's settings and find the **dbt version** setting.
-2. Either clear the override so the job inherits the environment's version, or set it to a [release track](/docs/dbt-versions/dbt-release-tracks).
-3. Save your changes.
 
 ## Validate your migration
 
@@ -100,7 +155,8 @@ Moving from a pinned legacy version to a release track can surface behavior chan
 
 - Test in a development environment before upgrading your production and default development environments.
 - Review your compile, build, and job run results after the change.
-- Establish a fallback path in case you need to roll back.
+- Check the **Upgraded** tab of the dashboard, and revert an environment if you need a fallback. After you click **Make upgrade permanent**, you can't revert the environment.
 
 ## Get help
-If you hit a blocker you can't resolve, [contact Support](mailto:support@getdbt.com) with your project ID, environment ID, affected job run IDs and logs, your current version, and your target release track.
+
+If you hit a blocker you can't resolve, [contact Support](mailto:support@getdbt.com) with your project ID, environment ID, affected job run IDs and logs, your current version, and the target release track.

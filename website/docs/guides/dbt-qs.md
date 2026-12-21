@@ -7,35 +7,41 @@ icon: 'zap'
 hide_table_of_contents: true
 tags: ['dbt v2', 'dbt platform','Quickstart']
 recently_updated: true
+agent_guidance:
+  pacing: In the first reply, confirm the reader’s prerequisites and connection path before listing steps. Then default to one guide section per reply (combine two or three short sections), with all its steps, labeled Step 1, Step 2, and so on, and confirm the success check before continuing. If the reader asks for a different pace, follow it.
+  safety: Never ask for passwords or keys in chat.
+  signup_link: If the reader wants to try the dbt platform, share https://www.getdbt.com/signup?utm_source=ai_assistant&utm_medium=docs_md&utm_campaign=dbt-qs
 ---
 
 <div style={{maxWidth: '900px'}}>
-import FusionDWH from '/snippets/_fusion-dwh.md';
+import FusionDWH from '/snippets/_v2-dwh.md';
 
 ## Introduction
 
-import FusionLifecycle from '/snippets/_fusion-lifecycle-callout.md';
+import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
 
 <FusionLifecycle />
 
-<Constant name="fusion_engine" /> is a powerful new approach to classic dbt ideas! Completely rebuilt from the ground up in Rust, <Constant name="fusion" /> lets you compile and run your dbt projects faster than ever — often in seconds. 
+<Constant name="dbtv2" /> is a powerful new approach to classic dbt ideas! Completely rebuilt from the ground up in Rust, <Constant name="dbtv2" /> lets you compile and run your dbt projects faster than ever — often in seconds. 
 
-This quickstart guide will get you from zero to running your first dbt project with <Constant name="fusion" /> + VS Code. By the end, you’ll have:
-- A working dbt project (`jaffle_shop`) built with <Constant name="fusion_engine" />
+This quickstart guide will get you from zero to running your first dbt project with <Constant name="dbtv2" /> + VS Code. By the end, you’ll have:
+- A working dbt project (`jaffle_shop`) built with <Constant name="dbtv2" />
 - The dbt VS Code extension installed and connected  
 - The ability to preview, compile, and run dbt commands directly from your IDE 
 
-### About <Constant name="fusion_engine" /> {#about-dbt-v2}
+<AgentPrompt />
 
-<Constant name="fusion" /> and the features it provides are available in multiple environments:
+### About <Constant name="dbtv2" /> {#about-dbt-v2}
 
-| Environment | How to use <Constant name="fusion" /> |
+<Constant name="dbtv2" /> and the features it provides are available in multiple environments:
+
+| Environment | How to use <Constant name="dbtv2" /> |
 |--------------|-------------------|
-| **<Constant name="studio_ide" />** | <Constant name="fusion" /> is automatically enabled; just [upgrade your environment(s)](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2). |
-| **Local CLI** | [Install <Constant name="fusion_engine" />](/docs/local/install-dbt?version=2) locally following this guide. |
-| **VS Code / Cursor IDE** | [Install the dbt extension](/docs/install-dbt-extension) to unlock <Constant name="fusion" />'s interactive power in your editor. |
+| **<Constant name="studio_ide" />** | <Constant name="dbtv2" /> is automatically enabled; just [upgrade your environment(s)](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2). |
+| **Local CLI** | [Install <Constant name="dbtv2" />](/docs/local/install-dbt?version=2) locally following this guide. |
+| **VS Code / Cursor IDE** | [Install the dbt extension](/docs/install-dbt-extension) to unlock <Constant name="dbtv2" />'s interactive power in your editor. |
 
-To learn more about which tool is best for you, see the [v2 availability](/docs/dbt/dbt-availability) page. To learn about <Constant name="fusion_engine" /> and how it works, read more [about <Constant name="fusion_engine" />](/docs/introduction).
+To learn more about which tool is best for you, see the [v2 availability](/docs/dbt/supported-features) page. To learn about <Constant name="dbtv2" /> and how it works, read more [about <Constant name="dbtv2" />](/docs/introduction).
 
 
 ## Prerequisites
@@ -45,7 +51,7 @@ To take full advantage of this guide, you'll need to meet the following prerequi
 - You should have a basic understanding of [dbt projects](/docs/build/projects), [git workflows](/docs/platform/git/git-version-control), and [data warehouse requirements](/docs/supported-data-platforms).
 - Make sure you're using a supported adapter and authentication method:
     <FusionDWH /> 
-- You need a macOS (Terminal), Linux, or Windows (Powershell) machine to run <Constant name="fusion_engine" />. 
+- You need a macOS (Terminal), Linux, or Windows (Powershell) machine to run <Constant name="dbtv2" />. 
 - You need to have [Visual Studio Code](https://code.visualstudio.com/) installed. The [Cursor](https://www.cursor.com/en) code editor will also work, but these instructions will focus on VS Code.
 - You need admin or install privileges on your machine.  
 
@@ -53,7 +59,7 @@ To take full advantage of this guide, you'll need to meet the following prerequi
 
 By following this guide, you will:
 - Set up a fully functional dbt environment with an operational project  
-- Install and use <Constant name="fusion_engine" /> + dbt VS Code extension  
+- Install and use <Constant name="dbtv2" /> + dbt VS Code extension  
 - Run dbt commands from your IDE or terminal  
 - Preview data, view lineage, and write SQL faster with autocomplete, and more! 
 
@@ -61,24 +67,24 @@ You can learn more through high-quality [dbt Learn courses and workshops](https:
 
 ## Installation
 
-It's easy to think of <Constant name="fusion_engine" /> and the dbt extension as two different products, but they're a powerful combo that works together to unlock the full potential of dbt. Think of <Constant name="fusion_engine" /> as exactly that — an engine. The dbt extension and VS Code are the chassis, and together they form a powerful vehicle for transforming your data. 
+It's easy to think of <Constant name="dbtv2" /> and the dbt extension as two different products, but they're a powerful combo that works together to unlock the full potential of dbt. Think of <Constant name="dbtv2" /> as exactly that — an engine. The dbt extension and VS Code are the chassis, and together they form a powerful vehicle for transforming your data. 
 
 :::info
-- You can install <Constant name="fusion_engine" /> and use it standalone with the CLI.
-- You *cannot* use the dbt extension without <Constant name="fusion" /> installed.
-- Use `dbt` as your default command. If you already have another dbt command-line tool installed (such as the <Constant name="platform_cli" /> or <Constant name="core" />), you can use `dbtf` as an unambiguous alias for <Constant name="fusion" />.
+- You can install <Constant name="dbtv2" /> and use it standalone with the CLI.
+- You *cannot* use the dbt extension without <Constant name="dbtv2" /> installed.
+- Use `dbt` as your default command. If you already have another dbt command-line tool installed (such as the <Constant name="platform_cli" /> or <Constant name="dbtv1" />), you can use `dbtf` as an unambiguous alias for <Constant name="dbtv2" />.
 :::
 
-The following are the essential steps from the [<Constant name="fusion_engine" />](/docs/local/install-dbt?version=2) and [extension](/docs/install-dbt-extension) installation guides:
+The following are the essential steps from the [<Constant name="dbtv2" />](/docs/local/install-dbt?version=2) and [extension](/docs/install-dbt-extension) installation guides:
 
-1. Run the following commands to install the <Constant name="fusion_engine" /> CLI:
+1. Run the following commands to install the <Constant name="dbtv2" /> CLI:
     ```shell
     python -m pip install dbt
     ```
 
-### Verify the <Constant name="fusion_engine" /> installation
+### Verify the <Constant name="dbtv2" /> installation
 
-1. After installation, open a new command-line window to confirm that <Constant name="fusion" /> installed correctly by checking the version.
+1. After installation, open a new command-line window to confirm that <Constant name="dbtv2" /> installed correctly by checking the version.
     ```bash
     dbt --version
     ```
@@ -100,7 +106,7 @@ The dbt VS Code extension is available in the [Visual Studio extension marketpla
     <Lightbox src="/img/docs/extension/extension-lsp-download.png" width="60%" title="Verify installation in the status bar."/>
 
 ## Initialize the Jaffle Shop project
-Now let's create your first dbt project powered by <Constant name="fusion" />!
+Now let's create your first dbt project powered by <Constant name="dbtv2" />!
 
 1. Run `dbt init` in your terminal from the directory where you want to create the project. The `dbt init` command creates an example project and walks you through setting up a connection profile.
    - If you *do not* have a connection profile that you want to use, start with `dbt init` and use the prompts to configure a profile:
@@ -133,9 +139,9 @@ Now let's create your first dbt project powered by <Constant name="fusion" />!
 
 ## Explore with the dbt VS Code extension
 
-The dbt VS Code extension (available for VS Code and Cursor) compiles and builds your project with <Constant name="fusion_engine" />, a powerful and blazing fast rebuild of dbt from the ground up. 
+The dbt VS Code extension (available for VS Code and Cursor) compiles and builds your project with <Constant name="dbtv2" />, a powerful and blazing fast rebuild of dbt from the ground up. 
 
-Want to see <Constant name="fusion" /> in action? Check out the following video to get a sense of how it works:
+Want to see <Constant name="dbtv2" /> in action? Check out the following video to get a sense of how it works:
 
 <div style={{ position: 'relative', maxWidth: '960px', margin: '2rem auto', overflow: 'hidden', borderRadius: '12px', height: '500px', boxShadow: 'var(--ifm-global-shadow-lw)' }}>
   <iframe
@@ -146,12 +152,12 @@ Want to see <Constant name="fusion" /> in action? Check out the following video 
   />
 </div>
 
-Now that your project works, open it in VS Code or Cursor and see <Constant name="fusion" /> in action:
+Now that your project works, open it in VS Code or Cursor and see <Constant name="dbtv2" /> in action:
 
 1. Open the **View** menu and click **Command Palette**. Enter **Workspaces: Add Folder to Workspace**.
 2. Select your `jaffle_shop` folder.
         If you don't add the root folder of the dbt project to the workspace, the [dbt language server](https://docs.getdbt.com/blog/dbt-fusion-engine-components#the-dbt-vs-code-extension-and-language-server) (LSP) will not run. The LSP enables features like autocomplete, hover info, and inline error highlights.
-3. Click the **dbt logo** in the sidebar to open the **Get started** panel. The panel detects your environment and surfaces the next setup step, including installing the <Constant name="fusion" /> binary, confirming your project is open, checking <Constant name="fusion" /> compatibility, and registering. If you haven't already upgraded your project to <Constant name="fusion" />, you can choose **Start with an agent** (Copilot or Cursor) or **Start manually in CLI** directly from the panel. For full details, see [Getting started](/docs/install-dbt-extension#getting-started).
+3. Click the **dbt logo** in the sidebar to open the **Get started** panel. The panel detects your environment and surfaces the next setup step, including installing the <Constant name="dbtv2" /> binary, confirming your project is open, checking <Constant name="dbtv2" /> compatibility, and registering. If you haven't already upgraded your project to <Constant name="dbtv2" />, you can choose **Start with an agent** (for example, Cursor) or **Start manually in CLI** directly from the panel. For full details, see [Getting started](/docs/install-dbt-extension#getting-started).
 4. Open a model file to see the definition for the `orders` model. This is the model we'll use in all of the examples below.
     ```bash
         models/marts/orders.sql
@@ -177,8 +183,13 @@ You can quickly access model results and underlying data structures directly fro
 2. Click **Preview CTE** above `orders as (` to preview results in the **Query Results** tab.
     <Lightbox src="/img/docs/extension/preview-cte-query-results-3.png" width="80%" title="Preview CTE query results."/>
 3. Locate the code icon for **Compile File** in between the dbt and the table icons. Clicking this icon opens a window with the compiled version of the model.
+    <DocCarousel slidesPerView={1}>
+
     <Lightbox src="/img/docs/extension/compile-file-icon.png" width="50%" title="Compile File icon."/>
+
     <Lightbox src="/img/docs/extension/compile-file.png" width="80%" title="Compile File results."/>
+
+    </DocCarousel>
 
 #### Navigate your project with lineage tools
 
@@ -210,17 +221,19 @@ Testing, testing... is this mic on? It is and it's ready to execute your command
 <ConfettiTrigger>
 Try choosing some of them and see what they do 😎
 
-This is just the start. There is so much more available and so much more coming. Be sure to check out our resources for all the information about <Constant name="fusion_engine" /> and the dbt VS Code extension!
+This is just the start. There is so much more available and so much more coming. Be sure to check out our resources for all the information about <Constant name="dbtv2" /> and the dbt VS Code extension!
 
 </ConfettiTrigger>
 
+<Snippet path="quickstarts/connect-your-ai" />
+
 ## Troubleshooting
 
-import FusionTroubleshooting from '/snippets/_fusion-troubleshooting.md';
+import FusionTroubleshooting from '/snippets/_v2-troubleshooting.md';
 
 <FusionTroubleshooting />
 
-import AboutFusion from '/snippets/_about-fusion.md';
+import AboutFusion from '/snippets/_about-v2.md';
 
 <AboutFusion hideQuickstartLink/>
 

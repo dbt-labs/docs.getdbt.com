@@ -34,7 +34,7 @@ Supply and nest these additional configurations, unique to BigQuery, under `conf
 | ----- | ---- | -------- | ----------- | ---- |
 | `file_format` | String | Yes, except for [Lakehouse Runtime Catalog (LRC)](#lakehouse-runtime-catalog-lrc) catalogs | The file format for the Iceberg table. | `parquet` is the only accepted value. |
 | `external_volume` | String | Yes, except for LRC catalogs | The Cloud Storage bucket where Iceberg table data is written. | For example, `gs://BUCKET_NAME`. |
-| `lakehouse_catalog` | String | No | The name of the LRC that holds this catalog's tables. | New spec only, and requires <Constant name="fusion" /> (v2). Set it in `catalogs.yml`, not per model. |
+| `lakehouse_catalog` | String | No | The name of the LRC that holds this catalog's tables. | New spec only, and requires <Constant name="dbtv2" /> (v2). Set it in `catalogs.yml`, not per model. |
 | `base_location_root` | String | No | If provided, the input overrides the default dbt `base_location` value of `_dbt`. | Can be set in `catalogs.yml`. |
 | `base_location_subpath` | String | No | An optional suffix to add to the `base_location` path that dbt automatically specifies. | Only configurable per-model. |
 | `storage_uri` | String | No | If provided, the input overrides the dbt `storage_uri` value. | Only configurable per-model. |
@@ -48,11 +48,8 @@ Supply and nest these additional configurations, unique to BigQuery, under `conf
 
 1. Create a `catalogs.yml` at the top level of your dbt project.
 
-<Tabs defaultValue="new" values={[
-  { label: 'New spec (beta)', value: 'new' },
-  { label: 'Old spec', value: 'old' }
-]}>
-<TabItem value="new">
+<Tabs defaultValue="new">
+<TabItem value="new" label={<><VersionBlock lastVersion="1.99">New spec (beta)</VersionBlock><VersionBlock firstVersion="2.0">New spec</VersionBlock></>}>
 
 <File name="catalogs.yml">
 
@@ -71,7 +68,7 @@ catalogs:
 </File>
 
 </TabItem>
-<TabItem value="old">
+<TabItem value="old" label="Old spec">
 
 <File name="catalogs.yml">
 
@@ -154,11 +151,8 @@ select * from {{ ref('jaffle_shop_customers') }}
 
 </File>
 
-<Tabs defaultValue="new" values={[
-  { label: 'New spec (beta)', value: 'new' },
-  { label: 'Old spec', value: 'old' }
-]}>
-<TabItem value="new">
+<Tabs defaultValue="new">
+<TabItem value="new" label={<><VersionBlock lastVersion="1.99">New spec (beta)</VersionBlock><VersionBlock firstVersion="2.0">New spec</VersionBlock></>}>
 
 <File name='catalogs.yml'>
 
@@ -178,7 +172,7 @@ catalogs:
 </File>
 
 </TabItem>
-<TabItem value="old">
+<TabItem value="old" label="Old spec">
 
 <File name='catalogs.yml'>
 
@@ -216,11 +210,11 @@ To maintain best practices, dbt enforces an input and, by default, writes your t
 
 <VersionBlock firstVersion="2.0">
 
-## Lakehouse Runtime Catalog (LRC) <Lifecycle status="beta" />
+## Lakehouse Runtime Catalog (LRC) <Lifecycle status="preview" />
 
-:::info <Constant name="fusion" /> only
+:::info <Constant name="dbtv2" /> only
 
-`lakehouse_catalog` requires the [<Constant name="fusion_engine" />](/docs/introduction) (v2) with the `use_catalogs_v2` behavior flag enabled.
+`lakehouse_catalog` requires the [<Constant name="dbtv2" />](/docs/introduction) (v2) with the `use_catalogs_v2` behavior flag enabled.
 
 <File name='dbt_project.yml'>
 

@@ -16,9 +16,9 @@ Usage statistics are fired when dbt is invoked and when models are run. These ev
 
 <VersionBlock lastVersion="1.99">
 
-## <Constant name="core" /> telemetry
+## <Constant name="dbtv1" /> telemetry
 
-<Constant name="core" /> has telemetry enabled by default. For full transparency, you can see all the event definitions in [`tracking.py`](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/tracking.py).
+<Constant name="dbtv1" /> has telemetry enabled by default. For full transparency, you can see all the event definitions in [`tracking.py`](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/tracking.py).
 
 You can opt out of event tracking at any time by adding the following configuration to your `dbt_project.yml` file:
 
@@ -31,19 +31,19 @@ flags:
 
 </File>
 
-You can also set the `DO_NOT_TRACK` environment variable. For more information, refer to [Environment variables](/docs/build/environment-variables).
+You can also set the `DO_NOT_TRACK` environment variable. For more information, refer to [Environment variables](/docs/environment-variables).
 
-`DO_NOT_TRACK=1` is equivalent to <VersionBlock lastVersion="1.10">`DBT_SEND_ANONYMOUS_USAGE_STATS=False`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_SEND_ANONYMOUS_USAGE_STATS=False`</VersionBlock>.
+`DO_NOT_TRACK=1` is equivalent to `DBT_ENGINE_SEND_ANONYMOUS_USAGE_STATS=False`.
 
 </VersionBlock>
 
 <VersionBlock firstVersion="2.0">
 
-## <Constant name="fusion_engine" /> telemetry
+## <Constant name="dbtv2" /> telemetry
 
-<Constant name="fusion" /> has telemetry enabled by default. For full transparency, you can see the event definitions in [`event_functions.rs`](https://github.com/dbt-labs/dbt/blob/main/crates/vortex-events/src/event_functions.rs).
+<Constant name="dbtv2" /> has telemetry enabled by default. For full transparency, you can see the event definitions in [`event_functions.rs`](https://github.com/dbt-labs/dbt/blob/main/crates/vortex-events/src/event_functions.rs).
 
-Telemetry requires outbound HTTPS access to `https://p.vx.dbt.com`. If the endpoint is unreachable, <Constant name="fusion" /> logs errors on each invocation. For the complete list of outbound endpoints, refer to [dbt v2 networking requirements](/docs/local/dbt-networking-requirements).
+Telemetry requires outbound HTTPS access to `https://p.vx.dbt.com`. If the endpoint is unreachable, <Constant name="dbtv2" /> logs errors on each invocation. For the complete list of outbound endpoints, refer to [dbt v2 networking requirements](/docs/local/dbt-networking-requirements).
 
 To disable anonymous usage statistics, set the following environment variable:
 

@@ -7,21 +7,21 @@ availability:
   engine: v2
 ---
 
-`dbt lint` is a fast SQL linter built into <Constant name="fusion_engine" />, available locally or in <Constant name="dbt_platform"/>. dbt lint requires v2 or later. If you're on an earlier version, [upgrade or install dbt](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2).
+`dbt lint` is a fast SQL linter built into <Constant name="dbtv2" />, available locally or in <Constant name="dbt_platform"/>. dbt lint requires v2 or later. If you're on an earlier version, [upgrade or install dbt](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2).
 
 It's SQLFluff-compatible: it reads your `.sqlfluff` config, uses the same rule codes (for example, `CP01`, `RF03`), and respects `-- noqa` suppression comments. Compatible doesn't mean identical: `dbt lint` and SQLFluff can return different results for the same file and config. Refer to [Rule parity with SQLFluff](#rule-parity-with-sqlfluff).
 
-You can use your existing SQLFluff config with minimal changes. dbt Labs intends to track the latest SQLFluff rule spec going forward.
+You can use your existing SQLFluff config with minimal changes. dbt intends to track the latest SQLFluff rule spec going forward.
 
 :::note
-`dbt lint` is part of <Constant name="fusion_engine" /> and is not the same as `dbt sqlfluff lint` on the <Constant name="platform_cli" />. For SQLFluff on the platform CLI, refer to [Configure the dbt platform CLI](/docs/platform/configure-dbt-cli). [Linting in Studio IDE](/docs/platform/studio-ide/lint-format) continues to use SQLFluff.
+`dbt lint` is part of <Constant name="dbtv2" /> and is not the same as `dbt sqlfluff lint` on the <Constant name="platform_cli" />. For SQLFluff on the platform CLI, refer to [Configure the dbt platform CLI](/docs/platform/configure-dbt-cli). [Linting in Studio IDE](/docs/platform/studio-ide/lint-format) continues to use SQLFluff.
 :::
 
 ## Benchmarks
 
 Across project sizes from 1k to 10k models, `dbt lint` runs _40×–250×_ faster than SQLFluff with all cores enabled and _280×–1500×_ faster than single-threaded SQLFluff.
 
-dbt Labs ran these benchmarks on SQLFluff 4.2.1 against dbt projects on the Snowflake dialect, ranging from 1k to 10k models, on a MacBook Pro with a 12-core Apple M4 Pro and 24 GB of RAM.
+dbt ran these benchmarks on SQLFluff 4.2.1 against dbt projects on the Snowflake dialect, ranging from 1k to 10k models, on a MacBook Pro with a 12-core Apple M4 Pro and 24 GB of RAM.
 
 ## Usage
 
@@ -46,6 +46,23 @@ dbt lint [FILE] [flags]
 ## Configuration
 
 `dbt lint` auto-discovers the nearest `.sqlfluff` file in your project directory tree. CLI flags `--rules` and `--exclude-rules` take precedence over the values in the config file. To create a `.sqlfluff` file, see [SQLFluff configuration files](https://docs.sqlfluff.com/en/stable/configuration/setting_configuration.html).
+
+### Templater requirement
+
+`dbt lint` and `dbt format` only support the SQLFluff `dbt` templater, not the `jinja` templater. Set the templater explicitly in your `.sqlfluff` file:
+
+```ini
+[sqlfluff]
+templater = dbt
+```
+
+If your `.sqlfluff` file doesn't set `templater = dbt`, each run logs the following warning and continues anyway:
+
+```text
+[warning] [NotSupported (dbt9000)]: SQLFluff templater 'jinja' is not supported. dbt lint/format only supports SQLFluff templater 'dbt'. Continuing anyway.
+```
+
+Setting `templater = dbt` removes the warning.
 
 ## dbt-specific rules
 
@@ -201,22 +218,40 @@ Additional dialect support is coming soon.
 
 ## dbt format
 
-`dbt format` (also available as `dbt fmt`) automatically formats your SQL files according to the layout (`LT*`) rules in your `.sqlfluff` file. Unlike `dbt lint`, it doesn't issue diagnostics. It applies fixes silently and in place when you run the command.
-
-```shell
-dbt format [FILE] [flags]
-dbt fmt [FILE] [flags]
-```
-
-`[FILE]` is optional. When omitted, `dbt format` formats all SQL files in your project.
+`dbt format` (also available as `dbt fmt`) formats your SQL files in place according to the layout (`LT*`) rules in the same `.sqlfluff` file. Refer to [About dbt format command](/reference/commands/format).
 
 ## Rule parity with SQLFluff
 
 `dbt lint` aims for high overlap with SQLFluff, but it doesn't guarantee rule-for-rule parity, and small differences will always exist. Layout and indentation rules, such as `LT02`, are one known area of difference.
 
-Because [linting in the <Constant name="studio_ide" />](/docs/platform/studio-ide/lint-format) still uses SQLFluff, <Constant name="studio_ide" /> **Lint file** and `dbt lint` can report different violations for the same project code. Similarly, CI jobs on a <Constant name="fusion" /> version invoke `dbt lint` instead of SQLFluff, so results from [CI jobs](/docs/deploy/continuous-integration#sql-linting) can differ from your SQLFluff results.
+Because [linting in the <Constant name="studio_ide" />](/docs/platform/studio-ide/lint-format) still uses SQLFluff, <Constant name="studio_ide" /> **Lint file** and `dbt lint` can report different violations for the same project code. Similarly, CI jobs on a <Constant name="dbtv2" /> version invoke `dbt lint` instead of SQLFluff, so results from [CI jobs](/docs/deploy/continuous-integration#sql-linting) can differ from your SQLFluff results.
 
-If you need SQLFluff behavior, you can either lint in the <Constant name="studio_ide" />, which continues to run SQLFluff, or run SQLFluff locally using the standalone <Constant name="core" /> engine templater. Refer to [<Constant name="fusion" /> limitations](/docs/dbt/supported-features#limitations) for more information.
+If you need SQLFluff behavior, you can either lint in the <Constant name="studio_ide" />, which continues to run SQLFluff, or run SQLFluff locally using the standalone <Constant name="dbtv1" /> engine templater. Refer to [<Constant name="dbtv2" /> limitations](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations) for more information.
+
+## Promoting lint warnings to errors
+
+By default, violations from [rules without an autofix](#rules-without-autofix) show as warnings and don't fail `dbt lint`. Violations that `--fix` can fix show as errors and fail the command.
+
+If you want to report a rule violation as an error instead of a warning, add the rule's name to `warn_error_options` in `dbt_project.yml`. You can find the rule name in the lint output. For example, rule `ST05` shows as `PreferCTE`:
+
+```yaml
+flags:
+  warn_error_options:
+    error:
+      - PreferCTE
+```
+
+If you set `error: all` instead, dbt promotes every warning, including warnings from commands other than `lint`:
+
+```yaml
+flags:
+  warn_error_options:
+    error: all
+```
+
+To promote one lint rule, list that rule by name as in the first example. Refer to [Warnings](/reference/global-configs/warnings).
+
+In a CI job, the **Linting** checkbox runs `dbt lint` and uses this project file. Select **Stop running on error** to fail the job when lint shows an error. To turn linting on, refer to [Set up CI jobs](/docs/deploy/ci-jobs#set-up-ci-jobs) and [SQL linting](/docs/deploy/continuous-integration#sql-linting).
 
 ## Limitations
 
@@ -230,6 +265,8 @@ The following rules report violations but can't be auto-fixed by `--fix`. They r
 - **References:** `RF01`, `RF02`, `RF04`, `RF05`
 - **Structure:** `ST03`, `ST04`, `ST05`, `ST06`, `ST07`, `ST09`, `ST10`, `ST11`
 - **Ambiguity / convention:** `AM01`, `AM06`, `CV08`, `CV09`, `CV12`
+
+To fail the run on one of these rules, refer to [Promoting lint warnings to errors](#promoting-lint-warnings-to-errors).
 
 ### Single fix pass
 

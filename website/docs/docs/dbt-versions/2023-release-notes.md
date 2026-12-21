@@ -240,7 +240,7 @@ Archived release notes for <Constant name="dbt" /> from 2023
 
     The dbt Semantic Layer is available to [dbt Cloud Team or Enterprise](https://www.getdbt.com/) multi-tenant plans on dbt v1.6 or higher. 
     - Team and Enterprise customers can use 1,000 Queried Metrics per month for no additional cost on a limited trial basis, subject to reasonable use limitations. Refer to [Billing](/docs/platform/billing/how-pricing-works#what-counts-as-a-queried-metric) for more information.
-    - <Constant name="dbt" /> Developer plans and <Constant name="core" /> users can define metrics but won't be able to query them with integrated tools.
+    - <Constant name="dbt" /> Developer plans and <Constant name="dbtv1" /> users can define metrics but won't be able to query them with integrated tools.
 
   </Expandable>
 
@@ -306,7 +306,7 @@ Archived release notes for <Constant name="dbt" /> from 2023
     ## :zap: General docs projects
 
     * Added the ability to collapse sections you’re not currently looking at. There were quite a few people who wanted this, and it bugged us too, so we were happy to get this shipped!
-    * Introduced the idea of [“Trusted” adapters](/docs/supported-data-platforms#types-of-adapters).
+    * Introduced the idea of [“Trusted” adapters](/docs/community-adapters).
 
     ## ☁ Cloud projects
 

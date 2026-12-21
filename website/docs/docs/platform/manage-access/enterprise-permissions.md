@@ -39,6 +39,7 @@ Notable features:
 - Unrestricted access to every feature.
 - The default permissions for every user who creates a new <Constant name="dbt" /> account.
 - The default permissions assigned to the `Owner` group.
+- The only permission set that can turn AI features on or off and [manage AI providers and access](/docs/platform/manage-dbt-ai#configure-ai-provider) for the account.
 
 </Expandable>
 <Expandable alt_header="Admin">
@@ -63,6 +64,7 @@ Notable features:
 - Account Viewer is an account-level set.
 - Read-only access to all settings, projects, environments, and runs.
 - Read-only access to audit logs, including sensitive account-level information.
+- Read-only access to [webhook](/docs/deploy/webhooks) subscriptions. Can't test webhooks or view their deliveries.
 - No access to the IDE. 
 - Can access <Constant name="catalog" />
 
@@ -141,13 +143,22 @@ Database admins manage configurations between <Constant name="dbt" /> and the un
 
 Notable features: 
 - Database admin is a project-level set. 
-- Can set up and maintain environment variables and <Constant name="semantic_layer" /> configs.
+- Can set up and maintain <Constant name="semantic_layer" /> configs.
 - Write access to data platform configurations within environments (credentials, warehouse, schema per environment), including:
   - Editing [profile](/docs/platform/about-profiles) configs like profile name, deployment credentials, extended attributes, and connection overrides such as `schema`, `role`, `database`, and so on (fields vary by data platform).
   - Creating new profiles for projects they have access to, including setting which connection the profile is associated with
 - Helpful for scenarios where your data warehouse admins only need access to <Constant name="dbt" /> to configure data platform settings within environments.
 - Read-only access to account-level connections, Git repo, job, and run settings. 
 - Can access <Constant name="catalog" />.
+- Has limited access to environment variables. Use the following table to see what's allowed at each level:
+
+| Level | Access |
+|-------|--------|
+| Job | Can override an environment variable's value on a job |
+| Environment | Read-only. Can't create, edit, or delete environment variables |
+| User credentials | No access, because this set doesn't include <Constant name="studio_ide" /> access |
+
+Granting [environment write access](/docs/platform/manage-access/about-user-access#environment-write-access) doesn't change this. It elevates job and run permissions to write, but leaves environment variables read-only.
 
 </Expandable>
 <Expandable alt_header="Developer">
@@ -164,14 +175,14 @@ Notable features:
 </Expandable>
 <Expandable alt_header="v2 Migration Admin">
 
-This permission set enables users to interact with <Constant name="fusion"/> upgrade workflows. We recommend limiting this permission to users who are actively [working on migrating](/guides/upgrade-to-v2?step=1) a project to <Constant name="fusion"/>.
+This permission set enables users to interact with <Constant name="dbtv2"/> upgrade workflows. We recommend limiting this permission to users who are actively [working on migrating](/guides/upgrade-to-v2?step=1) a project to <Constant name="dbtv2"/>.
 
-By default, all users can access the <Constant name="fusion"/> upgrade experience. When the upgrade permissions setting is enabled, only users with the **v2 Migration Admin** or **Account admin** permission set can perform upgrades. If the setting is disabled (no check mark), upgrades are not restricted.
+By default, all users can access the <Constant name="dbtv2"/> upgrade experience. When the upgrade permissions setting is enabled, only users with the **v2 Migration Admin** or **Account admin** permission set can perform upgrades. If the setting is disabled (no check mark), upgrades are not restricted.
 
 - **v2 Migration Admin** &mdash; Assign to user accounts only. Cannot be assigned to service tokens.
 - **Account admin** &mdash; Assign to user accounts or service tokens. Allows both users and service tokens to perform upgrades.
 
-For more information, refer to [Upgrade to <Constant name="fusion"/>](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2).
+For more information, refer to [Upgrade to <Constant name="dbtv2"/>](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2).
 
 </Expandable>
 <Expandable alt_header="Git admin">
@@ -192,6 +203,7 @@ Job admin is an administrative permission set for users who create, run, and man
 
 Notable features:
 - Job admin is a project-level set.
+- Job admins can create and delete environments.
 - Job admins can create and edit jobs, runs, environment variables, and data warehouse configs. 
 - Job admins can set up project integrations, including [Tableau lineage](/docs/platform-integrations/semantic-layer/tableau).
 - Read-only access to project configs. 
@@ -201,12 +213,11 @@ Notable features:
 </Expandable>
 <Expandable alt_header="Job creator">
 
-Job creator is a scoped project-level permission set for users who need to create, edit, and run jobs within assigned projects and environments without broader administrative access.
+Job creator is a scoped project-level permission set for users who need to manage jobs within assigned projects without broader administrative access.
 
 Notable features:
 - Job creator is a project-level set.
-- Can create, edit, and run jobs within assigned projects and environments.
-- Read-only access to environments, environment variables, and related project settings needed to configure jobs.
+- Can create, edit, and run jobs in environment types where the group has [environment write access](/docs/platform/manage-access/environment-permissions-setup). Without write access, job and run actions are read-only.
 - Cannot create or delete environments or edit environment variables.
 - More limited than [Job admin](#job-admin), which can edit environments, environment variables, and data platform configurations.
 
@@ -264,6 +275,7 @@ Notable features:
 - Read-only access to members (to populate the recipient picker).
 - Read-only access to Slack and Microsoft Teams OAuth configuration status (for viewing the Slack and Microsoft Teams integration connection).
 - Connecting or disconnecting the Slack or Microsoft Teams integration remains Account Admin-only.
+- Can create, edit, delete, and test [webhooks](/docs/deploy/webhooks), and view their deliveries.
 - No access to other account settings, jobs, runs, or environments.
 
 </Expandable>
@@ -279,15 +291,16 @@ Notable features:
 - Can access <Constant name="catalog" />
 
 </Expandable>
-<Expandable alt_header="Security admin">
+<Expandable alt_header="Security Admin">
 
-Security admins have limited access to the security settings and policies for the <Constant name="dbt" /> account. This is intended for members of a security team who need to ensure compliance with security standards and oversee the implementation of best security practices across the account. The [IT license-type](/docs/platform/manage-access/seats-and-users#licenses) includes this permission set by default. 
+Security Admins have limited access to the security settings and policies for the <Constant name="dbt" /> account. This is intended for members of a security team who need to ensure compliance with security standards and oversee the implementation of best security practices across the account. The [IT license-type](/docs/platform/manage-access/seats-and-users#licenses) includes this permission set by default, except read access to webhooks. 
 
 Notable features:
-- Security admin is an account-level set. 
+- Security Admin is an account-level set. 
 - Can create and edit users and groups and assign licenses.
 - Can create and edit authentication and SSO settings. 
 - Can create and edit IP restrictions, view service tokens, and manage user access controls. 
+- Read-only access to [webhook](/docs/deploy/webhooks) subscriptions. Can't test webhooks or view their deliveries.
 - No access to jobs, runs, environments, or the IDE.
   
 </Expandable>

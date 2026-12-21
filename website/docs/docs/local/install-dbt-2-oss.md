@@ -11,7 +11,7 @@ availability: local_free
 
 <VersionBlock lastVersion="1.99">
 
-This page is for installing dbt OSS, the Apache 2.0 open-source distribution of v2. To view the installation instructions, select **v2** from the version picker in the docs navigation. To install <Constant name="core_v1" />, refer to [Install <Constant name="core_v1" />](/docs/local/install-dbt?version=1.12).
+This page is for installing dbt OSS, the Apache 2.0 open-source distribution of v2. To view the installation instructions, select **v2** from the version picker in the docs navigation. To install <Constant name="dbtv1" />, refer to [Install <Constant name="dbtv1" />](/docs/local/install-dbt?version=1.12).
 
 To upgrade an existing v1 project to v2, refer to [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2.0).
 
@@ -23,12 +23,18 @@ To understand the differences between v1 and v2 refer to [dbt licensing](/docs/d
 
 The open-source v2 foundation is licensed under Apache 2.0. Most users don't need this page &mdash; [install dbt normally](/docs/local/install-dbt) with the standard instructions. This page is for organizations that require the Apache 2.0 codebase specifically.
 
+:::info Use an isolated environment
+Use `uv tool` to install `dbt-oss` in its own isolated environment. Avoid installing `dbt-oss` in the same environment as `dbt` or `dbt-core` because they all use the same entry point. If you already have `dbt` installed, refer to [Run dbt-oss alongside other dbt installs](#run-dbt-oss-alongside-other-dbt-installs).
+:::
+
 ## Install
 
-Install the dbt OSS with `pip`:
+Before installing dbt OSS, make sure you have [uv](https://docs.astral.sh/uv/getting-started/installation/) installed on your machine.
+
+Install `dbt-oss` with `uv tool`:
 
 ```shell
-python -m pip install dbt-oss
+uv tool install dbt-oss
 ```
 
 Confirm the installed version begins with `2.`:
@@ -39,6 +45,25 @@ dbt --version
 
 For adapter install details, refer to the [`dbt` repository](https://github.com/dbt-labs/dbt).
 
+## Run `dbt-oss` alongside other dbt installs
+
+If you have `dbt` installed and want to run `dbt-oss` alongside it, use `uvx` with a shell alias to avoid conflicts. Using `uvx` ensures dbt OSS runs in its own isolated environment without interfering with your existing dbt installation.
+
+Add the following to your shell profile. This example uses `dbto`, but you can choose a different name:
+
+```shell
+# ~/.zshrc or ~/.bashrc
+alias dbto='uvx --from dbt-oss dbt'
+```
+
+Reload your shell profile:
+
+```shell
+source ~/.zshrc   # or source ~/.bashrc
+```
+
+You can then use `dbto <command>` (or your chosen alias) instead of `dbt <command>` for dbt OSS invocations.
+
 ## What's included
 
 - The open-source, Rust-based dbt runtime.
@@ -47,14 +72,14 @@ For adapter install details, refer to the [`dbt` repository](https://github.com/
 
 ## What's not included
 
-The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="fusion" />, which adds the following on top of the open source layer:
+The [standard <Constant name="dbt" /> install](/docs/local/install-dbt) gives you <Constant name="dbtv2" />, which adds the following on top of the open source layer:
 
 - SQL comprehension and static analysis
 - <Term id="lsp" /> features (autocomplete, hover info, inline errors)
 - `dbt lint` and error diagnostics
 - dbt VS Code extension integration
 
-For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/dbt-availability).
+For the full picture of what you get with dbt, refer to [v2 availability](/docs/dbt/supported-features).
 
 ## Contributing
 

@@ -8,7 +8,7 @@ pagination_next: null
 pagination_prev: null
 ---
 
-The References section contains reference materials for developing with dbt, which includes <Constant name="dbt" /> and <Constant name="core" />.
+The References section contains reference materials for developing with dbt, which includes <Constant name="dbt" /> and <Constant name="dbtv1" />.
 
 Learn how to add more configurations to your dbt project or adapter, use properties for extra ability, refer to dbt commands, use powerful Jinja functions to streamline your dbt project, and understand how to use dbt artifacts.  <br />
 
@@ -42,6 +42,12 @@ Learn how to add more configurations to your dbt project or adapter, use propert
     title="dbt Commands"
     body="Outlines the commands supported by dbt and their relevant flags."
     link="/reference/dbt-commands"
+    icon="computer"/>
+
+<Card
+    title="Jinja support by file type"
+    body="Which dbt file types support Jinja expressions, built-in functions, and custom macros."
+    link="/reference/jinja-file-support"
     icon="computer"/>
 
 <Card

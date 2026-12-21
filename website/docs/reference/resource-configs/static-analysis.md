@@ -10,13 +10,13 @@ sidebar_label: "static_analysis"
 
 :::info
 
-The `static_analysis` config is available in <Constant name="fusion_engine"/> only. It isn't available in <Constant name="core" /> and will be ignored. To upgrade to <Constant name="fusion"/>, refer to [Get started with <Constant name="fusion"/>](/docs/dbt/get-started-dbt).
+The `static_analysis` config is available in <Constant name="dbtv2"/> only. It isn't available in <Constant name="dbtv1" /> and will be ignored. To upgrade to <Constant name="dbtv2"/>, refer to [Get started with <Constant name="dbtv2"/>](/docs/dbt/get-started-dbt).
 
 :::
 
-The `static_analysis` config sets how <Constant name="fusion_engine" /> validates SQL before execution—using `strict` analysis, a `baseline` that balances checks with compatibility, or `off` to skip analysis when needed. You can find supported configuration locations for each resource type.
+The `static_analysis` config sets how <Constant name="dbtv2" /> validates SQL before execution—using `strict` analysis, a `baseline` that balances checks with compatibility, or `off` to skip analysis when needed. You can find supported configuration locations for each resource type.
 
-To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support). For BigQuery, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
+To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support). For BigQuery, refer to [BigQuery function support](/reference/resource-configs/bigquery-function-support).
 
 <Tabs>
 
@@ -164,27 +164,21 @@ unit_tests:
 
 You can configure `static_analysis` for [models](/docs/build/sql-models), [data tests](/docs/build/data-tests), [unit tests](/docs/build/unit-tests), [seeds](/docs/build/seeds), and [snapshots](/docs/build/snapshots).
 
-You can configure if and when <Constant name="fusion_engine" /> performs static SQL analysis for a model. Configure the `static_analysis` config in your project YAML file (`dbt_project.yml`), model properties YAML file, or in a SQL config block in your model file. Refer to [Principles of static analysis](/docs/build/about-static-analysis?version=1.12#principles-of-static-analysis) for more information on the different modes of static analysis.
+You can configure if and when <Constant name="dbtv2" /> performs static SQL analysis for a model. Configure the `static_analysis` config in your project YAML file (`dbt_project.yml`), model properties YAML file, or in a SQL config block in your model file. Refer to [Principles of static analysis](/docs/build/about-static-analysis?version=1.12#principles-of-static-analysis) for more information on the different modes of static analysis.
 
 Setting a model to `strict` does not automatically set `strict` for downstream models; they keep the project default unless you configure them explicitly. For more information and examples, refer to [strict mode inheritance](/docs/build/about-static-analysis#strict-mode-inheritance).
 
 The following values are available for `static_analysis`:
 
-- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="core" />, providing a smooth migration experience while still catching most SQL errors. You can incrementally opt-in to stricter analysis over time.
-- `strict` (previously `on`): Statically analyze all SQL before execution begins. Use this for maximum validation guarantees &mdash; nothing runs until the entire project is proven valid.
+- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from <Constant name="dbtv1" />, providing a smooth migration experience while still catching most SQL errors. You can incrementally opt-in to stricter analysis over time.
+- `strict`: Statically analyze all SQL before execution begins. Use this for maximum validation guarantees &mdash; nothing runs until the entire project is proven valid.
 - `off`: Skip SQL analysis for this model and its descendants.
-
-:::caution Deprecated values
-
-The `on` and `unsafe` values are deprecated and will be removed in May 2026. Use `strict` instead.
-
-:::
 
 ### User-defined functions (UDFs) in `strict` mode
 
-When `static_analysis: strict` is in effect, <Constant name="fusion_engine" /> parses `CREATE FUNCTION` statements from [`sql_header`](/reference/resource-configs/sql_header) and from [`on-run-start`](/reference/project-configs/on-run-start-on-run-end) project hooks, registers those UDFs in the compiler registry, and makes them available during strict static compilation. The `baseline` and `off` modes don't perform this UDF registration for static analysis.
+When `static_analysis: strict` is in effect, <Constant name="dbtv2" /> parses `CREATE FUNCTION` statements from [`sql_header`](/reference/resource-configs/sql_header) and from [`on-run-start`](/reference/project-configs/on-run-start-on-run-end) project hooks, registers those UDFs in the compiler registry, and makes them available during strict static compilation. The `baseline` and `off` modes don't perform this UDF registration for static analysis.
 
-A model’s `sql_header` can include multiple statements. <Constant name="fusion" /> registers UDFs from `CREATE FUNCTION` statements and ignores other statements for this step.
+A model’s `sql_header` can include multiple statements. <Constant name="dbtv2" /> registers UDFs from `CREATE FUNCTION` statements and ignores other statements for this step.
 
 If strict analysis still cannot resolve a UDF, set [`static_analysis: off`](/reference/resource-configs/static-analysis#disable-static-analysis-in-sql-for-a-model-using-a-custom-udf) on the affected models.
 
@@ -219,17 +213,13 @@ Refer to the v2 concepts page for deeper discussion and visuals: [New concepts](
 
 ### Custom materializations
 
-<Constant name="fusion_engine" /> automatically sets `static_analysis: off` for models built with a [custom materialization](/guides/create-new-materializations). This applies whether you gave the materialization a new name or reused a built-in one, such as your own `table` or `incremental`. 
+Models that use a [custom materialization](/guides/create-new-materializations) follow the same `static_analysis` rules as any other model, whether you give the materialization a new name or reuse a built-in one like `table` or `incremental`. Downstream models follow the usual [cascading rules](#how-static-analysis-modes-cascade).
 
-A custom materialization can add, rename, or change the type of columns in the table it builds, and <Constant name="fusion" /> can't predict those changes before the model runs. It skips analysis for the same reason it skips [introspective queries](/docs/build/about-static-analysis#introspection-handling-in-baseline-mode).
+If a custom materialization adds, renames, or retypes columns, <Constant name="dbtv2" /> can't predict those changes from the model's SQL. This mainly affects `strict`, which needs accurate upstream schemas. If you use `strict`, set `static_analysis: off` on the models that use that materialization.
 
-This means:
+Because `off` cascades, every downstream model also loses static analysis and the features that depend on it, such as column-level lineage and type checking. To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
 
-- Setting `strict` or `baseline` on a model that uses a custom materialization has no effect &mdash; the automatic downgrade to `off` takes precedence. The model doesn't error because of static analysis.
-- Because `off` cascades, all models downstream of that model are also ineligible for static analysis, and features that depend on SQL comprehension (such as column-level lineage and type checking) aren't available for them.
-
-To keep static analysis coverage across most of your DAG, use built-in materializations where practical, or keep custom materializations near the leaves (or ends) of your lineage. For example, use custom materializations on models that nothing else depends on so fewer downstream models lose static analysis coverage.
-
+For more information, refer to [Custom materializations](/docs/build/about-static-analysis#custom-materializations).
 
 ## CLI override
 
@@ -466,7 +456,7 @@ snapshots:
 
 - For models, disabling static analysis means that features of the VS Code extension that depend on SQL comprehension will be unavailable.
 - For models, static analysis can fail in some cases (for example, dynamic SQL constructs or unrecognized UDFs) and you might need to set `static_analysis: off`. For more examples, refer to [When should I turn static analysis off?](/docs/build/about-static-analysis#when-should-i-turn-static-analysis-off).
-- Models that use a [custom materialization](#custom-materializations) are automatically set to `off`, so the mode you configure isn't always the mode in effect. To check the effective mode for a model, use the CodeLens in the dbt VS Code extension or the <Constant name="studio_ide" />, which shows which models have static analysis disabled and why.
+- Because modes cascade, the mode you configure isn't always the mode in effect. To check the effective mode for a model, use the CodeLens in the dbt VS Code extension or the <Constant name="studio_ide" />, which shows which models have static analysis disabled and why.
 
 ## Related docs
 

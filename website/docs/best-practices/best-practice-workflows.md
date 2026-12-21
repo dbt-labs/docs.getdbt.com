@@ -12,7 +12,7 @@ All dbt projects should be managed in version control. Git branches should be cr
 
 :::info <Constant name="git" /> guide
 
-We've codified our best practices in <Constant name="git" />, in our [<Constant name="git" /> guide](https://github.com/dbt-labs/corp/blob/main/git-guide.md).
+If you host your dbt project on GitHub, the [GitHub flow guide](https://docs.github.com/en/get-started/using-github/github-flow) shows how to create a branch, open a pull request, and review changes before merging.
 
 :::
 
@@ -89,7 +89,7 @@ Our [style guide](https://github.com/dbt-labs/corp/blob/main/dbt_style_guide.md)
 ### Consider the information architecture of your data warehouse
 When a user connects to a <Term id="data-warehouse" /> via a SQL client, they often rely on the names of schemas, relations, and columns, to understand the data they are presented with. To improve the information architecture of a data warehouse, we:
 
-* Use [custom schemas](/docs/build/custom-schemas) to separate relations into logical groupings, or hide intermediate models in a separate schema. Generally, these custom schemas align with the directories we use to group our models, and are configured from the `dbt_project.yml` file.
+* Use [custom schemas](/docs/build/custom-schemas) to separate relations into logical groupings, or hide intermediate models in a separate schema. Generally, these custom schemas align with the directories we use to group our models, and are configured from the `dbt_project.yml` file. For the recommended folder-to-schema mapping, refer to [Mapping project folders to warehouse schemas](/best-practices/how-we-structure/6-mapping-folders-to-warehouse).
 * Use prefixes in <Term id="table" /> names (for example, `stg_`, `fct_` and `dim_`) to indicate which relations should be queried by end users.
 
 ### Choose your materializations wisely
@@ -113,7 +113,7 @@ To merge code changes with confidence, you want to know that those changes will 
 
 At the same time, it costs time (and money) to run and test all the models in your project. This inefficiency feels especially painful if your PR only proposes changes to a handful of models.
 
-By comparing to artifacts from a previous production run, dbt can determine which models are modified and build them on top of of their unmodified parents.
+By comparing to artifacts from a previous production run, dbt can determine which models are modified and build them on top of their unmodified parents.
 
 ```bash
 dbt run -s state:modified+ --defer --state path/to/prod/artifacts
@@ -189,7 +189,7 @@ where created_at >= dateadd('day', -3, current_date)
 {% endif %}
 ```
 
-Another option is to use the [environment variable `DBT_CLOUD_INVOCATION_CONTEXT`](/docs/build/environment-variables#dbt-platform-context). This environment variable provides metadata about the execution context of dbt. The possible values are `prod`, `dev`, `staging`, and `ci`.
+Another option is to use the [environment variable `DBT_CLOUD_INVOCATION_CONTEXT`](/docs/environment-variables#dbt-platform-context). This environment variable provides metadata about the execution context of dbt. The possible values are `prod`, `dev`, `staging`, and `ci`.
 
 **Example usage**:
 

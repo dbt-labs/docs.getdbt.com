@@ -1,0 +1,6 @@
+| Adapter | Behavior |
+|---------|----------|
+| **Snowflake** | <Constant name="dbtv2"/> automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but <Constant name="dbtv2"/> is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting `threads` to a lower value can help. |
+| **Databricks** | <Constant name="dbtv2"/> automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but <Constant name="dbtv2"/> is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting `threads` to a lower value can help. |
+| **BigQuery** | <Constant name="dbtv2" /> respects user-set threads to manage API rate limits. <br></br> Setting `--threads 0` (or omitting the setting) allows <Constant name="dbtv2"/> to dynamically optimize parallelism. |
+| **Redshift** | <Constant name="dbtv2" /> respects user-set threads to manage concurrency limits.<br></br> Setting `--threads 0` (or omitting the setting) allows <Constant name="dbtv2"/> to dynamically optimize parallelism. |

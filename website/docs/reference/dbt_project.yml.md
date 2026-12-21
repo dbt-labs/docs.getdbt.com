@@ -6,7 +6,7 @@ intro_text: "The dbt_project.yml file is a required file for all dbt projects. I
 Every [dbt project](/docs/build/projects) needs a `dbt_project.yml` file — this is how dbt knows a directory is a dbt project. It also contains important information that tells dbt how to operate your project. It works as follows:
 
 - dbt uses [YAML](https://yaml.org/) in a few different places. If you're new to YAML, it would be worth learning how arrays, dictionaries, and strings are represented.
-- By default, dbt looks for the `dbt_project.yml` in your current working directory and its parents, but you can set a different directory using the `--project-dir` flag or the <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> environment variable.
+- By default, dbt looks for the `dbt_project.yml` in your current working directory and its parents, but you can set a different directory using the `--project-dir` flag or the `DBT_ENGINE_PROJECT_DIR` environment variable.
 - Specify your <Constant name="dbt" /> project ID in the `dbt_project.yml` file using `project-id` under the [`dbt-cloud` config](/reference/dbt_cloud.yml#the-dbt-cloud-block-in-dbt_projectyml). Find your project ID in your <Constant name="dbt" /> project URL: For example, in `https://YOUR_ACCESS_URL/develop/projects/123456`, the project ID is `123456`.
 
 
@@ -130,24 +130,37 @@ import PlusPrefix from '/snippets/_plus-prefix.md';
 
 It's important to follow the correct YAML naming conventions for the configs in your `dbt_project.yml` file to ensure dbt can process them properly. This is especially true for resource types with more than one word.
 
-- Use dashes (`-`) when configuring resource types with multiple words in your `dbt_project.yml` file. Here's an example for [saved queries](/docs/build/saved-queries#configure-saved-query):
+- For the multi-word resource types `saved-queries` and `semantic-models`, use dashes (`-`) in `dbt_project.yml`. Here's an example for [saved queries](/docs/build/saved-queries#configure-saved-query):
 
     <File name="dbt_project.yml">
 
     ```yml
-    saved-queries:  # Use dashes for resource types in the dbt_project.yml file.
+    saved-queries:  # Use dashes for saved-queries and semantic-models in dbt_project.yml.
       my_saved_query:
         +cache:
           enabled: true
     ```
     </File>
 
-- Use underscore (`_`) when configuring resource types with multiple words for YAML files other than the `dbt_project.yml` file. For example, here's the same saved queries resource in the `semantic_models.yml` file:
+- For [data tests](/docs/build/data-tests) and [unit tests](/docs/build/unit-tests), use underscores (`_`) everywhere, including in `dbt_project.yml`:
 
-    <File name="models/semantic_models.yml">
+    <File name="dbt_project.yml">
 
     ```yml
-    saved_queries:  # Use underscores everywhere outside the dbt_project.yml file.
+    data_tests:  # Use underscores for data_tests and unit_tests, even in dbt_project.yml.
+      +store_failures: true
+
+    unit_tests:
+      +enabled: true
+    ```
+    </File>
+
+- For YAML files other than `dbt_project.yml`, use underscores (`_`) for multi-word resource types. For example, the same saved queries resource in a properties file:
+
+    <File name="models/saved_queries.yml">
+
+    ```yml
+    saved_queries:  # Use underscores outside of dbt_project.yml.
       - name: saved_query_name
         ... # Rest of the saved queries configuration.
         config:

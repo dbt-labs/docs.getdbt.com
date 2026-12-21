@@ -16,12 +16,13 @@
   },
   "dependencies": {
     "@datadog/browser-rum": "^6.27.1",
-    "@docusaurus/core": "^3.7.0",
-    "@docusaurus/faster": "^3.7.0",
-    "@docusaurus/plugin-ideal-image": "^3.7.0",
-    "@docusaurus/plugin-vercel-analytics": "^3.7.0",
-    "@docusaurus/preset-classic": "^3.7.0",
-    "@docusaurus/theme-search-algolia": "^3.7.0",
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/faster": "^3.10.2",
+    "@docusaurus/plugin-ideal-image": "^3.10.2",
+    "@docusaurus/plugin-vercel-analytics": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@docusaurus/theme-search-algolia": "^3.10.2",
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@mdx-js/react": "^3.0.1",
     "@monaco-editor/react": "^4.4.6",
     "@signalwire/docusaurus-plugin-llms-txt": "2.0.0-alpha.2",
@@ -58,11 +59,11 @@
     "sanitize-html": "^2.8.0",
     "slugify": "^1.6.1",
     "styled-components": "5.3.3",
-    "swiper": "^8.4.3",
+    "swiper": "^12.1.2",
     "url-loader": "^4.1.1"
   },
   "devDependencies": {
-    "@docusaurus/eslint-plugin": "3.7.0",
+    "@docusaurus/eslint-plugin": "3.10.2",
     "@swc/core": "^1.2.174",
     "@swc/jest": "^0.2.20",
     "@testing-library/jest-dom": "^6.4.6",
@@ -114,5 +115,9 @@
   "version": "0.0.0",
   "lint-staged": {
     "*.{js,ts,jsx,tsx,md}": "npm run lint"
+  },
+  "overrides": {
+    "shell-quote": "1.12.0",
+    "sha.js": "2.4.12"
   }
 }

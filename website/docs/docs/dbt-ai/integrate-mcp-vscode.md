@@ -11,6 +11,7 @@ import MCPRemoteOauthBetaCallout from '/snippets/_mcp-remote-oauth-beta-callout.
 import MCPRemoteServerUrl from '/snippets/_mcp-remote-server-url.md';
 import MCPRemoteTokenHeaders from '/snippets/_mcp-remote-token-headers.md';
 import MCPOauthPreflight from '/snippets/_mcp-oauth-preflight.md';
+import MCPRemoteReadOnlyCredentials from '/snippets/_mcp-remote-read-only-credentials.md';
 
 [Microsoft Visual Studio Code (VS Code)](https://code.visualstudio.com/mcp) is a powerful and popular integrated development environment (IDE).
 
@@ -18,6 +19,7 @@ VS Code can connect to either the **self-hosted** dbt MCP server (runs on your m
 - VS Code installed with the latest updates.
 - For self-hosted MCP: completed the [self-hosted MCP setup](/docs/dbt-ai/setup-local-mcp) and configured your dbt project paths.
 - For remote MCP: your **MCP URL** from **Account settings** &rarr; **Access URLs** &rarr; **MCP Endpoint URL** in <Constant name="dbt_platform" />.
+- <MCPRemoteReadOnlyCredentials />
 
 ## Set up with self-hosted dbt MCP server
 
@@ -60,28 +62,7 @@ To get started, in VS Code:
 
     <Expandable alt_header="Self-hosted MCP (CLI only)">
 
-    For users who only want to use dbt commands with <Constant name="core" /> or <Constant name="fusion" />
-
-    <VersionBlock lastVersion="1.10">
-
-    ```json
-    {
-      "servers": {
-        "dbt": {
-          "command": "uvx",
-          "args": ["dbt-mcp"],
-          "env": {
-            "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
-            "DBT_PATH": "/path/to/your/dbt/executable"
-          }
-        }
-      }
-    }
-    ```
-
-    </VersionBlock>
-
-    <VersionBlock firstVersion="1.11">
+    For users who only want to use dbt commands with <Constant name="dbtv1" /> or <Constant name="dbtv2" />
 
     ```json
     {
@@ -98,10 +79,8 @@ To get started, in VS Code:
     }
     ```
 
-    </VersionBlock>
-
     **Finding your paths:**
-    - <VersionBlock lastVersion="1.10">**DBT_PROJECT_DIR**</VersionBlock><VersionBlock firstVersion="1.11">**DBT_ENGINE_PROJECT_DIR**</VersionBlock>: Full path to the folder containing your `dbt_project.yml` file
+    - **DBT_ENGINE_PROJECT_DIR**: Full path to the folder containing your `dbt_project.yml` file
       - macOS/Linux: Run `pwd` from your project folder.
       - Windows: Run `cd` from your project folder in Command Prompt.
     - **DBT_PATH**: Path to dbt executable
@@ -120,31 +99,6 @@ To get started, in VS Code:
     `DBT_PROD_ENV_ID`, `DBT_DEV_ENV_ID`, and `DBT_USER_ID` must be numeric IDs (for example, `54321`), not full URLs copied from your browser. `DBT_HOST` accepts both `cloud.getdbt.com` and `https://cloud.getdbt.com`.
     :::
 
-    <VersionBlock lastVersion="1.10">
-
-    ```json
-    {
-      "servers": {
-        "dbt": {
-          "command": "uvx",
-          "args": ["dbt-mcp"],
-          "env": {
-            "DBT_HOST": "cloud.getdbt.com",
-            "DBT_TOKEN": "your-token-here",
-            "DBT_PROD_ENV_ID": "12345",
-            "DBT_PROJECT_DIR": "/path/to/project",
-            "DBT_PATH": "/path/to/dbt"
-          }
-        }
-      }
-    }
-    ```
-
-    Using an `.env` file (use an absolute path to `.env` in your dbt project root):
-    </VersionBlock>
-
-    <VersionBlock firstVersion="1.11">
-
     ```json
     {
       "servers": {
@@ -162,8 +116,6 @@ To get started, in VS Code:
       }
     }
     ```
-
-    </VersionBlock>
 
     Using an `.env` file (alternative - two-file configuration):
 
@@ -210,7 +162,7 @@ The remote dbt MCP server runs in <Constant name="dbt_platform" /> &mdash; no `u
     <Tabs>
     <TabItem value="oauth" label="OAuth (remote)">
 
-    _Remote MCP OAuth is available in public beta for Starter, Enterprise, and Enterprise+ accounts._
+    _Remote MCP OAuth is available for Starter, Enterprise, and Enterprise+ accounts._
 
     <MCPOauthPreflight />
 
@@ -262,52 +214,11 @@ The remote dbt MCP server runs in <Constant name="dbt_platform" /> &mdash; no `u
 
 This section contains troubleshooting steps for errors you might encounter when integrating VS Code with MCP.
 
-<Expandable alt_header="Cannot find `uvx` executable">
+<FAQ path="dbt-mcp/troubleshooting/uvx" />
 
-If you see errors like `Could not connect to MCP server dbt` or `spawn uvx ENOENT`, VS Code may be unable to find the `uvx` executable.
+<FAQ path="dbt-mcp/troubleshooting/wsl" />
 
-To resolve, use the full path to `uvx` in your configuration:
-
-1. Find the full path:
-   - macOS/Linux: Run `which uvx` in Terminal.
-   - Windows: Run `where uvx` in Command Prompt or PowerShell.
-
-2. Update your `mcp.json` to use the full path:
-   ```json
-   {
-     "servers": {
-       "dbt": {
-         "command": "/full/path/to/uvx",
-         "args": ["dbt-mcp"],
-         "env": { ... }
-       }
-     }
-   }
-   ```
-
-   Example on macOS with Homebrew: `"command": "/opt/homebrew/bin/uvx"`
-
-</Expandable>
-
-<Expandable alt_header="Configuration not working in WSL">
-
-If you're using VS Code with Windows Subsystem for Linux (WSL), make sure you've configured the MCP server in the WSL-specific settings, not the local user settings. Use the **Remote** tab in the Settings editor or run **Preferences: Open Remote Settings** from the Command Palette.
-
-</Expandable>
-
-<Expandable alt_header="Server not starting" >
-
-Check the MCP server status:
-1. Run `MCP: List Servers` from the Command Palette (Control/Command + Shift + P).
-2. Look for any error messages next to the dbt server.
-3. Click on the server to see detailed logs.
-
-Common issues:
-- Missing or incorrect paths for <VersionBlock lastVersion="1.10">`DBT_PROJECT_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROJECT_DIR`</VersionBlock> or `DBT_PATH`
-- Invalid authentication tokens
-- Missing required environment variables
-
-</Expandable>
+<FAQ path="dbt-mcp/troubleshooting/server-not-starting" />
 
 ## Resources
 

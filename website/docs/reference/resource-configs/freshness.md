@@ -140,21 +140,20 @@ To calculate freshness for wildcard tables, configure `loaded_at_field` to use q
 ```yml
 sources:
   - name: jaffle_shop
-    # Cast a date field to timestamp
-    loaded_at_field: "completed_date::timestamp"
+    config:
+      # Cast a date field to timestamp
+      loaded_at_field: "completed_date::timestamp"
 
     tables:
       - name: orders
-        # Cast a non-UTC timestamp to UTC
-        loaded_at_field: "convert_timezone('Australia/Sydney', 'UTC', created_at_local)"
         config:
+          # Cast a non-UTC timestamp to UTC
+          loaded_at_field: "convert_timezone('Australia/Sydney', 'UTC', created_at_local)"
           freshness:
             warn_after: {count: 12, period: hour}
 ```
 
 #### Using `loaded_at_query`
-
-<VersionBlock firstVersion="1.10">
 
 ```yaml
 sources:
@@ -172,11 +171,9 @@ sources:
             warn_after: {count: 12, period: hour}
 ```
 
-</VersionBlock>
+<VersionBlock lastVersion="1.99">
 
-<VersionBlock lastVersion="1.9">
-
-`loaded_at_query` is available in dbt v1.10 and later.
+`loaded_at_query` is available in dbt v1.10 and later. 
 
 </VersionBlock>
 

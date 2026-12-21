@@ -7,7 +7,7 @@ description: New features and breaking changes to consider as you upgrade to dbt
 
 For the first time, [dbt utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) is crossing the major version boundary. From [last month’s blog post](https://www.getdbt.com/blog/announcing-dbt-v1.3-and-utils/): 
 
-> It’s time to formalize what was already unofficial policy: you can rely on dbt utils in the same way as you do <Constant name="core" />, with stable interfaces and consistent and intuitive naming.
+> It’s time to formalize what was already unofficial policy: you can rely on dbt utils in the same way as you do <Constant name="dbtv1" />, with stable interfaces and consistent and intuitive naming.
 
 Just like the switch to <Constant name="dbt" /> 1.0 last year, there are some breaking changes as we standardized and prepared for the future. Most changes can be handled with find-and-replace. If you need help, post on the [Community Forum](https://discourse.getdbt.com) or in [#package-ecosystem](https://getdbt.slack.com/archives/CU4MRJ7QB) channel on Slack. 
 
@@ -34,7 +34,7 @@ Just like the switch to <Constant name="dbt" /> 1.0 last year, there are some br
 
 - `surrogate_key()` has been replaced by `generate_surrogate_key()`. The original treated null values and blank strings the same, which could lead to duplicate keys being created.  `generate_surrogate_key()` does not have this flaw. Compare the [surrogate keys calculated for these columns](https://docs.google.com/spreadsheets/d/1qWfdbieUOSgkzdY0kmJ9iCgdqyWccA0R-6EW0EgaMQc/edit#gid=0):
 
-![A table comparing the behavior of surrogate_key and generate_surrogate_key](/img/guides/migration/versions/surrogate_key_behaviour.png)
+<Lightbox src="/img/guides/migration/versions/surrogate_key_behaviour.png" title="A table comparing the behavior of surrogate_key and generate_surrogate_key" />
 
 Changing the calculation method for surrogate keys, even for the better, could have significant consequences in downstream uses (such as snapshots and incremental models which use this column as their `unique_key`). As a result, it's possible to opt into the legacy behavior by setting the following variable in your dbt project:
 
@@ -57,7 +57,7 @@ You can not assume one behavior or the other, as each project can customize its 
 
 :::
 
-### Functionality now native to <Constant name="core" />:
+### Functionality now native to <Constant name="dbtv1" />:
 - The `expression_is_true` test no longer has a dedicated `condition` argument. Instead, use `where` which is [now available natively to all tests](/reference/resource-configs/where):
 
 ```yaml

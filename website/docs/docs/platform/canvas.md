@@ -13,14 +13,17 @@ availability:
 ---
 
 import Prerequisites from '/snippets/_canvas-prerequisites.md';
+import CanvasLifecycle from '/snippets/_canvas-lifecycle.md';
 
-# About Canvas
+# About Canvas <Lifecycle status="eol"/>
+
+<CanvasLifecycle/>
 
 <p style={{ color: '#717d7d', fontSize: '1.1em' }}>
 <Constant name="canvas" /> helps you quickly access and transform data through a visual, drag-and-drop experience.
 </p>
 
-<Constant name="canvas" /> allows organizations to enjoy the many benefits of code-driven development, such as increased precision, ease of debugging, and ease of validation, while retaining the flexibility to have different contributors develop wherever they are most comfortable. For natural language and AI-assisted workflows, use [dbt Copilot in <Constant name="canvas" />](/docs/platform/build-canvas-copilot).
+<Constant name="canvas" /> allows organizations to enjoy the many benefits of code-driven development, such as increased precision, ease of debugging, and ease of validation, while retaining the flexibility to have different contributors develop wherever they are most comfortable.
 
 These models compile directly to SQL and are indistinguishable from other dbt models in your projects:
 - Visual models are version-controlled in your backing <Constant name="git" /> provider.
@@ -32,15 +35,11 @@ These models compile directly to SQL and are indistinguishable from other dbt mo
 
 <Prerequisites feature={'/snippets/_canvas-prerequisites.md'} />
 
-import CopilotWizardDifferences from '/snippets/_copilot-wizard-diff.md';
-
-<CopilotWizardDifferences/>
-
 ## Feedback
 
 Please note, always review AI-generated code and content as it may produce incorrect results.
 
-To give feedback, please reach out to your dbt Labs account team. We appreciate your feedback and suggestions as we improve <Constant name="canvas" />.
+To give feedback, please reach out to your Fivetran account team. We appreciate your feedback and suggestions as we improve <Constant name="canvas" />.
 
 ## Resources
 

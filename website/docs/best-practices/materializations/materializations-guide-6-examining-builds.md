@@ -38,13 +38,13 @@ That’s where <Constant name="dbt" />’s Model Timing visualization comes in e
 
 </DocCarousel>
 
-If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the <Constant name="core" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
+If you aren’t using <Constant name="dbt" />, that’s okay! We don’t get a fancy visualization out of the box, but we can use the output from the self-hosted <Constant name="dbtv1" /> CLI to check our model times, and it’s a great opportunity to become familiar with that output.
 
-### dbt v1 CLI output
+### Self-hosted dbt v1 CLI output
 
 If you’ve ever run dbt, whether `build`, `test`, `run` or something else, you’ve seen some output like below. Let’s take a closer look at how to read this.
 
-![CLI output from a dbt build command](/img/best-practices/materializations/dbt-build-output.png)
+<Lightbox src="/img/best-practices/materializations/dbt-build-output.png" title="CLI output from a dbt build command" />
 
 - There are two entries per model, the **start** of a model’s build and the **completion**, which will include **how long** the model took to run. The **type** of model is included as well. For example:
 
@@ -60,6 +60,6 @@ If you’ve ever run dbt, whether `build`, `test`, `run` or something else, you�
 
 ### dbt Artifacts package
 
-- 🎨  Lastly, when it comes to examining your dbt runs, you’re **not stuck without fancy visuals** if you’re using <Constant name="core" />. It’s not set up out-of-the-box, but if you want to introspect your project more deeply, you can use the [dbt Artifacts package](https://github.com/brooklyn-data/dbt_artifacts).
+- 🎨  Lastly, when it comes to examining your dbt runs, you’re **not stuck without fancy visuals** if you’re using <Constant name="dbtv1" />. It’s not set up out-of-the-box, but if you want to introspect your project more deeply, you can use the [dbt Artifacts package](https://github.com/brooklyn-data/dbt_artifacts).
 - 👩‍🎨  This provides models you can **visualize for every aspect of your project** at a very granular level.
 - ⌚  You can use it to **create your own model timing visualization** in your BI tool, and any other reports you need to keep an eye on your materialization strategy.

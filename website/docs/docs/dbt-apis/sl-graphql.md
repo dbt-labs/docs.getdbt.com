@@ -164,34 +164,6 @@ You can also optionally access it from the metrics endpoint:
 }
 ```
 
-<VersionBlock lastVersion="1.9">
-#### Fetch measures
-
-```graphql
-{
-  measures(environmentId: BigInt!, metrics: [{name:"order_total"}]) {
-    name
-    aggTimeDimension
-  }
-}
-```
-
-`aggTimeDimension` tells you the name of the dimension that maps to `metric_time` for a given measure. You can also query `measures` from the `metrics` endpoint, which allows you to see what dimensions map to `metric_time` for a given metric:
-
-```graphql
-{
-  metricsPaginated(environmentId: BigInt!) {
-    items {
-      measures {
-        name
-        aggTimeDimension
-      }
-    }
-  }
-}
-```
-</VersionBlock>
-
 #### Fetch entities
 
 ```graphql
@@ -258,22 +230,6 @@ MetricTypeParams {
   metrics: [MetricInput!]
 }
 ```
-</VersionBlock>
-<VersionBlock lastVersion="1.9">
-
-```graphql
-MetricTypeParams {
-  measure: MetricInputMeasure
-  inputMeasures: [MetricInputMeasure!]!
-  numerator: MetricInput
-  denominator: MetricInput
-  expr: String
-  window: MetricTimeWindow
-  grainToDate: TimeGranularity
-  metrics: [MetricInput!]
-}
-```
-
 </VersionBlock>
 
 #### Dimension types
@@ -714,7 +670,7 @@ mutation {
 
 #### Query records
 
-Use this endpoint to view all the queries made in your project. This covers both Insights and <Constant name="semantic_layer" /> queries.
+Use this endpoint to view all <Constant name="semantic_layer" /> queries made in your project.
 
 ```graphql
 {

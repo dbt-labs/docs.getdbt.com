@@ -6,11 +6,11 @@ sidebar_label: "Install dbt"
 availability: local_free
 ---
 
-import AboutFusion from '/snippets/_about-fusion.md';
+import AboutFusion from '/snippets/_about-v2.md';
 
 <VersionBlock firstVersion="2.0">
 
-Get <Constant name="dbt" /> running on your machine in a few minutes. Installing dbt gives you <Constant name="fusion" /> by default: the current, free-to-use experience for v2. Choose your preferred installation method:
+Get <Constant name="dbt" /> running on your machine in a few minutes. Installing dbt gives you <Constant name="dbtv2" /> by default: the current, free-to-use experience for v2. Choose your preferred installation method:
 
 ## Install dbt
 
@@ -21,6 +21,8 @@ Get <Constant name="dbt" /> running on your machine in a few minutes. Installing
 ```shell
 python -m pip install dbt
 ```
+
+Note that if you get a `command not found: python` error, use `python3` instead: `python3 -m pip install dbt`. Some systems only recognize the `python3` command.
 
 To upgrade later, run `python -m pip install --upgrade dbt`.
 
@@ -83,7 +85,7 @@ To upgrade later, run `dbt system update`.
 
 - With <Constant name="dbt" /> v2, you can start using it right away. For the best v2 editor experience, install the dbt VS Code extension to use features like autocomplete, inline errors, and lineage.
 
-  For full <Term id="lsp" /> features and other richer <Constant name="fusion" /> capabilities, run `dbt login` to sign in with a free <Constant name="dbt_platform" /> account:
+  <Term id="lsp" /> features don't require a login. To use dbt platform-based capabilities, run `dbt login` to sign in with a free <Constant name="dbt_platform" /> account:
 
   ```shell
   dbt login
@@ -91,7 +93,7 @@ To upgrade later, run `dbt system update`.
 
 Refer to the [dbt VS Code extension docs](/docs/about-dbt-extension) for more info.
 
-If you or your org has a strict requirement to use the open-source runtime, install it [here](/docs/local/install-dbt-v2).
+If you or your org has a strict requirement to use the open-source runtime, refer to [Install dbt OSS](/docs/local/install-dbt-v2). Note that `dbt-oss` and `dbt` cannot share a Python environment.
 
 ## Troubleshooting
 
@@ -99,6 +101,7 @@ Common issues and resolutions:
 
 - **dbt command not found:** Add the installation location to your `$PATH`.
 - **Version conflicts:** Check that no other self-hosted dbt or <Constant name="platform_cli" /> versions are installed or active on your machine.
+- **`dbt-oss` conflict:** `dbt-oss` and `dbt` cannot share a Python environment. If you need to run both, create an alias as described in [Run dbt-oss alongside other dbt installs](/docs/local/install-dbt-v2#run-dbt-oss-alongside-other-dbt-installs).
 - **Installation permissions:** Make sure your user account can install software locally.
 
 ## FAQs
@@ -107,11 +110,11 @@ Common issues and resolutions:
     Yes. To test a new install without affecting your existing workflows, use a separate environment or virtual machine.
   </Expandable>
 - <Expandable alt_header="Can I download the Apache 2.0 runtime only?">
-    Yes if you need to use the Apache 2.0 runtime, you can [install open source dbt v2](/docs/local/install-dbt-v2), the open-source project behind <Constant name="fusion" />.
+    Yes if you need to use the Apache 2.0 runtime, you can [install open source dbt v2](/docs/local/install-dbt-v2), the open-source project behind <Constant name="dbtv2" />.
   </Expandable>
 - <Expandable alt_header="How do I uninstall a curl (install.sh) install?">
 
-  These steps apply only if you installed <Constant name="fusion" /> with the curl (`install.sh`) script. If you used pip, Homebrew, or winget, remove <Constant name="dbt" /> with that tool instead (for example, `pip uninstall dbt` or `brew uninstall dbt`).
+  These steps apply only if you installed <Constant name="dbtv2" /> with the curl (`install.sh`) script. If you used pip, Homebrew, or winget, remove <Constant name="dbt" /> with that tool instead (for example, `pip uninstall dbt` or `brew uninstall dbt`).
 
   1. **Uninstall dbt.** Run the built-in uninstall command to clear cached files and state. This also removes the binary for you:
 
@@ -143,12 +146,12 @@ Common issues and resolutions:
 <VersionBlock lastVersion="1.99">
 
 :::tip Want faster dbt?
-Upgrade to v2 to get <Constant name="fusion" /> &mdash; up to 30x faster performance, <Term id="lsp" /> features like autocomplete and inline errors, and more. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
+Upgrade to v2 to get <Constant name="dbtv2" /> &mdash; up to 30x faster performance, <Term id="lsp" /> features like autocomplete and inline errors, and more. [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2).
 :::
 
-## Install <Constant name="core_v1" /> CLI
+## Install <Constant name="dbtv1" /> CLI
 
-<Constant name="core_v1" /> is the original open-source dbt engine. Install it with `pip`, Docker, or from source.
+<Constant name="dbtv1" /> is the original open-source dbt engine. Install it with `pip`, Docker, or from source.
 
 <Expandable alt_header="Pip installation" >
 
@@ -223,12 +226,12 @@ python3 -m pip install --pre dbt
 
 <Expandable alt_header="Docker">
 
-<Constant name="core" /> images are distributed via [GitHub Packages](https://github.com/dbt-labs/dbt/pkgs/container/dbt-core) and include pinned versions of dbt-core, one or more adapters, and all dependencies.
+<Constant name="dbtv1" /> images are distributed via [GitHub Packages](https://github.com/dbt-labs/dbt/pkgs/container/dbt-core) and include pinned versions of dbt-core, one or more adapters, and all dependencies.
 
 ### Prerequisites
 
 - [Docker](https://docs.docker.com/) installed
-- Familiarity with [adapters](/docs/supported-data-platforms) and [<Constant name="core" /> versioning](/docs/dbt-versions)
+- Familiarity with [adapters](/docs/supported-data-platforms) and [<Constant name="dbtv1" /> versioning](/docs/dbt-versions)
 
 ### Pull an image
 
@@ -312,7 +315,7 @@ Most command-line tools, including dbt, support a `--help` flag that shows avail
     brew uninstall dbt
     ```
 
-    If `dbt --version` still finds a version after uninstalling, another install of <Constant name="core" /> or <Constant name="platform_cli" /> may exist elsewhere on your `$PATH` (for example, a global or pipx install alongside a virtual environment). Check `which dbt` to confirm which install is being used, then uninstall that one too.
+    If `dbt --version` still finds a version after uninstalling, another install of <Constant name="dbtv1" /> or <Constant name="platform_cli" /> may exist elsewhere on your `$PATH` (for example, a global or pipx install alongside a virtual environment). Check `which dbt` to confirm which install is being used, then uninstall that one too.
   
   </Expandable>
 
@@ -320,7 +323,7 @@ Most command-line tools, including dbt, support a `--help` flag that shows avail
 
 ## Next steps
 
-- Configure [environment variables](/docs/local/configure-environment-variables) to manage credentials.
+- Configure [environment variables](/docs/environment-variables#local-environment-variables) to manage credentials.
 - Configure your [profiles.yml](/docs/local/profiles.yml#location-of-profilesyml) file.
 - Configure your [data platform connection](/docs/local/connect-data-platform/about-dbt-connections).
 - Create your first [dbt project](/docs/build/projects) using the [`dbt init`](/reference/commands/init) command.

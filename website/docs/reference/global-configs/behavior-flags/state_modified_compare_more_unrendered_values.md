@@ -13,7 +13,7 @@ This flag was removed in v2. The new behavior is always enabled. If you're upgra
 import StateModified from '/snippets/_state-modified-compare.md';
 
 
-| state_modified_compare_more_unrendered_values | <Constant name="dbt" /> **v1 Latest** | <Constant name="core" /> |
+| state_modified_compare_more_unrendered_values | <Constant name="dbt" /> **v1 Latest** | <Constant name="dbtv1" /> |
 |---|---|---|
 | Introduced | 2024.10 | 1.9.0 |
 | Matured (default → `true`) | 2026.09 | 1.12.0 |
@@ -25,7 +25,7 @@ import StateModified from '/snippets/_state-modified-compare.md';
 
 :::
 
-Starting in dbt v1.12, `state_modified_compare_more_unrendered_values` defaults to `true`, reducing false positives during `state:modified` checks, especially when configs differ by target environment (such as `prod` vs. `dev`).
+In dbt v1.12, `state_modified_compare_more_unrendered_values` defaults to `true`, reducing false positives during `state:modified` checks, especially when configs differ by target environment (such as `prod` vs. `dev`).
 
 The flag changes the `state:modified` comparison from using rendered values to unrendered values instead, by persisting `unrendered_config` during model parsing and `unrendered_database` and `unrendered_schema` configs during source parsing.
 

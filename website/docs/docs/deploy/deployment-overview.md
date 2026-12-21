@@ -15,7 +15,7 @@ Use the <Constant name="dbt_platform" />'s capabilities to seamlessly run a dbt 
 
 </IntroText>
 
-The <Constant name="dbt_platform" /> offers the easiest and most reliable way to run your dbt project in production. Effortlessly promote high quality code from development to production and build fresh data assets that your business intelligence tools and end users query to make business decisions. <Term id="deploying">Deploying</Term> with <Constant name="dbt" /> lets you:
+The <Constant name="dbt_platform" /> offers the easiest and most reliable way to run your dbt project in production. Effortlessly promote high quality code from development to production and build fresh data assets that your business intelligence tools (like [dbt Charts](https://dbtcharts.com/)) and end users query to make business decisions. <Term id="deploying">Deploying</Term> with <Constant name="dbt" /> lets you:
 - Keep production data fresh on a timely basis
 - Ensure CI and production pipelines are efficient 
 - Identify the root cause of failures in deployment environments
@@ -24,7 +24,7 @@ The <Constant name="dbt_platform" /> offers the easiest and most reliable way to
 - Uses [exports](/docs/use-dbt-semantic-layer/exports) to write [saved queries](/docs/build/saved-queries) in your data platform for reliable and fast metric reporting
 - [Visualize](/docs/platform-integrations/downstream-exposures-tableau) and [orchestrate](/docs/platform-integrations/orchestrate-exposures) downstream exposures to understand how models are used in downstream tools and proactively refresh the underlying data sources during scheduled dbt jobs. <Lifecycle status="managed,managed_plus" />
 - Use [<Constant name="dbt" />'s Git repository caching](/docs/platform/account-settings#git-repository-caching) to protect against third-party outages and improve job run reliability. <Lifecycle status="managed,managed_plus" />
-- Use [Hybrid projects](/docs/deploy/hybrid-projects) to upload <Constant name="dbt" /> artifacts into the <Constant name="dbt_platform" /> for central visibility, cross-project referencing, and easier collaboration. <Lifecycle status="managed_plus" /> <Lifecycle status="preview"/>
+- Use [Hybrid projects](/docs/deploy/hybrid-projects) to upload <Constant name="dbt" /> artifacts into the <Constant name="dbt_platform" /> for central visibility, cross-project referencing, and easier collaboration. <Lifecycle status="managed_plus" />
 
 Before continuing, make sure you understand dbt's approach to [deployment environments](/docs/deploy/deploy-environments). 
 
@@ -126,7 +126,7 @@ Learn how to use <Constant name="dbt" />'s features to help your team ship timel
 </div> <br />
 
 
-## Hybrid projects <Lifecycle status="managed" /> <Lifecycle status="preview"/>
+## Hybrid projects <Lifecycle status="managed" />
 
 <div className="grid--3-col">
 

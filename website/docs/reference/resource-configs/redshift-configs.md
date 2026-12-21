@@ -1,5 +1,6 @@
 ---
 title: "Redshift configurations"
+sidebar_label: "Redshift"
 description: "Redshift Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "redshift-configs"
 tags: ['Redshift', 'dbt v2', 'dbt v1']
@@ -12,6 +13,9 @@ To-do:
 --->
 
 import RedshiftDatasharing from '/snippets/_redshift-datasharing.md';
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Redshift" connectionNote={<><code>query_group</code> can be set in <code>profiles.yml</code> and overridden on a model. <code>datasharing</code> is set in <code>profiles.yml</code>.</>} summary="sort and dist keys, incremental strategies, query groups, datasharing, late-binding views, and materialized views." />
 
 ## Incremental materialization strategies
 
@@ -118,7 +122,7 @@ The Redshift adapter supports the `query_group` session parameter, enabling dbt 
 
 </VersionBlock>
 
-## Datasharing <Lifecycle status="beta" />
+## Datasharing
 
 <RedshiftDatasharing />
 

@@ -32,8 +32,6 @@ The structure of a constraint is:
 - `name` (optional): Human-friendly name for this constraint. Supported by some data platforms.
 - `columns` (model-level only): List of column names to apply the constraint over.
 
-<VersionBlock firstVersion="1.9">
-
 Foreign key constraints accept two additional inputs:
 - `to`: A relation input, likely [`ref()`](/reference/dbt-jinja-functions/ref)] and [`source()`](/reference/dbt-jinja-functions/source), indicating the referenced table.
 - `to_columns`: A list of column(s) in that table containing the corresponding primary or unique key.
@@ -92,8 +90,6 @@ Supported dbt-adapters use these fields when populated, to render out the foreig
 
 For more information on the adapters which support foreign key constraints, have a look at our guide on [Platform constraint support](/docs/mesh/govern/model-contracts#platform-constraint-support).
 
-</VersionBlock>
-
 ## Platform-specific support
 
 In transactional databases, it is possible to define "constraints" on the allowed values of certain columns, stricter than just the data type of those values. For example, Postgres supports and enforces all the constraints in the ANSI SQL standard (`not null`, `unique`, `primary key`, `foreign key`), plus a flexible row-level `check` constraint that evaluates to a boolean expression.
@@ -131,7 +127,7 @@ select
 
 ```yml
 models:
-  - name: dim_customers
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -205,7 +201,7 @@ select
 
 ```yml
 models:
-  - name: dim_customers
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -291,7 +287,7 @@ select
 
 ```yml
 models:
-  - name: dim_customers
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -318,7 +314,7 @@ Expected DDL to enforce constraints:
 <File name='target/run/.../constraints_example.sql'>
 
 ```sql
-create or replace transient table <database>.<schema>.constraints_model        
+create or replace transient table <database>.<schema>.constraints_example        
 (
     id integer not null primary key,
     customer_name text,
@@ -366,7 +362,7 @@ select
 
 ```yml
 models:
-  - name: dim_customers
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -388,6 +384,28 @@ models:
 
 </File>
 
+### Expected DDL to enforce constraints:
+
+<File name='target/run/.../constraints_example.sql'>
+
+```sql
+create or replace table `<project>`.`<dataset>`.`constraints_example`        
+(
+    id integer not null,
+    customer_name string,
+    first_transaction_date date  
+)
+as
+(
+select 
+  1 as id, 
+  'My Favorite Customer' as customer_name, 
+  cast('2019-01-01' as date) as first_transaction_date
+);
+```
+
+</File>
+
 ### Column-level constraint on nested column:
 
 <File name='models/nested_column_constraints_example.sql'>
@@ -404,7 +422,7 @@ select
   struct(
     1 as id,
     'name' as name,
-    struct(2 as id, struct('test' as again, '2' as even_more) as another) as double_nested
+    struct(2 as id, struct('test' as again, 2 as even_more) as another) as double_nested
   ) as b
 ```
 
@@ -437,28 +455,6 @@ models:
         data_type: integer
         constraints: 
           - type: not_null
-```
-
-</File>
-
-### Expected DDL to enforce constraints:
-
-<File name='target/run/.../constraints_example.sql'>
-
-```sql
-create or replace table `<project>`.`<dataset>`.`constraints_model`        
-(
-    id integer not null,
-    customer_name string,
-    first_transaction_date date  
-)
-as
-(
-select 
-  1 as id, 
-  'My Favorite Customer' as customer_name, 
-  cast('2019-01-01' as date) as first_transaction_date
-);
 ```
 
 </File>
@@ -502,7 +498,7 @@ select
 
 ```yml
 models:
-  - name: dim_customers
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -528,7 +524,7 @@ Expected DDL to enforce constraints:
 <File name='target/run/.../constraints_example.sql'>
 
 ```sql
-  create or replace table schema_name.my_model 
+  create or replace table schema_name.constraints_example 
   using delta 
   as
     select
@@ -542,9 +538,89 @@ Expected DDL to enforce constraints:
 Followed by the statements
 
 ```sql
-alter table schema_name.my_model change column id set not null;
-alter table schema_name.my_model add constraint 472394792387497234 check (id > 0);
+alter table schema_name.constraints_example change column id set not null;
+alter table schema_name.constraints_example add constraint 472394792387497234 check (id > 0);
 ```
+
+</div>
+
+<div warehouse="Fabric">
+
+Microsoft Fabric allows you to define:
+
+- A `not_null` constraint, which is checked when the model builds
+- The `primary_key`, `foreign_key`, and `unique` constraints, which are recorded on the table for reference but not checked when new data is added
+
+Be aware of the following limitations and requirements:
+
+- `check` constraints are not supported on Microsoft Fabric. Use [data tests](/docs/build/data-tests) such as `dbt_utils.expression_is_true` to validate custom rules instead.
+- Microsoft Fabric does not include all constraints in the initial `create table` statement. dbt creates the table first, then runs separate statements to add model-level constraints.
+- You must provide a `name` for each model-level constraint.
+- Columns in [snapshot](/docs/build/snapshots) source tables cannot have constraints. If a source column has a `not_null` constraint or similar rule, the snapshot may fail.
+
+For more on Microsoft Fabric setup, refer to [Microsoft Fabric Data Warehouse configurations](/reference/resource-configs/fabric-configs).
+
+<File name='models/constraints_example.sql'>
+
+```sql
+{{
+  config(
+    materialized = "table"
+  )
+}}
+
+select 
+  1 as id, 
+  'My Favorite Customer' as customer_name, 
+  cast('2019-01-01' as date) as first_transaction_date
+```
+
+</File>
+
+<File name='models/schema.yml'>
+
+```yml
+models:
+  - name: constraints_example
+    config:
+      contract:
+        enforced: true
+    constraints:
+      - type: primary_key
+        columns: [id]
+        name: pk_constraints_example
+    columns:
+      - name: id
+        data_type: int
+        constraints:
+          - type: not_null
+          - type: check       # not supported -- will warn & skip
+            expression: "id > 0"
+        data_tests:
+          - unique            # primary_key constraint is not enforced
+      - name: customer_name
+        data_type: varchar(100)
+      - name: first_transaction_date
+        data_type: date
+```
+
+</File>
+
+Expected SQL to enforce constraints:
+<File name='target/run/.../constraints_example.sql'>
+
+```sql
+create table schema_name.constraints_example
+(
+    id int not null,
+    customer_name varchar(100),
+    first_transaction_date date
+);
+
+alter table schema_name.constraints_example add constraint pk_constraints_example primary key nonclustered(id) not enforced;
+```
+
+</File>
 
 </div>
 
@@ -572,7 +648,7 @@ Here's an example of how to implement tag-based masking policies with contracts 
 ```yaml
 
 models:
-  - name: my_model
+  - name: constraints_example
     config:
       contract:
         enforced: true
@@ -602,7 +678,7 @@ Alternatively, you can add a masking policy without tags:
 ```yaml
 
 models:
-  - name: my_model
+  - name: constraints_example
     config:
       contract:
         enforced: true

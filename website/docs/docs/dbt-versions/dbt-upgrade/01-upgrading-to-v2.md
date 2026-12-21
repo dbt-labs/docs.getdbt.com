@@ -10,27 +10,27 @@ availability:
 
 # Upgrading to v2
 
-import FusionAdapters from '/snippets/_fusion-dwh.md';
-import FusionUpgradeSteps from '/snippets/_fusion-upgrade-steps.md';
-import FusionLifecycle from '/snippets/_fusion-lifecycle-callout.md';
-import FusionThreads from '/snippets/_fusion-threads.md';
-import FusionPartialParseCliFlags from '/snippets/_fusion-partial-parse-cli-flags.md';
+import FusionAdapters from '/snippets/_v2-dwh.md';
+import FusionUpgradeSteps from '/snippets/_v2-upgrade-steps.md';
+import FusionLifecycle from '/snippets/_v2-lifecycle-callout.md';
+import FusionThreads from '/snippets/_v2-threads.md';
+import FusionPartialParseCliFlags from '/snippets/_v2-partial-parse-cli-flags.md';
 import SourceFreshnessLegacy from '/snippets/_source-freshness-legacy.md';
 
-v2 is the current era of dbt, delivered through <Constant name="fusion" />. When you install dbt, you get <Constant name="fusion" /> by default. This guide walks you through upgrading a v1 project to v2. 
+dbt v2 is the latest major version of the dbt framework. When you install dbt, you get <Constant name="dbtv2" /> by default. This guide walks you through upgrading a v1 project to v2. 
 
 v2 is faster and stricter, but your existing project language and DAG semantics carry over, so once you upgrade, your project works as before &mdash; just faster.
 
 
 <FusionLifecycle />
 
-import AboutFusion from '/snippets/_about-fusion.md';
+import AboutFusion from '/snippets/_about-v2.md';
 
 <AboutFusion hideUpgradeLink />
 
 ## Install dbt
 
-Upgrading to v2 is an install step. Install dbt using `pip` to get <Constant name="fusion" /> for v2:
+dbt v2 has a new PyPI name: `dbt`. When installing with a package manager like `pip`, use the `dbt` namespace to get the free, fully-featured distribution:
 
 ```shell
 python -m pip install dbt
@@ -44,7 +44,7 @@ If you have an older project that isn't ready to move to v2, or you need compati
 
 This new major version is an opportunity to _strengthen the framework_ by removing deprecated functionality, rationalizing confusing behavior, and providing more rigorous validation on erroneous inputs. This means that there is some work involved in preparing an existing dbt project for v2.
 
-That work is documented below — it should be simple, straightforward, and in many cases, auto-fixable with the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper or the [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-fusion).
+That work is documented below — it should be simple, straightforward, and in many cases, auto-fixable with the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper or the [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-v2).
 
 :::tip Test v2 parser compatibility from <Constant name="dbt" /> v1.12
 
@@ -64,7 +64,7 @@ The following adapters are supported in v2:
 
 v2 will not support any deprecated functionality (see the [Changes overview](/reference/changes-overview) for details):
 - All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and [new ones as of <Constant name="dbt" /> v1.10](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10#deprecation-warnings).
-- Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) will be removed (generally enabled). You can no longer opt out of them using `flags:` in your `dbt_project.yml`.
+- Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) will be removed (generally enabled). Flags marked `2.0` in the **Removed** column in that table are removed: the new behavior is always enabled and you can no longer opt out with `flags:` in your `dbt_project.yml`. All other flags without a removal version (marked `-`) remain configurable, including v2-specific flags listed later on that page.
 
 ### Ecosystem packages
 
@@ -84,7 +84,7 @@ The v2 engine is a complete rewrite in Rust, delivering faster parse and compile
 
 Similar to a database's `INFORMATION_SCHEMA`, the [dbt Information Schema](/docs/build/dbt-information-schema) is a contracted interface into the metadata for all of the resources in your dbt project.
 
-When you use the [`--generate-info-schema`](#generating-the-information-schema) flag, dbt writes the Information Schema to `target/info_schema/` in a versioned subdirectory (for example, `target/info_schema/v1/`) as standard Parquet files. The metadata available in the schema grows with each step: parsing produces basic metadata, compiling adds column types and column-level lineage (with `--static-analysis strict`), and running or building populates runtime results.
+When you use the `--generate-info-schema` flag or set `DBT_ENGINE_GENERATE_INFO_SCHEMA=true`, dbt writes the Information Schema to `target/info_schema/` in a versioned subdirectory (for example, `target/info_schema/v1/`) as standard Parquet files. The metadata available in the schema grows with each step: parsing produces basic metadata, compiling adds model column types and column-level lineage (with `--static-analysis strict`), and running or building populates runtime results.
 
 For more information, refer to [dbt Information Schema](/docs/build/dbt-information-schema).
 
@@ -99,6 +99,8 @@ For more information, refer to [Checks](/docs/build/checks).
 v2 introduces [dbt Docs v2](/docs/build/view-documentation#dbt-docs-v2), a fast, modern self-hosted catalog experience built to help you understand and trust your production data. You get column-level lineage, Semantic Layer metadata, and a beautifully refreshed interface, all working smoothly on the largest projects. Under the hood, your metadata lives in efficient Parquet artifacts for faster load times and a catalog that scales as your project grows.
 
 `dbt docs generate` compiles your project, produces the v2 Parquet artifacts, and exports a static site in a single command. `dbt docs serve` previews that site locally. Because the browser queries those artifacts directly with DuckDB-WASM, you can also host the generated files on any static file host. Column-level lineage is visible when you build with `--static-analysis strict`.
+
+dbt Docs v2 runs locally only. If you use <Constant name="dbt_platform" />, your jobs refresh <Constant name="catalog" /> metadata automatically, so explore your project in [<Constant name="catalog" />](/docs/explore/build-and-view-your-docs) instead.
 
 To hydrate catalog metadata (`catalog.json`) for <Constant name="catalog" /> without building the site, use the [`--write-catalog` flag](/reference/commands/cmd-docs#--write-catalog-flag) instead.
 
@@ -151,7 +153,7 @@ Or pass `--static-analysis baseline` on the CLI. For details, refer to [About st
 
 #### Strict static analysis
 
-Strict mode fully resolves column types and validates references across your entire project before execution begins; nothing runs until the project is proven valid. It is required to produce [column-level lineage](/docs/explore/column-level-lineage) and unlocks additional LSP features like column go-to-definition and type checking. Strict mode requires authentication through [`dbt login`](/reference/commands/login?version=2.0); unauthenticated runs fall back to baseline.
+Strict mode fully resolves column types and validates references across your entire project before execution begins; nothing runs until the project is proven valid. It is required to produce [column-level lineage](/docs/explore/column-level-lineage) and unlocks additional LSP features like column go-to-definition and type checking.
 
 Enable it per-model or project-wide:
 
@@ -191,7 +193,7 @@ v2 introduces [agent skills](/docs/dbt-ai/package-skills), which are reusable in
 To use agent skills, you need to:
 
 - Include skills in your project's `skills/` directory, use a package that ships skills, or both
-- Set the `ai_provider` flag in your root project to tell dbt which which coding agent you use. Supported values are `wizard`, `claude`, `openai`, `codex`, `cursor`, or `gemini` (case-insensitive).
+- Set the `ai_provider` flag in your root project to tell dbt which coding agent you use. Supported values are `wizard`, `claude`, `openai`, `codex`, `cursor`, or `gemini` (case-insensitive).
 
 Once both are in place, `dbt deps` installs those skills into the directory your agent reads from (such as `.claude/skills` or `.agents/skills`), and `dbt clean` removes them. If you're missing either piece, `dbt deps` installs your packages as usual and skips the skills.
 
@@ -221,9 +223,25 @@ When developing v2, there were opportunities to improve the dbt framework — fa
 
 When upgrading to v2, you should expect the following changes in functionality:
 
+#### Calling project macros in YAML files
+
+You can call project macros directly in YAML files such as `sources.yml` and `schema.yml`:
+
+```yaml
+sources:
+  - name: raw_orders
+    database: "{{ get_environment() }}"
+```
+
+This is not supported in <Constant name="dbtv1" />, because the two engines use different Jinja contexts when rendering YAML:
+- <Constant name="dbtv2" /> registers project macros before rendering, so they're available to Jinja in the YAML.
+- In <Constant name="dbtv1" />, YAML files are rendered using a separate, restricted context that doesn't include project macros &mdash; only built-in Jinja functions like `env_var()` and `doc()`.
+
+For more information, refer to [Jinja support by file type](/reference/jinja-file-support).
+
 #### Parse time printing of relations will print out the full qualified name, instead of an empty string
 
-In <Constant name="core_v1" />, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
+In <Constant name="dbtv1" />, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
 
 In v2, to help with intelligent batching of `get_relation()` calls (and significantly speed up `dbt compile`), dbt needs to construct a relation object with the fully qualified name resolved at parse time for the `get_relation()` adapter call.
 
@@ -247,7 +265,7 @@ identifier='a'
 {{ print('relation_via_api: ' ~ relation_via_api) }}
 ```
 
-The output after `dbt parse` in <Constant name="core_v1" />:
+The output after `dbt parse` in <Constant name="dbtv1" />:
 
 ```
 relation: None
@@ -309,7 +327,7 @@ The following deprecated flag requires updates in your job definitions or script
 
 #### Conflicting package versions when a local package depends on a hub package which the root package also wants will error
 
-If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in <Constant name="core" />; it will install whatever the root project requests.
+If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in <Constant name="dbtv1" />; it will install whatever the root project requests.
 
 v2 will present an error:
 
@@ -386,7 +404,7 @@ To resolve this error, rename any duplicate docs blocks.
 
 #### `dbt clean` will not delete any files in configured resource paths or files outside the project directory
 
-In <Constant name="core_v1" />, `dbt clean` deletes:
+In <Constant name="dbtv1" />, `dbt clean` deletes:
 - Any files outside the project directory if `clean-targets` is configured with an absolute path or relative path containing `../`, though there is an opt-in config to disable this (`--clean-project-files-only` / `--no-clean-project-files-only`).
 - Any files in the `asset-paths` or `doc-paths` (even though other resource paths, like `model-paths` and `seed-paths`, are restricted).
 
@@ -394,13 +412,13 @@ In v2, `dbt clean` will not delete any files in configured resource paths or fil
 
 #### All unit tests are run first in `dbt build`
 
-In <Constant name="core_v1" />, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) _in lineage order_.
+In <Constant name="dbtv1" />, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) _in lineage order_.
 
 In v2, `dbt build` runs _all_ of the unit tests _first_, and then builds the rest of the DAG, due to built-in column name and type awareness.
 
 #### Configuring `--threads`
 
-<Constant name="core" /> runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
+<Constant name="dbtv1" /> runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
 
 v2 handles threading differently depending on your data platform:
 
@@ -416,7 +434,7 @@ When v2's `compile` encounters an error, it will skip nodes downstream of the on
 
 #### Seeds with extra commas don't result in extra columns
 
-In <Constant name="core_v1" />, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
+In <Constant name="dbtv1" />, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
 
 For example, the following seed file (with an extra comma):
 
@@ -443,6 +461,32 @@ In v2, it will not produce this extra column in the table resulting from `dbt se
 | dog    |  
 | cat    |  
 | bear   |  
+
+#### Seeds infer date and timestamp columns
+
+In v2, dbt may infer a date or timestamp type for values that v1 left as text. For example, `2022-10-01 00:00:00.00` loads as text in <Constant name="dbtv1" /> and as a timestamp in v2.
+
+This can also change values you already stored. If you reseed into a table with an existing `varchar` column, dbt can rewrite timestamp-like text in the process. For example, on Snowflake, `2022-10-01 00:00:00.00` becomes `2022-10-01T00:00:00`.
+
+Models that still parse these columns as text can then fail. For example, on Snowflake, `to_date(reportingdate, 'YYYY-MM-DD HH24:MI:SS.FF')` fails with `Can't parse '2022-10-01T00:00:00' as date`.
+
+If you run into this, you can choose one of the options to fix it:
+
+- Remove the text parsing from the model. For example, use `reportingdate::date`.
+- Keep the column as text with [`column_types`](/reference/resource-configs/column_types), then run `dbt seed --full-refresh` once.
+
+```yaml
+# dbt_project.yml
+seeds:
+  my_project:
+    my_seed:
+      +column_types:
+        reportingdate: varchar
+```
+
+:::tip Before you upgrade
+If you need a seed column to stay text after you upgrade to v2, set `column_types` for that column and run `dbt seed --full-refresh`.
+:::
 
 #### Move standalone anchors under `anchors:` key
 
@@ -518,7 +562,7 @@ sources:
         name: merged_item
 ```
 
-This parsed successfully in v1 only because PyYAML (the YAML library <Constant name="core_v1" /> depends on) incidentally allows self-referential anchors, a side effect of Python's own support for cyclic data structures, not an intentional YAML feature. No other major YAML implementation allows this pattern.
+This parsed successfully in v1 only because PyYAML (the YAML library <Constant name="dbtv1" /> depends on) incidentally allows self-referential anchors, a side effect of Python's own support for cyclic data structures, not an intentional YAML feature. No other major YAML implementation allows this pattern.
 
 In v2, parsing this pattern hits a recursion limit and raises an error, so the entire properties file fails to parse. This is a deliberate limitation, not a bug. v2 does not plan to support self-referential anchors.
 
@@ -576,12 +620,23 @@ or config.meta_require('my_key') instead.
 
 Behavior when a key exists only in meta:
 
+<SimpleTable>
 | Method | Behavior |
 |--------|----------|
 | `config.get('my_key')` | Returns the default value and emits a warning. |
 | `config.require('my_key')` | Raises an error and emits a warning. |
+</SimpleTable>
 
-To access custom configurations stored under meta, use the explicit methods:
+In addition, accessing the `meta` dictionary itself (rather than a specific key) behaves differently across engines:
+
+<SimpleTable>
+| Engine | `config.get('meta', default={})` |
+|--------|-----------------------------------|
+| <Constant name="dbtv1" /> | Does not work. |
+| <Constant name="dbtv2" /> | Returns the full `meta` dictionary. |
+</SimpleTable>
+
+To access custom configurations stored under `meta`, use the explicit methods:
 
 ```jinja
 {% set owner = config.meta_get('owner') %}
@@ -595,11 +650,11 @@ For more information, see [config.meta_get()](/reference/dbt-jinja-functions/con
 
 - v2 supports exporting traces and logs in JSONL, Parquet, and OTLP formats. For details, refer to [dbt v2 telemetry and observability](/reference/telemetry-observability).
 - The v2 compiler parses and type-checks [Snowflake model function](https://docs.snowflake.com/en/guides-overview-ml-functions) calls (`model!method(...)`), accepting any arguments and treating results as `VARIANT`. Cast the result to the type you need (for example, `model!predict(col)::float`).
-- In <Constant name="dbt" /> v2, [`dbt login`](/reference/commands/login?version=2.0) opens your browser to sign in to <Constant name="dbt_platform" /> or create a free account. Run [`dbt login status`](/reference/commands/login?version=2.0#dbt-login-status) to view your current authentication status.
+- In <Constant name="dbt" /> v2, [`dbt login`](/reference/commands/login?version=2.0) opens your browser to sign in to <Constant name="dbt_platform" /> or create an account. [All dbt plans](https://www.getdbt.com/pricing) support v2. Run [`dbt login status`](/reference/commands/login?version=2.0#dbt-login-status) to view your current authentication status.
 
 ## Package support
 
-import FusionPackages from '/snippets/_fusion-supported-packages.md';
+import FusionPackages from '/snippets/_v2-supported-packages.md';
 
 <FusionPackages />
 
@@ -610,8 +665,21 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 <SimpleTable>
 | Distribution | Package | Use it when |
 | --- | --- | --- |
-| <Constant name="fusion" /> | `dbt` | The recommended v2 experience. |
+| <Constant name="dbtv2" /> | `dbt` | The recommended v2 experience. |
 | dbt OSS | `dbt-oss` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-v2). |
 </SimpleTable>
 
 If you have a older project that isn’t ready to move to v2, continue using v1.x for compatibility. For new or upgraded projects, we recommend v2.
+
+## Limitations
+
+If your project uses any of the following, you can still use v2, but full migration may not be possible unless the project is updated:
+
+- Models that rely on materialization features v2 doesn't fully support, or that need configurations it's still missing
+- Tooling that depends on v1.x's exact log output
+- Workflows built around dbt platform features v2 doesn't yet support, like model-level notifications
+- Using the dbt VS Code extension in Cursor's Agent mode &mdash; lineage visualization only renders in Editor mode, so switch there if you need the full lineage tab
+- [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) &mdash; You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with <Constant name="dbtv2"/> but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with <Constant name="dbtv2" />. Support varies by where you run it:
+    - **<Constant name="dbt_platform"/> CI jobs**: CI jobs on a <Constant name="dbtv2"/> version invoke [`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to [Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff).
+    - **Studio IDE**: SQLFluff linting works, but uses the <Constant name="dbtv1"/> engine templater rather than <Constant name="dbtv2"/>. 
+    - **Local development**: You can run SQLFluff locally using the standalone <Constant name="dbtv1"/> engine templater as a workaround. A native <Constant name="dbtv2"/> linter is available with [`dbt lint` command](/reference/commands/lint?version=2.0)

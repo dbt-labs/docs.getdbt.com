@@ -10,13 +10,13 @@ availability:
 ---
 
 
-[Defer](/reference/node-selection/defer) is a powerful feature that allows developers to only build, run, and test models<VersionBlock firstVersion="1.11"> and functions</VersionBlock> they've edited, without having to build and run all the models<VersionBlock firstVersion="1.11"> and functions</VersionBlock> that come before them (upstream parents). dbt powers this by using a production manifest for comparison and resolves `{{ ref() }}`<VersionBlock firstVersion="1.11"> and `{{ function() }}`</VersionBlock> calls with upstream production artifacts.
+[Defer](/reference/node-selection/defer) is a powerful feature that allows developers to only build, run, and test models and functions they've edited, without having to build and run all the models and functions that come before them (upstream parents). dbt powers this by using a production manifest for comparison and resolves `{{ ref() }}` and `{{ function() }}` calls with upstream production artifacts.
 
 Both the <Constant name="studio_ide" /> and the <Constant name="dbt" /> CLI enable users to natively defer to production metadata directly in their development workflows. 
 
 <Lightbox src src="/img/docs/reference/defer-diagram.png" width="50%" title="Use 'defer' to modify end-of-pipeline models by pointing to production models, instead of running everything upstream." />
 
-When using `--defer`, <Constant name="dbt" /> will follow this order of execution for resolving `{{ ref() }}`<VersionBlock firstVersion="1.11"> and `{{ function() }}`</VersionBlock> calls.
+When using `--defer`, <Constant name="dbt" /> will follow this order of execution for resolving `{{ ref() }}` and `{{ function() }}` calls.
 
 1. If a development version of a deferred relation exists, dbt preferentially uses the development database location when resolving the reference.
 2. If a development version doesn't exist, dbt uses the staging locations of parent relations based on metadata from the staging environment.
@@ -26,7 +26,7 @@ When using `--defer`, <Constant name="dbt" /> will follow this order of executio
 
 For a clean slate, it's a good practice to drop the development schema at the start and end of your development cycle.
 
-If you require additional controls over production data, create a [staging environment](/docs/deploy/deploy-environments#staging-environment), and dbt will use that, rather than the production environment, to resolve `{{ ref() }}`<VersionBlock firstVersion="1.11"> and `{{ function() }}`</VersionBlock> calls.
+If you require additional controls over production data, create a [staging environment](/docs/deploy/deploy-environments#staging-environment), and dbt will use that, rather than the production environment, to resolve `{{ ref() }}` and `{{ function() }}` calls.
 
 ## Configuration options
 
@@ -36,7 +36,7 @@ There are several ways to configure deferral in dbt, depending on how your proje
 - **Self-managed deployments (`defer_to_target`)**: If you have [dbt State](/docs/deploy/dbt-state-about) enabled, set `defer_to_target` in `profiles.yml` to specify which environment dbt State defers to. Refer to [`defer_to_target`](/reference/resource-configs/defer-to-target) and [Configuring deferral in dbt State](/docs/deploy/dbt-state-deferral) for setup details.
 - **Manual defer (`--state`)**: Pass `--state` or `--defer-state` explicitly to point dbt to a specific `manifest.json`. Refer to [Defer](/reference/node-selection/defer) for usage details.
 
-:::tip Use dbt State for smarter deferral <Lifecycle status="beta" />
+:::tip Use dbt State for smarter deferral
 In self-managed deployments with [dbt State](/docs/deploy/dbt-state-about) enabled, `state:*` selectors can compare each node against its own last execution instead of a single `manifest.json` &mdash; no manifest management needed. Refer to [dbt State-powered `state:*` selectors](/docs/deploy/dbt-state-deferral#dbt-state-powered-state-selectors).
 :::
 
@@ -61,7 +61,7 @@ To enable defer in the <Constant name="studio_ide" />, toggle the **Defer to sta
 1. Pull down the most recent manifest from the staging or production environment for comparison
 2. Pass the `--defer` flag to the command (for any command that accepts the flag)
 
-For example, if you were to start developing on a new branch with [nothing in your development schema](/reference/node-selection/defer#usage), edit a single model, and run `dbt build -s state:modified` &mdash;  only the edited model runs. Any `{{ ref() }}`<VersionBlock firstVersion="1.11"> and `{{ function() }}`</VersionBlock> calls resolve to the staging or production location of the referenced models<VersionBlock firstVersion="1.11"> and user-defined functions</VersionBlock>.
+For example, if you were to start developing on a new branch with [nothing in your development schema](/reference/node-selection/defer#usage), edit a single model, and run `dbt build -s state:modified` &mdash;  only the edited model runs. Any `{{ ref() }}` and `{{ function() }}` calls resolve to the staging or production location of the referenced models and user-defined functions.
 
 <Lightbox src="/img/docs/dbt-platform/defer-toggle.png" width="100%" title="Select the 'Defer to production' toggle on the bottom right of the command bar to enable defer in the Studio IDE."/>
 
