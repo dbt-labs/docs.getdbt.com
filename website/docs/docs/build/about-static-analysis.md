@@ -288,9 +288,9 @@ select ...
 
 </File>
 
-</VersionBlock>
-
 Because `off` cascades, every downstream model also loses static analysis. To keep coverage across your DAG, use schema-changing materializations on models that nothing else depends on.
+
+</VersionBlock>
 
 ### Identify a model's mode
 
