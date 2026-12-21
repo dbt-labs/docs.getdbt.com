@@ -1328,9 +1328,9 @@ The BigQuery Python models also have the following additional configuration para
 
 <BQPseudocolumnUnitTestNote />
 
-Pseudocolumns are queryable columns that don't appear in the information schema. BigQuery [external tables](https://docs.cloud.google.com/bigquery/docs/external-tables) expose a [`_FILE_NAME` pseudocolumn](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) that identifies the source file for each row.
+Pseudocolumns are queryable columns that don't appear in the information schema, such as [`_FILE_NAME`](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#query_the_file_name_pseudo-column) on [external tables](https://docs.cloud.google.com/bigquery/docs/external-tables) and [`_TABLE_SUFFIX`](https://docs.cloud.google.com/bigquery/docs/querying-wildcard-tables#filtering_selected_tables_using_table_suffix) on wildcard tables.
 
-You can include `_FILE_NAME` directly in `dict` or `csv` fixture rows without using `format: sql`. For example:
+You can include pseudocolumns directly in `dict` or `csv` fixture rows without using `format: sql`. For example:
 
 <File name='my_external_model.sql'>
 
@@ -1372,7 +1372,7 @@ Note the following considerations:
 
 <VersionBlock firstVersion="2.0">
 
-- `_FILE_NAME` and `_TABLE_SUFFIX` are supported in unit test fixture rows. `_PARTITIONTIME` is not supported.
+- `_FILE_NAME`, `_TABLE_SUFFIX`, and `_CHANGE_TYPE` are supported in unit test fixture rows. For timestamp and date pseudocolumns (such as `_PARTITIONTIME` and `_PARTITIONDATE`), use [`format: sql`](/reference/resource-properties/unit-tests) to cast values to the correct type.
 - If you omit `_FILE_NAME` from a `given` fixture row, dbt defaults the value to `null`.
 - Your model must define an alias for `_FILE_NAME` and `_TABLE_SUFFIX`, because BigQuery does not allow a column name to start with `_FILE_` or `_TABLE_`. In `expect` rows, use that alias.
 
