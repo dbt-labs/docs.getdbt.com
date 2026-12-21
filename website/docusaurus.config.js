@@ -93,13 +93,13 @@ var siteSettings = {
       //debug: true,
     },
     announcementBar: {
-      id: "connect-ai-trusted-context-webinar",
-      content: "Connect AI to your data with trusted context. Join us for a live virtual event on December 16th to learn how dbt and Fivetran give AI the context and semantics needed to make answers reliable.",
+      id: "ask-the-experts-semantic-layer-webinar",
+      content: "Ask the experts: The dbt Semantic Layer for agents and what's new in MetricFlow. Save your seat for January 13th!",
       isCloseable: true,
     },
     announcementBarActive: true,
     announcementBarLink:
-      "https://www.getdbt.com/resources/webinars/connect-ai-to-your-data-with-trusted-context?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_connect-ai-to-your-data_aw&utm_content=themed-webinar&utm_term=all_all",
+      "https://www.getdbt.com/resources/webinars/ask-the-experts-semantic-layer?utm_medium=internal&utm_source=docs&utm_campaign=fy-2027_ask-the-experts-dbt-sl_aw&utm_content=themed-webinar&utm_term=all_all",
     prism: {
       theme: (() => {
         var theme = themes.nightOwl;
@@ -262,7 +262,7 @@ var siteSettings = {
           <div class="container">
           <div class="footer-logo">
             <a href="/">
-              <img src="/img/dbt-logo-light.svg?v=2" alt="dbt Labs" />
+              <img src="/img/dbt-logo-light.svg?v=2" alt="dbt" />
             </a>
           </div>
 
@@ -307,11 +307,11 @@ var siteSettings = {
 
           <div class='footer-sub-items'>
             <div class="footer-copyright">
-              <span>&copy; ${new Date().getFullYear()} dbt Labs, LLC. All Rights Reserved.</span>
+              <span>&copy; ${new Date().getFullYear()} Fivetran, Inc.. All Rights Reserved.</span>
             </div>
             <div class="footer-sub-items-links">
               <a href='https://www.getdbt.com/terms-of-use/'>Terms of Service</a>
-              <a href='https://www.getdbt.com/cloud/privacy-policy/'>Privacy Policy</a>
+              <a href='https://www.fivetran.com/legal/privacy/'>Privacy Policy</a>
               <a href='https://www.getdbt.com/security/'>Security</a>
               <button id="ot-sdk-btn" onclick="openPreferenceCenter()">Cookie Settings</button>
             </div>
@@ -414,7 +414,7 @@ var siteSettings = {
               name: "Getting Started",
               routes: [
                 { route: "/docs/introduction" },
-                { route: "/docs/get-started-dbt" },
+                { route: "/docs/quickstarts" },
                 { route: "/docs/configuration-checklist" },
               ],
             },
