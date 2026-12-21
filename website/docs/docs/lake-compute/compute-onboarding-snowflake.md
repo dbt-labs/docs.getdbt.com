@@ -60,7 +60,7 @@ Lake Compute connects to Snowflake in one of two ways:
 
 Lake Compute uses a Snowflake catalog integration to propagate Iceberg table metadata from MDLS to Snowflake after building each model.
 
-Create the catalog integration in Snowflake yourself. Snowflake linked catalogs don't yet work with Lake Compute, so a linked destination can't replace this step. Name the integration `fivetran_catalog_CATALOG_NAME`, where `CATALOG_NAME` is the catalog name of your MDLS destination. Fivetran pre-populates this name for your destination on the **Catalog integration** tab of the MDLS destination page.
+Create the catalog integration in Snowflake yourself. Name the integration `fivetran_catalog_CATALOG_NAME`, where `CATALOG_NAME` is the catalog name of your MDLS destination. Fivetran pre-populates this name for your destination on the **Catalog integration** tab of the MDLS destination page.
 
 ```sql
 CREATE CATALOG INTEGRATION fivetran_catalog_CATALOG_NAME
