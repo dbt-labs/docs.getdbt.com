@@ -1,8 +1,11 @@
 ---
 title: "Apache Spark configurations"
+sidebar_label: "Apache Spark"
 id: "spark-configs"
 description: "Apache Spark Configurations - Read this in-depth guide to learn about configurations in dbt."
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
 
 <!----
 To-do:
@@ -15,6 +18,8 @@ To-do:
 For the Databricks version of this page, refer to [Databricks configuration](/reference/resource-configs/databricks-configs).
 :::
 
+<PlatformConfigIntro platform="Apache Spark" summary="file format, partitions, incremental strategies, and persisting model descriptions." />
+
 ## Configuring tables
 
 When materializing a model as `table`, you may include several optional configs that are specific to the dbt-spark plugin, in addition to the standard [model configs](/reference/model-configs).
@@ -26,7 +31,7 @@ When materializing a model as `table`, you may include several optional configs 
 | partition_by  | Partition the created table by the specified columns. A directory is created for each partition.                                   | Optional                | `date_day`              |
 | clustered_by  | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                         | Optional               | `country_code`              |
 | buckets  | The number of buckets to create while clustering                                                                                   | Required if `clustered_by` is specified                | `8`              |
-| tblproperties | The table properties configure table behavior or store your own metadata. Properties differ by file format. Refer to [Iceberg](https://iceberg.apache.org/docs/latest/configuration/#table-properties), [Delta Lake](https://docs.delta.io/latest/table-properties.html), and [Hudi](https://hudi.apache.org/docs/sql_ddl/#table-properties). | Optional |<code>tblproperties:<br />   team: analytics_engineering<br />   review_interval_days: "90"</code> |
+| tblproperties | The table properties configure table behavior or store your own metadata. Properties differ by file format. Refer to [Iceberg](https://iceberg.apache.org/docs/latest/configuration/#table-properties), [Delta Lake](https://docs.delta.io/latest/table-properties.html), and [Hudi](https://hudi.apache.org/docs/sql_ddl/#table-properties). | Optional |<code>tblproperties:<br />   "read.split.target-size": "268435456"<br />   "commit.retry.num-retries": "10"</code> |
 
 [^1]: If you configure `location_root`, dbt specifies a location path in the `create table` statement. This changes the table from "managed" to "external" in Spark/Databricks.
 
@@ -333,8 +338,6 @@ snapshots:
 
 </File>
 
-<VersionBlock firstVersion="1.11">
-
 ## Retry handling for PyHive connections
 
 When using HTTP or Thrift connection methods, you can configure how dbt handles polling, timeouts, and connection retries for long-running queries. These settings help prevent queries from hanging indefinitely and automatically recover from connection interruptions during query execution.
@@ -350,4 +353,3 @@ There are three profile configurations available:
 The adapter catches specific connection exceptions (such as `ConnectionResetError`, `BrokenPipeError`, and `TTransportException`) and retries with a fresh cursor when connection loss occurs. After exhausting all retries, dbt raises a `DbtRuntimeError` and suggests increasing `query_retries` in your profile.
 
 
-</VersionBlock>

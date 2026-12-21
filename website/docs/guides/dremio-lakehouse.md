@@ -55,7 +55,7 @@ Plugins:
 
 ## Getting started
 
-1. Clone the Dremio <Constant name="core" /> sample project from the [GitHub repo](https://github.com/dremio-brock/DremioDBTSample/tree/master/dremioSamples).
+1. Clone the Dremio <Constant name="dbtv1" /> sample project from the [GitHub repo](https://github.com/dremio-brock/DremioDBTSample/tree/master/dremioSamples).
 
 2. In your integrated development environment (<Constant name="studio_ide" />), open the relation.py file in the Dremio adapter directory:
   `$HOME/Library/Python/3.9/lib/python/site-packages/dbt/adapters/dremio/relation.py`
