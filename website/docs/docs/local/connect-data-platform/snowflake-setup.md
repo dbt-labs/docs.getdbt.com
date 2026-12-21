@@ -20,15 +20,15 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Snowflake to <Constant name="fusion" />
+# Connect Snowflake to <Constant name="dbtv2" />
 
 import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
 <SetUpPagesV2 meta={frontMatter.meta} />
 
-You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="fusion"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
+You can configure the Snowflake adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type. To check out which Snowflake functions are supported in <Constant name="dbtv2"/> in `strict` mode, refer to [Snowflake function support](/reference/resource-configs/snowflake-function-support).
 
-The Snowflake adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The Snowflake adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Password 
 - Key pair
 - Single sign-on (SSO)
@@ -57,7 +57,7 @@ The information required for configuring the Snowflake adapter can be found conv
 
 <Lightbox src="/img/v2/connect-adapters/snowflake-account-details.png" width="60%" title="Sample config file in Snowflake." />
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -254,7 +254,7 @@ Find Snowflake-specific configuration information in the [Snowflake adapter refe
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Snowflake to <Constant name="core" />
+# Connect Snowflake to <Constant name="dbtv1" />
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
@@ -378,9 +378,9 @@ my-snowflake-db:
 
 </File>
 
-#### <Constant name="fusion_engine" /> key formats
+#### <Constant name="dbtv2" /> key formats
 
-<Constant name="fusion" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="fusion" />. Using older key formats may cause authentication failures.
+<Constant name="dbtv2" /> requires modern key formats and doesn't support legacy 3DES encryption or headerless keys.  We recommend using PKCS#8 format with AES-256 encryption for key pair authentication with <Constant name="dbtv2" />. Using older key formats may cause authentication failures.
 
 If you encounter the `Key is PKCS#1 (RSA private key). Snowflake requires PKCS#8` error, then your private key is in the wrong format. You have two options:
 
@@ -574,7 +574,7 @@ During node execution (such as model and test), dbt opens connections against a 
 
 The `retry_on_database_errors` flag along with the `connect_retries` count specification is intended to make retries configurable after the snowflake connector encounters errors of type snowflake.connector.errors.DatabaseError. These retries can be helpful for handling errors of type "JWT token is invalid" when using key pair authentication.
 
-By default, `retry_on_database_errors` is set to `False` when using <Constant name="core" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
+By default, `retry_on_database_errors` is set to `False` when using <Constant name="dbtv1" /> (for example, if you're running dbt locally with `pip install dbt-snowflake`).
 
 However, in the <Constant name="dbt_platform" />, this setting is automatically set to `True`, unless the user explicitly configures it. 
 
