@@ -18,7 +18,7 @@ The `LOG_FORMAT` and `LOG_FORMAT_FILE` configs specify how dbt's logs should be 
 
 The `LOG_FORMAT` and `LOG_FORMAT_FILE` configs specify how dbt's logs should be formatted. Shared options are `text`, `json`, and `default`. The `otel` option is available for `LOG_FORMAT` only (console output). Setting `--log-format-file otel` has no effect.
 
-The `otel` format streams [OpenTelemetry](https://opentelemetry.io/)-style structured telemetry to the console. It uses a different schema than <Constant name="core" />'s `json` logs. For JSONL files, Parquet export, OTLP, and how this maps to <Constant name="core" /> structured logging, refer to [<Constant name="fusion" /> telemetry and observability](/reference/telemetry-observability).
+The `otel` format streams [OpenTelemetry](https://opentelemetry.io/)-style structured telemetry to the console. It uses a different schema than <Constant name="dbtv1" />'s `json` logs. For JSONL files, Parquet export, OTLP, and how this maps to <Constant name="dbtv1" /> structured logging, refer to [<Constant name="dbtv2" /> telemetry and observability](/reference/telemetry-observability).
 
 <File name='Usage'>
 
@@ -161,7 +161,7 @@ Refer to [structured logging](/reference/events-logging#structured-logging) for 
 
 :::tip Tip: structured observability
 
-Use `--log-format otel` to stream OpenTelemetry-style telemetry to the console, or use `--otel-file-name` and related flags for file and platform integrations. Refer to [<Constant name="fusion" /> telemetry and observability](/reference/telemetry-observability).
+Use `--log-format otel` to stream OpenTelemetry-style telemetry to the console, or use `--otel-file-name` and related flags for file and platform integrations. Refer to [<Constant name="dbtv2" /> telemetry and observability](/reference/telemetry-observability).
 
 For JSON-formatted log lines, use `--log-format json` with the `DEBUG` config:
 
@@ -219,7 +219,7 @@ dbt run --debug
 
 By default, dbt will write logs to a directory named `logs/`, and all other artifacts to a directory named `target/`. Both of those directories are located relative to `dbt_project.yml` of the active project.
 
-Just like other global configs, it is possible to override these values for your environment or invocation by using CLI options (`--target-path`, `--log-path`) or environment variables (<VersionBlock lastVersion="1.10">`DBT_TARGET_PATH`, `DBT_LOG_PATH`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_TARGET_PATH`, `DBT_ENGINE_LOG_PATH`</VersionBlock>).
+Just like other global configs, it is possible to override these values for your environment or invocation by using CLI options (`--target-path`, `--log-path`) or environment variables (`DBT_ENGINE_TARGET_PATH`, `DBT_ENGINE_LOG_PATH`).
 
 
 ### Suppress non-error logs in output

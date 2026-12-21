@@ -30,7 +30,7 @@ The remote MCP server is the ideal choice when:
 <SimpleTable>
 | If you need... | Use... |
 | --- | --- |
-| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)** <br /> Available in public beta for Starter, Enterprise, and Enterprise+ accounts |
+| Fastest first-time setup and your MCP client supports OAuth for HTTP servers (including `execute_sql`) | **[OAuth (remote)](#oauth-remote-mcp)** <br /> Available for Starter, Enterprise, and Enterprise+ accounts |
 | `execute_sql` with token-based auth, automation, shared setup, or clients without OAuth | **Token-based** with a [personal access token (PAT)](/docs/dbt-apis/user-tokens) |
 | Shared or team setup | **Service token** (token-based) |
 | CI or automation | **Service token** (token-based) |
@@ -156,13 +156,13 @@ AI features are enabled by default. Admins can [turn them off or back on anytime
 
   #### Additional configuration for dbt v2 tools
 
-By default, <Constant name="fusion"/> tools use the environment you set in `x-dbt-prod-environment-id` for model and table metadata.
+By default, <Constant name="dbtv2"/> tools use the environment you set in `x-dbt-prod-environment-id` for model and table metadata.
   <SimpleTable>
   | Header | Required | Description |
   | --- | --- | --- |
   | x-dbt-dev-environment-id | Required| Your <Constant name="dbt_platform"/> development environment ID. Refer to [How to find your dbt MCP IDs](/docs/dbt-ai/mcp-find-ids#dbt-dev-env-id) for step-by-step instructions. |
   | x-dbt-user-id | Required | Your <Constant name="dbt_platform"/> user ID. Refer to [Where can I find my user ID?](/faqs/Accounts/find-user-id) for details. |
-  | x-dbt-fusion-disable-defer | Optional | Default: `false`. When set to `true`, <Constant name="fusion"/> tools will not defer to the production environment and use the models and table metadata from the development environment (`x-dbt-dev-environment-id`) instead. |
+  | x-dbt-fusion-disable-defer | Optional | Default: `false`. When set to `true`, <Constant name="dbtv2"/> tools will not defer to the production environment and use the models and table metadata from the development environment (`x-dbt-dev-environment-id`) instead. |
  </SimpleTable>
 
   #### Configuration to disable tools
@@ -176,7 +176,7 @@ By default, <Constant name="fusion"/> tools use the environment you set in `x-db
 
 ## Examples
 
-The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp) in Beta, you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
+The MCP protocol is programming language and framework agnostic, so use whatever helps you build agents. If you use [OAuth (remote MCP)](#oauth-remote-mcp), you only need your MCP URL. If you use token-based authentication, add the headers in the examples below. Configuration varies by client — select your tool in the following tabs and replace the placeholder values with your own:
 
 
 <Tabs groupId="auth-method">
