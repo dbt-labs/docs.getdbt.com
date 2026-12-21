@@ -30,7 +30,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 <SetUpPages meta={frontMatter.meta} />
 
-The [`dbt-redis-adbc` adapter](https://github.com/redis/redis-dbt-adapter) connects <Constant name="core" /> to Redis through the [Redis Arrow Database Connectivity (ADBC) driver](https://github.com/redis/redis-adbc-driver). It supports Python-based dbt v1. It does not support v2 or the <Constant name="dbt_platform" />.
+The [`dbt-redis-adbc` adapter](https://github.com/redis/redis-dbt-adapter) connects <Constant name="dbtv1" /> to Redis through the [Redis Arrow Database Connectivity (ADBC) driver](https://github.com/redis/redis-adbc-driver). It supports Python-based dbt v1. It does not support v2 or the <Constant name="dbt_platform" />.
 
 This page describes `dbt-redis-adbc` 0.2.0, which is tested with Redis ADBC driver 0.0.18 and Python 3.13.
 
