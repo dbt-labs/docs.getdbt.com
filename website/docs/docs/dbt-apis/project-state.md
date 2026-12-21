@@ -2,6 +2,8 @@
 title: "Project state in dbt"
 ---
 
+import CiAppliedState from '/snippets/_ci-applied-state.md';
+
 <Constant name="dbt" /> provides a stateful way of deploying dbt. Artifacts are accessible programmatically through the [Discovery API](/docs/dbt-apis/discovery-querying) in the metadata platform.
 
 With the implementation of the `environment` endpoint in the Discovery API, we've introduced the idea of multiple states. The Discovery API provides a single API endpoint that returns the latest state of models, sources, and other nodes in the DAG. 
@@ -20,7 +22,7 @@ In a dbt project, the state of a node _definition_ represents the configuration,
 
 A node’s _applied state_ refers to the node’s actual state after it has been successfully executed in the DAG; for example, models are executed; thus, their state is applied to the data warehouse using `dbt run` or `dbt build`. This state represents the result of the transformations and the actual data stored in the database, which for models can be a table or a view based on the defined logic. In the Discovery API, this is the `applied` field on `environment`.
 
-[Deploy jobs](/docs/deploy/deploy-jobs) and [merge jobs](/docs/deploy/merge-jobs) update the applied state. A [CI job](/docs/deploy/ci-jobs) doesn't update the applied state, so it still reflects the last deploy or merge run. <Constant name="catalog" /> shows the applied state, so a passing CI job doesn't change what <Constant name="catalog" /> displays.
+<CiAppliedState />
 
 The applied state includes execution info, which contains metadata about how the node arrived in the applied state. The fields within `executionInfo` track two related but distinct concepts:
 

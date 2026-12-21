@@ -8,7 +8,7 @@ If you're using a [hybrid project setup](/docs/deploy/hybrid-setup) and uploadin
 
 - <VersionBlock lastVersion="1.99">To ensure all metadata is available in <Constant name="catalog" />, run `dbt build` and `dbt docs generate` as part of a deploy or merge job in your production or staging environment. Running these two commands ensures all relevant metadata (like lineage, test results, documentation, and more) is available in <Constant name="catalog" />.</VersionBlock><VersionBlock firstVersion="2.0">To ensure all metadata is available in <Constant name="catalog" />, run `dbt build` as part of a deploy or merge job in your production or staging environment. Deploy and merge jobs running v2 refresh catalog metadata automatically, so you don't need a `dbt docs generate` step.</VersionBlock>
 - <Constant name="catalog" /> shows the [applied state](/docs/dbt-apis/project-state) of your production or staging environment from the [Discovery API](/docs/dbt-apis/discovery-api), refreshed after each [deploy job](/docs/deploy/deploy-jobs) or [merge job](/docs/deploy/merge-jobs) run.
-- A [CI job](/docs/deploy/ci-jobs) doesn't update the applied state, so <Constant name="catalog" /> keeps showing the last deploy or merge run.
+- A [CI job](/docs/deploy/ci-jobs) can succeed without updating the applied state, so <Constant name="catalog" /> does not show that run. A successful CI run is not the latest state in <Constant name="catalog" />.
 - To view a resource and its metadata, you must define the resource in your project and run a job in the production or staging environment.
 - The resulting metadata depends on the [commands](/docs/deploy/job-commands) executed by the jobs.
 

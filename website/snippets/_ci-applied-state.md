@@ -1,0 +1,1 @@
+[Deploy jobs](/docs/deploy/deploy-jobs) and [merge jobs](/docs/deploy/merge-jobs) update the applied state. A [CI job](/docs/deploy/ci-jobs) doesn't update the applied state, so it still reflects the last deploy or merge run. <Constant name="catalog" /> shows the applied state, so a passing CI job doesn't change what <Constant name="catalog" /> displays.

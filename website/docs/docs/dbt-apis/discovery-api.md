@@ -8,6 +8,7 @@ availability:
 ---
 
 import ApiRateLimitsCallout from '/snippets/_api-rate-limits-callout.md';
+import CiAppliedState from '/snippets/_ci-applied-state.md';
 
 # About the Discovery API
 
@@ -90,7 +91,7 @@ You can query these two types of [project state](/docs/dbt-apis/project-state) a
 - **Definition** &mdash; The logical state of a dbt project’s [resources](/docs/build/projects) that update when the project is changed.
 - **Applied** &mdash; The output of successful dbt DAG execution that creates or describes the state of the database (for example: `dbt run`, `dbt test`, source freshness, and so on). In the Discovery API, this is the `applied` field on `environment`.
 
-[Deploy jobs](/docs/deploy/deploy-jobs) and [merge jobs](/docs/deploy/merge-jobs) update the applied state. A [CI job](/docs/deploy/ci-jobs) doesn't update the applied state, so it still reflects the last deploy or merge run. <Constant name="catalog" /> shows the applied state, so a passing CI job doesn't change what <Constant name="catalog" /> displays.
+<CiAppliedState />
 
 These states allow you to easily examine the difference between a model’s definition and its applied state so you can get answers to questions like, did the model run? or did the run fail? Applied models exist as a table/view in the data platform given their most recent successful run.
 
