@@ -26,7 +26,7 @@ The <Constant name="studio_ide" /> streamlines your workflow, and features a pop
 1. **<Constant name="git" /> repository link:** The <Constant name="git" /> repository link, located on the upper left of the <Constant name="studio_ide" />, takes you to your repository on the same active branch. It also displays the repository name and the active branch name.
     * **Note:** This linking feature is only available for GitHub or GitLab repositories on multi-tenant <Constant name="dbt" /> accounts.
 
-2. **Documentation site button:** Clicking the Documentation site book icon, located next to the Git repository link, leads to the dbt Documentation site. The site is powered by the latest dbt artifacts generated in the IDE using the `dbt docs generate` command (<Constant name="core_v1" /> only) from the Command bar.
+2. **Documentation site button:** Clicking the Documentation site book icon, located next to the Git repository link, leads to the dbt Documentation site. The site is powered by the latest dbt artifacts generated in the IDE using the `dbt docs generate` command (<Constant name="dbtv1" /> only) from the Command bar.
 
 3. [**Version Control**](#editing-features): The <Constant name="studio_ide" />'s powerful Version Control section contains all git-related elements, including the <Constant name="git" /> actions button and the **Changes** section. 
 
@@ -55,7 +55,7 @@ The <Constant name="studio_ide" /> streamlines your workflow, and features a pop
 
 Refer to [Using defer in <Constant name="dbt" />](/docs/platform/about-defer#defer-in-the-dbt-ide) for more info.
 
-7. **Status:** The <Constant name="studio_ide" /> Status button, located on the lower right of the <Constant name="studio_ide" />, displays the current connection statuses to both the warehouse and the dbt [language server (LSP)](/docs/about-dbt-lsp) status if you're on <Constant name="dbtv2" /> or the engine server status if you're on <Constant name="core" />. It includes shortcuts to environment settings and user credentials.
+7. **Status:** The <Constant name="studio_ide" /> Status button, located on the lower right of the <Constant name="studio_ide" />, displays the current connection statuses to both the warehouse and the dbt [language server (LSP)](/docs/about-dbt-lsp) status if you're on <Constant name="dbtv2" /> or the engine server status if you're on <Constant name="dbtv1" />. It includes shortcuts to environment settings and user credentials.
 
     <Lightbox src="/img/docs/dbt-platform/platform-ide/server-status.png" width="60%" title="View the connection statuses for your account."/>
 

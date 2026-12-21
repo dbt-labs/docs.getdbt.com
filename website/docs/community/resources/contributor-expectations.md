@@ -102,7 +102,7 @@ Many labels follow a namespaced `facet:value` model, where each facet answers on
 | `type:` | `type:bug`, `type:feature`, `type:docs`, `type:tech-debt`, `type:epic`, `type:good-first-issue` | The kind of work. Exactly one per issue. |
 | `area:` | `area:static-analysis`, `area:engine`, `area:compute`, `area:adapters`, `area:vscode`, `area:wizard`, `area:autofix`, `area:cicd` | Which subsystem the issue touches. |
 | `adapter:` | `adapter:bigquery`, `adapter:snowflake`, `adapter:databricks`, `adapter:postgres`, … | Which adapter or SQL dialect is involved. |
-| `engine:` | `engine:v1`, `engine:v2` | Which dbt engine the issue concerns: `engine:v1` is the Python engine (<Constant name="core_v1" />); `engine:v2` is the v2 Rust rewrite. |
+| `engine:` | `engine:v1`, `engine:v2` | Which dbt engine the issue concerns: `engine:v1` is the Python engine (<Constant name="dbtv1" />); `engine:v2` is the v2 Rust rewrite. |
 | `priority:` | `priority:p0`, `priority:p1`, `priority:p2` | Maintainer triage urgency. |
 | `status:` | `status:triage`, `status:needs-repro`, `status:has-repro`, `status:ready-for-review` | Where the issue sits in the workflow. |
 | `resolution:` | `resolution:wontfix` | Why an issue was closed without a code change. |
@@ -131,9 +131,9 @@ Automation labels new issues with `status:triage` to mark them as awaiting a mai
 
 ### Inclusion in release versions
 
-#### <Constant name="core_v1" />
+#### <Constant name="dbtv1" />
 
-Both bug fixes and backwards-compatible new features will be included in the [next minor release of <Constant name="core" />](/docs/dbt-versions#how-dbt-v1-uses-semantic-versioning). Fixes for regressions and net-new bugs that were present in the minor version's original release will be backported to versions with [active support](/docs/dbt-versions). Other bug fixes may be backported when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
+Both bug fixes and backwards-compatible new features will be included in the [next minor release of <Constant name="dbtv1" />](/docs/dbt-versions#how-dbt-v1-uses-semantic-versioning). Fixes for regressions and net-new bugs that were present in the minor version's original release will be backported to versions with [active support](/docs/dbt-versions). Other bug fixes may be backported when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
 
 #### <Constant name="dbtv2" />
 

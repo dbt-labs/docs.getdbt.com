@@ -15,7 +15,7 @@ import SaoDeprecated from '/snippets/_sao-deprecated.md';
 
 ## Introduction 
 
-<Constant name="dbtv2" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="dbtv2" /> is a new version, and moving to it is the same as upgrading between <Constant name="core" /> versions in the <Constant name="dbt_platform" />. Once your project is <Constant name="dbtv2" /> ready, it's only a matter of pulling a few levers to make the move, but you have some flexibility in how you do so, especially in your development environments. 
+<Constant name="dbtv2" /> represents the next evolution of data transformation. dbt has been rebuilt from the ground up but at its most basic, <Constant name="dbtv2" /> is a new version, and moving to it is the same as upgrading between <Constant name="dbtv1" /> versions in the <Constant name="dbt_platform" />. Once your project is <Constant name="dbtv2" /> ready, it's only a matter of pulling a few levers to make the move, but you have some flexibility in how you do so, especially in your development environments. 
 
 Once you complete the <Constant name="dbtv2" /> migration, your team will benefit from:
 
@@ -180,7 +180,7 @@ If you encounter any unexpected behavior or have feedback about the <Constant na
 
 ### What about production?
 
-Your development environment is now on <Constant name="dbtv2" />, but your production environment and deployment jobs are still running on <Constant name="core" />. This is intentional as it gives you and your team time to:
+Your development environment is now on <Constant name="dbtv2" />, but your production environment and deployment jobs are still running on <Constant name="dbtv1" />. This is intentional as it gives you and your team time to:
 
 - Test <Constant name="dbtv2" /> thoroughly in development.
 - Build confidence in the new engine.
@@ -250,7 +250,7 @@ If you have scheduled jobs in your staging environment, monitor their next sched
 1. Navigate to **Deploy** → **Jobs** and filter to your staging environment.
 2. Wait for scheduled jobs to run automatically (or trigger them manually).
 3. Review job run history for any unexpected failures or warnings.
-4. Compare run times to previous <Constant name="core" /> runs. You should see significant improvements.
+4. Compare run times to previous <Constant name="dbtv1" /> runs. You should see significant improvements.
 
 ### Step 5: Validate integrations and dependencies
 
@@ -399,7 +399,7 @@ If you encounter critical issues in production, you can revert your dbt version:
 2. Click **Edit**.
 3. Change **dbt version** from **v2 Stable** back to **v1 Latest**.
 4. Click **Save**.
-5. Jobs will use <Constant name="core" /> on their next run.
+5. Jobs will use <Constant name="dbtv1" /> on their next run.
 
 :::info Rollback impact
 

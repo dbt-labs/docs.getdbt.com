@@ -18,13 +18,13 @@ If you are already running <Constant name="dbtv2" />, you must be on version `2.
 
 The dbt extension provides two ways to upgrade your project to <Constant name="dbtv2" /> from the **Get started** panel:
 
-- [**Agentic migration**:](#agentic-migration) Runs the <Constant name="core" />-to-<Constant name="dbtv2" /> migration with AI agents. Select this option in the **Check dbt v2 compatibility** step. Requires AI agents.
+- [**Agentic migration**:](#agentic-migration) Runs the <Constant name="dbtv1" />-to-<Constant name="dbtv2" /> migration with AI agents. Select this option in the **Check dbt v2 compatibility** step. Requires AI agents.
 - [**Manual CLI onboarding**:](#manual-cli-onboarding) Walks you through the upgrade in your terminal. Use this if you prefer the CLI or don't use AI agents.
 
 ## Agentic migration
 
 1. Select **Start with an agent** from the **Check dbt v2 compatibility** step.
-2. The extension installs the **Migrate <Constant name="core" /> to <Constant name="dbtv2" />** agent skill to your editor's skill folder, then opens your AI chat with a migration prompt.
+2. The extension installs the **Migrate <Constant name="dbtv1" /> to <Constant name="dbtv2" />** agent skill to your editor's skill folder, then opens your AI chat with a migration prompt.
 3. Click **Install & open chat** to continue. The chat opens with the migration prompt already loaded, so you can run it directly from the editor. No CLI commands are required.
 
 ## Manual CLI onboarding
@@ -85,7 +85,7 @@ The tool parses your dbt project to check compatibility with <Constant name="dbt
 
 <Expandable alt_header="Ready to run dbt compile with static analysis off?">
 
-After parsing succeeds, the tool compiles your project without static analysis. This mimics <Constant name="core" /> behavior by rendering Jinja into SQL while temporarily disabling <Constant name="dbtv2" />'s advanced SQL comprehension.
+After parsing succeeds, the tool compiles your project without static analysis. This mimics <Constant name="dbtv1" /> behavior by rendering Jinja into SQL while temporarily disabling <Constant name="dbtv2" />'s advanced SQL comprehension.
 
 </Expandable>
 

@@ -15,7 +15,7 @@ The <Constant name="dbt_platform" /> natively supports developing using a comman
 
 :::note CLI compatibility
 
-The <Constant name="platform_cli" /> is a <Constant name="dbt_platform" /> tool available to users on any [plan](https://www.getdbt.com/pricing). It is intended for use only with the <Constant name="dbt_platform" /> and may conflict with self-hosted installations of the <Constant name="core" /> or <Constant name="dbtv2" /> CLIs. Refer to the [FAQs](#faqs) for more information.
+The <Constant name="platform_cli" /> is a <Constant name="dbt_platform" /> tool available to users on any [plan](https://www.getdbt.com/pricing). It is intended for use only with the <Constant name="dbt_platform" /> and may conflict with self-hosted installations of the <Constant name="dbtv1" /> or <Constant name="dbtv2" /> CLIs. Refer to the [FAQs](#faqs) for more information.
 
 :::
 
@@ -31,7 +31,7 @@ dbt commands run against the platform's infrastructure and benefit from:
 ## Prerequisites
 
 The <Constant name="platform_cli" /> is available in all [deployment regions](/docs/platform/about-platform/access-regions-ip-addresses) and for both multi-tenant and single-tenant accounts.
-- If you installed the <Constant name="core" /> CLI in a virtual environment, deactivate that environment or create an alias for the platform CLI before you run platform CLI commands.
+- If you installed the <Constant name="dbtv1" /> CLI in a virtual environment, deactivate that environment or create an alias for the platform CLI before you run platform CLI commands.
 - If you installed dbt locally, create an alias for the platform CLI before you run platform CLI commands.
 
 Refer to the [FAQs](#faqs) for more information about managing multiple <Constant name="platform_cli" /> tools and creating an alias.
@@ -59,9 +59,9 @@ Before you begin, make sure you have [Homebrew installed](http://brew.sh/) in yo
   
   If the output is `dbt not found`, then that confirms you don't have it installed.
 
-:::tip Run `pip uninstall dbt` to uninstall <Constant name="core" />
+:::tip Run `pip uninstall dbt` to uninstall <Constant name="dbtv1" />
 
-If you've installed <Constant name="core" /> globally in some other way, uninstall it first before proceeding:
+If you've installed <Constant name="dbtv1" /> globally in some other way, uninstall it first before proceeding:
 
 ```bash
 pip uninstall dbt
@@ -217,7 +217,7 @@ For compatibility, both the <Constant name="platform_cli" /> and <Constant name=
 
 If you have <Constant name="dbt" /> installed locally, either:
 
-1. Install natively, ensuring you either deactivate the virtual environment containing <Constant name="core" /> or create an alias for the <Constant name="platform_cli" />. 
+1. Install natively, ensuring you either deactivate the virtual environment containing <Constant name="dbtv1" /> or create an alias for the <Constant name="platform_cli" />. 
 2. (Advanced users) Install natively, but modify the $PATH environment variable to correctly point to the <Constant name="platform_cli" /> binary to use both <Constant name="platform_cli" /> and <Constant name="dbt" /> together.
 
 You can always uninstall the <Constant name="platform_cli" /> to return to using <Constant name="dbt" />.

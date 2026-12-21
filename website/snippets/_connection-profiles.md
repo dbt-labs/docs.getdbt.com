@@ -172,15 +172,14 @@ For more information, check out [using threads](/docs/running-a-dbt-project/usin
 <Constant name="dbtv2"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
-2. Project root directory
-3. `~/.dbt/` directory
-
-Note that <Constant name="dbtv2"/> doesn't currently support the `DBT_ENGINE_PROFILES_DIR` environment variable or setting the `profiles.yml` in the current working directory. 
+2. <VersionBlock lastVersion="1.10">`DBT_PROFILES_DIR`</VersionBlock><VersionBlock firstVersion="1.11">`DBT_ENGINE_PROFILES_DIR`</VersionBlock> environment variable
+3. Current working directory
+4. `~/.dbt/profiles.yml`
 
 </TabItem>
 <TabItem value="core" label="dbt v1">
 
-<Constant name="core"/> determines the parent directory for `profiles.yml` using the following precedence:
+<Constant name="dbtv1"/> determines the parent directory for `profiles.yml` using the following precedence:
 
 1. `--profiles-dir` option
 2. `DBT_ENGINE_PROFILES_DIR` environment variable
@@ -216,13 +215,12 @@ If using this method, the `--profiles-dir` option needs to be provided every tim
 
 ### 2. Use the `DBT_ENGINE_PROFILES_DIR` environment variable to change the default location (dbt v1 only)
 
-Setting this environment variable tells <Constant name="core" /> to look for your `profiles.yml` file in the specified directory instead of the default location. You can specify this by running:
+Setting this environment variable tells <Constant name="dbtv1" /> to look for your `profiles.yml` file in the specified directory instead of the default location. You can specify this by running:
 
 ```
 $ export DBT_ENGINE_PROFILES_DIR=path/to/directory
 ```
 
-Note: This environment variable isn't supported in <Constant name="dbtv2"/>.
 
 ## Advanced: Using environment variables
 
