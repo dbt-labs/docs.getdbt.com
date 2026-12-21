@@ -1,8 +1,13 @@
 ---
 title: "Exasol configurations"
+sidebar_label: "Exasol"
 description: "Exasol Configurations - Read this in-depth guide to learn about configurations in dbt."
 id: "exasol-configs"
 ---
+
+import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
+
+<PlatformConfigIntro platform="Exasol" connectionNote={<><code>timestamp_format</code> is set in <code>profiles.yml</code>.</>} summary="incremental strategies, model contracts, materialized views, and clones." />
 
 ## Incremental materialization strategies
 

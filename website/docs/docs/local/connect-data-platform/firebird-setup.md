@@ -29,14 +29,14 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 <SetUpPages meta={frontMatter.meta} installPackages="dbt-core dbt-firebird">
 
-Note: Installing an adapter doesn't install <Constant name="core" /> automatically. This is because adapters and <Constant name="core" /> versions are decoupled to avoid overwriting <Constant name="core" /> installations. Use the following command for installation:
+Note: Installing an adapter doesn't install <Constant name="dbtv1" /> automatically. This is because adapters and <Constant name="dbtv1" /> versions are decoupled to avoid overwriting <Constant name="dbtv1" /> installations. Use the following command for installation:
 
 </SetUpPages>
 
 
-The <a href="https://pypi.org/project/dbt-firebird/">dbt-firebird</a> adapter connects <Constant name="core" /> to <a href="https://firebirdsql.org/">Firebird</a> databases (3.0, 4.0, and 5.0) through the official <a href="https://pypi.org/project/firebird-driver/">firebird-driver</a> package. It supports table, view, incremental, seed, and snapshot (SCD2) materializations, data tests, generated documentation, and an interactive `dbt init` experience.
+The <a href="https://pypi.org/project/dbt-firebird/">dbt-firebird</a> adapter connects <Constant name="dbtv1" /> to <a href="https://firebirdsql.org/">Firebird</a> databases (3.0, 4.0, and 5.0) through the official <a href="https://pypi.org/project/firebird-driver/">firebird-driver</a> package. It supports table, view, incremental, seed, and snapshot (SCD2) materializations, data tests, generated documentation, and an interactive `dbt init` experience.
 
-The adapter is validated against the official <Constant name="core" /> test suites and a CI matrix covering Firebird 3/4/5 on Python 3.9 to 3.12.
+The adapter is validated against the official <Constant name="dbtv1" /> test suites and a CI matrix covering Firebird 3/4/5 on Python 3.9 to 3.12.
 
 ## Connecting to Firebird with dbt-firebird
 

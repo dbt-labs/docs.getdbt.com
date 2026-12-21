@@ -25,7 +25,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 :::tip `dbt-athena` vs `dbt-athena-community`
 
-`dbt-athena-community` was the community-maintained adapter until dbt Labs took over maintenance in late 2024. Both `dbt-athena` and `dbt-athena-community` are maintained by dbt Labs, but `dbt-athena-community` is now simply a wrapper on `dbt-athena`, published for backwards compatibility.
+`dbt-athena-community` was the community-maintained adapter until dbt took over maintenance in late 2024. Both `dbt-athena` and `dbt-athena-community` are maintained by dbt, but `dbt-athena-community` is now simply a wrapper on `dbt-athena`, published for backwards compatibility.
 
 :::
 

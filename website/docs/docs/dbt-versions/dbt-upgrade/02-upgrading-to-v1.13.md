@@ -12,7 +12,7 @@ availability:
 
 ## Resources
 - [dbt v1.13 changelog](https://github.com/dbt-labs/dbt/blob/1.13.latest/CHANGELOG.md)
-- [<Constant name="core" /> CLI Installation guide](/docs/local/install-dbt)
+- [<Constant name="dbtv1" /> CLI Installation guide](/docs/local/install-dbt)
 - [dbt platform upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 
 ## What to know before upgrading
@@ -23,7 +23,7 @@ dbt v1.13 requires Python 3.11 or later. Python 3.10 is no longer supported. Ref
 
 dbt Labs is committed to providing backward compatibility for all versions 1.x. Any behavior changes will be accompanied by a [behavior change flag](/reference/global-configs/behavior-changes#behavior-change-flags) to provide a migration window for existing projects. If you encounter an error upon upgrading, please let us know by [opening an issue](https://github.com/dbt-labs/dbt/issues/new).
 
-<Constant name="dbt" /> provides the functionality from new versions of <Constant name="core" /> via [release tracks](/docs/dbt-versions/dbt-release-tracks) with automatic upgrades. If you have selected the **v1 Latest** release track in <Constant name="dbt" />, you already have access to all the features, fixes, and other functionality included in the latest <Constant name="core" /> version! If you have selected the **v1 Compatible** release track, you will have access to the next monthly **v1 Compatible** release after the dbt v1.13 final release.
+<Constant name="dbt" /> provides the functionality from new versions of <Constant name="dbtv1" /> via [release tracks](/docs/dbt-versions/dbt-release-tracks) with automatic upgrades. If you have selected the **v1 Latest** release track in <Constant name="dbt" />, you already have access to all the features, fixes, and other functionality included in the latest <Constant name="dbtv1" /> version! If you have selected the **v1 Compatible** release track, you will have access to the next monthly **v1 Compatible** release after the dbt v1.13 final release.
 
 ## New and changed features and functionality
 
@@ -35,4 +35,4 @@ dbt Labs is committed to providing backward compatibility for all versions 1.x. 
 
 ### Snowflake
 
-- When [`copy_grants`](/reference/resource-configs/snowflake-configs#copying-grants) is `false` or unset, `dbt-snowflake` adds `IGNORE GRANTS` on `CREATE OR REPLACE` for tables, views, and clones. That keeps the previous no-copy default after Snowflake's [CREATE OR REPLACE grant change](https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_08/bcr-2433). Set `copy_grants: true` when you want `COPY GRANTS` instead. Dynamic tables are unchanged.
+- When [`copy_grants`](/reference/resource-configs/snowflake-copying-grants) is `false` or unset, `dbt-snowflake` adds `IGNORE GRANTS` on `CREATE OR REPLACE` for tables, views, and clones. That keeps the previous no-copy default after Snowflake's [CREATE OR REPLACE grant change](https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_08/bcr-2433). Set `copy_grants: true` when you want `COPY GRANTS` instead. Dynamic tables are unchanged.
