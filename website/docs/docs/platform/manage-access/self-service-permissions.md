@@ -11,7 +11,7 @@ availability:
 
 Self-service Starter accounts are a quick and easy way to get <Constant name="dbt" /> up and running for a small team. 
 
-For teams looking to scale and access advanced features like SSO, group management, and support for larger user bases, upgrading to an [Enterprise-tier](/docs/platform/manage-access/enterprise-permissions) account unlocks these capabilities &mdash; if you're interested in upgrading, contact [dbt Labs today](https://www.getdbt.com/contact).
+For teams looking to scale and access advanced features like SSO, group management, and support for larger user bases, upgrading to an [Enterprise-tier](/docs/platform/manage-access/enterprise-permissions) account unlocks these capabilities &mdash; if you're interested in upgrading, [contact us today](https://www.getdbt.com/contact).
 
 ## Groups and permissions
 
@@ -61,6 +61,7 @@ The following tables outline the access that users have if they are assigned a D
 | Account-level permission| Owner | Member | Read-only license|  IT license  |
 |:------------------------|:-----:|:------:|:----------------:|:------------:|
 | Account settings        |   W   |   W    |         -        |       W      |
+| [AI providers](/docs/platform/manage-dbt-ai#configure-ai-provider) |   W   |   W    |         -        |       R      |
 | Billing                 |   W   |   -    |         -        |       W      |
 | Invitations             |   W   |   W    |         -        |       W      |
 | Licenses                |   W   |   R    |         -        |       W      |

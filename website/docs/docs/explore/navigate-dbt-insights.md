@@ -10,7 +10,11 @@ availability:
   minPlan: enterprise
 ---
 
-# Navigate the dbt Insights interface
+import InsightsLifecycle from '/snippets/_insights-lifecycle.md';
+
+# Navigate the dbt Insights interface <Lifecycle status="eol" />
+
+<InsightsLifecycle/>
 
 <IntroText>
 Learn how to navigate <Constant name="insights" /> interface and use the main components.
@@ -130,7 +134,7 @@ View past queries, their statuses (All, Success, Error, or Pending), start time,
 
 ## LSP features
 
-The following Language Server Protocol (LSP) features are available for projects upgraded to <Constant name="fusion" />:
+The following Language Server Protocol (LSP) features are available for projects upgraded to <Constant name="dbtv2" />:
 
 - **Live CTE previews:** Preview a CTE’s output for faster validation and debugging.
 
