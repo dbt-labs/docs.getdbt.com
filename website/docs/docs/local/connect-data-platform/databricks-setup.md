@@ -21,7 +21,7 @@ availability: local_free
 
 <VersionBlock firstVersion="2.0">
 
-# Connect Databricks to <Constant name="fusion" />
+# Connect Databricks to <Constant name="dbtv2" />
 
 import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
@@ -30,13 +30,13 @@ import SetUpPagesV2 from '/snippets/_setup-pages-intro-v2.md';
 
 You can configure the Databricks adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 
-The Databricks adapter for <Constant name="fusion" /> supports the following [authentication methods](#supported-authentication-types):
+The Databricks adapter for <Constant name="dbtv2" /> supports the following [authentication methods](#supported-authentication-types):
 - Personal access token (for individual users)
 - Service Principal token (for service users)
 - OAuth
 - OAuth token federation using OIDC
 
-## Warehouse permissions for <Constant name="fusion" />
+## Warehouse permissions for <Constant name="dbtv2" />
 
 import FusionDatabricksWarehousePerms from '/snippets/_v2-warehouse-permissions-databricks.md';
 
@@ -44,13 +44,13 @@ import FusionDatabricksWarehousePerms from '/snippets/_v2-warehouse-permissions-
 
 ## Databricks configuration details
 
-The <Constant name="fusion_engine" /> `dbt-databricks` adapter is the only supported connection method for Databricks.
+The <Constant name="dbtv2" /> `dbt-databricks` adapter is the only supported connection method for Databricks.
 
 `dbt-databricks` can connect to Databricks SQL Warehouses. These warehouses are the recommended way to get started with Databricks.
 
 Refer to the [Databricks docs](https://docs.databricks.com/dev-tools/dbt.html#) for more info on how to obtain the credentials for configuring your profile.
 
-## Configure <Constant name="fusion" />
+## Configure <Constant name="dbtv2" />
 
 Executing `dbt init` in your CLI will prompt for the following fields:
 
@@ -239,7 +239,7 @@ Find Databricks-specific configuration information in the [Databricks adapter re
 
 <VersionBlock lastVersion="1.99">
 
-# Connect Databricks to <Constant name="core" /> 
+# Connect Databricks to <Constant name="dbtv1" /> 
 
 import SetUpPages from '/snippets/_setup-pages-intro.md';
 
@@ -254,7 +254,7 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 ## Connecting to Databricks
 
-To connect to a data platform with <Constant name="core" />, create the appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Databricks SQL Warehouse/cluster. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more info, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml).
+To connect to a data platform with <Constant name="dbtv1" />, create the appropriate _profile_ and _target_ YAML keys/values in the `profiles.yml` configuration file for your Databricks SQL Warehouse/cluster. This dbt YAML file lives in the  `.dbt/` directory of your user/home directory. For more info, refer to [Connection profiles](/docs/local/profiles.yml) and [profiles.yml](/docs/local/profiles.yml).
 
 `dbt-databricks` can connect to Databricks SQL Warehouses and all-purpose clusters. Databricks SQL Warehouses is the recommended way to get started with Databricks.
 
@@ -432,7 +432,7 @@ The following profile fields are optional to set up. They help you configure how
 
 ### Delta Lake
 
-Most <Constant name="core" /> functionality is supported, but some features are only available
+Most <Constant name="dbtv1" /> functionality is supported, but some features are only available
 on Delta Lake.
 
 Delta-only features:

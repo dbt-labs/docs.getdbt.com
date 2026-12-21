@@ -10,28 +10,28 @@ availability:
 :::caution Work in progress
 This guide is a work in progress — synthesized from internal v2 adapter team docs, DuckDB/ClickHouse reference implementations, the Exasol community adapter, and the v1 adapter creation guide.
 
-**Community contribution scope:** You are responsible for **Phase 1 (foundation)** only — connecting, running macros, and basic materializations. Phase 2 (SQL static analysis) is led by dbt Labs after your Phase 1 PR is merged.
+**Community contribution scope:** You are responsible for **Phase 1 (foundation)** only — connecting, running macros, and basic materializations. Phase 2 (SQL static analysis) is led by dbt after your Phase 1 PR is merged.
 :::
 
 ## Step 1: Introduction
 
-<Constant name="core_v2" /> adapters work very differently from <Constant name="core_v1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
+<Constant name="dbtv2" /> adapters work very differently from <Constant name="dbtv1" /> adapters. In v1, each adapter was a standalone Python package that implemented a fragmented Python interface. In v2, adapters live **inside a monorepo written in Rust**, connected to warehouses through ADBC (Arrow Database Connectivity) drivers — and the community contribution model has changed accordingly.
 
 This guide walks you through contributing a new v2 adapter to `dbt-labs/dbt` as a community member. The [reference section](#reference-file-by-file-implementation-guide) identifies the core integration surfaces a community v2 adapter touches. Exasol, a community contributed v2 adapter, is the example used throughout this guide.
 
-:::info What is <Constant name="core_v2" />?
+:::info What is <Constant name="dbtv2" />?
 dbt v2 is the new Rust-based dbt engine. Adapters in v2 are written in Rust and live inside the `dbt-labs/dbt` monorepo, rather than as standalone Python packages.
 :::
 
 ### How adapters are different now
 
-In <Constant name="core_v1" />, every adapter is:
+In <Constant name="dbtv1" />, every adapter is:
 - A **separate Python package** (for example, `dbt-snowflake` and `dbt-bigquery`)
 - **Community-owned** and maintained independently
 - **Dynamically loaded** at runtime through Python's plugin system
 - Built upon vendor-maintained Python SDK connectors/drivers
 
-In <Constant name="core_v2" />, adapters are:
+In <Constant name="dbtv2" />, adapters are:
 - **Part of the `dbt-labs/dbt` monorepo**, contributed as PRs
 - **Written in Rust** (with Jinja SQL macros still used for SQL logic)
 - Connected to warehouses through **ADBC drivers** — a unified driver interface that abstracts away connection management
@@ -64,30 +64,30 @@ Before starting, you should:
 ### Your ADBC driver
 
 :::caution The ADBC driver for your warehouse must already exist before you start
-dbt Labs does not write drivers. If your warehouse doesn't have an ADBC driver yet, that work comes first — it's a prerequisite you can't skip.
+dbt does not write drivers. If your warehouse doesn't have an ADBC driver yet, that work comes first — it's a prerequisite you can't skip.
 :::
 
 **What "having an ADBC driver" actually means**
 
-For certain adapters (Snowflake, BigQuery, Databricks, Redshift, DuckDB, ClickHouse, Spark, SQL Server), v2 automatically downloads the correct driver binary from the dbt Labs CDN on first use. Users never have to think about it.
+For certain adapters (Snowflake, BigQuery, Databricks, Redshift, DuckDB, ClickHouse, Spark, SQL Server), v2 automatically downloads the correct driver binary from the dbt CDN on first use. Users never have to think about it.
 
-Community adapters don't have CDN support. Instead, <Constant name="fusion" /> looks for a shared library by name on the user's system — for example, `libadbc_driver_exasol.dylib` on macOS and `libadbc_driver_exasol.so` on Linux. If the file isn't present, the connection fails at runtime.
+Community adapters don't have CDN support. Instead, <Constant name="dbtv2" /> looks for a shared library by name on the user's system — for example, `libadbc_driver_exasol.dylib` on macOS and `libadbc_driver_exasol.so` on Linux. If the file isn't present, the connection fails at runtime.
 
 This means two things for you as a contributor:
 1. **The driver binary must exist somewhere.** It's a compiled shared library (`.dylib`/`.so`/`.dll`) that implements the ADBC C ABI for your warehouse. Exasol's driver is `exarrow-rs`, a separate Rust crate maintained by Exasol — not part of `dbt` and not in `apache/arrow-adbc`. Your warehouse's driver will likely live in a similar separate repo.
 2. **Your users will need to install it manually.** Unlike first-party adapters, there's no auto-download. Your documentation (Step 6) needs to tell users where to get the driver and how to install it.
 
 Check whether a driver already exists for your warehouse:
-- [dbt-labs/arrow-adbc](https://github.com/dbt-labs/arrow-adbc) — the dbt Labs fork
+- [dbt-labs/arrow-adbc](https://github.com/dbt-labs/arrow-adbc) — the dbt fork
 - [apache/arrow-adbc](https://github.com/apache/arrow-adbc) — the upstream community repo
 - [adbc-drivers](https://github.com/orgs/adbc-drivers/repositories?type=all) — the [ADBC driver foundry](https://adbc-drivers.org/2025/10/29/announcing-adbc-driver-foundry.html), the primary community home for ADBC drivers, with active drivers for Trino, MySQL, BigQuery, Databricks, Snowflake, and more; also includes Rust/Go frameworks (`driverbase-rs`, `template-rs`) for building new drivers from scratch
 - The warehouse vendor's own GitHub org (many vendors publish ADBC drivers independently)
 
 :::note Driver source is flexible — with a security caveat
-<Constant name="fusion" /> loads drivers by shared library name from the system path (for example, `libadbc_driver_exasol.dylib` on macOS) — the source repository is flexible, as long as the binary implements the ADBC C ABI. dbt Labs is working on a driver signing and verification mechanism. Until that ships, users are responsible for trusting the driver binary they install.
+<Constant name="dbtv2" /> loads drivers by shared library name from the system path (for example, `libadbc_driver_exasol.dylib` on macOS) — the source repository is flexible, as long as the binary implements the ADBC C ABI. dbt is working on a driver signing and verification mechanism. Until that ships, users are responsible for trusting the driver binary they install.
 :::
 
-If no driver exists yet, building one is a separate project that comes before the adapter contribution. This is outside the scope of what dbt Labs can help with. [Columnar](https://columnar.tech/) specializes in building ADBC drivers and may be a useful resource if you need help getting a driver built.
+If no driver exists yet, building one is a separate project that comes before the adapter contribution. This is outside the scope of what dbt can help with. [Columnar](https://columnar.tech/) specializes in building ADBC drivers and may be a useful resource if you need help getting a driver built.
 
 ### Are you porting an existing v1 adapter?
 
@@ -95,7 +95,7 @@ If no driver exists yet, building one is a separate project that comes before th
 Skip to the checklist below, then go straight to Step 4. You won't have macro SQL or connection logic to port, but the rest of the guide (crate structure, Rust patterns, AI workflow) still applies.
 :::
 
-Most community contributors aren't building from scratch — they're porting an adapter they already maintain or use in Python for <Constant name="core_v1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
+Most community contributors aren't building from scratch — they're porting an adapter they already maintain or use in Python for <Constant name="dbtv1" />. If that's you, **you have a significant head start**, and this is the most realistic path for the vast majority of contributors.
 
 Before writing any Rust, check a few things:
 
@@ -103,7 +103,7 @@ Before writing any Rust, check a few things:
 
 Refer to the [available adapters](/docs/community-adapters) list. If one exists, find its GitHub repo. The macro SQL and connection logic are almost directly reusable.
 
-**2. Did dbt Labs already add a placeholder for your warehouse?**
+**2. Did dbt already add a placeholder for your warehouse?**
 
 Some warehouses already appear in v2's `AdapterType` enum but aren't fully implemented yet — the enum variant exists, which means the boilerplate is partially in place. When you add the remaining code, the compiler shows you exactly what's still missing. The warehouses in this state are:
 
@@ -134,7 +134,7 @@ For warehouses not yet in `AdapterType` at all (MySQL, Hive, Vertica, SQL Server
 A few components won't transfer 1:1 from v1 to v2 — meaning less code and maintenance for you:
 - `ConnectionManager` methods (`open`, `cancel`, `get_response`, `execute`) — In v1, these were your responsibility to implement against the Python DB API 2.0 spec. In v2, connection management is owned entirely by the ADBC driver.
 - Python adapter class hierarchy and execution-wrapping methods — now handled by `match adapter_type()` expressions in the shared `adapter_impl.rs` (Step 4.5 explains how these work).
-- `setup.py` / package dependencies on `dbt-core` — dbt Labs handles packaging and distribution once your PR is merged. No `setup.py`, no PyPI release, and no version pinning required.
+- `setup.py` / package dependencies on `dbt-core` — dbt handles packaging and distribution once your PR is merged. No `setup.py`, no PyPI release, and no version pinning required.
 
 **How to use the v1 adapter with AI**
 
@@ -198,7 +198,7 @@ Every missing arm in an exhaustive `match` is a compile error, so the compiler p
 **Watch out for:**
 - **Stale examples and hallucinated file paths** — verify every path and function signature against the current checkout. This guide describes the integration surfaces, but the repository is the source of truth for current interfaces.
 - **Always verify with the type checker** — run `cargo check -p <crate>` after any AI-generated changes.
-- **SQL macro patterns from v1** may not apply cleanly in <Constant name="fusion" />. Compare against the reference `adapters.sql` in `crates/dbt-loader/src/dbt_macro_assets/dbt-exasol/macros/adapters.sql` in [dbt-labs/dbt](https://github.com/dbt-labs/dbt).
+- **SQL macro patterns from v1** may not apply cleanly in <Constant name="dbtv2" />. Compare against the reference `adapters.sql` in `crates/dbt-loader/src/dbt_macro_assets/dbt-exasol/macros/adapters.sql` in [dbt-labs/dbt](https://github.com/dbt-labs/dbt).
 - **Repository-wide rules** — logging, error codes, test runtimes, changelog generation, and macro edits have requirements in `AGENTS.md`. Do not infer those rules from nearby legacy code.
 
 ---
@@ -209,11 +209,11 @@ Before writing code, it helps to understand the layers you'll be working in.
 
 ### Why ADBC?
 
-A key architectural decision in <Constant name="core_v2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
+A key architectural decision in <Constant name="dbtv2" /> is the use of **ADBC (Arrow Database Connectivity)** as the unified driver interface.
 
-In <Constant name="core_v1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
+In <Constant name="dbtv1" />, adapters connected through Python drivers — often wrapping `pyodbc` or proprietary connection mechanisms. Each adapter owned its connection logic entirely.
 
-In v2, each warehouse connects through an **ADBC driver** — a pre-compiled binary that handles the wire protocol, authentication handshakes, and connection pooling. Your adapter code never touches any of that. For CDN-supported first-party adapters, <Constant name="fusion" /> downloads this driver automatically on first use. For community adapters, users install it manually — which is why Step 2 covers finding or building a driver.
+In v2, each warehouse connects through an **ADBC driver** — a pre-compiled binary that handles the wire protocol, authentication handshakes, and connection pooling. Your adapter code never touches any of that. For CDN-supported first-party adapters, <Constant name="dbtv2" /> downloads this driver automatically on first use. For community adapters, users install it manually — which is why Step 2 covers finding or building a driver.
 
 ADBC is column-native end-to-end — if your warehouse supports columnar output (for example, Arrow IPC or Arrow Flight SQL), data flows through with zero conversion. This means **you do not need to write connection management code** — that lives in the driver. What you write is the warehouse-specific configuration, authentication, relation naming, macro logic, and catalog introspection that sits above the driver.
 
@@ -241,7 +241,7 @@ error[E0004]: non-exhaustive patterns: `AdapterType::MyWarehouse` not covered
 
 ### Layer stack
 
-The diagram below shows how a dbt project request flows through the crates at runtime — from configuration to SQL execution. Your adapter work lives in the middle layers: profile config, credential resolution, driver loading, relation logic, and macros. The bottom layer (SQL execution against the warehouse) is owned by dbt Labs.
+The diagram below shows how a dbt project request flows through the crates at runtime — from configuration to SQL execution. Your adapter work lives in the middle layers: profile config, credential resolution, driver loading, relation logic, and macros. The bottom layer (SQL execution against the warehouse) is owned by dbt.
 
 ```
 profiles.yml / dbt_project.yml
@@ -261,7 +261,7 @@ profiles.yml / dbt_project.yml
   dbt-loader         ← Jinja SQL macros (materializations, catalog, utils)
         │
         ▼
-  [dbt internal]     ← SQL execution against warehouse (dbt Labs)
+  [dbt internal]     ← SQL execution against warehouse (dbt)
 ```
 
 ### Crate map
@@ -333,7 +333,7 @@ This is where v2 learns how to find and load your warehouse's ADBC driver at run
 | File | What to do | Required? |
 |---|---|---|
 | `src/driver.rs` | Add a variant to the `Backend` enum; add the ADBC library name (for example, `"adbc_driver_exasol"`) and FFI protocol; also define a `LoadStrategy` | **Yes** |
-| `src/install.rs` | Add CDN download URL and platform strings | No — only if the driver will be distributed through the dbt Labs CDN, which requires separate coordination with dbt Labs. Community adapter drivers are not on the CDN by default. |
+| `src/install.rs` | Add CDN download URL and platform strings | No — only if the driver will be distributed through the dbt CDN, which requires separate coordination with dbt. Community adapter drivers are not on the CDN by default. |
 
 The `Backend` enum maps to the ADBC shared library name (`lib<name>.so` / `<name>.dll` / `lib<name>.dylib`). You're registering its identity so v2 knows what to load — you're not writing the driver here.
 
@@ -525,7 +525,7 @@ The loader discovers adapter packages by scanning `src/dbt_macro_assets/`. You d
 | File | What to do |
 |---|---|
 | `dbt_macro_assets/dbt-<warehouse>/dbt_project.yml` | Adapter plugin project definition: `name: dbt_<warehouse>`, `macro-paths: ["macros"]` |
-| `macros/adapters.sql` | <Constant name="core" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
+| `macros/adapters.sql` | <Constant name="dbtv1" /> adapter macros: `create_schema`, `drop_schema`, `drop_relation`, `rename_relation`, `truncate_relation`, `create_table_as`, `create_view_as`, `list_schemas`, `check_schema_exists`, `information_schema_name`, `current_timestamp`, `get_columns_in_relation`, `list_relations_without_caching` |
 
 v2 uses the same `adapter.dispatch()` pattern as v1. Your macros use the `<warehouse>__` prefix to override defaults:
 
@@ -633,10 +633,10 @@ cargo build
 
 Before opening your PR, run the repository's [`/adapters-critic` review skill](https://github.com/dbt-labs/dbt/blob/main/.agents/skills/adapters-critic/SKILL.md) against the final diff and address its findings. Keep this review separate from `/create-adapter` so the critic independently checks adapter architecture and repository rules that compiler exhaustiveness does not cover.
 
-CI testing for community adapter PRs is coordinated with the dbt Labs adapters team — the test infrastructure is not publicly distributed. When your PR is ready, open an issue in the [`dbt-labs/dbt` repository](https://github.com/dbt-labs/dbt/issues) that links to your PR, and the adapters team will work with you on warehouse validation. If you hit roadblocks or problems along the way, follow up in a comment on that issue. GitHub issues are preferred over Slack because they're triaged and live closer to the code, but you can also find adapter developers in `#adapter-ecosystem` on the [dbt Community Slack](https://community.getdbt.com/).
+CI testing for community adapter PRs is coordinated with the dbt adapters team — the test infrastructure is not publicly distributed. When your PR is ready, open an issue in the [`dbt-labs/dbt` repository](https://github.com/dbt-labs/dbt/issues) that links to your PR, and the adapters team will work with you on warehouse validation. If you hit roadblocks or problems along the way, follow up in a comment on that issue. GitHub issues are preferred over Slack because they're triaged and live closer to the code, but you can also find adapter developers in `#adapter-ecosystem` on the [dbt Community Slack](https://community.getdbt.com/).
 
 :::caution Known gap: CI requires coordination
-Community contributors cannot run CI independently. Run `dbt build` on your own warehouse and share the successful result. Whether dbt Labs needs access to your warehouse is decided for each adapter, and there is no general rule yet. Expect to coordinate closely with the adapters team. If you hit friction, flag it in a comment on that issue.
+Community contributors cannot run CI independently. Run `dbt build` on your own warehouse and share the successful result. Whether dbt needs access to your warehouse is decided for each adapter, and there is no general rule yet. Expect to coordinate closely with the adapters team. If you hit friction, flag it in a comment on that issue.
 :::
 
 ---
@@ -650,7 +650,7 @@ Once your adapter is merged and available in a release, document it so users can
 Document the `profiles.yml` configuration for your warehouse — what fields are required, what's optional, and example values. Follow the format of existing adapter setup guides on [docs.getdbt.com](http://docs.getdbt.com).
 
 :::caution Driver installation is critical to document
-Unlike first-party adapters, your users won't get the driver automatically — <Constant name="fusion" /> won't download it for them. Your setup guide must explain where to get the driver binary and how to install it so <Constant name="fusion" /> can find it at runtime. Without this, users will configure a valid profile and still get a connection error. Include the exact library name <Constant name="fusion" /> looks for (for example, `libadbc_driver_<yourwarehouse>.dylib`) and where to put it.
+Unlike first-party adapters, your users won't get the driver automatically — <Constant name="dbtv2" /> won't download it for them. Your setup guide must explain where to get the driver binary and how to install it so <Constant name="dbtv2" /> can find it at runtime. Without this, users will configure a valid profile and still get a connection error. Include the exact library name <Constant name="dbtv2" /> looks for (for example, `libadbc_driver_<yourwarehouse>.dylib`) and where to put it.
 :::
 
 ### General documentation guidelines
@@ -665,7 +665,7 @@ Unlike first-party adapters, your users won't get the driver automatically — <
 ## Step 7: Promote your adapter
 
 :::caution Your PR must be merged first
-dbt Labs reviews and merges community adapter PRs into `dbt-labs/dbt`. Wait until the PR is merged and the adapter ships in a published release before directing users to it.
+dbt reviews and merges community adapter PRs into `dbt-labs/dbt`. Wait until the PR is merged and the adapter ships in a published release before directing users to it.
 :::
 
 ### Community channels
