@@ -22,7 +22,9 @@ Account-specific access URLs are being assigned to <Constant name="dbt" /> accou
 
 If your account has been assigned a new access URL, please review the [migration timeline](#migration-timeline) and update your account's external integrations using the [integration checklist](#integration-checklist).
 
-If your account has not been assigned a new access URL, you will receive an email and in-app notification with a scheduled enablement date. When the change takes effect, you'll be automatically redirected to your account-specific access URL. Account sign-in remains the same. Both your new access URL and your legacy region URL will support integrations according to the dates on the [migration timeline](#migration-timeline). You can update most integrations any time before the end-of-support date, but network rules must be ready before your assignment date. For a summary, refer to [the update checklist by date](#what-do-i-need-to-update-before-and-after-my-assignment-date).
+If your account has not been assigned a new access URL, you will receive an email and in-app notification with a scheduled enablement date. When the change takes effect, you'll be automatically redirected to your account-specific access URL. After migration, [update your bookmarks](#network-and-api).
+
+Both your new access URL and your legacy region URL will support integrations according to the dates on the [migration timeline](#migration-timeline). You can update most integrations any time before the end-of-support date, but network rules must be ready before your assignment date. For a summary, refer to [the update checklist by date](#what-do-i-need-to-update-before-and-after-my-assignment-date).
 
 :::info Update network rules before your assignment date
 If your organization uses network allowlisting or [IP restrictions](/docs/platform/secure/ip-restrictions), update the following before your assignment date so access isn't disrupted:
@@ -51,7 +53,9 @@ Accounts across all regions and service providers are being assigned new access 
 
 Review the following checklist before the legacy region URL end-of-support date documented in the [migration timeline](#migration-timeline). Update each integration that uses a <Constant name="dbt" /> access URL. If your integration isn't in this list, please speak with your IT or applicable team to identify whether you need to take action. 
 
-The managed <Constant name="dbt" /> GitHub application, the Slack application, and GitLab webhooks are updated automatically. Self-managed GitHub Enterprise applications and inbound Azure DevOps service hooks are not included.
+<Constant name="dbt" /> automatically updates the managed GitHub application and the Slack application. If you manage your own GitHub Enterprise application, follow the [Git provider instructions](#git-providers).
+
+<Constant name="dbt" /> manages the GitHub repository webhooks, GitLab project webhooks, and Azure DevOps service hooks it creates when you connect a repository. Webhook updates happen separately from access URL assignment, so these hooks may still use your legacy region URL after your assignment date. Don't edit them or reconnect your repository to change their URLs.
 
 ### Identity and access management
 
@@ -83,7 +87,7 @@ The integration page lists both URIs, but if you use a service principal, you ca
 | [GitLab (bring-your-own app)](/docs/platform/git/connect-gitlab#setting-up-a-gitlab-oauth-application) | Add the new redirect URI to your GitLab group application, then [update it in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
 | [Azure DevOps (service principal)](/docs/platform/git/setup-service-principal) | Add the new redirect URIs to your Microsoft Entra ID app registration, then [update them in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
 | [Azure DevOps (service user)](/docs/platform/git/setup-service-user) | Add the new redirect URIs to your Microsoft Entra ID app registration, then [update them in <Constant name="dbt_platform" />](#update-redirect-uris-in-dbt-platform) |
-| GitHub Enterprise (self-managed app) | Before your assignment date, add the callback URL from your assignment notification email to your GitHub app. Update webhook URLs to your new access URL before the end-of-support date. |
+| GitHub Enterprise (self-managed app) | Before your assignment date, add the callback URL from your assignment notification email to your GitHub app. If the app-level webhook still uses your legacy region URL, contact [dbt Support](mailto:support@getdbt.com) before changing it. |
 
 ### Data platform connections
 
@@ -126,10 +130,10 @@ If several connections share one OAuth app, add the new redirect URI once to tha
 | Integration | Action required |
 |---|---|
 | Network allowlists | Add your new access URL and API access URLs to your allowlist policies before your assignment date. See the [note on network rules](#what-does-this-mean-for-me). |
-| Inbound webhooks | Update access URLs in your webhook configurations |
+| Inbound webhooks | Update the URLs for webhooks you configured yourself. Leave [webhooks that <Constant name="dbt" /> created](#integration-checklist) unchanged. For self-managed GitHub Enterprise apps, see [Git providers](#git-providers). |
 | [API integrations](/docs/dbt-apis/overview) | Update access URLs in your API clients |
 | [Terraform provider](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest/docs) | Update access URLs in your Terraform configuration |
-| Browser bookmarks | Update personal and shared bookmarks |
+| Browser bookmarks | Update personal and shared bookmarks, including [direct SSO links](#what-changes-for-sso-and-oauth). |
 
 ## Validating IP restrictions
 
@@ -170,7 +174,22 @@ Refer to [API Access URLs](/docs/platform/about-platform/access-regions-ip-addre
 | When | What to update |
 |---|---|
 | Before your assignment date | [Network allowlists](#what-does-this-mean-for-me), VPN, proxy, and firewall rules for [IP restrictions](#validating-ip-restrictions), and callback URLs for self-managed GitHub Enterprise applications |
-| After your assignment date, before the end-of-support date | OAuth redirect URIs for [data platform connections](#data-platform-connections) and [Git providers](#git-providers), [identity and access management](#identity-and-access-management) settings, API clients, Terraform configurations, inbound webhooks, and bookmarks |
+| After your assignment date, before the end-of-support date | OAuth redirect URIs for [data platform connections](#data-platform-connections) and [Git providers](#git-providers), [identity and access management](#identity-and-access-management) settings, API clients, Terraform configurations, inbound webhooks you manage, and bookmarks |
+
+</Expandable>
+
+<Expandable alt_header="What changes for SSO and OAuth?">
+
+For direct single sign-on (SSO), replace old bookmarks with your account's [enterprise login URL](/docs/platform/manage-access/sso-overview) (`https://YOUR_ACCESS_URL/enterprise-login/LOGIN_SLUG/`). Account admins can share this link from **SSO & SCIM**. If you're signed out, an old bookmark may show a username and password form.
+
+For single-tenant deployments, replace `ROUTING_LABEL` with the routing label from your new access URL. For example, if your access URL is `ab123.acme.dbt.com`, use `acme`.
+
+| Integration | What changes |
+|---|---|
+| SAML SSO | You don't need to change your identity provider's SAML application. |
+| Domain allowlists | For single-tenant deployments, add `*.ROUTING_LABEL.dbt.com` to your allowlist before your assignment date. |
+| OAuth callbacks | Follow the [integration checklist](#integration-checklist) for your provider. On single-tenant deployments that use the OAuth relay, callbacks for GitHub and legacy Slack apps move to `oauth.ROUTING_LABEL.dbt.com`. |
+| Inbound webhooks | [Webhooks that <Constant name="dbt" /> created](#integration-checklist) before your assignment date keep using the legacy region URL until <Constant name="dbt" /> updates them. You don't need to change them. |
 
 </Expandable>
 
@@ -192,7 +211,7 @@ The following are unaffected:
 - Your dbt project code, models, and configurations
 - Your data platform credentials (OAuth connections need a redirect URI update; see [Data platform connections](#data-platform-connections))
 - Your account settings, environments, jobs, and schedules
-- The managed <Constant name="dbt" /> GitHub application, the Slack application, and GitLab webhooks
+- The managed <Constant name="dbt" /> GitHub application and the Slack application
 - Egress private connectivity
 - The underlying <Constant name="dbt_platform" /> functionality
 
