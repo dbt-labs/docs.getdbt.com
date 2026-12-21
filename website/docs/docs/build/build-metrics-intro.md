@@ -5,8 +5,8 @@ description: "Learn about MetricFlow and build your metrics with semantic models
 sidebar_label: Build your metrics
 tags: [Metrics, Semantic Layer, Governance]
 hide_table_of_contents: true
-pagination_next: "guides/sl-qs"
-pagination_prev: null
+pagination_prev: "guides/sl-qs"
+pagination_next: "docs/build/latest-metrics-spec"
 availability: all_users
 ---
 
@@ -18,7 +18,7 @@ For a complete list of configuration options and property specs, see the [Semant
 
 MetricFlow allows you to:
 - Intuitively define metrics in your dbt project
-- Develop from your preferred environment, whether that's the [dbt platform CLI](/docs/platform/dbt-cli-installation), [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio), or [<Constant name="core" />](/docs/local/install-dbt)
+- Develop from your preferred environment, whether that's the [dbt platform CLI](/docs/platform/dbt-cli-installation), [<Constant name="studio_ide" />](/docs/platform/studio-ide/develop-in-studio), or [<Constant name="dbtv1" />](/docs/local/install-dbt)
 - Use [MetricFlow commands](/docs/build/metricflow-commands) to query and test those metrics in your development environment 
 - Harness the true magic of the universal <Constant name="semantic_layer" /> and dynamically query these metrics in downstream tools (Available for <Constant name="dbt" /> [Starter, Enterprise, or Enterprise+](https://www.getdbt.com/pricing/) accounts only).
 
@@ -64,12 +64,6 @@ MetricFlow allows you to:
     title="Advanced topics"
     body="Learn about advanced topics for dbt Semantic Layer and MetricFlow, such as data modeling workflows, and more."
     link="/docs/build/advanced-topics"
-    icon="dbt-bit"/>
-
-  <Card
-    title="About the dbt Semantic Layer"
-    body="Introducing the dbt Semantic Layer, the universal process that allows data teams to centrally define and query metrics"
-    link="/docs/use-dbt-semantic-layer/dbt-sl"
     icon="dbt-bit"/>
 
   <Card

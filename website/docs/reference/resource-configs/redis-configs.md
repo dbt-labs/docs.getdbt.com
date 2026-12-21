@@ -1,6 +1,6 @@
 ---
 title: "Redis configurations"
-sidebar_label: "Redis configurations"
+sidebar_label: "Redis"
 description: "Configure Redis materializations, incremental models, contracts, and persisted documentation with dbt-redis-adbc."
 id: "redis-configs"
 availability:

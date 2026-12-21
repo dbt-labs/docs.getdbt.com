@@ -59,8 +59,8 @@ Update your `models/schema.yml` file to include some descriptions, such as those
 [<Constant name="catalog" />](/docs/explore/explore-projects) provides powerful tools to interact with your dbt projects, including documentation:
 
 1. Run one of the following commands:
-   - `dbt docs generate` if you're on <Constant name="core" />
-   - `dbt build` if you're on <Constant name="fusion_engine" />
+   - `dbt docs generate` if you're on <Constant name="dbtv1" />
+   - `dbt build` if you're on <Constant name="dbtv2" />
 2. Click **<Constant name="catalog" />** in the navigation menu to launch <Constant name="catalog" />.
 3. <Constant name="catalog" /> reflects **Production** by default. If your account has additional environments (for example, **Staging**), you can select them from the environment dropdown.
 
@@ -78,7 +78,7 @@ Update your `models/schema.yml` file to include some descriptions, such as those
 
 <TabItem value="View in Studio IDE" >
 
-You can view docs directly from the IDE if you're on **v1 Latest** or another version of <Constant name="core" />. Keep in mind that this is a legacy view and doesn't offer the same level of interactivity as <Constant name="catalog" />.
+You can view docs directly from the IDE if you're on **v1 Latest** or another version of <Constant name="dbtv1" />. Keep in mind that this is a legacy view and doesn't offer the same level of interactivity as <Constant name="catalog" />.
 
 1. In the IDE, run `dbt docs generate`.
 2. From the navigation bar, click the **View docs** icon located to the right of the **branch name**.

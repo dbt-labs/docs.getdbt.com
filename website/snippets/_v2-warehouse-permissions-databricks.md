@@ -1,4 +1,4 @@
-The Databricks user or service principal that <Constant name="fusion_engine" /> uses must have privileges on the catalog and schemas where models run, plus access required for metadata queries. Requirements depend on whether you use Unity Catalog or the legacy Hive Metastore.
+The Databricks user or service principal that <Constant name="dbtv2" /> uses must have privileges on the catalog and schemas where models run, plus access required for metadata queries. Requirements depend on whether you use Unity Catalog or the legacy Hive Metastore.
 
 ### Required Databricks objects
 

@@ -18,6 +18,7 @@ body:
         - label: I have read the contribution docs, and understand what's expected of me. 
 
   - type: textarea
+    id: page
     attributes:
       label: Link to the page on docs.getdbt.com requiring updates
       description: Please link to the page or pages you'd like to see improved.
@@ -38,5 +39,13 @@ body:
     attributes:
       label: Additional information
       description: Add any other context or screenshots about the feature request here.
+    validations:
+      required: false
+
+  - type: input
+    id: source
+    attributes:
+      label: Feedback source
+      description: Filled in automatically when you arrive from the docs feedback widget. You can leave it as is.
     validations:
       required: false

@@ -10,7 +10,7 @@ Common use cases include:
 - Integrating dbt runs into orchestration workflows
 - Building internal tools that need to run dbt commands and inspect results
 
-Refer to the [<Constant name="core" /> package on PyPI](https://pypi.org/project/dbt-core/) to install the official Python package for <Constant name="core" /> if you haven't done so already.
+Refer to the [<Constant name="dbtv1" /> package on PyPI](https://pypi.org/project/dbt-core/) to install the official Python package for <Constant name="dbtv1" /> if you haven't done so already.
 
 <VersionBlock lastVersion="1.99">
 
@@ -31,7 +31,7 @@ for r in res.result:
     print(f"{r.node.name}: {r.status}")
 ```
 
-For implementation details, refer to the source definitions of `dbtRunner` and `dbtRunnerResult` in the [<Constant name="core" /> repository](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/cli/main.py).
+For implementation details, refer to the source definitions of `dbtRunner` and `dbtRunnerResult` in the [<Constant name="dbtv1" /> repository](https://github.com/dbt-labs/dbt/blob/1.latest/core/dbt/cli/main.py).
 
 </VersionBlock>
 
@@ -54,7 +54,7 @@ for r in res.result:
     print(f"{r.unique_id}: {r.status}")
 ```
 
-For implementation details, refer to the [`dbt-python` crate](https://github.com/dbt-labs/dbt/tree/main/crates/dbt-python) in the <Constant name="core" /> repository.
+For implementation details, refer to the [`dbt-python` crate](https://github.com/dbt-labs/dbt/tree/main/crates/dbt-python) in the <Constant name="dbtv1" /> repository.
 
 </VersionBlock>
 
@@ -119,7 +119,7 @@ There is a one-to-one correspondence between [CLI exit codes](/reference/exit-co
 
 ## Commitments and caveats
 
-We're making an ongoing commitment to providing a Python entry point at functional parity with <Constant name="core" />'s CLI. We reserve the right to change the underlying implementation used to achieve that goal. We expect that the current implementation will unlock real use cases in the short- and medium-term while we work on a set of stable, long-term interfaces that will ultimately replace it.
+We're making an ongoing commitment to providing a Python entry point at functional parity with <Constant name="dbtv1" />'s CLI. We reserve the right to change the underlying implementation used to achieve that goal. We expect that the current implementation will unlock real use cases in the short- and medium-term while we work on a set of stable, long-term interfaces that will ultimately replace it.
 
 In particular, the objects returned by each command in `dbtRunnerResult.result` are not fully contracted, and therefore liable to change. Some of the returned objects are partially documented, because they overlap in part with the contents of [dbt artifacts](/reference/artifacts/dbt-artifacts). As Python objects, they contain many more fields and methods than what's available in the serialized JSON artifacts. These additional fields and methods should be considered **internal and liable to change in future versions of dbt.**
 
