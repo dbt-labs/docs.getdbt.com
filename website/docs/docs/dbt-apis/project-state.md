@@ -20,7 +20,7 @@ In a dbt project, the state of a node _definition_ represents the configuration,
 
 A node’s _applied state_ refers to the node’s actual state after it has been successfully executed in the DAG; for example, models are executed; thus, their state is applied to the data warehouse using `dbt run` or `dbt build`. This state represents the result of the transformations and the actual data stored in the database, which for models can be a table or a view based on the defined logic. In the Discovery API, this is the `applied` field on `environment`.
 
-[Deploy jobs](/docs/deploy/deploy-jobs) and [merge jobs](/docs/deploy/merge-jobs) update the applied state. A deploy job can run on a schedule or when you start it. A [CI job](/docs/deploy/ci-jobs) can succeed without updating it, so you cannot use a CI run to confirm what is applied in the environment. <Constant name="catalog" /> shows this same applied state, so a CI run leaves <Constant name="catalog" /> on the latest deploy or merge run.
+[Deploy jobs](/docs/deploy/deploy-jobs) and [merge jobs](/docs/deploy/merge-jobs) update the applied state. A [CI job](/docs/deploy/ci-jobs) doesn't update the applied state, so it still reflects the last deploy or merge run. <Constant name="catalog" /> shows the applied state, so a passing CI job doesn't change what <Constant name="catalog" /> displays.
 
 The applied state includes execution info, which contains metadata about how the node arrived in the applied state. The fields within `executionInfo` track two related but distinct concepts:
 
