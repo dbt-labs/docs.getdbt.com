@@ -273,7 +273,7 @@ dbt sl query --metrics mrr_by_end_of_month --group-by subscription__subscription
 dbt sl query --metrics mrr_by_end_of_month --group-by subscription__subscription_date__week --order subscription__subscription_date__week 
 ```
 
-For <Constant name="core" />:
+For <Constant name="dbtv1" />:
 
 ```bash
 mf query --metrics mrr_by_end_of_month --group-by subscription__subscription_date__month --order subscription__subscription_date__month 

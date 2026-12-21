@@ -11,7 +11,7 @@ availability:
 ### Resources
 
 - [Changelog](https://github.com/dbt-labs/dbt/blob/1.1.latest/CHANGELOG.md)
-- [<Constant name="core" /> CLI Installation guide](/docs/local/install-dbt)
+- [<Constant name="dbtv1" /> CLI Installation guide](/docs/local/install-dbt)
 - [Cloud upgrade guide](/docs/dbt-versions/upgrade-dbt-platform-version)
 
 ## What to know before upgrading
@@ -68,4 +68,4 @@ Expected a schema version of "https://schemas.getdbt.com/dbt/manifest/v5.json" i
 
 ### Dependencies
 
-[Python compatibility](/faqs/Core/install-python-compatibility): <Constant name="core" /> officially supports Python 3.10
+[Python compatibility](/faqs/Core/install-python-compatibility): <Constant name="dbtv1" /> officially supports Python 3.10
