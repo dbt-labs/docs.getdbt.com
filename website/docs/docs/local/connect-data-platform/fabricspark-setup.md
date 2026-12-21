@@ -36,13 +36,13 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 ## Supported authentication types
 
-The Fabric Lakehouse adapter (`dbt-fabricspark`) connects to Fabric Spark through the Livy API. Choose the authentication method that matches where you run <Constant name="core" />.
+The Fabric Lakehouse adapter (`dbt-fabricspark`) connects to Fabric Spark through the Livy API. Choose the authentication method that matches where you run <Constant name="dbtv1" />.
 
 <Tabs>
 
 <TabItem value="Azure CLI">
 
-Use Azure CLI for self-hosted dbt installations. This lets <Constant name="core" /> use credentials from an active `az login` session. To use this method, set `authentication: CLI` in your `profiles.yml` file and run `az login`.
+Use Azure CLI for self-hosted dbt installations. This lets <Constant name="dbtv1" /> use credentials from an active `az login` session. To use this method, set `authentication: CLI` in your `profiles.yml` file and run `az login`.
 
 When you authenticate, Azure CLI may open a browser window or prompt you to complete sign-in on the [Microsoft device login](https://microsoft.com/devicelogin) page and enter a one-time code to complete sign-in. Once authentication is successful, dbt automatically reuses the active Azure CLI session for subsequent commands.
 
@@ -144,7 +144,7 @@ default:
 
 <TabItem value="Custom TokenCredential">
 
-Use `token_credential` when you need <Constant name="core" /> to load a custom [`azure.core.credentials.TokenCredential`](https://learn.microsoft.com/en-us/python/api/azure-core/azure.core.credentials.tokencredential) implementation, such as a workload identity federation or token broker flow. To use this method, set `authentication: token_credential` and provide the dotted path to your credential class.
+Use `token_credential` when you need <Constant name="dbtv1" /> to load a custom [`azure.core.credentials.TokenCredential`](https://learn.microsoft.com/en-us/python/api/azure-core/azure.core.credentials.tokencredential) implementation, such as a workload identity federation or token broker flow. To use this method, set `authentication: token_credential` and provide the dotted path to your credential class.
 
 #### Example custom TokenCredential configuration
 
@@ -259,7 +259,7 @@ Spark can be customized using [Application Properties](https://spark.apache.org/
 
 ### Supported functionality
 
-Most <Constant name="core" /> functionality is supported, Please refer to [Delta Lake interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability).
+Most <Constant name="dbtv1" /> functionality is supported, Please refer to [Delta Lake interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability).
 
 Delta-only features:
 1. Incremental model updates by `unique_key` instead of `partition_by` (see [`merge` strategy](/reference/resource-configs/spark-configs#the-merge-strategy))

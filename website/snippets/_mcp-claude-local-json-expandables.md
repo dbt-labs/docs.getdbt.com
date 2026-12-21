@@ -11,7 +11,7 @@ Configuration for users who want seamless OAuth authentication with the <Constan
 
 <Expandable alt_header="Self-hosted MCP (CLI only)">
 
-Self-hosted configuration for users who only want to use dbt commands with <Constant name="core" /> or <Constant name="fusion" />
+Self-hosted configuration for users who only want to use dbt commands with <Constant name="dbtv1" /> or <Constant name="dbtv2" />
 
 ```json
 {
