@@ -8,7 +8,7 @@ sidebar_label: "static_analysis_config"
 
 import SchemaOriginValues from '/snippets/_static-analysis-config-schema-origin-values.md';
 
-# static_analysis_config <Lifecycle status="beta" />
+# static_analysis_config <Lifecycle status="experimental" />
 
 <IntroText>
 Use this config to tell dbt v2 where to read column schemas from when it statically analyzes your project.

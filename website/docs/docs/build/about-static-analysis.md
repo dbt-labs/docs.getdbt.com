@@ -402,7 +402,7 @@ This is a very rare occurrence. If you encounter this situation, please [open an
 
 import LocalSetup from '/snippets/_static-analysis-config-local-setup.md';
 
-## Declaring schemas locally <Lifecycle status="beta" />
+## Declaring schemas locally <Lifecycle status="experimental" />
 
 By default, dbt reads column schemas from the warehouse for sources, and infers them from SQL for models and snapshots. If your team runs CI without warehouse credentials, or if your project adds columns using post-hooks or custom materializations, you can declare column names and data types in YAML and use those as the source of truth.
 

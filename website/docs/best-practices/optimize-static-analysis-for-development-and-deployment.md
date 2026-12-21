@@ -72,7 +72,7 @@ For more information about `env_var`, refer to [About env_var](/reference/dbt-ji
 
 <VersionBlock firstVersion="2.1">
 
-## Run CI without a warehouse connection <Lifecycle status="beta" />
+## Run CI without a warehouse connection <Lifecycle status="experimental" />
 
 Using `baseline` in deployment eliminates warehouse schema downloads, but you may want to run static analysis commands with no warehouse connection at all. If your CI environment has no warehouse credentials, you can declare column names and data types in YAML and tell dbt to use those declarations instead of fetching from the warehouse.
 

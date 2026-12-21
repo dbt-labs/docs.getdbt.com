@@ -35,16 +35,6 @@ dbt v2.1 uses significantly less memory and runs faster than dbt v2, based on te
 - **Parsing**: 30–40% lower peak memory and 30–40% faster. Because dbt parses your project at the start of every command that reads it, commands like `parse`, `compile`, `build`, `run`, and `test` benefit from this improvement.
 - **Compiling and building**: Up to 30% lower peak memory, and often faster. Results vary depending on project size, configuration, and selection &mdash; runs that select a few models benefit the most, while full builds of large projects may see less improvement.
 
-### Local schemas for static analysis
-
-You can use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. Setting its `schema_origin` to `local` lets you use your YAML `columns` declarations as the source of truth instead of fetching from the warehouse. This is useful when running CI without warehouse credentials, or when custom materializations or post-hooks add columns that dbt can't infer from SQL.
-
-`schema_origin` accepts different values depending on the resource type:
-
-<SchemaOriginValues />
-
-When all models, snapshots, and sources in your project use `schema_origin: local`, `dbt compile` and `dbt check` run without a warehouse connection.
-
 ### Implicit table alias rewrite for `--empty`
 
 Enable the [`use_v2_empty_sql_rewrite`](/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite) flag to fix runtime errors when running [`--empty`](/docs/build/empty-flag) on SQL with implicit table aliases. When enabled, dbt rewrites `ref()`, `source()`, and `{{ this }}` into named zero-row subqueries that preserve the alias. This flag is disabled by default.
@@ -68,6 +58,17 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
 - `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
 ### Experimental features
+
+#### Use local schemas for static analysis <Lifecycle status="Experimental" />
+
+You can use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. Setting its `schema_origin` to `local` lets you use your YAML `columns` declarations as the source of truth instead of fetching from the warehouse. This is useful when running CI without warehouse credentials, or when custom materializations or post-hooks add columns that dbt can't infer from SQL.
+
+`schema_origin` accepts different values depending on the resource type:
+
+<SchemaOriginValues />
+
+When all models, snapshots, and sources in your project use `schema_origin: local`, `dbt compile` and `dbt check` run without a warehouse connection.
+
 #### Test agents with dbt evals <Lifecycle status="Experimental" />
 
 [dbt evals](/docs/dbt-ai/dbt-evals/overview) lets you test that a data agent answers questions about your data accurately. You define agents, evals, and cases in YAML, and then run `dbt eval` locally or in CI. 
