@@ -337,19 +337,19 @@ You can supply these configs, nested under `config.duckdb`, for `horizon`, `unit
 | `warehouse` | Required for `horizon`; required for any Amazon S3 Tables catalog (both the `endpoint_type: S3_TABLES` and the explicit `endpoint` write path) | Warehouse identifier passed as the `ATTACH` source. |
 | `secret` | Optional | Name of a DuckDB secret from `profiles.yml` to use for authentication. |
 | `attach_as` | Optional | Overrides the DuckDB attach alias. Defaults to the catalog's `name`. |
-| `default_region` | Optional | AWS region, when applicable. |
-| `default_schema` | Optional | Default schema/namespace within the catalog. |
-| `max_table_staleness` | Optional | How long DuckDB may serve cached metadata before refreshing. |
-| `authorization_type` | Optional | `OAUTH2`, `SIGV4`, or `NONE`. Can't be combined with `endpoint_type`. Required as `SIGV4` when writing to S3 Tables. |
-| `access_delegation_mode` | Optional | `VENDED_CREDENTIALS` or `NONE`. |
+| `default_region` | Optional | AWS region, when applicable. No default; if omitted, DuckDB decides. |
+| `default_schema` | Optional | Default schema/namespace within the catalog. No default; if omitted, DuckDB decides. |
+| `max_table_staleness` | Optional | How long DuckDB may serve cached metadata before refreshing. No default; if omitted, DuckDB decides. |
+| `authorization_type` | Optional | `OAUTH2`, `SIGV4`, or `NONE`. Defaults to `OAUTH2`, except for Glue catalogs, which default to `SIGV4`. With `OAUTH2`, DuckDB errors if you don't provide a `secret` and you don't provide `client_id` and `client_secret`. Can't be combined with `endpoint_type`. Required as `SIGV4` when writing to S3 Tables. |
+| `access_delegation_mode` | Optional | `VENDED_CREDENTIALS` or `NONE`. Defaults to `VENDED_CREDENTIALS`. |
 | `read_only` | Optional | Attach the catalog read-only. Defaults to `false` (read-write). |
-| `support_nested_namespaces` | Optional | Whether the catalog supports nested namespaces. |
-| `stage_create_tables` | Optional | Write-compat: stage `CREATE TABLE AS SELECT` writes. Requires DuckDB 1.5.4+. Set to `false` for Amazon S3 Tables. |
-| `disable_multi_table_commit` | Optional | Write-compat: disable multi-table commits. Requires DuckDB 1.5.4+. Set to `true` for Amazon S3 Tables. |
-| `skip_create_table_metadata_updates` | Optional | Write-compat: skip metadata updates on `CREATE TABLE`. Requires DuckDB 1.5.4+. |
-| `remove_files_on_delete` | Optional | Write-compat: remove underlying data files when a table is dropped. Requires DuckDB 1.5.4+. |
-| `purge_requested` | Optional | Purge underlying files when supported by the catalog. Set to `true` for Amazon S3 Tables, which only allows `DROP TABLE` with purge enabled. |
-| `encode_entire_prefix` | Optional | Percent-encode the entire object key prefix. |
+| `support_nested_namespaces` | Optional | Whether the catalog supports nested namespaces. Defaults to `false`. |
+| `stage_create_tables` | Optional | Write-compat: stage `CREATE TABLE AS SELECT` writes. Requires DuckDB 1.5.4+. Defaults to `true`; dbt sets it to `false` for Horizon catalogs, and DuckDB defaults it to `false` for `endpoint_type: S3_TABLES` and `endpoint_type: GLUE`. Set to `false` for Amazon S3 Tables. |
+| `disable_multi_table_commit` | Optional | Write-compat: disable multi-table commits. Requires DuckDB 1.5.4+. Defaults to `false`; dbt sets it to `true` for Horizon and Unity catalogs. Set to `true` for Amazon S3 Tables. |
+| `skip_create_table_metadata_updates` | Optional | Write-compat: skip metadata updates on `CREATE TABLE`. Requires DuckDB 1.5.4+. Defaults to `false`; dbt sets it to `true` for Horizon catalogs. |
+| `remove_files_on_delete` | Optional | Write-compat: remove underlying data files when a table is dropped. Requires DuckDB 1.5.4+. Defaults to `true`; dbt sets it to `false` for Horizon catalogs, and DuckDB defaults it to `false` for `endpoint_type: S3_TABLES` and `endpoint_type: GLUE`. |
+| `purge_requested` | Optional | Purge underlying files when supported by the catalog. Defaults to `false`; DuckDB defaults it to `true` for `endpoint_type: S3_TABLES` and `endpoint_type: GLUE`. Set to `true` for Amazon S3 Tables, which only allows `DROP TABLE` with purge enabled. |
+| `encode_entire_prefix` | Optional | Percent-encode the entire object key prefix. Defaults to `false`. |
 
 For `ducklake` catalogs, `config.duckdb` accepts:
 

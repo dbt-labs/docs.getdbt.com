@@ -430,7 +430,7 @@ You can change the default to display the number of conversions by setting the `
 <VersionBlock lastVersion="1.11">
 
 ```yaml
-- name: visit_to_buy_conversions_1_week_window
+  - name: visit_to_buy_conversions_1_week_window
     description: "Visit to Buy Conversions"
     type: conversion
     label: Visit to Buy Conversions (1 week window)

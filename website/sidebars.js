@@ -1160,7 +1160,15 @@ const sidebarSettings = {
       items: [
         "docs/dbt-apis/authentication",
         "docs/dbt-apis/user-tokens",
-        "docs/dbt-apis/service-tokens",
+        {
+          type: "category",
+          label: "Service principals",
+          link: { type: "doc", id: "docs/dbt-apis/service-principals" },
+          items: [
+            "docs/dbt-apis/service-principals",
+            "docs/dbt-apis/service-tokens",
+          ],
+        },
       ],
     },
     {
