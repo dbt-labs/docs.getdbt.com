@@ -10,7 +10,7 @@ When configuring your unit test, you can override the output of [macros](/docs/b
 
 ```yml
 
- - name: test_my_model_overrides
+  - name: test_my_model_overrides
     model: my_model
     given:
       - input: ref('my_model_a')
