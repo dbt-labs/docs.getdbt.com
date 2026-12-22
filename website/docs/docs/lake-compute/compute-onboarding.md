@@ -44,6 +44,7 @@ Follow the [Managed Data Lake Service setup guide for AWS](https://fivetran.com/
 - Provide an S3 bucket in the `us-east-1` region to reduce latency and egress costs.
 - Make sure the bucket name and prefix don't contain any of these characters: `['#', '%', '^', '{', '}', '[', ']', '"', '?', '|', '', ' ']`.
 - After you create the MDLS destination, Fivetran provides the required `External ID` (also known as `group_id`). Pass this along with Fivetran's AWS account (`834469178297`) to the IAM trust policy.
+- Note your catalog name. If you use Lake Compute with Snowflake, you need it to name the catalog integration (`fivetran_catalog_CATALOG_NAME`). Refer to [Create a Snowflake catalog integration for MDLS](/docs/lake-compute/compute-onboarding-snowflake#create-a-snowflake-catalog-integration-for-mdls).
 
 :::
 
@@ -143,7 +144,7 @@ When you use Lake Compute alongside a warehouse, `dbt debug` also tests that tab
 
 ### Configure models to run on Lake Compute
 
-All your models run on Lake Compute by default and write to Iceberg tables in MDLS. Also check for existing `materialized: view` configs — Lake Compute doesn't support views (refer to [Private beta limitations](/docs/lake-compute#private-beta-limitations)), so switch any views to `table` or `ephemeral` before converting a project over.
+All your models run on Lake Compute by default and write to Iceberg tables in MDLS. Also check for existing `materialized: view` configs — Lake Compute doesn't support views (refer to [Private beta limitations](/docs/lake-compute#limitations)), so switch any views to `table` or `ephemeral` before converting a project over.
 
 For an existing project, convert models over in steps rather than all at once:
 

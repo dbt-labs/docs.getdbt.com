@@ -134,7 +134,7 @@ export DBT_CLOUD_PROJECT_ID=67890
 **I run jobs in <Constant name="dbt_platform" /> (scheduled deploys, CI jobs in the product)**
 
 1. Do not run `dbt login` in the job. <Constant name="dbt_platform" /> runs dbt for you using credentials from the deployment environment.
-2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/environment-variables#setting-and-overriding-environment-variables) and deployment credentials for that environment.
+2. In <Constant name="dbt_platform" />, go to **Orchestration** → **Environments** and configure [environment variables](/docs/environment-variables#setting-environment-variables) and deployment credentials for that environment.
 3. Use the `DBT_ENV_SECRET_` prefix for sensitive values referenced in your project with `env_var()`. Refer to [Handling secrets](/docs/environment-variables#handling-secrets).
 
 **I need a token for an API integration (not for `dbt login`)**
@@ -166,7 +166,7 @@ If your access expires, run `dbt login` to sign back in.
 - No dbt account yet? Create a free one with `dbt login` to use dbt platform-based capabilities, such as the **Catalog** tab. Refer to [feature availability](/docs/dbt-extension-features#feature-availability) for details.
 - Not ready to run `dbt login`? No worries &mdash; <Term id="lsp" /> and other editor features work without a login.
 
-If you're not sure where you stand, run [`dbt license info`](#troubleshooting) to check your status.
+If you're not sure where you stand, run <VersionBlock firstVersion="2.0">[`dbt license info`](#troubleshooting)</VersionBlock><VersionBlock lastVersion="1.99">[`dbt login status`](#dbt-login-status)</VersionBlock> to check your status.
 
 <Expandable title="How staying signed in works under the hood">
 
@@ -187,7 +187,12 @@ This page lists the commands and output you can use with `dbt login`:
 - [`dbt login`](#dbt-login)
 - [`dbt login --help`](#dbt-login---help)
 - [`dbt login status`](#dbt-login-status)
+
+<VersionBlock firstVersion="2.0">
+
 - [`dbt license info`](#dbt-license-info)
+
+</VersionBlock>
 
 ### dbt login
 
@@ -261,6 +266,8 @@ If dbt is not authenticated, the CLI shows:
 Status: unauthenticated
 ```
 
+<VersionBlock firstVersion="2.0">
+
 ### dbt license info
 
 dbt uses local licenses to cache your logged-in state and give you access to dbt platform-based capabilities. Run `dbt license info` as an additional check to verify the status of the license used by <Constant name="dbtv2" />. This is useful when a dbt platform-based capability isn't working and `dbt login status` tells you you're authenticated:
@@ -271,12 +278,11 @@ dbt license info
 
 The output should look like this:
 ```shell
-dbtf license info
-...
+dbt license info
 status: valid
 licensing_enabled: true
 license_type: developer
-features: compare, state-aware-orchestration, strict-static-analysis
+features: compare, state-aware-orchestration, dbt-wizard, strict-static-analysis
 issued_at: June 17, 2026 10:55 UTC
 expires_at: June 18, 2026 10:55 UTC
 ```
@@ -289,7 +295,17 @@ dbt license info --json
 
 For how to interpret each status, refer to [Troubleshooting](#troubleshooting).
 
+</VersionBlock>
+
 ## Troubleshooting
+
+<VersionBlock lastVersion="1.99">
+
+If a dbt platform-based capability isn't working, or you're not sure whether you're still signed in, run [`dbt login status`](#dbt-login-status). If it shows `unauthenticated`, run `dbt login` to sign in again.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0">
 
 If a dbt platform-based capability isn't working, or you're not sure whether you're still signed in, run `dbt license info` to check your access:
 
@@ -313,6 +329,8 @@ The output shows your current status. Use the following table to interpret it:
 | `invalid` | Your access failed validation. | Run `dbt login` to refresh it. |
 | `transient_error` | A temporary network or server issue. | Retry &mdash; your cached access stays active in the meantime. |
 
+</VersionBlock>
+
 :::note If you just registered a new account
 If you created a new <Constant name="dbt_platform" /> account but haven't verified your email yet, dbt warns you on each run during a short grace period.
 
@@ -324,7 +342,12 @@ Check your inbox for the verification email, or [contact dbt Support](/docs/dbt-
 ## Related commands
 
 - [`dbt login status`](#dbt-login-status) &mdash; Shows your current dbt authentication status.
-- [`dbt license info`](#dbt-license-info) &mdash; Shows your current access status and helps diagnose feature availability.
 - [`dbt init`](/reference/commands/init) &mdash; Use during first-time project setup; prompts you to run `dbt login` to access authenticated dbt platform-based capabilities.
 - [`dbt deps`](/reference/commands/deps) &mdash; Installs packages for a dbt project.
 - [`dbt debug`](/reference/commands/debug) &mdash; Tests your dbt project and connection configuration.
+
+<VersionBlock firstVersion="2.0">
+
+- [`dbt license info`](#dbt-license-info) &mdash; Shows your current access status and helps diagnose feature availability.
+
+</VersionBlock>

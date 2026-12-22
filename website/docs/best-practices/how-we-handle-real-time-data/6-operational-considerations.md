@@ -64,7 +64,7 @@ On top of that, community experience has surfaced timing gaps between HIST and N
 High-frequency jobs are more likely to surface job-level failures:
 
 - **Memory limits**
-  - Memory-heavy macros (for example, large `run_query()` results) or big doc-generation steps can hit account-level memory limits.
+  - Memory-heavy macros (for example, large `run_query()` results) or big doc-generation steps can hit project-level memory limits.
   - This causes runs to terminate with "memory limit" errors.
 
 - **Auto-deactivation**

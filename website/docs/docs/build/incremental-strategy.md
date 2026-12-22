@@ -38,11 +38,11 @@ Click the name of the adapter in the following table for more information about 
 | [dbt-databricks](/reference/resource-configs/databricks-configs#incremental-models)                 |     ✅    |    ✅   | ✅ |          ✅         |          ✅         |
 | [dbt-snowflake](/reference/resource-configs/snowflake-merge-behavior)    |     ✅    |    ✅   | ✅  | ✅ | ✅  |
 | [dbt-trino](/reference/resource-configs/trino-configs#incremental)                                  |     ✅    |    ✅   | ✅  |    |  ✅  |
-| [dbt-fabric](/reference/resource-configs/fabric-configs#incremental)                                |     ✅    |    ✅   | ✅  |    |  ✅  |
+| [dbt-fabric](/reference/resource-configs/fabric-configs#incremental-models)                                |     ✅    |    ✅   | ✅  |    |  ✅  |
 | [dbt-athena](/reference/resource-configs/athena-configs#incremental-models)                         |     ✅    |    ✅   |     | ✅ | ✅  |
 | [dbt-teradata](/reference/resource-configs/teradata-configs#valid_history-incremental-materialization-strategy)  | ✅    |  ✅   |   ✅   |    |         ✅    |
-| [dbt-duckdb](/reference/resource-configs/duckdb-configs#incremental)  | ✅    |  ✅   |   ✅   |    |         ✅    |
-| [dbt-clickhouse](/reference/resource-configs/clickhouse-configs#incremental-models) | ✅ |  | ✅ | ✅ | |
+| [dbt-duckdb](/reference/resource-configs/duckdb-configs#incremental-strategies)  | ✅    |  ✅   |   ✅   |    |         ✅    |
+| [dbt-clickhouse](/reference/resource-configs/clickhouse-configs#incremental-materialization) | ✅ |  | ✅ | ✅ | |
 
 ### Configuring incremental strategy
 

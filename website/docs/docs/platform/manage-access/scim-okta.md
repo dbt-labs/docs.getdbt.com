@@ -14,7 +14,7 @@ import ScimAdminGroupPrereq from '/snippets/_scim-admin-group-prereq.md';
 
 
 :::info SCIM available for Okta
-System for Cross-Domain Identity Management (SCIM) [license mapping](/docs/platform/manage-access/scim-manage-user-licenses) is currently only supported for Okta. For other providers, license types must be [managed](/docs/platform/manage-access/seats-and-users#mapped-configuration) within the <Constant name="dbt_platform" /> user interface.
+System for Cross-Domain Identity Management (SCIM) [license mapping](/docs/platform/manage-access/scim-manage-user-licenses) is currently only supported for Okta. For other providers, license types must be [managed](/docs/platform/manage-access/seats-and-users#mapped-configuration-) within the <Constant name="dbt_platform" /> user interface.
 :::
 
 ## Prerequisites

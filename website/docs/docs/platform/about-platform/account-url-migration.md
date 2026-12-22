@@ -59,7 +59,7 @@ The managed <Constant name="dbt" /> GitHub application, the Slack application, a
 |---|---|
 | [SAML 2.0 SSO](/docs/platform/manage-access/set-up-sso-saml-2.0) | No change to your identity provider application. Update any identity provider-initiated sign-in links to your new access URL. |
 | [Google Workspace SSO](/docs/platform/manage-access/set-up-sso-google-workspace#creating-credentials) | Update or add an OAuth client |
-| [SCIM (Okta)](/docs/platform/manage-access/scim#set-up-dbt-cloud) | Update the SCIM base URL in Okta |
+| [SCIM (Okta)](/docs/platform/manage-access/scim#set-up-dbt) | Update the SCIM base URL in Okta |
 
 ### Git providers
 

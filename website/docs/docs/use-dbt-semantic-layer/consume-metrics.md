@@ -12,7 +12,7 @@ availability:
 
 # Consume metrics from your Semantic Layer
 
-After [deploying](/docs/use-dbt-semantic-layer/deploy-sl) your <Constant name="semantic_layer" />, the next important (and fun!) step is querying and consuming the metrics you’ve defined. This page links to key resources that guide you through the process of consuming metrics across different integrations, APIs, and tools, using various different [query syntaxes](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metric-metadata).
+After [deploying](/docs/use-dbt-semantic-layer/deploy-sl) your <Constant name="semantic_layer" />, the next important (and fun!) step is querying and consuming the metrics you’ve defined. This page links to key resources that guide you through the process of consuming metrics across different integrations, APIs, and tools, using various different [query syntaxes](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metadata).
 
 import SlConnectYourAi from '/snippets/_sl-connect-your-ai.md';
 
@@ -30,7 +30,7 @@ Integrate the <Constant name="semantic_layer" /> with a variety of business inte
 
 To leverage the full power of the <Constant name="semantic_layer" />, you can use the <Constant name="semantic_layer" /> APIs for querying metrics programmatically:
 - [<Constant name="semantic_layer" /> APIs](/docs/dbt-apis/sl-api-overview) &mdash; Learn how to use the <Constant name="semantic_layer" /> APIs to query metrics in downstream tools, ensuring consistent and reliable data metrics.
-  - [JDBC API query syntax](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metric-metadata) &mdash; Dive into the syntax for querying metrics with the JDBC API, with examples and detailed instructions.
+  - [JDBC API query syntax](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metadata) &mdash; Dive into the syntax for querying metrics with the JDBC API, with examples and detailed instructions.
   - [GraphQL API query syntax](/docs/dbt-apis/sl-graphql#querying) &mdash; Learn the syntax for querying metrics via the GraphQL API, including examples and detailed instructions.
   - [Python SDK](/docs/dbt-apis/sl-python#usage-examples) &mdash; Use the Python SDK library to query metrics programmatically with Python.
   
@@ -44,5 +44,5 @@ For developers working within the dbt ecosystem, it’s essential to understand 
 After understanding the basics of querying metrics, consider optimizing your setup and ensuring the integrity of your metric definitions:
 
 - [Optimize querying performance](/docs/use-dbt-semantic-layer/sl-cache) &mdash; Improve query speed and efficiency by using declarative caching techniques.
-- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci) &mdash; Ensure that any changes to dbt models don’t break your metrics by validating semantic nodes in Continuous Integration (CI) jobs.
+- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci-) &mdash; Ensure that any changes to dbt models don’t break your metrics by validating semantic nodes in Continuous Integration (CI) jobs.
 - [Build your metrics and semantic models](/docs/build/build-metrics-intro) &mdash; If you haven’t already, learn how to define and build your metrics and semantic models using your preferred development tool.
