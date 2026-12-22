@@ -14,7 +14,7 @@ For current unit price and more information, refer to the [dbt Labs Service Cons
 
 ### DATT chart
 
-You can view your DATT count in **Account settings** > **Billing & Usage** > **Usage-based features**. Under the **State** tab, the DATT chart shows DATTs split into **Billable** and **Free**. During a trial, all DATTs are counted as free. DATTs within your [monthly allowance](#free-monthly-datt-allowance) are also counted as free and do _not_ appear on your invoice.
+You can view your DATT count in **Account settings** > **Billing & Usage** > **Usage-based features**. Under the **State** tab, the DATT chart shows DATTs split into **Billable** and **Free**. During a trial, all DATTs are counted as **Free**. After your trial ends, all DATTs appear as **Billable** &mdash; both those within your [free monthly allowance](#free-monthly-datt-allowance) and any usage beyond it. Only DATTs that exceed your allowance appear on your invoice.
 
 ### Cancellation
 
