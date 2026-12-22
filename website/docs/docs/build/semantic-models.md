@@ -317,7 +317,7 @@ Semantic models support [`meta`](/reference/resource-configs/meta), [`group`](/r
 models:
   - name: orders
     semantic_model:
-    enabled: true | false
+      enabled: true | false
       group: some_group
       config:
         meta:
