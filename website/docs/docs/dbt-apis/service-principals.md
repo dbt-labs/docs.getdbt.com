@@ -69,13 +69,13 @@ Create an account-scoped or project-scoped service principal, then assign it the
 2. Expand **API tokens** and click **Service principals**.
 3. Select the **Account scoped** tab, which lists your account service principals, and click **Create service principal**.
 4. Enter a **Principal name**.
-5. For each row, choose a **Permission set**, assign a **Project**, and set the **Environment write access**. Click **Add permission set** to add another row.
+5. Click **Add permission**. For each row, choose a **Permission set**, then set the **Project** (it starts as **All projects**) and **Environment write access**. Click **Add permission set** to add another row.
   - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) principals with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for select permission sets, including **Job Creator**.
 
 
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
-    - Account-scoped service principals can use these permission sets. The **Cost Insights** and **Semantic Layer Only** sets only appear if their respective services are enabled. Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+    - On Enterprise plans, account-scoped service principals can use these permission sets. The **Cost Insights** and **Semantic Layer Only** sets only appear if their respective services are enabled. On Starter plans, you can use Account Admin, Member, Billing Admin, Job Admin, Read-Only, Metadata Only, and Semantic Layer Only (if enabled). Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
     <Expandable alt_header="Permission sets for account scoped service principals">
 
@@ -116,8 +116,8 @@ Create an account-scoped or project-scoped service principal, then assign it the
    - Click **Projects** and select the project. Under **Service principals**, click **Create service principal**. The project is already attached.
 3. A banner confirms the service principal will be project scoped.
 4. Enter a **Principal name**.
-5. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
-  -  Project scoped service principals can only use these permission sets. The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
+5. Click **Add permission**. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
+  -  On Enterprise plans, project scoped service principals can only use these permission sets. On Starter plans, you can use Job Admin, Metadata Only, and Semantic Layer Only (if enabled). The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
 
     <Expandable alt_header="Permission sets for project scoped service principals">
@@ -143,8 +143,6 @@ Create an account-scoped or project-scoped service principal, then assign it the
 <DocCarousel slidesPerView={1}>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-select-project.png" width="85%" title="Select a project when you create from the Project scoped tab"/>
-
-<Lightbox src="/img/docs/dbt-platform/service-principals/project-details-service-principals.png" width="70%" title="The Service principals section on the project details page"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/create-project-scoped-service-principal.png" width="85%" title="Create a project scoped service principal"/>
 
