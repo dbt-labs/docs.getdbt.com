@@ -12,7 +12,7 @@ availability:
 import ServicePrincipalAuditEvents from '/snippets/_service-principal-audit-events.md';
 
 <IntroText>
-A service principal is a non-user identity leveraged for automated tools, like a CI pipeline or a scheduled script, that call dbt. The principal's permissions determine what the tool can do. Its service tokens provide the credentials the tool uses to log in.
+A service principal is a non-user identity leveraged for automated tools, like a CI pipeline or a scheduled script, that call dbt. The principal's permissions determine what the tool can do. Its service tokens provide the credentials the tool uses to sign in.
 </IntroText>
 
 ## How it works
