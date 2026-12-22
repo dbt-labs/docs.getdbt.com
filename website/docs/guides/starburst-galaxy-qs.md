@@ -1,9 +1,10 @@
 ---
 title: "Quickstart for dbt and Starburst Galaxy"
+description: "Connect dbt to Starburst Galaxy, then build, test, and schedule your first models."
 id: "starburst-galaxy"
 guide_group: 'start'
-guide_topics: ['Quickstart', 'Other data platforms']
-guide_order: 8
+guide_platforms: ['Starburst Galaxy']
+guide_order: 9
 level: 'Beginner'
 icon: 'starburst'
 hide_table_of_contents: true

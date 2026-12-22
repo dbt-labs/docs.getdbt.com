@@ -2,7 +2,6 @@
 title: "Post to Microsoft Teams when a job finishes"
 id: zapier-ms-teams
 guide_group: 'deploy'
-guide_topics: ['Webhooks']
 guide_order: 6
 description: Use Zapier and dbt webhooks to post to Microsoft Teams when a job finishes running.
 hoverSnippet: Learn how to use Zapier with dbt webhooks to post in Microsoft Teams when a job finishes running.

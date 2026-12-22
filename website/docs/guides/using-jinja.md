@@ -2,7 +2,6 @@
 title: "Use Jinja to improve your SQL code"
 id: "using-jinja"
 guide_group: 'skills'
-guide_topics: ['Advanced modeling']
 guide_order: 3
 description: "Learn how to improve your SQL code using Jinja."
 hoverSnippet: "Improve your SQL code with Jinja"

@@ -2,8 +2,12 @@
 // Holds the page-level lists: topic groups, filter options, and quickstart tiles.
 //
 // Each guide sets its own place on the page in its frontmatter:
-//   guide_group: one `key` from GROUPS below. Missing or unknown means "More guides".
-//   guide_topics: values from TOPICS below. These drive the Topic filter.
+//   guide_group: one `key` from GROUPS below. Sets the topic row and the Topic
+//     filter. Missing or unknown means "More guides".
+//   guide_platforms: data platforms the guide is about, as in PLATFORMS below.
+//     Optional. Drives the Data platform filter.
+//   guide_dbt_versions: 'dbt v1' or 'dbt v2', only when the guide is written
+//     for one of them. Optional. Drives the dbt version filter.
 //   guide_order: position within the group, lowest first. Optional, defaults to last.
 
 export const GROUPS = [
@@ -19,16 +23,20 @@ export const GROUPS = [
 
 export const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
-export const TOPICS = ['Quickstart', 'AI', 'Migration', 'dbt v2 upgrade', 'Orchestration and CI', 'Webhooks', 'Semantic Layer', 'Snowflake', 'Databricks', 'BigQuery', 'Other data platforms', 'Troubleshooting', 'Advanced modeling', 'Adapters'];
+// Order of the Data platform filter. A platform used in a guide but missing
+// here still shows, after these.
+export const PLATFORMS = ['Snowflake', 'Databricks', 'BigQuery', 'Redshift', 'Microsoft Fabric', 'Azure Synapse', 'Amazon Athena', 'Starburst Galaxy', 'Teradata', 'DuckDB', 'Dremio'];
 
+export const VERSIONS = ['dbt v1', 'dbt v2'];
 
-// The six most-visited quickstarts. Every other quickstart shows in the
-// "Get started" list, so this list only changes if the top six change.
+// The quickstarts shown as tiles above the topic rows. New readers start on
+// dbt v2 or on dbt platform, so those come first. These guides also show in
+// their topic row.
 export const START_TILES = [
-  { id: 'dbt', name: 'dbt v2', note: 'Quickstart' },
-  { id: 'snowflake', name: 'Snowflake', note: 'Quickstart' },
-  { id: 'bigquery', name: 'BigQuery', note: 'Quickstart' },
-  { id: 'databricks', name: 'Databricks', note: 'Quickstart' },
-  { id: 'microsoft-fabric', name: 'Microsoft Fabric', note: 'Quickstart' },
-  { id: 'duckdb', name: 'DuckDB', note: 'No warehouse needed' },
+  { id: 'dbt', name: 'dbt v2', note: 'Local, with VS Code' },
+  { id: 'snowflake', name: 'Snowflake', note: 'On dbt platform' },
+  { id: 'bigquery', name: 'BigQuery', note: 'On dbt platform' },
+  { id: 'databricks', name: 'Databricks', note: 'On dbt platform' },
+  { id: 'dbt-charts', name: 'dbt Charts', note: 'Quickstart' },
+  { id: 'duckdb', name: 'DuckDB', note: 'Get up and running quickly locally' },
 ];

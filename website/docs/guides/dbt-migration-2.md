@@ -2,7 +2,6 @@
 title: 'Move to the dbt platform: What you need to know'
 id: dbt-migration-2
 guide_group: 'migrate'
-guide_topics: ['Migration']
 guide_order: 2
 description: "Use this guide to understand the considerations and methods you need to move to the dbt platform."
 hoverSnippet: "Use this guide to understand the considerations and methods you need to move to the dbt platform."

@@ -2,7 +2,6 @@
 title: Build, test, document, and promote adapters
 id: adapter-creation
 guide_group: 'skills'
-guide_topics: ['Adapters']
 guide_order: 7
 description: "Create an adapter that connects dbt to you platform, and learn how to maintain and version that adapter."
 hoverSnippet: "Learn how to build, test, document, and promote adapters as well as maintaining and versioning an adapter."

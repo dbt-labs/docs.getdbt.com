@@ -2,7 +2,6 @@
 title: "Create new materializations"
 id: create-new-materializations
 guide_group: 'skills'
-guide_topics: ['Advanced modeling']
 guide_order: 4
 description: Learn how to create your own materializations.
 displayText: Creating new materializations

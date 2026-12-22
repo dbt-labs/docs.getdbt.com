@@ -2,7 +2,6 @@
 title: "Getting started with the terminal"
 id: terminal-guide
 guide_group: 'start'
-guide_topics: ['Quickstart']
 guide_order: 15
 description: "A short intro to the terminal for dbt users — learn how to open it, navigate folders, and run your first dbt commands."
 displayText: Getting started with the terminal
