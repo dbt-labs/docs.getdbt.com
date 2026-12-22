@@ -187,7 +187,7 @@ unit_tests:
   - name: unit_test_name
     description: "markdown_string"
     model: model_name 
-    given: ts
+    given:
       - input: ref_or_source_call
         rows:
          - {column_name: column_value}

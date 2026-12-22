@@ -164,9 +164,9 @@ To configure environment variables in VS Code/Cursor:
     ```
 3. Save the file.
 4. Reload the VS Code extension to apply the changes.
-5. Verify the changes by running a dbt command using the extension menu button on the top right corner and checking the output. For example, running `dbtf debug` will show your connection using the values from `.env`:
+5. Verify the changes by running a dbt command using the extension menu button on the top right corner and checking the output. For example, running `dbt debug` will show your connection using the values from `.env`:
    ```shell
-   dbtf debug
+   dbt debug
    ...
    Debugging connection:
    "authenticator": "my_authenticator",

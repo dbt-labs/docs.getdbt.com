@@ -6,6 +6,8 @@ sidebar_label: "Upgrade to dbt v2"
 availability: local_all
 ---
 
+import DbtOrDbtf from '/snippets/_dbt-or-dbtf.md';
+
 # Upgrade to <Constant name="dbtv2" />
 
 After [installing the dbt VS Code extension](/docs/install-dbt-extension), use the **Get started** panel to upgrade your project to <Constant name="dbtv2" /> if you haven't already done so.
@@ -33,6 +35,8 @@ The **Get started** panel has an upgrade assistant that guides you through the u
 
     <Lightbox src="/img/docs/extension/vsce-manual-upgrade.png" width="100%" title="The dbt extension Get started panel and upgrade assistant." />
 
+<DbtOrDbtf />
+
 You can start manual onboarding in either of the following ways:
 
 <Tabs>
@@ -40,7 +44,7 @@ You can start manual onboarding in either of the following ways:
 
 - From the **Get started** panel, select **Start manually in CLI** in the **Check dbt v2 compatibility** step.
 - Follow the prompts in the upgrade assistant to complete the upgrade.
-- Run ` dbtf compile` to verify your project is ready for <Constant name="dbtv2" />.
+- Run `dbt compile` to verify your project is ready for <Constant name="dbtv2" />.
 
 <Lightbox src="/img/docs/extension/v2-onboarding-complete.png" width="70%" title="The message received when you have completed upgrading your project to v2." />
 
