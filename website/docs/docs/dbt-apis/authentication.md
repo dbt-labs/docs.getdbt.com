@@ -1,6 +1,6 @@
 ---
 title: "Authentication tokens"
-description: "Learn how to authenticate with user tokens and service account tokens "
+description: "Learn how to authenticate with personal access tokens and service tokens"
 pagination_next: "docs/dbt-apis/user-tokens"
 pagination_prev: null
 availability:
@@ -18,20 +18,25 @@ availability:
     icon="dbt-bit"/>
 
 <Card
-    title="Service account tokens"
-    body="Learn how to use service account tokens to securely authenticate with dbt APIs for system-level integrations."
-    link="/docs/dbt-apis/service-tokens"
+    title="Service principals"
+    body="Give automated tools their own identity and permissions. A service principal logs in with service tokens, which you can revoke without losing the permissions."
+    link="/docs/dbt-apis/service-principals"
     icon="dbt-bit"/>
 
 </div>
 
-## Types of API access tokens
+## Who is calling the API?
+
+- **A person:** use a [personal access token](/docs/dbt-apis/user-tokens). It acts as you and has your permissions.
+- **A tool, like a CI pipeline or a script:** use a [service token](/docs/dbt-apis/service-tokens). Each service token is tied to a [service principal](/docs/dbt-apis/service-principals), which is the identity that holds the permissions.
+
+## Types of API access
 
 **Personal access tokens:** Preferred and secure way of accessing <Constant name="dbt" /> APIs on behalf of a user. PATs are scoped to an account and can be enhanced with more granularity and control. 
 
-**Service tokens:** Service tokens are similar to service accounts and are the preferred method to enable access on behalf of the <Constant name="dbt" /> account.
+**Service tokens:** The preferred method to enable access on behalf of the <Constant name="dbt" /> account. Each service token is tied to a [service principal](/docs/dbt-apis/service-principals), which holds its permissions.
 
-### Which token type should you use
+### Which one should you use
 
 You should use service tokens broadly for any production workflow where you need a service account. You should use PATs only for developmental workflows _or_ <Constant name="dbt" /> client workflows that require user context. The following examples show you when to use a personal access token (PAT) or a service token: 
 
