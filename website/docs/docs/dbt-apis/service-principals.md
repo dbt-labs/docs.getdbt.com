@@ -173,7 +173,7 @@ New permissions apply to all of its tokens on the next request. Tokens aren't re
 Add a service token so your tool can sign in as the service principal. Refer to [service tokens](/docs/dbt-apis/service-tokens) for more about how tokens work.
 
 1. Open the service principal. The **Service tokens** table shows each token's name, when it was last used, and when it expires.
-2. Click **Edit**, then **New service token**.
+2. Click **New service token**.
 3. Enter a **Service token name**. For **Expiration**, the default is **30 days**. You can also choose **7 days**, **14 days**, **90 days**, **365 days**, or **No expiry**.
 4. Copy the token and store it somewhere safe.
 
