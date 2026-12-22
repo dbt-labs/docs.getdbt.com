@@ -271,12 +271,11 @@ dbt license info
 
 The output should look like this:
 ```shell
-dbtf license info
-...
+dbt license info
 status: valid
 licensing_enabled: true
 license_type: developer
-features: compare, state-aware-orchestration, strict-static-analysis
+features: compare, state-aware-orchestration, dbt-wizard, strict-static-analysis
 issued_at: June 17, 2026 10:55 UTC
 expires_at: June 18, 2026 10:55 UTC
 ```
