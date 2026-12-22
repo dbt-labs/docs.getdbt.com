@@ -152,7 +152,11 @@ var siteSettings = {
           ],
         },
         {
-          to: "/guides",
+          // Full page load (not client-side routing) so the guides layout
+          // experiment in middleware.js applies to navbar clicks too.
+          // Change back to `to: "/guides"` when the experiment ends.
+          to: "pathname:///guides",
+          target: "_self",
           label: "Guides",
           position: "right",
         },
