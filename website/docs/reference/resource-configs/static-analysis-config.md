@@ -15,7 +15,7 @@ Use this config to tell dbt v2 where to read column schemas from when it statica
 </IntroText>
 
 :::info Available in v2.1+
-`static_analysis_config` is available starting in dbt v2.1 and later. It's not supported in <Constant name="core" /> and will be ignored.
+`static_analysis_config` is available starting in dbt v2.1 and later. It's not supported in <Constant name="dbtv1" /> and will be ignored.
 :::
 
 <Tabs>
@@ -124,17 +124,21 @@ The available values for `schema_origin` depend on the resource type:
 
 <SchemaOriginValues />
 
-- `analysis`: dbt infers the schema from the resource's SQL. For snapshots and incremental models, dbt also fetches the existing warehouse schema when the table exists, and the warehouse schema takes precedence.
+- `analysis`: dbt infers the schema from the resource's SQL.
 - `remote`: dbt fetches the schema from the warehouse.
 - `local`: dbt reads the schema from the resource's YAML `columns` declarations. dbt makes no warehouse call for that resource, and analyzes all downstream models against those declared columns. 
 
-  When using `local`, declare every column with a [`data_type`](/reference/resource-properties/columns) in YAML. A `data_type` that static analysis doesn't recognize is treated as `text` and emits a warning. Ephemeral models don't need column declarations because they have no relation.
+  When using `local`, declare every column with a [`data_type`](/reference/resource-properties/columns) in YAML. A `data_type` that static analysis doesn't recognize is treated as a string and emits a warning.
 
   For incremental models with `schema_origin: local`, `dbt compile` and `dbt check` evaluate `is_incremental()` and read column information from your YAML declarations instead of querying the warehouse.
 
-  When all models, snapshots, and sources use `schema_origin: local`, `dbt compile` and `dbt check` run without a warehouse connection. Commands that execute SQL (`dbt run`, `dbt build`, `dbt show`) still query the warehouse.
+  When all models, snapshots, and sources use `schema_origin: local`, dbt doesn't need the warehouse to fetch schemas during `dbt compile` and `dbt check`. It still connects if your project uses render-time Jinja queries such as [`run_query`](/reference/dbt-jinja-functions/run_query). Commands that execute SQL (`dbt run`, `dbt build`, `dbt show`) still query the warehouse.
 
-`static_analysis_config` is independent of [`static_analysis`](/reference/resource-configs/static-analysis). `static_analysis` controls how rigorously SQL is analyzed; `schema_origin` controls where column schemas come from. Setting `schema_origin: local` doesn't skip analysis of that resource's SQL &mdash; it still runs in the configured mode &mdash; but downstream models see YAML columns instead of an inferred schema.
+:::note How ephemeral models handle `schema_origin`
+Ephemeral models have no warehouse relation. They don't require column declarations and their schema is always inferred from SQL.
+:::
+
+`static_analysis_config` only takes effect when [`static_analysis`](/reference/resource-configs/static-analysis) is `strict`. Setting `schema_origin: local` doesn't skip analysis of that resource's SQL &mdash; it still runs in the configured mode &mdash; but downstream models see YAML columns instead of an inferred schema.
 
 ## Examples
 
@@ -177,7 +181,7 @@ sources:
 
 ### Declare a model's schema in YAML
 
-Use this when a custom materialization or post-hook adds columns that dbt can't infer from SQL. Downstream models use those declared columns as their schema.
+Use this when a custom materialization or post-hook adds columns that dbt can't infer from SQL, or when your model or snapshot uses `{{ this }}` and you want it to compile without a warehouse connection. Downstream models use those declared columns as their schema.
 
 <File name='models/marts/my_model.yml'>
 
