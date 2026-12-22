@@ -27,6 +27,60 @@ Release notes are grouped by date for single-tenant environments.
 
 <span><img src="/img/fontawesome/rss.svg" alt="RSS" className="rss-icon" />Subscribe to release note updates via [RSS](https://docs.getdbt.com/feeds/release-notes-st-rss.xml), [Atom](https://docs.getdbt.com/feeds/release-notes-st-atom.xml), or [JSON Feed](https://docs.getdbt.com/feeds/release-notes-st-rss.json).</span>
 
+## December 23, 2026
+
+### New
+
+#### Orchestration and run status
+
+- **See which run a job is waiting on**: If a running job is waiting on another run, the run list now shows a **Waiting on run #N** badge with a link to that run. The badge usually appears within about 30 seconds and goes away when the job continues. You'll only see this on the v2 Nightly release track until v2.1 is the stable release.
+
+#### Cost Insights
+
+- **Month-to-date costs**: Select **Month to date** in the Cost Insights time period menu to see costs from the start of the month through yesterday in UTC and compare them with your monthly bill.
+
+#### dbt AI and agents
+
+- **Jira setup note and copy button**: When you connect Jira Cloud from **Settings**, dbt Wizard, or Studio chat, you now see a note that your Jira organization admin may need to allow the dbt sign-in URL. You can copy that URL with one click.
+
+### Enhancements
+
+#### Catalog
+
+- **Last built labels in Catalog**: Catalog now uses **Last built** instead of **Last run** for models, seeds, and snapshots. That date only changes when the resource is actually built. Tests and sources still show **Last run**.
+
+- **Last built column in Catalog tables**: In the All models, Model, and Seed tables in Catalog, the **Last executed** column is now called **Last built**.
+
+### Fixes
+
+#### Studio IDE
+
+- **No more file not found error when switching branches**: Switching branches in Studio IDE no longer shows a file not found error when you have files open. Studio IDE now closes those open tabs when you switch branches.
+
+#### Semantic Layer
+
+- **Date filters use a simple date**: Date filters in the query builder now use a year-month-day format, such as 2026-12-23. This fixes BigQuery errors and dates that were one day off for people in timezones ahead of UTC.
+
+- **Safer Semantic Layer queries**: The Semantic Layer now checks filter and name values before it runs a query. If a value isn't valid, you get an error instead of a broken query.
+
+#### dbt platform
+
+- **Current month usage in the Models built chart**: The **Models built chart** on **Billing** → **Overview** now includes usage for the current month. It used to show no data for that month.
+
+#### Catalog
+
+- **Singular tests show up in Catalog filters**: Catalog now correctly identifies singular data tests. Filters for those tests used to return no results.
+
+#### APIs, Identity, and Administration
+
+- **Full audit log CSV downloads**: When you download the audit log as a comma-separated values (CSV) file, you now get every matching event. Downloads used to stop after 100 events.
+
+- **Clearer GitHub sign-in errors**: If GitHub blocks a sign-in (for example, because of an IP allow list), dbt platform now shows a readable error instead of a generic server error.
+
+#### Orchestration and run status
+
+- **Clearer Git clone error messages**: If a run fails because the Git clone URL is missing, the run status and clone log now show the specific error from the Git provider.
+
 ## December 16, 2026
 
 ### Fixes

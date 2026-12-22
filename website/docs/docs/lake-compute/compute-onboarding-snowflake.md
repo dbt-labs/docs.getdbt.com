@@ -58,13 +58,39 @@ Lake Compute connects to Snowflake in one of two ways:
 
 ### Create a Snowflake catalog integration for MDLS
 
-Create a catalog integration in Snowflake, using the pre-generated SQL in the Fivetran UI under **Catalog integration > Snowflake**. Make the following changes to that SQL:
+Lake Compute uses a Snowflake catalog integration to propagate Iceberg table metadata from MDLS to Snowflake after building each model.
 
-| Old value | New value |
-|-----------|-----------|
-| `OAUTH_CLIENT_ID` / `OAUTH_CLIENT_SECRET` | Enter your existing credentials, or click **Regenerate client secret** if you've forgotten them. |
+Create the catalog integration in Snowflake yourself. Name the integration `fivetran_catalog_CATALOG_NAME`, where `CATALOG_NAME` is the catalog name of your MDLS destination. Fivetran pre-populates this name for your destination on the **Catalog integration** tab of the MDLS destination page.
 
-Lake Compute uses the MDLS catalog integration to propagate Iceberg table metadata from MDLS to Snowflake after building each model. Therefore, you need to `grant usage on integration CATALOG_INTEGRATION_NAME to role ROLE_NAME` for all roles that are running dbt with Lake Compute.
+```sql
+CREATE CATALOG INTEGRATION fivetran_catalog_CATALOG_NAME
+  CATALOG_SOURCE = POLARIS
+  TABLE_FORMAT = ICEBERG
+  REST_CONFIG = (
+    CATALOG_URI = 'CATALOG_URI'
+    CATALOG_NAME = 'CATALOG_NAME'
+  )
+  REST_AUTHENTICATION = (
+    TYPE = OAUTH
+    OAUTH_CLIENT_ID = 'OAUTH_CLIENT_ID'
+    OAUTH_CLIENT_SECRET = 'OAUTH_CLIENT_SECRET'
+    OAUTH_ALLOWED_SCOPES = ('PRINCIPAL_ROLE:ALL')
+  )
+  ENABLED = TRUE;
+```
+
+Replace the placeholders as follows:
+
+| Placeholder | Value |
+|-------------|-------|
+| `CATALOG_URI` and `CATALOG_NAME` | The catalog connection details for your MDLS destination. Find them on the **Catalog integration** tab of the MDLS destination page in the Fivetran UI. |
+| `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` | Your existing credentials. If you've forgotten them, click **Regenerate client secret** in the Fivetran UI. |
+
+Grant usage on the integration to every Snowflake role that runs dbt with Lake Compute, so those roles can query the tables Lake Compute builds:
+
+```sql
+grant usage on integration fivetran_catalog_CATALOG_NAME to role ROLE_NAME;
+```
 
 ### Allow Lake Compute's egress through a network policy (PAT only)
 
