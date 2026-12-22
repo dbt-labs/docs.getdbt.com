@@ -53,7 +53,7 @@ Use this style of gradual typing to start with lightweight validation, then incr
 
 Baseline mode introduces several fundamental behavior changes compared to the previous binary (off/on) approach:
 
-- **No downloading of remote schemas** &mdash; Baseline mode does not fetch schemas from the warehouse.<VersionBlock firstVersion="2.1"> In dbt v2.1+, you can also [declare schemas locally in YAML](#declaring-schemas-locally).</VersionBlock>
+- **No downloading of remote schemas** &mdash; Baseline mode does not fetch schemas from the warehouse.
 - **Unit tests work without strict mode** &mdash; Previously, unit tests required static analysis to be fully on. In baseline mode, they work out of the box.
 - **No unsafe introspection warnings** &mdash; We no longer warn about unsafe introspection, though we'd still love to help you assess it in the future.
 
@@ -400,13 +400,47 @@ This is a very rare occurrence. If you encounter this situation, please [open an
 
 <VersionBlock firstVersion="2.1">
 
-import LocalSetup from '/snippets/_static-analysis-config-local-setup.md';
-
 ## Declaring schemas locally <Lifecycle status="experimental" />
 
 By default, dbt reads column schemas from the warehouse for sources, and infers them from SQL for models and snapshots. If your team runs CI without warehouse credentials, or if your project adds columns using post-hooks or custom materializations, you can declare column names and data types in YAML and use those as the source of truth.
 
-<LocalSetup />
+Use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. This config only takes effect when [`static_analysis`](/reference/resource-configs/static-analysis) is `strict`. Set `schema_origin: local` to use your YAML `columns` declarations instead of the warehouse:
+
+<File name='dbt_project.yml'>
+
+```yaml
+sources:
+  my_project:
+    +static_analysis_config:
+      schema_origin: local
+```
+
+</File>
+
+Every column must have a [`data_type`](/reference/resource-properties/columns). For example:
+
+<File name='models/staging/sources.yml'>
+
+```yaml
+sources:
+  - name: payments
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+            data_type: bigint
+          - name: amount
+            data_type: numeric
+          - name: created_at
+            data_type: timestamp
+```
+
+</File>
+
+Setting `schema_origin` to `local` means:
+
+- All downstream models are analyzed against those declared columns.
+- When all models, snapshots, and sources use `schema_origin: local`, dbt doesn't need the warehouse to fetch schemas during `dbt compile` and `dbt check`. It still connects if your project uses render-time Jinja queries such as [`run_query`](/reference/dbt-jinja-functions/run_query).
 
 </VersionBlock>
 
