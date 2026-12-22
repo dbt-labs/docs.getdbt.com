@@ -8,6 +8,7 @@ pagination_prev: null
 ---
 
 import SaoDeprecated from '/snippets/_sao-deprecated.md';
+import DbtOrDbtf from '/snippets/_dbt-or-dbtf.md';
 
 <Constant name="dbtv2" /> provides a comprehensive observability system that replaces [<Constant name="dbtv1" />'s structured logging](/reference/events-logging#structured-logging). Built on [OpenTelemetry](https://opentelemetry.io/) conventions and backed by a stable protobuf schema, it enables deep integration with orchestrators, observability platforms, and custom tooling.
 
@@ -16,6 +17,8 @@ For shared CLI logging configs such as `--log-format` and `--log-level`, refer t
 This system is separate from the anonymous usage statistics that dbt sends to dbt. To configure anonymous usage statistics, refer to [Anonymous usage stats](/reference/global-configs/usage-stats).
 
 This uses the same integration that <Constant name="dbt_platform" /> relies on for orchestration and monitoring, providing proven and production-ready features that work at scale.
+
+<DbtOrDbtf />
 
 ## Available output formats
 
@@ -34,28 +37,28 @@ The following are some examples of options for enabling telemetry output (You ca
 Write JSONL to a file (saves to the `logs/` directory):
 
 ```bash
-dbtf build --otel-file-name telemetry.jsonl
+dbt build --otel-file-name telemetry.jsonl
 ```
 
 Stream JSONL to stdout:
 ```bash
-dbtf build --log-format otel
+dbt build --log-format otel
 ```
 
 Write a Parquet file (saves to `target/metadata/` directory):
 ```bash
-dbtf build --otel-parquet-file-name telemetry.parquet
+dbt build --otel-parquet-file-name telemetry.parquet
 ```
 
 Write a Parquet file with full trace-level logs (recommended for debugging):
 
 ```bash
-dbtf build --log-level-file trace --otel-parquet-file-name telemetry.parquet
+dbt build --log-level-file trace --otel-parquet-file-name telemetry.parquet
 ```
 
 Export to an OpenTelemetry collector:
 ```bash
-OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318" dbtf build --export-to-otlp
+OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318" dbt build --export-to-otlp
 ```
 
 ### Download telemetry from platform job runs
@@ -106,7 +109,7 @@ You can only retrieve this artifact for <Constant name="dbtv2"/> steps that emit
 Every dbt command creates a hierarchy of spans:
 
 ```
-Invocation (dbtf build)
+Invocation (dbt build)
 ├── Phase (Parse)
 ├── Phase (Compile)
 │   ├── Node (model.project.customers)
@@ -268,7 +271,7 @@ The following example configures the OTLP export:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
-dbtf build --export-to-otlp
+dbt build --export-to-otlp
 ```
 
 ## Mapping to <Constant name="dbtv1" /> concepts
