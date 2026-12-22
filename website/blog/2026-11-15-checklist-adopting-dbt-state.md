@@ -57,13 +57,13 @@ To measure your improvements, make sure you have control measurements for compar
 
 <TabItem value="self-hosted" label="Self-hosted">
 
-Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](/reference/resource-configs/bigquery-configs#applying-labels-to-jobs), Snowflake's [query_tag](/reference/resource-configs/snowflake-configs#query-tags), and Databricks' [automatically attached tags](/reference/resource-configs/databricks-configs#default-query-tags).
+Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](/reference/resource-configs/bigquery-configs#applying-labels-to-jobs), Snowflake's [query_tag](/reference/resource-configs/snowflake-query-tags?version=2), and Databricks' [automatically attached tags](/reference/resource-configs/databricks-configs#default-query-tags).
 
 To precisely track which models were reused or rebuilt, check `run_results.json`.
 
 <VersionBlock lastVersion="1.99">
 
-The run results file produced by <Constant name="core" /> will show models' `status` as `success` and specific information in the `message` field:
+The run results file produced by <Constant name="dbtv1" /> will show models' `status` as `success` and specific information in the `message` field:
 
 | Outcome | `status` | `message` |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ The run results file produced by <Constant name="core" /> will show models' `sta
 
 <VersionBlock firstVersion="2.0">
 
-The run results file produced by <Constant name="fusion" /> will show models' `status` as `success` or `reused` and specific information in the `message` field:
+The run results file produced by <Constant name="dbtv2" /> will show models' `status` as `success` or `reused` and specific information in the `message` field:
 
 | Outcome | `status` | `message` |
 | --- | --- | --- |
