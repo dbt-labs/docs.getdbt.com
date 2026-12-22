@@ -402,7 +402,7 @@ This is a very rare occurrence. If you encounter this situation, please [open an
 
 ## Declaring schemas locally <Lifecycle status="experimental" />
 
-By default, dbt reads column schemas from the warehouse for sources, and infers them from SQL for models and snapshots. If your team runs CI without warehouse credentials, or if your project adds columns using post-hooks or custom materializations, you can declare column names and data types in YAML and use those as the source of truth.
+By default, dbt reads column schemas from the warehouse for sources, and infers them from SQL for models and snapshots. If your team runs CI without warehouse credentials, if your project adds columns using post-hooks or custom materializations, or if your models or snapshots use `{{ this }}`, you can declare column names and data types in YAML and use those as the source of truth.
 
 Use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. This config only takes effect when [`static_analysis`](/reference/resource-configs/static-analysis) is `strict`. Set `schema_origin: local` to use your YAML `columns` declarations instead of the warehouse:
 

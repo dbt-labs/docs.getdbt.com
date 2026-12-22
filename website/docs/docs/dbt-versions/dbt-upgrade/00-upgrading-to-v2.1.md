@@ -61,7 +61,7 @@ dbt v2.1 includes the following updates to the [dbt Information Schema](/docs/bu
 
 #### Use local schemas for static analysis <Lifecycle status="Experimental" />
 
-You can use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. This config only takes effect when [`static_analysis`](/reference/resource-configs/static-analysis) is `strict`. Setting its `schema_origin` to `local` lets you use your YAML `columns` declarations as the source of truth instead of fetching from the warehouse. This is useful when running CI without warehouse credentials, or when custom materializations or post-hooks add columns that dbt can't infer from SQL.
+You can use [`static_analysis_config`](/reference/resource-configs/static-analysis-config) to control where dbt reads column schemas from. This config only takes effect when [`static_analysis`](/reference/resource-configs/static-analysis) is `strict`. Setting its `schema_origin` to `local` lets you use your YAML `columns` declarations as the source of truth instead of fetching from the warehouse. This is useful when running CI without warehouse credentials, when custom materializations or post-hooks add columns that dbt can't infer from SQL, or when your models or snapshots use `{{ this }}`.
 
 `schema_origin` accepts different values depending on the resource type:
 
