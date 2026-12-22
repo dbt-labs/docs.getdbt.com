@@ -340,7 +340,7 @@ You can supply these configs, nested under `config.duckdb`, for `horizon`, `unit
 | `default_region` | Optional | AWS region, when applicable. No default; if omitted, DuckDB decides. |
 | `default_schema` | Optional | Default schema/namespace within the catalog. No default; if omitted, DuckDB decides. |
 | `max_table_staleness` | Optional | How long DuckDB may serve cached metadata before refreshing. No default; if omitted, DuckDB decides. |
-| `authorization_type` | Optional | `OAUTH2`, `SIGV4`, or `NONE`. Defaults to `OAUTH2`, except for Glue catalogs, which default to `SIGV4`. Can't be combined with `endpoint_type`. Required as `SIGV4` when writing to S3 Tables. |
+| `authorization_type` | Optional | `OAUTH2`, `SIGV4`, or `NONE`. Defaults to `OAUTH2`, except for Glue catalogs, which default to `SIGV4`. With `OAUTH2`, DuckDB errors if you don't provide a `secret` and you don't provide `client_id` and `client_secret`. Can't be combined with `endpoint_type`. Required as `SIGV4` when writing to S3 Tables. |
 | `access_delegation_mode` | Optional | `VENDED_CREDENTIALS` or `NONE`. Defaults to `VENDED_CREDENTIALS`. |
 | `read_only` | Optional | Attach the catalog read-only. Defaults to `false` (read-write). |
 | `support_nested_namespaces` | Optional | Whether the catalog supports nested namespaces. Defaults to `false`. |
