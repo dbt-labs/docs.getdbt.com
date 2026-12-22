@@ -85,6 +85,7 @@ The full list lives in website/release-note-areas.json.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
+- **New:** Create [service principals](/docs/dbt-apis/service-principals) to give automated tools, like CI pipelines, their own identity and permissions. Add multiple service tokens to one service principal, and revoke a token without losing the permissions behind it. Scope a service principal to your account or to a single project. Available on Starter, Enterprise, and Enterprise+ plans.
 - **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 - **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 - **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
@@ -103,6 +104,9 @@ The full list lives in website/release-note-areas.json.
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
   - The `unit_tests`, `saved_queries`, `semantic_models`, `semantic_entities`, `semantic_measures`, and `semantic_dimensions` views now include `config`. The `node_columns` view now includes `meta`.
 - **Fix:** `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
+
+#### dbt platform {#dbt-platform-december-2026}
+- **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
 
 ## November 2026
 
@@ -343,11 +347,12 @@ The full list lives in website/release-note-areas.json.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-october-2026}
 
-- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
+- **New:** The [audit log](/docs/platform/manage-access/audit-log) now records changes to the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users, including both the previous and updated settings.
 - **New:** Admins can now set the [default license](/docs/platform/manage-access/seats-and-users#default-license-for-new-users) for new users who aren't assigned a license through SSO, SCIM, or license mapping. Choose Developer, Read-Only, or Analyst. 
 Admins can check their settings and update the default as needed. This is available for all multi-tenant and single-tenant accounts.
 - **New:** The jobs list API endpoint (`GET /api/v2/accounts/{account_id}/jobs/`) now accepts a `pk__in` query parameter, letting you retrieve up to 500 specific jobs by ID in a single request.
 - **New:** You can now specify `clickhouse_v0` as the adapter_version when creating connections and credentials, filtering connections, and retrieving adapter schemas in the Administrative API v3. Contact your account representative to enable.
+- **Enhancement:** ID parameters and ID fields in the [Administrative API](/docs/dbt-apis/admin-api) v2 and v3 OpenAPI specs now use `format: int64`. If you generate a client from those specs, regenerate it so ID values use a 64-bit integer type.
 - **Enhancement:** **Longer email verification window**: Email verification short codes now expire after 10 minutes instead of 5, giving you more time to complete account verification.
 - **Enhancement:** You can now sort columns, search by connection name, and filter by connection type, credentials, and connection method (private link or OAuth).
 - **Enhancement:** The GET, POST, and PATCH endpoints for Microsoft Entra applications now return `client_id` and `tenant_id` in their responses, giving you visibility into your Azure DevOps (ADO) integration configuration.
@@ -429,6 +434,7 @@ Admins can check their settings and update the default as needed. This is availa
 - **Enhancement:** When a GitLab host is unreachable, affected API endpoints now return HTTP 503 with the message "GitLab is unavailable, please try again." instead of an unclear failure. This applies when you create a repository or list GitLab groups.
 - **Fix:** Cross-account write attempts now return HTTP 403 Forbidden instead of a generic 500 Internal Server Error, so you get a clear rejection when the account doesn't match.
 - **Fix:** The error for a missing Azure DevOps account link now shows the correct message: "Missing Azure user; link your Azure DevOps account in your personal profile."
+- **Fix:** An OAuth client registration request with a malformed body, like a JSON array instead of an object, now returns `HTTP 400 Bad Request`. It used to return an `HTTP 500 Internal Server Error`.
 - **Behavior change:** Creating accounts using `POST /api/v2/accounts/` is now blocked for service tokens, account-scoped personal access tokens (PATs), and OAuth access tokens. Service tokens and account-scoped user API tokens receive HTTP 400; OAuth access tokens receive HTTP 403, with explicit error messages in each case.
 
 #### Cost Insights {#cost-insights-september-2026}
