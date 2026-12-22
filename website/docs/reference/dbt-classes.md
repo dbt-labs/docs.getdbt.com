@@ -21,12 +21,12 @@ A `Relation` can be created by calling the `create` class method on the `Relatio
 class Relation:
   def create(database=None, schema=None, identifier=None,
              type=None):
-  """
+    """
     database (optional): The name of the database for this relation
     schema (optional): The name of the schema (or dataset, if on BigQuery) for this relation
     identifier (optional): The name of the identifier for this relation
     type (optional): Metadata about this relation, eg: "table", "view", "cte"
-  """
+    """
 ```
 
 </File>

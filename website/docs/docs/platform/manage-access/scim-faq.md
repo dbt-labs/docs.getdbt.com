@@ -116,7 +116,7 @@ SCIM license mapping with Entra ID _may_ be possible using [custom attributes](h
 
 For a simpler, supported approach, use SSO-based Active Directory group → license mapping alongside your Entra ID SCIM setup. This works so long as the **Ignore dbt license mapping** toggle (found in **Account settings > SSO & SCIM**) stays disabled. 
 
-- **Disabled (recommended)**: <Constant name="dbt_platform" /> honors your [SSO license mappings](/docs/platform/manage-access/seats-and-users#mapped-configuration) based on Entra ID group membership.
+- **Disabled (recommended)**: <Constant name="dbt_platform" /> honors your [SSO license mappings](/docs/platform/manage-access/seats-and-users#mapped-configuration-) based on Entra ID group membership.
 - **Enabled:** <Constant name="dbt_platform" /> ignores your SSO license mappings. Because SCIM-native license mapping isn't a supported configuration for Entra ID, enabling this toggle effectively removes license mapping entirely for Entra ID users.
 
 </Expandable>
@@ -171,6 +171,8 @@ If your <Constant name="dbt_platform" /> account has **IP restrictions** enabled
 
 1. Filter to the `AzureActiveDirectory` service tag in [Azure's published IP ranges JSON](https://www.microsoft.com/en-us/download/details.aspx?id=56519) rather than allowlisting all Azure IPs.
 2. Use the <Constant name="dbt_platform" /> Admin API with a service token to update your IP allowlist on a schedule &mdash; for example, a weekly script that pulls the current `AzureActiveDirectory` ranges and updates your allowlist through the API.
+
+You can also use a [service principal](/docs/dbt-apis/service-principals) to own the credential for this script.
 
 Contact [support@getdbt.com](mailto:support@getdbt.com) for guidance on using the Admin API for allowlist management.
 

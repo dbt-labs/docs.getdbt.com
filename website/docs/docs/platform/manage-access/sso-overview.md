@@ -58,7 +58,7 @@ Then, <Constant name="dbt" /> assigns these groups to the user license and remov
 - **<Constant name="dbt" /> Application**: After these steps, the user is redirected into the <Constant name="dbt" /> application, and they can begin to use the application normally.
 
 :::note License and permission mappings use IdP groups
-License type mappings and SSO group mappings are based on **IdP group** membership (groups in your identity provider), not <Constant name="dbt_platform" /> group names. When configuring [license mappings](/docs/platform/manage-access/seats-and-users#mapped-configuration) or group assignments, use the group names and memberships from your IdP.
+License type mappings and SSO group mappings are based on **IdP group** membership (groups in your identity provider), not <Constant name="dbt_platform" /> group names. When configuring [license mappings](/docs/platform/manage-access/seats-and-users#mapped-configuration-) or group assignments, use the group names and memberships from your IdP.
 :::
 
 ## SSO enforcement

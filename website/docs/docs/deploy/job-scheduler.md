@@ -16,7 +16,7 @@ The job scheduler is the backbone of running jobs in <Constant name="dbt" />, br
 The scheduler enables both cron-based and event-driven execution of dbt commands in the user’s data platform. Specifically, it handles:
 
 - Cron-based execution of <Constant name="dbt" /> jobs that run on a predetermined cadence
-- Event-driven execution of <Constant name="dbt" /> jobs that run based on the completion of another job ([trigger on job completion](/docs/deploy/deploy-jobs#trigger-on-job-completion))
+- Event-driven execution of <Constant name="dbt" /> jobs that run based on the completion of another job ([trigger on job completion](/docs/deploy/deploy-jobs#trigger-on-job-completion--))
 - Event-driven execution of <Constant name="dbt" /> CI jobs triggered when a pull request is merged to the branch ([merge jobs](/docs/deploy/merge-jobs))
 - Event-driven execution of <Constant name="dbt" /> jobs triggered by API
 - Event-driven execution of <Constant name="dbt" /> jobs manually triggered by a user to **Run now**
@@ -28,7 +28,7 @@ The scheduler handles various tasks including:
 - Storing dbt artifacts for direct consumption/ingestion by the Discovery API
 
 The scheduler also:
-- Uses [<Constant name="dbt" />'s Git repository caching](/docs/platform/account-settings#git-repository-caching) to protect against third-party outages and improve job run reliability. <Lifecycle status="managed,managed_plus" />
+- Uses [<Constant name="dbt" />'s Git repository caching](/docs/platform/account-settings#git-repository-caching-) to protect against third-party outages and improve job run reliability. <Lifecycle status="managed,managed_plus" />
 - Powers running dbt in staging and production environments, bringing ease and confidence to CI/CD workflows and enabling observability and governance in deploying dbt at scale. 
 - Uses [Hybrid projects](/docs/deploy/hybrid-projects) to upload <Constant name="dbtv1" /> artifacts into dbt for central visibility, cross-project referencing, and easier collaboration. <Lifecycle status="beta,managed_plus" />
 - Uses [dbt State](/docs/deploy/dbt-state-about) to decide what needs to be rebuilt based on upstream data freshness and code changes.
@@ -53,7 +53,7 @@ Familiarize yourself with these useful terms to help you understand how the job 
 
 ## Scheduler queue
 
-The scheduler queues a deployment job to be processed when it's triggered to run by a [set schedule](/docs/deploy/deploy-jobs#schedule-days), [a job completed](/docs/deploy/deploy-jobs#trigger-on-job-completion), an API call, or manual action. 
+The scheduler queues a deployment job to be processed when it's triggered to run by a [set schedule](/docs/deploy/deploy-jobs#schedule-days), [a job completed](/docs/deploy/deploy-jobs#trigger-on-job-completion--), an API call, or manual action. 
 
 Before the job starts executing, the scheduler checks these conditions to determine if the run can start executing:
 
@@ -79,7 +79,7 @@ When triggered by a _merged_ <Constant name="git" /> pull request, the scheduler
 
 ## Job memory
 
-In <Constant name="dbt" />, the setting to provision memory available to a job is defined at the account-level and applies to each job running in the account; the memory limit cannot be customized per job. If a running job reaches its memory limit, the run is terminated with a "memory limit error" message.
+In <Constant name="dbt" />, the setting to provision memory available to a job is defined at the project-level and applies to each job running in the project; the memory limit cannot be customized per job. If a running job reaches its memory limit, the run is terminated with a "memory limit error" message.
 
 Jobs consume a lot of memory in the following situations:
 - A high thread count was specified
