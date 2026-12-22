@@ -220,7 +220,7 @@ All of its service tokens become invalid, and anything using them breaks.
 
 ### Managed service principals
 
-A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't view, edit, or delete it. Its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
+A managed service principal is one dbt creates and controls for a feature, like SCIM or Git webhooks. You can't view, edit, or delete it. On Enterprise plans, its actions appear in the [audit log](/docs/platform/manage-access/audit-log) under the feature's service token.
 
 ### Existing service tokens
 
