@@ -7,6 +7,8 @@ pagination_prev: "docs/environments-in-dbt"
 availability: all_users
 ---
 
+import DbtOrDbtf from '/snippets/_dbt-or-dbtf.md';
+
 Environment variables let you change how a dbt project behaves depending on where it runs, without changing the project code. Use them to keep credentials and other secrets out of your code, and to switch values such as a database, schema, or warehouse between development, staging, and production.
 
 You set an environment variable outside your project, then read it in your project code with the [`env_var`](/reference/dbt-jinja-functions/env_var) Jinja function. For example, `{{ env_var('DBT_KEY', 'OPTIONAL_DEFAULT') }}` returns the value of `DBT_KEY`, or the optional default if the variable isn't set. If you don't supply a default and the variable isn't set, dbt raises an error: <VersionBlock lastVersion="1.99">a parsing error with the message `Env var required but not provided: 'KEY'`.</VersionBlock><VersionBlock firstVersion="2.0">`'env_var': environment variable 'KEY' not found`.</VersionBlock>
@@ -109,9 +111,9 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
          schema: "{{ env_var('DBT_MY_SCHEMA') }}"
    ```
 
-3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbtf debug` shows your connection using the values from `.env`:
+3. Run dbt commands as usual. dbt automatically loads the variables from the `.env` file. For example, running `dbt debug` shows your connection using the values from `.env`:
    ```shell
-   dbtf debug
+   dbt debug
    ...
    Debugging connection:
    "authenticator": "my_authenticator",
@@ -120,6 +122,12 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
    "database": "my_database",        # Loaded from DBT_MY_DATABASE in .env
    "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
    ```
+
+<VersionBlock firstVersion="2.0">
+
+<DbtOrDbtf />
+
+</VersionBlock>
 
 ### Placing a `.env` file
 
