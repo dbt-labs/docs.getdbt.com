@@ -149,6 +149,6 @@ In the future, we plan to clone credentials, identify the minimum access level n
 
 
 ## Related docs
-- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci)
+- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci-)
 - [Saved queries](/docs/build/saved-queries)
 - [<Constant name="semantic_layer" /> FAQs](/docs/use-dbt-semantic-layer/sl-faqs)

@@ -96,7 +96,7 @@ If you're using BigQuery WIF, we recommend using it with BigQuery OAuth. Otherwi
 
 **Available in:** Deployment environments
 
-The BigQuery WIF auth method permits <Constant name="dbt" /> to run deployment queries as a service account without configuring a BigQuery service account keyfile in <Constant name="dbt" />. For more information on the initial configuration of a BigQuery WIF connection in <Constant name="dbt" />, refer to [Set up BigQuery Workload Identity Federation](/docs/platform/manage-access/set-up-bigquery-oauth#set-up-bigquery-workload-identity-federation).
+The BigQuery WIF auth method permits <Constant name="dbt" /> to run deployment queries as a service account without configuring a BigQuery service account keyfile in <Constant name="dbt" />. For more information on the initial configuration of a BigQuery WIF connection in <Constant name="dbt" />, refer to [Set up BigQuery Workload Identity Federation](/docs/platform/manage-access/set-up-bigquery-oauth#set-up-bigquery-workload-identity-federation-).
 
 ## Configuration
 

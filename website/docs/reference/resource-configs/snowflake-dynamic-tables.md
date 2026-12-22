@@ -13,7 +13,7 @@ This materialization is specific to Snowflake, which means that any model config
 would normally come along for the ride from `dbt` (like with a `view`) may not be available
 for dynamic tables. This gap will decrease in future patches and versions.
 While this materialization is specific to Snowflake, it very much follows the implementation
-of [materialized views](/docs/build/materializations#Materialized-View).
+of [materialized views](/docs/build/materializations#materialized-view).
 In particular, dynamic tables have access to the `on_configuration_change` setting.
 Dynamic tables are supported with the following configuration parameters:
 
