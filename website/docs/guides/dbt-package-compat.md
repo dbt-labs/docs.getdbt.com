@@ -92,7 +92,7 @@ Now that you've run `dbt-autofix`, let's test your package with <Constant name="
 If your package includes an `integration_tests/` folder ([like `dbt-utils`](https://github.com/dbt-labs/dbt-utils/tree/main/integration_tests)), follow these steps:
 
 1. Navigate to the folder (`cd integration_tests`) to run your tests. If you don't have an `integration_tests/` folder, you can either [create one](https://docs.getdbt.com/guides/building-packages?step=4) or navigate to the folder that contains your tests.
-2. Then, run your tests with <Constant name="dbtv2"/> by running the following `dbt build` command (or whatever <Constant name="dbtv2"/> executable is available in your environment).
+2. Then, run your tests with <Constant name="dbtv2"/> by running `dbt build` command (or whatever <Constant name="dbtv2"/> executable is available in your environment).
 3. If there are no errors, your package likely supports <Constant name="dbtv2"/> and you're ready to [update your `require-dbt-version`](https://docs.getdbt.com//guides/dbt-package-compat?step=5#update-your-require-dbt-version). If there are errors, you'll need to fix them first before updating your `require-dbt-version`.
 
 #### Manually validating your package
