@@ -123,7 +123,11 @@ Add `.env` to your `.gitignore` file to prevent sensitive credentials from being
    "schema": "my_schema",            # Loaded from DBT_MY_SCHEMA in .env
    ```
 
+<VersionBlock firstVersion="2.0">
+
 <DbtOrDbtf />
+
+</VersionBlock>
 
 ### Placing a `.env` file
 
