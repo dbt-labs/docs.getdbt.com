@@ -1,0 +1,30 @@
+name: Block removed files in history
+on:
+  pull_request:
+    branches: [current]
+permissions:
+  contents: read
+jobs:
+  block-removed-files:
+    name: block-removed-files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+        with:
+          fetch-depth: 0
+      - name: Check history for removed files
+        run: |
+          # Compares SHA-256 hashes of every path in this branch's history against
+          # the removed paths, so the paths themselves are not stored here.
+          git log HEAD --name-only --format= | python3 -c '
+          import sys, hashlib
+          blocked = {
+              "7a599150e1b74c710d6cc70334242b2e8ad6ada441416830162086de3d9224d6",
+              "6ec6af1b4c009ea41bcd593d5b275ad8c5bdd246ddffb4d96ee3d1ca51d7de22",
+          }
+          paths = {line.rstrip("\n") for line in sys.stdin if line.strip()}
+          hits = [p for p in paths if hashlib.sha256(p.encode()).hexdigest() in blocked]
+          if hits:
+              print("::error::This branch contains history with a removed file. Rebase onto the current branch.")
+              sys.exit(1)
+          '
