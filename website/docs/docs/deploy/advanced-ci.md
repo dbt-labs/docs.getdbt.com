@@ -20,7 +20,7 @@ By analyzing the data changes that code changes produce, you can ensure you're a
 
 :::info How to enable this feature
 
-You can opt into Advanced CI in <Constant name="dbt" />. Please refer to [Account access to Advanced CI features](/docs/platform/account-settings#account-access-to-advanced-ci-features) to learn how enable it in your <Constant name="dbt" /> account.
+You can opt into Advanced CI in <Constant name="dbt" />. Please refer to [Account access to Advanced CI features](/docs/platform/account-settings#enabling-advanced-ci-features-) to learn how enable it in your <Constant name="dbt" /> account.
 
 :::
 
@@ -37,7 +37,7 @@ You can also compare changes in development. For more details, see [Compare chan
 
 dbt reports the comparison differences in:
 
-- **<Constant name="dbt" />** &mdash; Shows the changes (if any) to the data's primary keys, rows, and columns in the [Compare tab](/docs/deploy/run-visibility#compare-tab) from the [Job run details](/docs/deploy/run-visibility#job-run-details) page. 
+- **<Constant name="dbt" />** &mdash; Shows the changes (if any) to the data's primary keys, rows, and columns in the [Compare tab](/docs/deploy/run-visibility#compare-tab-) from the [Job run details](/docs/deploy/run-visibility#job-run-details) page. 
 - **The pull request from your <Constant name="git" /> provider** &mdash; Shows a summary of the changes as a <Constant name="git" /> comment.
 
 <DocCarousel slidesPerView={1}>

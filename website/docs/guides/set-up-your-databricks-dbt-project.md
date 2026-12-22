@@ -108,7 +108,7 @@ Let’s set up our deployment environment:
 1. Follow the Databricks instructions to [set up your service principal’s token](https://docs.databricks.com/dev-tools/service-principals.html#use-curl-or-postman). Note that the `lifetime_seconds` will define how long this credential stays valid. You should use a large number here to avoid regenerating tokens frequently and production job failures.
 2. Now let’s pop back over to <Constant name="dbt" /> to fill out the environment fields. Click on environments in the <Constant name="dbt" /> UI or define a new target in your profiles.yml.
 3. Set the Production environment’s *catalog* to the **prod** catalog created above. Provide the [service token](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-access-tokens-for-a-service-principal) for your **prod** service principal and set that as the *token* in your production environment’s deployment credentials.
-4. Set the schema to the default for your prod environment. This can be overridden by [custom schemas](/docs/build/custom-schemas#what-is-a-custom-schema) if you need to use more than one.
+4. Set the schema to the default for your prod environment. This can be overridden by [custom schemas](/docs/build/custom-schemas#understanding-custom-schemas) if you need to use more than one.
 5. Provide your Service Principal token.
 
 ## Connect dbt to your git repository
