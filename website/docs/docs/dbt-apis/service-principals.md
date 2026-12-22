@@ -45,7 +45,7 @@ A service principal proves who it is with an authentication method. Each method 
 
 Right now, that method is [service tokens](/docs/dbt-apis/service-tokens). Your tool sends a token with each request, and you can add multiple tokens to one service principal.
 
-{/* Bring this table back when we add more authentication methods.
+{/* Bring this table back if or when we add more authentication methods.
 
 <SimpleTable>
 
@@ -72,29 +72,28 @@ Create an account-scoped or project-scoped service principal, then assign it the
 5. Click **Add permission**. For each row, choose a **Permission set**, then set the **Project** (it starts as **All projects**) and **Environment write access**. Click **Add permission set** to add another row.
   - **Environment write access** lets you choose which [types of environments](/docs/dbt-platform-environments?version=2#types-of-environments) principals with the permission set can make changes in. You can choose from **All environments**, **Development**, **Staging**, **Production**, and **General**. This setting is available for select permission sets, including **Job Creator**.
 
-
     <Lightbox src="/img/docs/dbt-platform/service-principals/environment-write-access.png" width="85%" title="Choose which environments a permission set can write to"/>
 
     - On Enterprise plans, account-scoped service principals can use these permission sets. The **Cost Insights** and **Semantic Layer Only** sets only appear if their respective services are enabled. On Starter plans, you can use Account Admin, Member, Billing Admin, Job Admin, Read-Only, Metadata Only, and Semantic Layer Only (if enabled). Refer to [account permissions](/docs/platform/manage-access/enterprise-permissions#account-permissions) and [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
 
-    <Expandable alt_header="Permission sets for account scoped service principals">
+      <Expandable alt_header="Permission sets for account scoped service principals">
 
-    <SimpleTable>
+      <SimpleTable>
 
-    | Permission set | Permission set | Permission set |
-    |---|---|---|
-    | Account Admin | Developer | Notification Manager |
-    | Account Viewer | Git Admin | Project Creator |
-    | Admin | Job Admin | Read-Only |
-    | Analyst | Job Creator | Security Admin |
-    | Billing Admin | Job Runner | Semantic Layer Only |
-    | Cost Insights Admin | Job Viewer | Stakeholder |
-    | Cost Insights Viewer | Manage Marketplace Apps | Team Admin |
-    | Database Admin | Metadata Only |  |
+      | Permission set | Permission set | Permission set |
+      |---|---|---|
+      | Account Admin | Developer | Notification Manager |
+      | Account Viewer | Git Admin | Project Creator |
+      | Admin | Job Admin | Read-Only |
+      | Analyst | Job Creator | Security Admin |
+      | Billing Admin | Job Runner | Semantic Layer Only |
+      | Cost Insights Admin | Job Viewer | Stakeholder |
+      | Cost Insights Viewer | Manage Marketplace Apps | Team Admin |
+      | Database Admin | Metadata Only |  |
 
-    </SimpleTable>
+      </SimpleTable>
 
-    </Expandable>
+      </Expandable>
 
 6. Click **Save**.
 
@@ -118,7 +117,6 @@ Create an account-scoped or project-scoped service principal, then assign it the
 4. Enter a **Principal name**.
 5. Click **Add permission**. For each row, choose a **Permission set**. Click **Add permission set** to add another row.
   -  On Enterprise plans, project scoped service principals can only use these permission sets. On Starter plans, you can use Job Admin, Metadata Only, and Semantic Layer Only (if enabled). The Cost Insights sets only appear if your account has **Cost Insights**, and **Semantic Layer Only** only appears if your account has the <Constant name="semantic_layer" /> enabled. Refer to [project permissions](/docs/platform/manage-access/enterprise-permissions#project-permissions) to see what each set allows:
-
 
     <Expandable alt_header="Permission sets for project scoped service principals">
 
