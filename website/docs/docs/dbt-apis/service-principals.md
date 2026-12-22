@@ -202,7 +202,7 @@ Revoke a token when you no longer need it or it's been exposed. Or delete the se
 
 <DocCarousel slidesPerView={1}>
 
-<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token or add a new one"/>
+<Lightbox src="/img/docs/dbt-platform/service-principals/service-principal-edit-tokens.png" width="85%" title="Edit a service principal to revoke a token"/>
 
 <Lightbox src="/img/docs/dbt-platform/service-principals/delete-service-principal.png" width="60%" title="Confirm deleting a service principal"/>
 
