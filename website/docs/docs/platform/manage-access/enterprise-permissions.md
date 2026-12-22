@@ -29,7 +29,7 @@ Access to <Constant name="dbt" /> features and functionality is split into `acco
 You can also assign permission sets to [service principals](/docs/dbt-apis/service-principals), which are identities for automated tools, like CI pipelines.
 
 :::tip Read-Only users
-If you have users with a Read-Only license, you can [enable granular permissions](/docs/platform/manage-access/about-user-access#enable-granular-permissions-for-read-only-users) for your account. This is a one-time, irreversible setting. After you enable it, Read-Only users keep their project access only if they're in a group with a Read-Only permission set that covers all projects.
+If you have users with a Read-Only license, you can [enable granular permissions](/docs/platform/manage-access/about-user-access#enable-granular-permissions-for-read-only-users-) for your account. This is a one-time, irreversible setting. After you enable it, Read-Only users keep their project access only if they're in a group with a Read-Only permission set that covers all projects.
 :::
 
 <Expandable alt_header="Account admin">

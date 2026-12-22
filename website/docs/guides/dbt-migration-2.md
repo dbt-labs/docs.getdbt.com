@@ -108,7 +108,7 @@ Discover how the <Constant name="dbt_platform" /> can help simplify development,
 - **Development**: Develop dbt models, allowing you to build, test, run, and version control your dbt projects using the <Constant name="platform_cli" /> (command line interface or code editor) or <Constant name="studio_ide" /> (browser-based).
 - **Orchestration**: Create custom schedules to run your production jobs. Schedule jobs by day of the week, time of day, or a recurring interval.
   - Set up [a CI job](/docs/deploy/ci-jobs) to ensure developer effectiveness, and CD jobs to deploy changes as soon as they're merged.
-  - Link deploy jobs together by [triggering a job](/docs/deploy/deploy-jobs#trigger-on-job-completion) when another one is completed. 
+  - Link deploy jobs together by [triggering a job](/docs/deploy/deploy-jobs#trigger-on-job-completion--) when another one is completed. 
   - For the most flexibility, use the [<Constant name="dbt_platform" /> API](/dbt-cloud/api-v2#/) to trigger jobs. This makes sense when you want to integrate dbt execution with other data workflows.
 - **Continuous integration (CI)**: Use [CI jobs](/docs/deploy/ci-jobs) to run your dbt projects in a temporary schema when new commits are pushed to open pull requests. This build-on-PR functionality is a great way to catch bugs before deploying to production.
   - For many teams, <Constant name="dbt_platform" /> CI represents a major improvement compared to their previous development workflows.

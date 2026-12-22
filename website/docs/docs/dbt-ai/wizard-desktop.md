@@ -117,7 +117,7 @@ A chat is one conversation about your project. Each project chat works in its ow
 - **Ask for approval**: <Constant name="wizard" /> proposes each change and waits. Nothing is written until you accept.
 - **Auto**: <Constant name="wizard" /> applies edits and shows a change indicator you can open to review them.
 
-Every change lands as a reviewable diff, and you can comment on an exact line, table cell, or chart to send feedback back into the chat. Refer to [Review changes](/docs/dbt-ai/wizard-desktop-use#review-what-changed).
+Every change lands as a reviewable diff, and you can comment on an exact line, table cell, or chart to send feedback back into the chat. Refer to [Review changes](/docs/dbt-ai/wizard-desktop-use#review-and-validate-changes).
 
 ## Update the app
 
