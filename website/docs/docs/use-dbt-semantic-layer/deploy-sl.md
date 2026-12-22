@@ -26,10 +26,10 @@ import RunProdJob from '/snippets/_sl-run-prod-job.md';
 After you've executed a job and deployed your <Constant name="semantic_layer" />:
 - [Set up your <Constant name="semantic_layer" />](/docs/use-dbt-semantic-layer/setup-sl) in <Constant name="dbt" />.
 - Discover the [available integrations](/docs/platform-integrations/avail-sl-integrations), such as Tableau, Google Sheets, Microsoft Excel, and more.
-- Start querying your metrics with the [API query syntax](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metric-metadata).
+- Start querying your metrics with the [API query syntax](/docs/dbt-apis/sl-jdbc#querying-the-api-for-metadata).
 
 
 ## Related docs
 - [Optimize querying performance](/docs/use-dbt-semantic-layer/sl-cache) using declarative caching.
-- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.
+- [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 - If you haven't already, learn how to [build your metrics and semantic models](/docs/build/build-metrics-intro) in your development tool of choice.

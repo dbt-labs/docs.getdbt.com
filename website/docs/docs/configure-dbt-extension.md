@@ -42,7 +42,7 @@ In this section, we'll walk you through the steps to prepare your local setup fo
 5. Confirm connection from your workstation (like running `dbt debug` in the terminal). Your local computer connects directly to your data warehouse and Git.  
    - <Constant name="dbt_platform" /> users: Ensure your laptop/VPN is allowed; <Constant name="dbt_platform" /> IPs no longer apply. Check with your admin if you have any issues.
    - <Constant name="dbtv1" /> users: This has likely already been configured.
-6. (Optional) If your project uses environment variables, [find them](/docs/environment-variables#setting-and-overriding-environment-variables) in the <Constant name="dbt_platform" /> and [set them](#set-environment-variables-locally) in VS Code or Cursor.
+6. (Optional) If your project uses environment variables, [find them](/docs/environment-variables#setting-environment-variables) in the <Constant name="dbt_platform" /> and [set them](#set-environment-variables-locally) in VS Code or Cursor.
    - <Constant name="dbt_platform" /> users: Copy any environment variables from **Deploy → Environments → Environment variables** tab in <Constant name="dbt_platform" />.  Masked secrets are hidden.  Work with your admin to get those values.  
     <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/navigate-to-env-vars.png" title="Environment variables tab"/>
 
@@ -164,9 +164,9 @@ To configure environment variables in VS Code/Cursor:
     ```
 3. Save the file.
 4. Reload the VS Code extension to apply the changes.
-5. Verify the changes by running a dbt command using the extension menu button on the top right corner and checking the output. For example, running `dbtf debug` will show your connection using the values from `.env`:
+5. Verify the changes by running a dbt command using the extension menu button on the top right corner and checking the output. For example, running `dbt debug` will show your connection using the values from `.env`:
    ```shell
-   dbtf debug
+   dbt debug
    ...
    Debugging connection:
    "authenticator": "my_authenticator",

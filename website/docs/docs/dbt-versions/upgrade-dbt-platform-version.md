@@ -95,7 +95,7 @@ By default, all admins and developer-licensed users can access the <Constant nam
 4. Click **Save**.
 
 This hides the <Constant name="dbtv2" /> upgrade workflows from users who don't have the [`v2 Migration Admin`](/docs/platform/manage-access/enterprise-permissions#v2-migration-admin) permission set. To grant access to the upgrade workflows to specific projects and/or specific users:
-1. Navigate to an existing group in your **Account settings** and click **Edit**, or click [**Create group**](/docs/platform/manage-access/about-user-access#create-new-groups) to create a new one.
+1. Navigate to an existing group in your **Account settings** and click **Edit**, or click [**Create group**](/docs/platform/manage-access/about-user-access#create-new-groups-) to create a new one.
 2. Scroll to the **Access and permissions** section and click **Add permission**.
 3. Select the **v2 Migration Admin** permission set from the dropdown, then select the project(s) you want the users to access. 
 4. Click **Save**.

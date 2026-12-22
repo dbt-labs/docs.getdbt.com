@@ -71,7 +71,7 @@ This section outlines the steps to set up your <Constant name="dbt_platform" /> 
 
 2. Provide user [access](/docs/platform/manage-access/about-user-access) and [invite users](/docs/platform/manage-access/about-user-access) to your <Constant name="dbt_platform" /> account and project.
 
-3. Configure [Single Sign-On (SSO)](/docs/platform/manage-access/sso-overview) or [Role-based access control (RBAC)](/docs/platform/manage-access/about-user-access#role-based-access-control) for easy and secure access. <Lifecycle status="managed,managed_plus" />
+3. Configure [Single Sign-On (SSO)](/docs/platform/manage-access/sso-overview) or [Role-based access control (RBAC)](/docs/platform/manage-access/about-user-access#role-based-access-control-) for easy and secure access. <Lifecycle status="managed,managed_plus" />
    - This removes the need to save passwords and secret environment variables locally.
 
 ### Additional configuration
@@ -79,7 +79,7 @@ Explore these additional configurations for performance and reliability improvem
 
 1. In **Account settings**, enable [partial parsing](/docs/platform/account-settings#partial-parsing) to only reparse changed files, saving time.
 
-2. In **Account settings**, enable [Git repo caching](/docs/platform/account-settings#git-repository-caching) for job reliability & third-party outage protection. <Lifecycle status="managed,managed_plus" />
+2. In **Account settings**, enable [Git repo caching](/docs/platform/account-settings#git-repository-caching-) for job reliability & third-party outage protection. <Lifecycle status="managed,managed_plus" />
 
 ## Data platform setup
 
@@ -137,7 +137,7 @@ The most common data environments are production, staging, and development. The 
 - Streamlining the process of switching between development, staging, and production contexts.
 - Making it easy to configure environments through the <Constant name="dbt_platform" /> UI instead of manually editing the `profiles.yml` file. You can also [set up](/reference/dbt-jinja-functions/target) or [customize](/docs/build/custom-target-names) target names in the <Constant name="dbt_platform" />.
 - Adding `profiles.yml` attributes with [Extended attributes](/docs/dbt-platform-environments#extended-attributes), which explains where to configure them for deployment and development environments.
-- Using [Git repo caching](/docs/platform/account-settings#git-repository-caching) to protect you from third-party outages, Git auth failures, and more. <Lifecycle status="managed,managed_plus" />
+- Using [Git repo caching](/docs/platform/account-settings#git-repository-caching-) to protect you from third-party outages, Git auth failures, and more. <Lifecycle status="managed,managed_plus" />
 
 ### Initial setup steps
 1. **Set up development environment** &mdash; Set up your [development](/docs/dbt-platform-environments#create-a-development-environment) environment and [user credentials](/docs/platform/studio-ide/develop-in-studio#get-started-with-the-studio-ide). You'll need this to access your dbt project and start developing.
@@ -177,7 +177,7 @@ In self-hosted dbt, environment variables, or the [`env_var` function](/referenc
 <Lightbox src="/img/docs/dbt-platform/using-dbt-platform/Environment Variables/project-environment-view.png" title="Setting project level and environment level values"/>
 
 ### dbt environment variables order of precedence
-Environment variables in the <Constant name="dbt_platform" /> are managed with a clear [order of precedence](/docs/environment-variables#setting-and-overriding-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
+Environment variables in the <Constant name="dbt_platform" /> are managed with a clear [order of precedence](/docs/environment-variables#setting-environment-variables), allowing users to define values at four levels (highest to lowest order of precedence):
    - The job level (job override) or in the <Constant name="studio_ide" /> for an individual developer (personal override). _Highest precedence_
    - The environment level, which can be overridden by the job level or personal override.
    - A project-wide default value, which can be overridden by the environment level, job level, or personal override.

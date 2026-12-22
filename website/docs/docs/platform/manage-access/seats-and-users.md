@@ -219,5 +219,5 @@ If a user's IdP groups do not match _any_ license type mappings, <Constant name=
 
 Enabling granular permissions is a one-time, permanent change. Before you enable this, make sure your Read-Only users are in a group with a Read-Only permission set that covers all projects. If a user isn't in a group, or their group's permission set only covers some projects, they'll lose access to the projects that aren't covered.
 
-For complete setup instructions, refer to [How to enable granular permissions for read-only users](/docs/platform/manage-access/about-user-access#enable-granular-permissions-for-read-only-users) for the full setup steps.
+For complete setup instructions, refer to [How to enable granular permissions for read-only users](/docs/platform/manage-access/about-user-access#enable-granular-permissions-for-read-only-users-) for the full setup steps.
 
