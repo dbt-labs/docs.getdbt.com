@@ -175,7 +175,7 @@ Exports use the default credentials of the production environment. To enable exp
 
 1. Click **Deploy** in the top navigation bar and choose **Environments**.
 2. Select **Environment variables**.
-3. [Set the environment variable](/docs/environment-variables#setting-and-overriding-environment-variables) key to `DBT_ENGINE_EXPORT_SAVED_QUERIES` and the environment variable's value to `TRUE`.
+3. [Set the environment variable](/docs/environment-variables#setting-environment-variables) key to `DBT_ENGINE_EXPORT_SAVED_QUERIES` and the environment variable's value to `TRUE`.
 
 Doing this ensures saved queries and exports are included in your dbt build job. For example, running `dbt build -s sq_name` runs the equivalent of `dbt sl export --saved-query sq_name` in the <Constant name="dbt" /> Job scheduler.
 
@@ -232,6 +232,6 @@ To include all saved queries in the dbt build run, use the [`--resource-type` fl
 </DetailsToggle>
 
 ## Related docs
-- [Validate semantic nodes in a CI job](/docs/deploy/ci-jobs#semantic-validations-in-ci)
+- [Validate semantic nodes in a CI job](/docs/deploy/ci-jobs#semantic-validations-in-ci-)
 - Configure [caching](/docs/use-dbt-semantic-layer/sl-cache)
 - [<Constant name="semantic_layer" /> FAQs](/docs/use-dbt-semantic-layer/sl-faqs)

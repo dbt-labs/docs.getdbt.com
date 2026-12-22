@@ -255,4 +255,4 @@ To avoid this, break up your model into smaller models (files) so that they are 
 
 - [User interface](/docs/platform/studio-ide/ide-user-interface)
 - [Keyboard shortcuts](/docs/platform/studio-ide/keyboard-shortcuts)
-- [SQL linting in CI jobs](/docs/deploy/continuous-integration#sql-linting) 
+- [SQL linting in CI jobs](/docs/deploy/continuous-integration#sql-linting-) 

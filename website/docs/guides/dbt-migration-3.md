@@ -65,7 +65,7 @@ A web-based interface for building, testing, running, and version-controlling db
   - Create feature branches from the branch configured in the development environment.
   - View saved but not-committed code changes directly in the <Constant name="studio_ide" />.
 - [Format or lint](/docs/platform/studio-ide/lint-format) your code with `sqlfluff` or `sqlfmt`. This includes support for adding your custom linting rules.
-- Allows users to natively [defer to production](/docs/platform/about-defer#defer-in-dbt-cli) metadata directly in their development workflows, reducing the number of objects.
+- Allows users to natively [defer to production](/docs/platform/about-defer#defer-in-dbt-platform-cli) metadata directly in their development workflows, reducing the number of objects.
 - Support running multiple dbt commands at the same time through [safe parallel execution](/reference/dbt-commands#parallel-execution), a [feature](/docs/platform/about-platform/dbt-platform-features) available in <Constant name="dbt_platform" />'s infrastructure. In contrast, local dbt *doesn't support* safe parallel execution for multiple invocations in the same process.
 
 The <Constant name="studio_ide" /> provides a simplified interface that's accessible to all users, regardless of their technical background. However, there are some capabilities that are intentionally not available in the <Constant name="studio_ide" /> due to its focus on simplicity and ease of use:
@@ -89,7 +89,7 @@ When moving from self-hosted dbt to the <Constant name="dbt_platform" />, make s
 **Key features**
 
 - Allows users to run dbt commands against their <Constant name="dbt_platform" /> development environment from their local command line with minimal configuration.
-- Allows users to natively [defer to production](/docs/platform/about-defer#defer-in-dbt-cli) metadata directly in their development workflows, reducing the number of objects.
+- Allows users to natively [defer to production](/docs/platform/about-defer#defer-in-dbt-platform-cli) metadata directly in their development workflows, reducing the number of objects.
 - Support running multiple dbt commands at the same time through [safe parallel execution](/reference/dbt-commands#parallel-execution), a [feature](/docs/platform/about-platform/dbt-platform-features) available in <Constant name="dbt_platform" />'s infrastructure. In contrast, local dbt *doesn't support* safe parallel execution for multiple invocations in the same process.
 - Able to use Visual Studio (VS) Code extensions
 
@@ -102,8 +102,8 @@ The <Constant name="dbt_platform" /> provides robust orchestration that enables 
 - Enable [partial parsing](/docs/platform/account-settings#partial-parsing) between jobs in the <Constant name="dbt_platform" /> to significantly speed up project parsing by only processing changed files, optimizing performance for large projects.
 - [Run multiple CI/CD](/docs/deploy/continuous-integration) jobs at the same time which will not block production runs. The Job scheduler automatically cancels stale runs  when a newer commit is pushed. This is because each PR will run in its own schema.
 - The <Constant name="dbt_platform" /> automatically [cancels](/docs/deploy/job-scheduler#run-cancellation-for-over-scheduled-jobs) a scheduled run if the existing run is still executing. This prevents unnecessary, duplicative executions.
-- Protect you and your data freshness from third-party outages by enabling <Constant name="dbt_platform" />'s [Git repository caching](/docs/platform/account-settings#git-repository-caching), which keeps a cache of the project's Git repository. <Lifecycle status="managed,managed_plus" />
-- [Link deploy jobs](/docs/deploy/deploy-jobs#trigger-on-job-completion) across <Constant name="dbt_platform" /> projects by configuring your job or using the [Create Job API](/dbt-cloud/api-v2#/operations/Create%20Job) to do this. <Lifecycle status="self_service,managed" />
+- Protect you and your data freshness from third-party outages by enabling <Constant name="dbt_platform" />'s [Git repository caching](/docs/platform/account-settings#git-repository-caching-), which keeps a cache of the project's Git repository. <Lifecycle status="managed,managed_plus" />
+- [Link deploy jobs](/docs/deploy/deploy-jobs#trigger-on-job-completion--) across <Constant name="dbt_platform" /> projects by configuring your job or using the [Create Job API](/dbt-cloud/api-v2#/operations/Create%20Job) to do this. <Lifecycle status="self_service,managed" />
 - [Rerun your jobs](/docs/deploy/retry-jobs) from the start or the point of failure if your dbt job run completed with a status of **`Error.`**
 
 ### Caveats

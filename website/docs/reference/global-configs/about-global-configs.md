@@ -64,7 +64,7 @@ Use this table to compare all available flags and how to configure them across i
 | [full_refresh](/reference/resource-configs/full_refresh) | ✅ | boolean <br /> default: False | ✅ (as resource config) | `DBT_ENGINE_FULL_REFRESH` | `--full-refresh` <br /> `--no-full-refresh` |
 | [generate_info_schema](/docs/build/dbt-information-schema) (v2.0+) | ✅ | boolean <br /> default: False | ❌ | `DBT_ENGINE_GENERATE_INFO_SCHEMA` | `--generate-info-schema` <br /> `--no-generate-info-schema` |
 | hints_enabled (v1.12+) | ✅ | boolean <br /> default: True | ✅ | `DBT_ENGINE_HINTS_ENABLED` | `--hints-enabled` <br /> `--no-hints-enabled` |
-| [indirect_selection](/reference/node-selection/test-selection-examples#syntax-examples) | ❌ | enum <br /> default: eager | ✅ | `DBT_ENGINE_INDIRECT_SELECTION` | `--indirect-selection` |
+| [indirect_selection](/reference/node-selection/test-selection-examples#test-selection-syntax-examples) | ❌ | enum <br /> default: eager | ✅ | `DBT_ENGINE_INDIRECT_SELECTION` | `--indirect-selection` |
 | [info_schema_dir](/docs/build/dbt-information-schema) (v2.0+) | ✅ | path <br /> default: None (uses `<target>/info_schema/`) | ❌ | `DBT_ENGINE_INFO_SCHEMA_DIR` | `--info-schema-dir` |
 | [introspect](/reference/commands/compile#introspective-queries) | ❌ | boolean <br /> default: True | ❌ | `DBT_ENGINE_INTROSPECT` | `--introspect` <br /> `--no-introspect` |
 | [log_cache_events](/reference/global-configs/logs#logging-relational-cache-events) | ❌ | boolean <br /> default: False | ❌ | `DBT_ENGINE_LOG_CACHE_EVENTS` | `--log-cache-events` <br /> `--no-log-cache-events` |
