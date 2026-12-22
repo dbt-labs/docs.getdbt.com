@@ -6,7 +6,7 @@ sidebar_label: "validate macro args"
 
 
 
-| validate_macro_args | <Constant name="dbt" /> **v1 Latest** | <Constant name="core" /> |
+| validate_macro_args | <Constant name="dbt" /> **v1 Latest** | <Constant name="dbtv1" /> |
 |---|---|---|
 | Introduced | 2025.03 | 1.10.0 |
 | Matured (default → `true`) | 2026.09 | 1.12.0 |
@@ -45,7 +45,7 @@ With this flag enabled (the default), dbt:
 
 Macro argument validation runs during project parsing, not during macro execution. Any dbt command that parses the project triggers validation.
 
-- In <Constant name="core"/>:
+- In <Constant name="dbtv1"/>:
   - Validation runs as part of parsing for most commands (`parse`, `build`, `run`, `test`, `seed`, `snapshot`, `compile`).
   - With a full parse, dbt validates all macros.
   - With partial parsing (the default), dbt validates only macros affected by changed files.

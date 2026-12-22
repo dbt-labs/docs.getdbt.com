@@ -134,7 +134,7 @@ Start with the team that owns the component where the failure occurs:
 
 | Contact | Examples |
 |---------|----------|
-| **dbt Support** | dbt project parsing or compilation; dbt v2 or Fusion behavior; model selection; DAG or `ref` behavior; job orchestration; dbt-side connection or model configuration; a model runs on the warehouse, but dbt doesn't route it to Lake Compute as expected. |
+| **dbt Support** | dbt project parsing or compilation; dbt v2 behavior; model selection; DAG or `ref` behavior; job orchestration; dbt-side connection or model configuration; a model runs on the warehouse, but dbt doesn't route it to Lake Compute as expected. |
 | **Fivetran Support** | Fivetran account or MDLS setup; MDLS destination health; write credentials; the MDLS-managed catalog; storage or catalog provisioning performed through Fivetran; a Fivetran service error. |
 | **Either team, if ownership is unclear** | Lake Compute execution, authentication, networking, or a failure at the boundary between dbt, Lake Compute, MDLS, and the warehouse. Identify the ticket as a Lake Compute public preview issue and include both account IDs so support can route it. Don't open duplicate tickets unless support asks you to. |
 
