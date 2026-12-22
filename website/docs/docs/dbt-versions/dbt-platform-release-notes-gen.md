@@ -37,7 +37,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### Cost Insights
 
-- **Month-to-date costs**: Select **Month to date** in the Cost Insights time period menu to see costs from the start of the month through yesterday in Coordinated Universal Time and compare them with your monthly bill.
+- **Month-to-date costs**: Select **Month to date** in the Cost Insights time period menu to see costs from the start of the month through yesterday in UTC and compare them with your monthly bill.
 
 #### dbt AI and agents
 
@@ -59,7 +59,7 @@ Release notes are grouped by date for single-tenant environments.
 
 #### Semantic Layer
 
-- **Date filters use a simple date**: Date filters in the query builder now use a year-month-day format, such as 2026-12-23. This fixes BigQuery errors and dates that were one day off for people in timezones ahead of Coordinated Universal Time (UTC).
+- **Date filters use a simple date**: Date filters in the query builder now use a year-month-day format, such as 2026-12-23. This fixes BigQuery errors and dates that were one day off for people in timezones ahead of UTC.
 
 - **Safer Semantic Layer queries**: The Semantic Layer now checks filter and name values before it runs a query. If a value isn't valid, you get an error instead of a broken query.
 
