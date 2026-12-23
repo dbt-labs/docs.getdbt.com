@@ -1,13 +1,19 @@
 name: Rollover release notes to a year page
 
+# When a pull request adds the first January notes to a live release notes
+# page, move last year's notes onto a year page and add that page to the
+# left menu. The changes are committed to the same pull request.
+
 on:
-  push:
-    branches:
-      - current
+  pull_request:
+    types: [opened, synchronize, reopened]
     paths:
       - website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md
       - website/docs/docs/dbt-versions/release-notes.md
-  workflow_dispatch: {}
+
+concurrency:
+  group: rollover-release-notes-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   rollover:
@@ -15,14 +21,21 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
-
-    concurrency:
-      group: rollover-release-notes
-      cancel-in-progress: false
+    env:
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the pull request branch
+        if: env.SAME_REPO == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      # Pull requests from forks can't be pushed to, so only report on them.
+      - name: Check out the pull request (fork)
+        if: env.SAME_REPO != 'true'
+        uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
@@ -33,69 +46,31 @@ jobs:
         run: |
           YEAR=$(( $(date -u +%Y) - 1 ))
           echo "year=$YEAR" >> "$GITHUB_OUTPUT"
-          python3 .github/scripts/rollover_release_notes.py --apply --archive-year "$YEAR"
+          if [ "$SAME_REPO" = "true" ]; then
+            python3 .github/scripts/rollover_release_notes.py --apply --archive-year "$YEAR"
+          else
+            python3 .github/scripts/rollover_release_notes.py --archive-year "$YEAR"
+          fi
 
-      - name: Open draft PR if release notes changed
+      - name: Commit the year-page move to this pull request
+        if: env.SAME_REPO == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
           YEAR: ${{ steps.rollover.outputs.year }}
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          FILES=(
-            website/docs/docs/dbt-versions/release-notes.md
-            website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md
-            website/docs/docs/dbt-versions/${YEAR}-release-notes.md
-            website/docs/docs/dbt-versions/${YEAR}-single-tenant-release-notes.md
+          git add \
+            website/docs/docs/dbt-versions/release-notes.md \
+            website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md \
+            website/docs/docs/dbt-versions/${YEAR}-release-notes.md \
+            website/docs/docs/dbt-versions/${YEAR}-single-tenant-release-notes.md \
             website/sidebars.js
-          )
 
-          git add "${FILES[@]}"
           if git diff --staged --quiet; then
             echo "No release notes rollover changes for ${YEAR}"
             exit 0
           fi
 
-          BRANCH="automation/rollover-release-notes-${YEAR}"
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' || true)
-
-          if [ -n "$EXISTING_PR" ]; then
-            git stash push -u -m "rollover-${YEAR}"
-            git fetch origin "$BRANCH" current
-            git checkout "$BRANCH"
-            git merge --no-edit origin/current
-            git stash pop
-            python3 .github/scripts/rollover_release_notes.py --apply --archive-year "$YEAR"
-            git add "${FILES[@]}"
-            if git diff --staged --quiet; then
-              echo "Draft PR already has these changes: #$EXISTING_PR"
-              exit 0
-            fi
-            git commit -m "docs: move ${YEAR} release notes to a year page"
-            git push origin "$BRANCH"
-            echo "Updated draft PR: #$EXISTING_PR"
-            exit 0
-          fi
-
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-            BRANCH="${BRANCH}-$(date -u +%Y%m%d%H%M%S)"
-          fi
-
-          git checkout -b "$BRANCH"
           git commit -m "docs: move ${YEAR} release notes to a year page"
-          git push origin "$BRANCH"
-
-          gh pr create \
-            --draft \
-            --base current \
-            --head "$BRANCH" \
-            --title "Move ${YEAR} release notes to a year page" \
-            --body "$(cat <<EOF
-## Summary
-- Move ${YEAR} release notes onto year pages, and keep the current release notes links the same.
-- Each live page moves when that page gets its first January notes. December stays on the live pages so those pages are not empty. After January, leftover December notes leave the live pages.
-- Add the ${YEAR} year pages to the dbt release notes sidebar.
-EOF
-)" \
-            --assignee nataliefiann
+          git push origin "HEAD:${HEAD_REF}"

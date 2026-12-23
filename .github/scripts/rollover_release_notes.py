@@ -5,11 +5,12 @@ The live pages keep the undated filenames:
   website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md
   website/docs/docs/dbt-versions/release-notes.md
 
-Each live page moves on its own when that page gets its first January notes.
-Last year's notes go to a year page. December stays on the live page so that
-page is not empty, matching the January 2026 multi-tenant move. December also
-goes onto the year page. After January, leftover December notes leave the live
-page once the year page already has them and the new year has notes.
+Each live page moves on its own when a pull request adds that page's first
+January notes. Last year's notes go to a year page. December stays on the live
+page so that page is not empty, matching the January 2026 multi-tenant move.
+December also goes onto the year page. After January, leftover December notes
+leave the live page once the year page already has them and the new year has
+notes.
 
 Dry-run is the default. Pass --apply to write files.
 """
