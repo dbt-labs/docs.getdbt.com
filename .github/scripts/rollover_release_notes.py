@@ -6,11 +6,10 @@ The live pages keep the undated filenames:
   website/docs/docs/dbt-versions/release-notes.md
 
 Each live page moves on its own when a pull request adds that page's first
-January notes. Last year's notes go to a year page. December stays on the live
-page so that page is not empty, matching the January 2026 multi-tenant move.
-December also goes onto the year page. After January, leftover December notes
-leave the live page once the year page already has them and the new year has
-notes.
+January notes. Last year's notes, including December, go to a year page and
+leave the live page. If January notes are not on that page yet, the script
+waits so the live page is not empty. After January, leftover December notes
+leave the live page once the new year has notes.
 
 Dry-run is the default. Pass --apply to write files.
 """
@@ -116,7 +115,7 @@ def default_archive_year(today: date) -> int:
     return today.year - 1
 
 
-def keep_december(archive_year: int, today: date, force: bool) -> bool:
+def wait_for_january_notes(archive_year: int, today: date, force: bool) -> bool:
     if force:
         return False
     return today.year == archive_year + 1 and today.month == 1
@@ -301,7 +300,7 @@ def plan_surface(
     year_path: Path,
     heading_re: re.Pattern[str],
     archive_year: int,
-    keep_dec: bool,
+    wait_for_january: bool,
 ) -> tuple[SplitPage, list[Section], list[Section], list[Section]]:
     live = split_page(strip_archive_sentence(live_path.read_text(encoding="utf-8")), heading_re)
     older = [section.heading for section in live.sections if section.year < archive_year]
@@ -313,10 +312,9 @@ def plan_surface(
         )
 
     has_current_year = any(section.year == archive_year + 1 for section in live.sections)
-    if keep_dec and not has_current_year:
+    if wait_for_january and not has_current_year:
         return live, [], list(live.sections), []
-    if not keep_dec and not has_current_year:
-        keep_dec = True
+    keep_dec = not has_current_year
 
     year_sections = [section for section in live.sections if section.year == archive_year]
     existing = year_page_headings(year_path, heading_re)
@@ -393,14 +391,14 @@ def main() -> int:
         print(reason, file=sys.stderr)
         return 2
 
-    keep_dec = keep_december(archive_year, today, args.force)
+    wait_for_january = wait_for_january_notes(archive_year, today, args.force)
     root = Path(args.repo_root).resolve()
     do_st = not args.mt_only
     do_mt = not args.st_only
 
     print(f"Archive year: {archive_year}")
     print(f"Today: {today.isoformat()}")
-    print("December stays on the live page." if keep_dec else "December leaves the live page.")
+    print("December leaves the live page once January notes are on that page.")
     print("Mode: apply" if args.apply else "Mode: dry-run")
 
     sidebar_path = root / SIDEBAR
@@ -419,9 +417,9 @@ def main() -> int:
             st_live_path = root / ST_LIVE
             st_year = st_year_path(root, archive_year)
             st_live, st_copy, st_staying, st_leaving = plan_surface(
-                st_live_path, st_year, ST_WEEK_RE, archive_year, keep_dec
+                st_live_path, st_year, ST_WEEK_RE, archive_year, wait_for_january
             )
-            if keep_dec and not any(section.year == today.year for section in st_live.sections):
+            if wait_for_january and not any(section.year == today.year for section in st_live.sections):
                 print("Single-tenant:")
                 print("  waiting for the first January notes")
             else:
@@ -430,9 +428,9 @@ def main() -> int:
             mt_live_path = root / MT_LIVE
             mt_year = mt_year_path(root, archive_year)
             mt_live, mt_copy, mt_staying, mt_leaving = plan_surface(
-                mt_live_path, mt_year, MT_MONTH_RE, archive_year, keep_dec
+                mt_live_path, mt_year, MT_MONTH_RE, archive_year, wait_for_january
             )
-            if keep_dec and not any(section.year == today.year for section in mt_live.sections):
+            if wait_for_january and not any(section.year == today.year for section in mt_live.sections):
                 print("Multi-tenant:")
                 print("  waiting for the first January notes")
             else:
@@ -474,7 +472,7 @@ def main() -> int:
             mt_copy,
         )
         mt_text = render_page(mt_live.preamble, mt_staying)
-        if keep_dec:
+        if any(section.year == archive_year and section.month == 12 for section in mt_staying):
             if not mt_text.endswith("\n"):
                 mt_text += "\n"
             mt_text += "\n" + archive_sentence(archive_year)

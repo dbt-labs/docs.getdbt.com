@@ -15,9 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rollover_release_notes import (  # noqa: E402
     MT_MONTH_RE,
     ST_WEEK_RE,
-    keep_december,
     render_page,
     split_page,
+    wait_for_january_notes,
 )
 
 ST_PAGE = """---
@@ -100,9 +100,9 @@ class RolloverReleaseNotesTest(unittest.TestCase):
         )
         self.assertIn("Intro.", page.preamble)
 
-    def test_january_keeps_december_on_live_page(self):
-        self.assertTrue(keep_december(2026, date(2027, 1, 7), False))
-        self.assertFalse(keep_december(2026, date(2027, 2, 1), False))
+    def test_january_waits_for_january_notes(self):
+        self.assertTrue(wait_for_january_notes(2026, date(2027, 1, 7), False))
+        self.assertFalse(wait_for_january_notes(2026, date(2027, 2, 1), False))
 
     def test_render_keeps_preamble(self):
         page = split_page(ST_PAGE, ST_WEEK_RE)
@@ -272,7 +272,7 @@ January notes.
             sidebar = (root / "website/sidebars.js").read_text(encoding="utf-8")
 
             self.assertIn("## January 6, 2027", st_live)
-            self.assertIn("## December 23, 2026", st_live)
+            self.assertNotIn("## December 23, 2026", st_live)
             self.assertNotIn("## January 7, 2026", st_live)
             self.assertIn("## December 23, 2026", st_year)
             self.assertIn("## January 7, 2026", st_year)
@@ -280,9 +280,9 @@ January notes.
             self.assertIn("## January 2027", mt_live)
             self.assertIn("Hand-written January notes.", mt_live)
             self.assertNotIn("**Coming soon!**", mt_live)
-            self.assertIn("## December 2026", mt_live)
+            self.assertNotIn("## December 2026", mt_live)
             self.assertNotIn("## November 2026", mt_live)
-            self.assertIn("archived [here](/docs/dbt-versions/2026-release-notes)", mt_live)
+            self.assertNotIn("archived [here](/docs/dbt-versions/2026-release-notes)", mt_live)
             self.assertIn("## December 2026", mt_year)
             self.assertIn("## November 2026", mt_year)
             self.assertIn("## January 2026", mt_year)
@@ -343,7 +343,7 @@ January week.
             sidebar = (root / "website/sidebars.js").read_text(encoding="utf-8")
 
             self.assertIn("## January 6, 2027", st_live)
-            self.assertIn("## December 23, 2026", st_live)
+            self.assertNotIn("## December 23, 2026", st_live)
             self.assertNotIn("## January 7, 2026", st_live)
             self.assertTrue(
                 (root / "website/docs/docs/dbt-versions/2026-single-tenant-release-notes.md").exists()
