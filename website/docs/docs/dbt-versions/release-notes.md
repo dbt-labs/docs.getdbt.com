@@ -108,6 +108,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt platform {#dbt-platform-december-2026}
 - **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
+- **Behavior change:** The end-of-support date for multi-tenant legacy region URLs, such as `cloud.getdbt.com`, `emea.dbt.com`, and `au.dbt.com`, moved from February 3, 2027 to April 20, 2027. Update your integrations to use your account-specific access URL before then. Refer to [Migrating to account-specific access URLs](/docs/platform/about-platform/account-url-migration#migration-timeline).
 
 ## November 2026
 
