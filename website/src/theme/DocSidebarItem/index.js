@@ -16,10 +16,17 @@ import categoryVersionCheck from '../../utils/category-version-check';
 
 const WEEKLY_SINGLE_TENANT_PATH = '/docs/dbt-versions/dbt-platform-release-notes-gen';
 const SINGLE_TENANT_2025_PATH = '/docs/dbt-versions/2025-single-tenant-release-notes';
+const WEEKLY_SINGLE_TENANT_DOC_ID = 'docs/dbt-versions/dbt-platform-release-notes-gen';
 const SINGLE_TENANT_2025_DOC_ID = 'docs/dbt-versions/2025-single-tenant-release-notes';
 
 function isSingleTenantNotesPath(path) {
   return path === WEEKLY_SINGLE_TENANT_PATH || path === SINGLE_TENANT_2025_PATH;
+}
+
+function isSingleTenantNotesDocId(docId) {
+  return (
+    docId === WEEKLY_SINGLE_TENANT_DOC_ID || docId === SINGLE_TENANT_2025_DOC_ID
+  );
 }
 
 function isWeeklySingleTenantCategory(item) {
@@ -27,8 +34,7 @@ function isWeeklySingleTenantCategory(item) {
     item.type === 'category' &&
     Array.isArray(item.items) &&
     item.items.some(
-      (child) =>
-        child.type === 'link' && child.docId === SINGLE_TENANT_2025_DOC_ID,
+      (child) => child.type === 'link' && isSingleTenantNotesDocId(child.docId),
     )
   );
 }
@@ -36,8 +42,8 @@ function isWeeklySingleTenantCategory(item) {
 // Both single-tenant pages are unlisted. Docusaurus hides an unlisted child
 // unless that child is the current page, and it also drops the weekly
 // category href so the folder label is not clickable. When either
-// single-tenant page is open, keep the nest visible and restore the weekly
-// link so the folder label opens the current weekly notes.
+// single-tenant page is open, keep both nest items visible and restore the
+// weekly link so the folder label opens the current weekly notes.
 function showSingleTenantArchiveOnWeeklyPage(item, activePath) {
   if (!isWeeklySingleTenantCategory(item) || !activePath) {
     return item;
@@ -51,7 +57,7 @@ function showSingleTenantArchiveOnWeeklyPage(item, activePath) {
     href: item.href || WEEKLY_SINGLE_TENANT_PATH,
     linkUnlisted: false,
     items: item.items.map((child) =>
-      child.type === 'link' && child.docId === SINGLE_TENANT_2025_DOC_ID
+      child.type === 'link' && isSingleTenantNotesDocId(child.docId)
         ? {...child, unlisted: false}
         : child,
     ),

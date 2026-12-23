@@ -1130,6 +1130,7 @@ const sidebarSettings = {
             id: "docs/dbt-versions/dbt-platform-release-notes-gen",
           },
           items: [
+            "docs/dbt-versions/dbt-platform-release-notes-gen",
             "docs/dbt-versions/2025-single-tenant-release-notes",
           ],
         },
