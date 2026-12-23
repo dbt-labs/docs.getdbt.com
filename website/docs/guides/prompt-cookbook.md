@@ -418,3 +418,12 @@ Check out the following docs to learn more about how to use <Constant name="wiza
 
 </ConfettiTrigger>
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt Wizard - Accelerate Development"
+  path="courses/dbt-wizard"
+  body="Learn how dbt Wizard brings an AI coding agent to your dbt workflow."
+/>

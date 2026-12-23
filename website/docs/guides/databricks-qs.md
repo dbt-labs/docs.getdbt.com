@@ -443,3 +443,12 @@ Later, you can connect your business intelligence (BI) tools (like [dbt Charts](
 <Snippet path="quickstarts/schedule-a-job" />
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Databricks for Admins"
+  path="courses/dbt-cloud-and-databricks-for-admins"
+  body="Set up Databricks, dbt, and GitHub, and add new developers to dbt projects."
+/>

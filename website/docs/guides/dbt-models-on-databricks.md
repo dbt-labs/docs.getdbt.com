@@ -183,3 +183,12 @@ This builds on the content in [Set up your dbt project with Databricks](/guides/
 We welcome you to try these strategies on our example open source TPC-H implementation and to provide us with thoughts/feedback as you start to incorporate these features into production. Looking forward to your feedback on [#db-databricks-and-spark](https://getdbt.slack.com/archives/CNGCW8HKL) Slack channel!
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Databricks for Developers"
+  path="courses/dbt-cloud-and-databricks-for-developers"
+  body="Configure a Databricks connection in the dbt platform and run a model."
+/>

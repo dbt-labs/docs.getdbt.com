@@ -175,3 +175,12 @@ These are recommendations on how to evolve a <Constant name="semantic_layer" /> 
 
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Querying the Semantic Layer: Saved Queries and Exports"
+  path="courses/querying-the-semantic-layer-saved-queries-exports"
+  body="Query the dbt Semantic Layer in BI tools."
+/>

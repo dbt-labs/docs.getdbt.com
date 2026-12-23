@@ -11,3 +11,12 @@ recently_updated: true
 import MCPQSLocal from '/snippets/_mcp-qs-local.md';
 
 <MCPQSLocal />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt MCP Server – Connect AI"
+  path="courses/dbt-mcp-server"
+  body="Install and configure the dbt MCP server."
+/>

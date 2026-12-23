@@ -1,0 +1,13 @@
+.guideCourse {
+  text-align: center;
+}
+
+.lead {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.card {
+  max-width: 420px;
+  margin: 0 auto 2rem;
+}

@@ -120,3 +120,12 @@ Next, you’ll need somewhere to store and version control your code that allows
 Now that your project is configured, you can start transforming your Databricks data with dbt. To help you scale efficiently, we recommend you follow our best practices, starting with the [Unity Catalog best practices](/best-practices/dbt-unity-catalog-best-practices), then you can [Optimize dbt models on Databricks](/guides/optimize-dbt-models-on-databricks).
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Databricks for Admins"
+  path="courses/dbt-cloud-and-databricks-for-admins"
+  body="Set up Databricks, dbt, and GitHub, and add new developers to dbt projects."
+/>
