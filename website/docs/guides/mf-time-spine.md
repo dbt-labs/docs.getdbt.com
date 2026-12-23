@@ -1,6 +1,9 @@
 ---
 title: "Quickstart with MetricFlow time spine"
 id: "mf-time-spine"
+guide_group: 'semantic'
+guide_topics: ['Semantic Layer', 'Quickstart']
+guide_order: 2
 level: 'Intermediate'
 icon: 'guides'
 tags: ['Quickstart', 'Semantic Layer']

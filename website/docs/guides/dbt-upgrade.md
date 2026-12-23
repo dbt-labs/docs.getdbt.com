@@ -1,6 +1,9 @@
 ---
 title: "Upgrade to dbt v2 part 2: Making the move"
 id: "upgrade-to-v2"
+guide_group: 'migrate'
+guide_topics: ['dbt v2 upgrade']
+guide_order: 5
 # time_to_complete: '30 minutes' commenting out until we test
 level: 'Intermediate'
 icon: 'zap'

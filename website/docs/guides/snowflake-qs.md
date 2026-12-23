@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt and Snowflake"
 id: "snowflake"
+guide_group: 'start'
+guide_topics: ['Quickstart', 'Snowflake']
+guide_order: 1
 level: 'Beginner'
 icon: 'snowflake'
 tags: ['dbt platform','Quickstart','Snowflake']

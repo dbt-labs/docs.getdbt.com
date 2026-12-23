@@ -1,6 +1,9 @@
 ---
 title: "Refresh a Mode dashboard when a job completes"
 id: zapier-refresh-mode-report
+guide_group: 'deploy'
+guide_topics: ['Webhooks']
+guide_order: 9
 description: Use Zapier to trigger a Mode dashboard refresh when a dbt job completes.
 hoverSnippet: Learn how to use Zapier to trigger a Mode dashboard refresh when a dbt job completes.
 # time_to_complete: '30 minutes' commenting out until we test

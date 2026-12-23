@@ -1,6 +1,9 @@
 ---
 title: "Integrate with dbt Semantic Layer using best practices" 
 id: "sl-partner-integration-guide"
+guide_group: 'semantic'
+guide_topics: ['Semantic Layer']
+guide_order: 3
 description: Learn about partner integration guidelines, roadmap, and connectivity. 
 hoverSnippet: Learn how to integrate with the Semantic Layer using best practices
 # time_to_complete: '30 minutes' commenting out until we test
