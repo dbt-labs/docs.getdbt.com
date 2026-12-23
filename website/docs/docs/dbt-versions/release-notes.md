@@ -55,6 +55,7 @@ The full list lives in website/release-note-areas.json.
 
 ##### Wizard
 
+- **New:** When you connect Jira Cloud from **Settings**, <Constant name="wizard" />, or Studio chat, you now see a note that your Jira organization admin may need to allow the dbt sign-in URL. You can copy that URL with one click.
 - **New:** <Constant name="wizard" /> in <Constant name="dbt_platform" /> has a new **Bypass approvals** agent mode. In this mode, <Constant name="wizard" /> edits files, runs dbt and Git commands, and uses MCP tools automatically. Select it from the **Agent mode** button in the <Constant name="studio_ide" /> or the home tab. Refer to [Agent modes](/docs/dbt-ai/wizard-ide#agent-modes).
 - **New:** GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 are now available in the <Constant name="wizard" /> model picker. When you choose **Auto**, <Constant name="wizard" /> now uses GPT-6.2 Sol if it's available to your account. The models you see depend on your account's AI providers and the model families your admin turned on. Learn more about [choosing a model](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
 - **New:** **Debug with Wizard** now appears on every failed job run. Select it in **Run history** or **Run details** to open a pre-filled chat in the <Constant name="wizard" /> home tab, or choose **Debug with Wizard in Studio** from the **Run details** menu. Refer to [Debug job failures](/docs/platform/wizard-home#debug-job-failures).
@@ -68,21 +69,35 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** If you're an admin, the button in the <Constant name="wizard" /> panel now takes you to the <Constant name="wizard" /> usage page in **Account settings** when your trial hasn't started, your trial has expired, or you've reached your spend limit.
 - **Behavior change:** The <Constant name="wizard" /> [home tab](/docs/platform/wizard-home) no longer starts a <Constant name="studio_ide" /> development session for developers. Instead, each chat gets its own copy of your project, and <Constant name="wizard" /> edits files, runs dbt commands, and uses git there.
 
+#### Studio IDE {#studio-ide-december-2026}
+
+- **Fix:** Switching branches in <Constant name="studio_ide" /> no longer shows a file not found error when you have files open. <Constant name="studio_ide" /> now closes those open tabs when you switch branches.
+
 #### dbt State {#dbt-state-december-2026}
 
-- **Behavior change:** The [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config now defaults to `true` in dbt v2.
 - **Enhancement:** Decision details for each resource in the [**Explain** tab](/docs/deploy/dbt-state-interface#explain-tab) are now retained for 35 days instead of 7.
+- **Behavior change:** The [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config now defaults to `true` in dbt v2.
 - **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.9) to keep using dbt State.
 
 #### Catalog {#catalog-december-2026}
 
 - **Preview:** <Constant name="wizard" /> summarizes top matches above the full keyword search results in <Constant name="catalog" />. Use the **Continue asking about** topic buttons to follow up in <Constant name="wizard" /> with your search context. Refer to [Wizard summary](/docs/explore/explore-projects#wizard-summary).
 - **New:** [<Constant name="catalog" /> lineage](/docs/explore/explore-multiple-projects) now shows public models from projects you don't have access to. These models are view-only but you can still see how they connect to other models. The side panel displays the project name and how to request access.
+- **Enhancement:** Catalog now uses **Last built** instead of **Last run** for models, seeds, and snapshots. That date only changes when the resource is actually built. Tests and sources still show **Last run**.
+- **Enhancement:** In the All models, Model, and Seed tables in Catalog, the **Last executed** column is now called **Last built**.
+- **Fix:** Catalog now correctly identifies singular data tests. Filters for those tests used to return no results.
 - **Fix:** In <Constant name="catalog" /> lineage and the Discovery API, `package:this` now lists the resources in this environment's own dbt project. It used to return an error. If dbt can't tell the project name, the selector returns nothing. Autocomplete now offers `this` as the first suggestion when you type `package:`.
 
 #### Orchestration and run status {#orchestration-and-run-status-december-2026}
 
+- **New:** If a running job is waiting on another run, the run list now shows a **Waiting on run #N** badge with a link to that run. The badge usually appears within about 30 seconds and goes away when the job continues. You'll only see this on the v2 Nightly release track until v2.1 is the stable release.
 - **New:** The official <Constant name="dbt_platform" /> app for Slack job notifications is now listed in the [Slack Marketplace](https://slack.com/marketplace/A0ACDGHEN7K-dbt-platform). Review the app and its permissions and then connect your workspace to <Constant name="dbt_platform"/>. Refer to [dbt job notifications for Slack](/docs/deploy/slack-job-notifications).
+- **Fix:** If a run fails because the Git clone URL is missing, the run status and clone log now show the specific error from the Git provider.
+
+#### Semantic Layer {#semantic-layer-december-2026}
+
+- **Fix:** Date filters in the query builder now use a year-month-day format, such as 2026-12-23. This fixes BigQuery errors and dates that were one day off for people in timezones ahead of UTC.
+- **Fix:** The <Constant name="semantic_layer" /> now checks filter and name values before it runs a query. If a value isn't valid, you get an error instead of a broken query.
 
 #### APIs, Identity, and Administration {#apis-identity-and-administration-december-2026}
 
@@ -90,8 +105,15 @@ The full list lives in website/release-note-areas.json.
 - **New:** <Constant name="dbt_platform" /> emails the token owners seven days before a [personal access token (PAT)](/docs/dbt-apis/user-tokens) or [service token](/docs/dbt-apis/service-tokens) expires. When needed, dbt emails an account admin instead. Each recipient gets one email per account listing all their upcoming token expirations.
 - **New:** The [audit logs API](/docs/platform/manage-access/audit-log#using-the-api) now includes a `token_id`, so you can tell which service token performed an action.
 - **New:** Enterprise accounts can now [create](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Create%20Github%20Application), [list](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/List%20Github%20Applications), [retrieve](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Retrieve%20Github%20Application), [update](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Update%20Github%20Application), and [delete](https://docs.getdbt.com/dbt-cloud/api-v3?version=1#/operations/Delete%20Github%20Application) their own [GitHub App connection](/docs/platform/git/connect-github#custom-github-application) with the [Administrative API](/docs/dbt-apis/admin-api) v3 (`/api/v3/accounts/{account_id}/github-applications`).
+- **Fix:** When you download the audit log as a comma-separated values (CSV) file, you now get every matching event. Downloads used to stop after 100 events.
+- **Fix:** If GitHub blocks a sign-in (for example, because of an IP allow list), <Constant name="dbt_platform" /> now shows a readable error instead of a generic server error.
+- **Fix:** On the Update Project API, setting `connection_id` also updates the connection for every environment in that project, and for their profiles. If you leave the field out, or send `null`, those connections stay as they are.
 - **Fix:** A v2 or v3 API request with a body dbt can't read now returns HTTP 400 and points to each field that failed. It used to return a server error (HTTP 500). The response lists the field and the error, and it no longer repeats the values you sent.
 - **Fix:** If you create or rotate a personal access token (PAT), service token, or service principal credential and leave out a required expiry date, the API now tells you to provide one.
+
+#### Cost Insights {#cost-insights-december-2026}
+
+- **New:** Select **Month to date** in the Cost Insights time period menu to see costs from the start of the month through yesterday in UTC and compare them with your monthly bill.
 
 #### Integrations {#integrations-december-2026}
 - **New:** Developers on Enterprise and Enterprise+ plans can now sign in to Microsoft Fabric with their own Microsoft Entra account using OAuth, instead of a service principal or password. OAuth works in development environments on dbt v1. Refer to [Microsoft Entra ID OAuth](/docs/platform/connect-data-platform/connect-microsoft-fabric?version=1.12#microsoft-entra-id-oauth).
@@ -100,6 +122,8 @@ The full list lives in website/release-note-areas.json.
 
 - `dbt build` and `dbt run` now write the [dbt Information Schema](/docs/build/dbt-information-schema) by default. You no longer need to pass the `--generate-info-schema` flag for these commands.
 - **Enhancement:** You can use the `--limit` flag with [`dbt check`](/reference/commands/check#--limit-) to control how many violation rows are shown per check.
+- **Fix:** If a download fails briefly while dbt v2 is updating, dbt tries again and records why each attempt failed.
+- **Fix:** `state:modified` and `state:modified.macros` now select a model when the only change is the `default__` version of a macro that model uses through `adapter.dispatch`. Previously, that change did not select the model.
 - **Fix:** dbt v2 now reads BigQuery dataset location through the BigQuery API instead of `INFORMATION_SCHEMA`, so this lookup no longer counts against the `INFORMATION_SCHEMA` rate limit and can't trigger rate-limit errors.
 - **Fix:** Resolved several gaps in the [columns available for checks](/reference/info-schema#columns-available-for-checks).
   - The `exposures` view now includes `meta` and `config` columns. Previously these were always `NULL`, preventing checks from reading exposure `meta` or config values.
@@ -108,6 +132,8 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt platform {#dbt-platform-december-2026}
 - **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
+- **Fix:** The **Models built chart** on **Billing** → **Overview** now includes usage for the current month. It used to show no data for that month.
+- **Fix:** Clicking the description, or a documentation link in it, no longer turns the setting on or off. Previously, that click used to change System Cross-domain Identity Management (SCIM), dbt State card billing, and email notifications for models.
 
 ## November 2026
 
