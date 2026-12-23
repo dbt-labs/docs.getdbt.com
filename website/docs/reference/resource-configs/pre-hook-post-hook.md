@@ -192,6 +192,8 @@ If multiple instances of any hooks are defined, dbt will run each hook using the
 
 ### How hooks are rendered {#how-hooks-are-rendered}
 
+This section explains when dbt turns the Jinja in a hook into SQL, and why that decides where your `ref()`, macro, or variable needs to go.
+
 dbt reads the Jinja in a hook twice:
 
 1. **When dbt parses your project.** This happens before dbt builds anything. Think of it as a practice run where dbt works out which models depend on each other, and queries don't return results yet.
@@ -207,6 +209,8 @@ That gives you two rules:
 The following examples show how to apply these rules.
 
 #### Reference another model or source
+
+Use this pattern when a hook needs to read from or write to another model or source, like an audit table.
 
 **Do this:** Put `ref()` or `source()` inside the hook string.
 
@@ -240,6 +244,8 @@ Outside the quotes, <Constant name="dbtv2" /> still resolves the `ref()` to `aud
 
 #### Check the model's materialization
 
+Use this pattern when a hook should only run for some materializations, like analyzing a table but not a view.
+
 **Do this:** Check `config.get('materialized')`.
 
 ```sql
@@ -261,6 +267,8 @@ Outside the quotes, <Constant name="dbtv2" /> still resolves the `ref()` to `aud
 **Why:** `this.type` is empty (`None`) inside a hook, because dbt doesn't look up the relation type before running hooks. The check is never true, so the hook renders to an empty string, and dbt skips it.
 
 #### Call a macro
+
+Use this pattern when you want to keep hook logic in a macro, especially one that queries the database.
 
 **Do this:** Wrap the macro call in curly braces _and_ quotes.
 
@@ -318,6 +326,8 @@ If you leave out `{% if execute %}`, <Constant name="dbtv2" /> doesn't fail, but
 
 #### Set and use a variable
 
+Use this pattern when a hook needs a value, like a row count or a table name, that you set with `{% set %}`.
+
 **Do this:** Set the variable inside the hook string, in the same place you use it. If the value comes from a query, add `{% if execute %}`.
 
 ```sql
@@ -359,6 +369,8 @@ Joining the variable's value onto the hook string, as in `post_hook="insert into
 Once hook logic gets this long, it's usually easier to read as a macro, like the [macro example](#call-a-macro).
 
 #### Keep part of a hook in a variable
+
+Use this pattern when the same `ref()` or macro argument shows up in several hooks and you want to define it once.
 
 **Do this:** Store the Jinja as text, then join that text into the hook string.
 
