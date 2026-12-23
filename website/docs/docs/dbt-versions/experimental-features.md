@@ -9,7 +9,7 @@ availability: platform_login
 
 dbt Labs offers experimental preview features as part of the dbt [Product lifecycle](/docs/dbt-versions/product-lifecycles). 
 
-You can access experimental features in Preview that haven’t yet been released to <Constant name="dbt" />. You can toggle on or off all experimental features by clicking your account name in the bottom left, selecting **Your profile**, and finding the toggle under **User profile**. Experimental features:
+To access unreleased experimental features, toggle them on or off by clicking your account name in the bottom left, selecting **Your profile**, and finding the toggle under **User profile**. Experimental features:
 
 - May not be feature-complete or fully stable as we’re actively developing them.
 - Could be discontinued at any time.
