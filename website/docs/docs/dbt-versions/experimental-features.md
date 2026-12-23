@@ -24,6 +24,6 @@ To enable or disable experimental features:
 3. Click **Preview** to toggle the features on or off as shown in the following image.
    <Lightbox src="/img/docs/dbt-versions/experimental-feats.png" title="Experimental features" />
 
-## Terms and conditions { #beta-terms-and-conditions }
+## Terms and conditions {#beta-terms-and-conditions}
 
 By using or enabling features that aren't yet in general release, you agree to the [Terms and Conditions](/assets/beta-tc.pdf).
