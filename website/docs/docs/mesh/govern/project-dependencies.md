@@ -50,7 +50,7 @@ If your dbt project relies on models from another project, you can define that r
 3. (Optional) Define the specific models you expect from that upstream project to make the dependency explicit.
 4. Use [`ref()`](/reference/dbt-jinja-functions/ref) with the project name to reference upstream models in your SQL.
 5. Commit the changes and ensure the dependency is configured in <Constant name="dbt" />.
-6. <Constant name="dbt" /> resolves the dependency using public model metadata from the selected upstream environment and surfaces cross-project lineage in the lineage and DAG (Directed Acyclic Graph) views. Run upstream deployment jobs separately, or configure [job chaining](/docs/deploy/deploy-jobs#trigger-on-job-completion) if you need coordinated execution.
+6. <Constant name="dbt" /> resolves the dependency using public model metadata from the selected upstream environment and surfaces cross-project lineage in the lineage and DAG (Directed Acyclic Graph) views. Run upstream deployment jobs separately, or configure [job chaining](/docs/deploy/deploy-jobs#trigger-on-job-completion--) if you need coordinated execution.
 
 ### Example
 

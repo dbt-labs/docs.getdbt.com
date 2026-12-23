@@ -224,7 +224,7 @@ Additional dialect support is coming soon.
 
 `dbt lint` aims for high overlap with SQLFluff, but it doesn't guarantee rule-for-rule parity, and small differences will always exist. Layout and indentation rules, such as `LT02`, are one known area of difference.
 
-Because [linting in the <Constant name="studio_ide" />](/docs/platform/studio-ide/lint-format) still uses SQLFluff, <Constant name="studio_ide" /> **Lint file** and `dbt lint` can report different violations for the same project code. Similarly, CI jobs on a <Constant name="dbtv2" /> version invoke `dbt lint` instead of SQLFluff, so results from [CI jobs](/docs/deploy/continuous-integration#sql-linting) can differ from your SQLFluff results.
+Because [linting in the <Constant name="studio_ide" />](/docs/platform/studio-ide/lint-format) still uses SQLFluff, <Constant name="studio_ide" /> **Lint file** and `dbt lint` can report different violations for the same project code. Similarly, CI jobs on a <Constant name="dbtv2" /> version invoke `dbt lint` instead of SQLFluff, so results from [CI jobs](/docs/deploy/continuous-integration#sql-linting-) can differ from your SQLFluff results.
 
 If you need SQLFluff behavior, you can either lint in the <Constant name="studio_ide" />, which continues to run SQLFluff, or run SQLFluff locally using the standalone <Constant name="dbtv1" /> engine templater. Refer to [<Constant name="dbtv2" /> limitations](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#limitations) for more information.
 
@@ -251,7 +251,7 @@ flags:
 
 To promote one lint rule, list that rule by name as in the first example. Refer to [Warnings](/reference/global-configs/warnings).
 
-In a CI job, the **Linting** checkbox runs `dbt lint` and uses this project file. Select **Stop running on error** to fail the job when lint shows an error. To turn linting on, refer to [Set up CI jobs](/docs/deploy/ci-jobs#set-up-ci-jobs) and [SQL linting](/docs/deploy/continuous-integration#sql-linting).
+In a CI job, the **Linting** checkbox runs `dbt lint` and uses this project file. Select **Stop running on error** to fail the job when lint shows an error. To turn linting on, refer to [Set up CI jobs](/docs/deploy/ci-jobs#set-up-ci-jobs) and [SQL linting](/docs/deploy/continuous-integration#sql-linting-).
 
 ## Limitations
 
