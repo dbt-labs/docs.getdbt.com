@@ -70,6 +70,7 @@ The full list lives in website/release-note-areas.json.
 
 #### dbt State {#dbt-state-december-2026}
 
+- **Behavior change:** The [`ignore_external_modifications`](/reference/resource-configs/ignore-external-modifications) config now defaults to `true` in dbt v2.
 - **Enhancement:** Decision details for each resource in the [**Explain** tab](/docs/deploy/dbt-state-interface#explain-tab) are now retained for 35 days instead of 7.
 - **Behavior change:** The dbt State plugin now requires dbt v1.9 or later. If you're on dbt v1.7 or v1.8, [upgrade your dbt version](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.9) to keep using dbt State.
 
