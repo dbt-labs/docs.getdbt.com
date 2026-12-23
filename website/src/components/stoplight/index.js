@@ -12,9 +12,6 @@ const SPECS = {
   private: `${ADMIN_SPEC_BASE}private.yaml`,
   // Package Hub API. TEMPORARY: points at the api-docs-page branch of
   // dbt-labs/hub.getdbt.com (PR #4968) so the page can be previewed.
-  // Before merging this PR, change `api-docs-page` to `master` once #4968 is
-  // merged. After the Hub's vercel.json sends CORS headers for /api/*, switch
-  // to https://hub.getdbt.com/api/v1/openapi.yaml.
   hub: "https://raw.githubusercontent.com/dbt-labs/hub.getdbt.com/api-docs-page/source/api/v1/openapi.yaml",
 };
 
