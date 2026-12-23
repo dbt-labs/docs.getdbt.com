@@ -33,6 +33,7 @@ export default function Stoplight({ version }) {
         router="hash"
         basePath="/"
         hideSchemas
+        hideTryIt={version === "hub"}
       />
     </>
   );
