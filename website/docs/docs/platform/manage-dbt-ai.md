@@ -40,7 +40,7 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 ## Manage AI providers and access {#configure-ai-provider}
 
-Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
+Choose which AI providers and model families your account can use on the **AI settings** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
 
 The **AI model families** section has three settings:
 
@@ -48,12 +48,12 @@ The **AI model families** section has three settings:
 - **New model family availability**: Choose what happens when dbt adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
 - **Enabled model families**: Choose which models users can see and use in <Constant name="wizard" />. You turn models on or off by model family. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. This setting is available only with dbt-managed keys.
 
-<Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI providers page" />
+<Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI settings page" />
 
 ### Turn model families on or off {#manage-dbt-managed-providers}
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI providers** and under **Key management**, choose how keys are managed:
+2. Click **AI settings** and under **Key management**, choose how keys are managed:
    - **Managed by dbt**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
    - **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt and Your own keys" />
@@ -76,6 +76,17 @@ A few things to know:
 If a user signs in to [<Constant name="wizard" /> Desktop](/docs/dbt-ai/wizard-desktop) with their <Constant name="dbt_platform" /> account, <Constant name="wizard" /> Desktop uses the model families you set here for dbt-managed models. For example, if you turn on OpenAI and turn off open weight models, users can select OpenAI models in <Constant name="wizard" /> Desktop but no open weight models. Refer to [<Constant name="wizard" /> Desktop settings](/docs/dbt-ai/wizard-desktop-settings#ai-providers).
 
 These settings apply only to dbt-managed models. Users can still bring their own key and add their own providers in <Constant name="wizard" /> Desktop.
+
+## Manage third-party MCP connectors
+
+If your dbt account has access to third-party Model Context Protocol (MCP) connectors, you can manage which connectors users can set up and use in <Constant name="wizard" />.
+
+1. Open **Account settings** and select **AI settings**.
+2. Select **Edit**.
+3. Under **Third-party MCP connectors**, use **Allow third-party MCP** to control access across the account. When it is on, use the individual switches to choose which connectors to allow.
+4. Select **Save**. To discard your changes, select **Cancel**.
+
+Turning **Allow third-party MCP** off blocks all third-party connectors, including existing connections. Turning it back on restores your saved choices. Users still [authorize their own connections](/docs/dbt-ai/wizard-platform-mcp#connect-a-tool) for the connectors you allow.
 
 ## Manage spend
 
