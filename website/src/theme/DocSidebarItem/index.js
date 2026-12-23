@@ -15,22 +15,41 @@ import pageVersionCheck from '../../utils/page-version-check';
 import categoryVersionCheck from '../../utils/category-version-check';
 
 const WEEKLY_SINGLE_TENANT_PATH = '/docs/dbt-versions/dbt-platform-release-notes-gen';
+const SINGLE_TENANT_2025_PATH = '/docs/dbt-versions/2025-single-tenant-release-notes';
 const SINGLE_TENANT_2025_DOC_ID = 'docs/dbt-versions/2025-single-tenant-release-notes';
 
+function isSingleTenantNotesPath(path) {
+  return path === WEEKLY_SINGLE_TENANT_PATH || path === SINGLE_TENANT_2025_PATH;
+}
+
+function isWeeklySingleTenantCategory(item) {
+  return (
+    item.type === 'category' &&
+    Array.isArray(item.items) &&
+    item.items.some(
+      (child) =>
+        child.type === 'link' && child.docId === SINGLE_TENANT_2025_DOC_ID,
+    )
+  );
+}
+
 // Both single-tenant pages are unlisted. Docusaurus hides an unlisted child
-// unless that child is the current page, which also hides the nest. When the
-// weekly page is open, show the 2025 child so the nest is visible to someone
-// who already has the weekly link.
+// unless that child is the current page, and it also drops the weekly
+// category href so the folder label is not clickable. When either
+// single-tenant page is open, keep the nest visible and restore the weekly
+// link so the folder label opens the current weekly notes.
 function showSingleTenantArchiveOnWeeklyPage(item, activePath) {
-  if (item.type !== 'category' || !activePath) {
+  if (!isWeeklySingleTenantCategory(item) || !activePath) {
     return item;
   }
   const path = activePath.split('?')[0].replace(/\/$/, '');
-  if (path !== WEEKLY_SINGLE_TENANT_PATH) {
+  if (!isSingleTenantNotesPath(path)) {
     return item;
   }
   return {
     ...item,
+    href: item.href || WEEKLY_SINGLE_TENANT_PATH,
+    linkUnlisted: false,
     items: item.items.map((child) =>
       child.type === 'link' && child.docId === SINGLE_TENANT_2025_DOC_ID
         ? {...child, unlisted: false}
