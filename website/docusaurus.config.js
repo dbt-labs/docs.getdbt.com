@@ -9,10 +9,28 @@ import rehypeMdOnly from "./plugins/rehypeMdOnly.js";
 import llmsContentSelectors from "./plugins/llmsContentSelectors.js";
 import remarkBlogFootnoteLinks from "./plugins/remarkBlogFootnoteLinks.js";
 import remarkConstantsInCode from "./plugins/remarkConstantsInCode.js";
+import remarkSourceLines from "./plugins/reviewLayer/remarkSourceLines.js";
 const { themes } = require('prism-react-renderer')
 
 const { products, versions, versionedPages, versionedCategories } = require("./dbt-versions");
 require("dotenv").config();
+
+// Preview review layer: change highlights and review comments on pull request
+// previews. Off unless this is a Vercel preview build (or REVIEW_LAYER_LOCAL=1
+// locally), so none of it reaches production. See plugins/reviewLayer.
+const reviewLayer = require("./plugins/reviewLayer/setup").loadReviewLayer(__dirname);
+const reviewLayerRemarkPlugins = reviewLayer.enabled
+  ? [
+      [
+        remarkSourceLines,
+        {
+          repoRoot: reviewLayer.repoRoot,
+          changes: reviewLayer.changes,
+          lineOffsets: reviewLayer.lineOffsets,
+        },
+      ],
+    ]
+  : [];
 
 /* Set SITE_URL by environment */
 var SITE_URL = "https://docs.getdbt.com";
@@ -335,7 +353,7 @@ var siteSettings = {
           path: "docs",
           routeBasePath: "/",
           sidebarPath: require.resolve("./sidebars.js"),
-          remarkPlugins: [math, remarkConstantsInCode],
+          remarkPlugins: [math, remarkConstantsInCode, ...reviewLayerRemarkPlugins],
           rehypePlugins: [katex],
 
           editUrl:
@@ -377,6 +395,18 @@ var siteSettings = {
     path.resolve("plugins/buildRawMarkdownData"),
     path.resolve("plugins/buildFusionReleases"),
     path.resolve("plugins/buildPageBanners"),
+    ...(reviewLayer.enabled
+      ? [
+          [
+            path.resolve("plugins/reviewLayer"),
+            {
+              changes: reviewLayer.changes,
+              remarkPlugins: reviewLayerRemarkPlugins,
+              isLocal: process.env.REVIEW_LAYER_LOCAL === "1" && !process.env.VERCEL,
+            },
+          ],
+        ]
+      : []),
     [
       "vercel-analytics",
       {

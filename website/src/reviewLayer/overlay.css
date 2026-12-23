@@ -1,0 +1,359 @@
+/* Preview review layer. Loaded only on pull request preview builds. */
+
+:root {
+  --rl-new: #1a7f37;
+  --rl-new-bg: rgba(46, 160, 67, 0.13);
+  --rl-edited: #9a6700;
+  --rl-edited-bg: rgba(212, 167, 44, 0.18);
+  --rl-draft: #8250df;
+}
+
+/* ---- change highlights -------------------------------------------------- */
+
+html:not([data-rl-hide-changes]) [data-review-change] {
+  position: relative;
+  background-color: var(--rl-new-bg);
+  box-shadow: -4px 0 0 0 var(--rl-new);
+  border-radius: 2px;
+}
+html:not([data-rl-hide-changes]) [data-review-change="edited"] {
+  background-color: var(--rl-edited-bg);
+  box-shadow: -4px 0 0 0 var(--rl-edited);
+}
+html:not([data-rl-hide-changes]) [data-review-change]::after {
+  content: "New";
+  position: absolute;
+  top: -0.7em;
+  right: 0;
+  padding: 0 0.45em;
+  border-radius: 0.6em;
+  background: var(--rl-new);
+  color: #fff;
+  font: 600 10px/1.6 var(--ifm-font-family-base);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 1;
+}
+html:not([data-rl-hide-changes]) [data-review-change="edited"]::after {
+  content: "Edited";
+  background: var(--rl-edited);
+}
+
+/* Text inside list items is marked with a span. */
+html:not([data-rl-hide-changes]) span[data-review-change] {
+  box-shadow: none;
+  padding: 0.1em 0.15em;
+}
+html:not([data-rl-hide-changes]) span[data-review-change]::after {
+  position: static;
+  display: inline-block;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+
+/* Table rows can't hold a positioned tag, so tint the cells. */
+html:not([data-rl-hide-changes]) tr[data-review-change] {
+  box-shadow: none;
+}
+html:not([data-rl-hide-changes]) tr[data-review-change]::after {
+  content: none;
+}
+html:not([data-rl-hide-changes]) tr[data-review-change] > * {
+  background-color: var(--rl-new-bg);
+}
+html:not([data-rl-hide-changes]) tr[data-review-change="edited"] > * {
+  background-color: var(--rl-edited-bg);
+}
+html:not([data-rl-hide-changes]) tr[data-review-change] > :first-child {
+  box-shadow: inset 4px 0 0 0 var(--rl-new);
+}
+html:not([data-rl-hide-changes]) tr[data-review-change="edited"] > :first-child {
+  box-shadow: inset 4px 0 0 0 var(--rl-edited);
+}
+
+/* Wrappers around components keep the page layout as it was. */
+[data-review-wrap] {
+  display: contents;
+}
+/* Skipped when the component renders its own marked blocks (a snippet). */
+html:not([data-rl-hide-changes]) [data-review-wrap][data-review-change]:not(:has([data-src-file])) > * {
+  outline: 2px solid var(--rl-new);
+  outline-offset: 3px;
+}
+html:not([data-rl-hide-changes]) [data-review-wrap][data-review-change="edited"]:not(:has([data-src-file])) > * {
+  outline-color: var(--rl-edited);
+}
+
+.rl-has-draft {
+  text-decoration: underline wavy var(--rl-draft);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.rl-flash {
+  animation: rl-flash 1.2s ease-out;
+}
+@keyframes rl-flash {
+  from {
+    outline: 3px solid var(--rl-draft);
+    outline-offset: 4px;
+  }
+  to {
+    outline: 3px solid transparent;
+    outline-offset: 4px;
+  }
+}
+
+/* ---- overlay ------------------------------------------------------------ */
+
+.rl-root {
+  font: 14px/1.45 var(--ifm-font-family-base);
+  color: var(--ifm-font-color-base);
+}
+.rl-root button,
+.rl-root textarea {
+  font: inherit;
+}
+.rl-launcher {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 400;
+  padding: 8px 14px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  font-weight: 600;
+}
+.rl-launcher .rl-count {
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--rl-new);
+  color: #fff;
+  font-size: 12px;
+}
+.rl-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 64px;
+  z-index: 400;
+  width: min(400px, calc(100vw - 32px));
+  max-height: min(76vh, 720px);
+  overflow: auto;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.25);
+}
+.rl-panel[hidden],
+.rl-toolbar[hidden],
+.rl-composer[hidden],
+.rl-modal[hidden] {
+  display: none;
+}
+.rl-panel h2,
+.rl-modal h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+.rl-panel h3 {
+  margin: 16px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-700);
+}
+.rl-muted {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 13px;
+}
+.rl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rl-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.rl-btn:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+.rl-btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.rl-btn-primary {
+  border-color: #1f2328;
+  background: #1f2328;
+  color: #fff;
+}
+.rl-btn-primary:hover {
+  background: #32383f;
+}
+.rl-btn-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.rl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-list > li {
+  padding: 7px 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+.rl-list > li:first-child {
+  border-top: 0;
+}
+.rl-current {
+  font-weight: 700;
+}
+.rl-badge {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #fff;
+  background: var(--ifm-color-emphasis-600);
+}
+.rl-badge-new {
+  background: var(--rl-new);
+}
+.rl-badge-edited {
+  background: var(--rl-edited);
+}
+.rl-badge-removed {
+  background: #cf222e;
+}
+.rl-badge-suggest {
+  background: var(--rl-draft);
+}
+.rl-quote {
+  margin: 4px 0;
+  padding-left: 8px;
+  border-left: 3px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rl-code {
+  font: 12px/1.4 var(--ifm-font-family-monospace);
+  overflow-wrap: anywhere;
+}
+.rl-root textarea {
+  display: block;
+  width: 100%;
+  min-height: 70px;
+  margin: 6px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  resize: vertical;
+}
+.rl-notice {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ifm-color-emphasis-100);
+  font-size: 13px;
+}
+.rl-notice-error {
+  background: rgba(207, 34, 46, 0.12);
+}
+.rl-toolbar {
+  position: absolute;
+  z-index: 410;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #1f2328;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.rl-toolbar button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.rl-toolbar button:hover {
+  background: #444c56;
+}
+.rl-toolbar .rl-toolbar-note {
+  padding: 4px 8px;
+  color: #d0d7de;
+  font-size: 12px;
+  max-width: 260px;
+}
+.rl-composer {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 420;
+  width: min(440px, calc(100vw - 32px));
+  max-height: 80vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.3);
+}
+.rl-composer textarea.rl-source {
+  min-height: 110px;
+  font: 13px/1.45 var(--ifm-font-family-monospace);
+}
+.rl-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 430;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+.rl-modal-card {
+  width: min(820px, calc(100vw - 32px));
+  max-height: 86vh;
+  overflow: auto;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+}
+.rl-modal pre {
+  max-height: 52vh;
+  overflow: auto;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--ifm-color-emphasis-100);
+  color: inherit;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
