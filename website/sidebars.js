@@ -1135,6 +1135,7 @@ const sidebarSettings = {
           ],
         },
         "docs/dbt-versions/compatible-track-changelog",
+        "docs/dbt-versions/2026-release-notes",
         "docs/dbt-versions/2025-release-notes",
         "docs/dbt-versions/2024-release-notes",
         "docs/dbt-versions/2023-release-notes",
