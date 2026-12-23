@@ -13,9 +13,9 @@ You can use [<Constant name="wizard"/>](/docs/platform/wizard-home) to investiga
 
 The job scheduler is the backbone of running jobs in <Constant name="dbt" />, bringing power and simplicity to building data pipelines in both continuous integration and production contexts. The scheduler frees teams from having to build and maintain their own infrastructure, and ensures the timeliness and reliability of data transformations.
 
-The scheduler enables both cron-based and event-driven execution of dbt commands in the user’s data platform. Specifically, it handles:
+The scheduler enables both scheduled and event-driven execution of dbt commands in the user’s data platform. Specifically, it handles:
 
-- Cron-based execution of <Constant name="dbt" /> jobs that run on a predetermined cadence
+- Scheduled execution of <Constant name="dbt" /> jobs that run on a predetermined cadence
 - Event-driven execution of <Constant name="dbt" /> jobs that run based on the completion of another job ([trigger on job completion](/docs/deploy/deploy-jobs#trigger-on-job-completion--))
 - Event-driven execution of <Constant name="dbt" /> CI jobs triggered when a pull request is merged to the branch ([merge jobs](/docs/deploy/merge-jobs))
 - Event-driven execution of <Constant name="dbt" /> jobs triggered by API

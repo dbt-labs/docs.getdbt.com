@@ -14,13 +14,14 @@ You can use deploy jobs to build production data assets. Deploy jobs make it eas
 - Job run details, including run timing, [model timing data](/docs/deploy/run-visibility#model-timing-tab-), and [artifacts](/docs/deploy/artifacts)
 - Detailed run steps with logs and their run step statuses. For <Constant name="dbtv2"/> runs, you can also download OpenTelemetry logs from individual steps. Refer to [Downloading logs](/docs/deploy/run-visibility#access-logs).
 
-You can create a deploy job and configure it to run on [scheduled days and times](#schedule-days), enter a [custom cron schedule](#cron-schedule), or [trigger the job after another job completes](#trigger-on-job-completion).
+You can create a deploy job and configure it to run on [scheduled days and times](#schedule-days), enter a [custom cron schedule](#cron-schedule), or [trigger the job after another job completes](#trigger-on-job-completion). Custom cron schedules are available on Enterprise-tier plans.
 
 
 ## Prerequisites
 
 - You must have a [<Constant name="dbt" /> account](https://www.getdbt.com/signup/) and [Developer seat license](/docs/platform/manage-access/seats-and-users).
     - For the [Trigger on job completion](#trigger-on-job-completion) feature, your <Constant name="dbt" /> account must be on the [Starter or an Enterprise-tier](https://www.getdbt.com/pricing/) plan.
+    - For the [Cron schedule](#cron-schedule) option, your <Constant name="dbt" /> account must be on an [Enterprise-tier](https://www.getdbt.com/pricing/) plan, unless the account was created before custom cron schedules became an Enterprise-tier feature.
 - You must have a dbt project connected to a [data platform](/docs/platform/connect-data-platform/about-connections).
 - You must have [access permission](/docs/platform/manage-access/about-user-access) to view, create, modify, or run jobs.
 - You must set up a [deployment environment](/docs/deploy/deploy-environments). 
@@ -91,7 +92,9 @@ Under **Timing**, you can either use regular intervals for jobs that need to run
 
 - **Specific hours** &mdash; Use this option to set specific times when your job should run. You can enter a comma-separated list of hours (in UTC) when you want the job to run. For example, if you set it to `0,12,23,` the job will run at midnight, noon, and 11 PM UTC. Job runs will always be consistent between both hours and days, so if your job runs at 00:05, 12:05, and 23:05 UTC, it will run at these same hours each day. This option is useful if you want your jobs to run at specific times of day and don't need them to run more frequently than once a day.
 
-### Cron schedule
+### Cron schedule <Lifecycle status="managed,managed_plus" /> {#cron-schedule}
+
+Custom cron schedules are available on Enterprise-tier plans. Accounts created before custom cron schedules became an Enterprise-tier feature keep access on any plan. The other schedule options in [Schedule days](#schedule-days) are available on all plans.
 
 To fully customize the scheduling of your job, choose the **Cron schedule** option and use cron syntax. With this syntax, you can specify the minute, hour, day of the month, month, and day of the week, allowing you to set up complex schedules like running a job on the first Monday of each month.
 
