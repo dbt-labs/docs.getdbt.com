@@ -194,8 +194,8 @@ If multiple instances of any hooks are defined, dbt will run each hook using the
 
 dbt reads the Jinja in a hook twice:
 
-1. **When dbt parses your project.** This happens before dbt builds anything. It's a practice run: dbt works out which models depend on each other, and queries don't return results yet.
-2. **When the hook runs.** This time, dbt runs the SQL that the hook produces.
+1. **When dbt parses your project.** This happens before dbt builds anything. Think of it as a practice run where dbt works out which models depend on each other, and queries don't return results yet.
+2. **When the hook runs.** For this stage, dbt runs the SQL that the hook produces.
 
 Anything inside the hook's quotes waits for the second read. Anything outside the quotes is worked out during the practice run and doesn't change after that.
 
