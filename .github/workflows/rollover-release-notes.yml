@@ -12,8 +12,8 @@ on:
       - website/docs/docs/dbt-versions/release-notes.md
 
 concurrency:
-  group: rollover-release-notes-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: release-notes-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   rollover:
@@ -60,12 +60,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add \
+          for file in \
             website/docs/docs/dbt-versions/release-notes.md \
             website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md \
             website/docs/docs/dbt-versions/${YEAR}-release-notes.md \
             website/docs/docs/dbt-versions/${YEAR}-single-tenant-release-notes.md \
             website/sidebars.js
+          do
+            if [ -e "$file" ]; then
+              git add "$file"
+            fi
+          done
 
           if git diff --staged --quiet; then
             echo "No release notes rollover changes for ${YEAR}"
@@ -73,4 +78,5 @@ jobs:
           fi
 
           git commit -m "docs: move ${YEAR} release notes to a year page"
+          git pull --rebase origin "$HEAD_REF"
           git push origin "HEAD:${HEAD_REF}"

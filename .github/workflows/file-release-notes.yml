@@ -12,8 +12,8 @@ on:
       - website/docs/docs/dbt-versions/release-notes.md
 
 concurrency:
-  group: file-release-notes-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: release-notes-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   file:
@@ -24,6 +24,7 @@ jobs:
     env:
       MT_FILE: website/docs/docs/dbt-versions/release-notes.md
       SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
     steps:
       # The runner context isn't available in job-level env, so set the path here.
       - name: Set the report path
@@ -67,7 +68,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$MT_FILE"
           git commit -m "File release notes under their product area"
-          git push
+          git pull --rebase origin "$HEAD_REF"
+          git push origin "HEAD:${HEAD_REF}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Comment with what was filed
