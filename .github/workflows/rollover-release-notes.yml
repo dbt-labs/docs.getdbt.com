@@ -2,7 +2,11 @@ name: Rollover release notes to a year page
 
 # When a pull request adds the first January notes to a live release notes
 # page, move last year's notes onto a year page and add that page to the
-# left menu. The changes are committed to the same pull request.
+# left menu. The script takes the year from the newest heading on each live
+# page. The changes are committed to the same pull request.
+#
+# The commit uses GITHUB_TOKEN. Checks on that commit stay waiting until a
+# person with write access clicks Approve workflows to run.
 
 on:
   pull_request:
@@ -14,6 +18,7 @@ on:
 concurrency:
   group: release-notes-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   rollover:
@@ -42,20 +47,15 @@ jobs:
           python-version: '3.13'
 
       - name: Move last year's notes onto a year page
-        id: rollover
         run: |
-          YEAR=$(( $(date -u +%Y) - 1 ))
-          echo "year=$YEAR" >> "$GITHUB_OUTPUT"
           if [ "$SAME_REPO" = "true" ]; then
-            python3 .github/scripts/rollover_release_notes.py --apply --archive-year "$YEAR"
+            python3 .github/scripts/rollover_release_notes.py --apply
           else
-            python3 .github/scripts/rollover_release_notes.py --archive-year "$YEAR"
+            python3 .github/scripts/rollover_release_notes.py
           fi
 
       - name: Commit the year-page move to this pull request
         if: env.SAME_REPO == 'true'
-        env:
-          YEAR: ${{ steps.rollover.outputs.year }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,8 +63,8 @@ jobs:
           for file in \
             website/docs/docs/dbt-versions/release-notes.md \
             website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md \
-            website/docs/docs/dbt-versions/${YEAR}-release-notes.md \
-            website/docs/docs/dbt-versions/${YEAR}-single-tenant-release-notes.md \
+            website/docs/docs/dbt-versions/[0-9][0-9][0-9][0-9]-release-notes.md \
+            website/docs/docs/dbt-versions/[0-9][0-9][0-9][0-9]-single-tenant-release-notes.md \
             website/sidebars.js
           do
             if [ -e "$file" ]; then
@@ -73,10 +73,10 @@ jobs:
           done
 
           if git diff --staged --quiet; then
-            echo "No release notes rollover changes for ${YEAR}"
+            echo "No release notes rollover changes"
             exit 0
           fi
 
-          git commit -m "docs: move ${YEAR} release notes to a year page"
+          git commit -m "docs: move last year's release notes to a year page"
           git pull --rebase origin "$HEAD_REF"
           git push origin "HEAD:${HEAD_REF}"

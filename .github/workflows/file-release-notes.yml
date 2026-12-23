@@ -4,6 +4,9 @@ name: File release notes by area
 # platform release notes, move it under the matching product area heading and
 # comment with what was filed. Notes with no clear area are listed in the
 # comment for a person to place.
+#
+# The commit uses GITHUB_TOKEN. Checks on that commit stay waiting until a
+# person with write access clicks Approve workflows to run.
 
 on:
   pull_request:
@@ -14,6 +17,7 @@ on:
 concurrency:
   group: release-notes-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   file:

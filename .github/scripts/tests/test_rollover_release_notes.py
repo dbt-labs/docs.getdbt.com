@@ -436,6 +436,155 @@ November notes.
             self.assertIn("## December 2026", mt_live)
             self.assertNotIn("## November 2026", mt_live)
 
+    def test_unparsed_heading_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(
+                root,
+                mt_text="""---
+title: live
+---
+
+Intro.
+
+## January 2027
+
+January notes.
+
+## December 2026 {#dec}
+
+December notes.
+""",
+            )
+            result = run_main(
+                [
+                    "--repo-root",
+                    str(root),
+                    "--today",
+                    "2026-12-23",
+                    "--mt-only",
+                ]
+            )
+            self.assertEqual(result, 2)
+            mt_live = (
+                root / "website/docs/docs/dbt-versions/release-notes.md"
+            ).read_text(encoding="utf-8")
+            self.assertIn("## December 2026 {#dec}", mt_live)
+
+    def test_late_notes_merge_onto_existing_year_heading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(
+                root,
+                mt_text="""---
+title: live
+---
+
+Intro.
+
+## January 2027
+
+January notes.
+
+## December 2026
+
+December notes.
+
+- **Fix:** Late December bullet.
+""",
+            )
+            year_page = root / "website/docs/docs/dbt-versions/2026-release-notes.md"
+            year_page.write_text(
+                """---
+title: 2026
+---
+
+## December 2026
+
+December notes.
+""",
+                encoding="utf-8",
+            )
+            result = run_main(
+                [
+                    "--repo-root",
+                    str(root),
+                    "--today",
+                    "2027-02-01",
+                    "--mt-only",
+                    "--apply",
+                ]
+            )
+            self.assertEqual(result, 0)
+            mt_live = (
+                root / "website/docs/docs/dbt-versions/release-notes.md"
+            ).read_text(encoding="utf-8")
+            year_text = year_page.read_text(encoding="utf-8")
+            self.assertNotIn("## December 2026", mt_live)
+            self.assertIn("December notes.", year_text)
+            self.assertIn("- **Fix:** Late December bullet.", year_text)
+
+    def test_january_headings_in_december_move_the_previous_year(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(
+                root,
+                st_text="""---
+title: live
+---
+
+Intro.
+
+## January 6, 2027
+
+January week.
+
+## December 23, 2026
+
+December week.
+""",
+                mt_text="""---
+title: live
+---
+
+Intro.
+
+## January 2027
+
+January notes.
+
+## December 2026
+
+December notes.
+""",
+            )
+            result = run_main(
+                [
+                    "--repo-root",
+                    str(root),
+                    "--today",
+                    "2026-12-23",
+                    "--apply",
+                ]
+            )
+            self.assertEqual(result, 0)
+            st_live = (
+                root / "website/docs/docs/dbt-versions/dbt-platform-release-notes-gen.md"
+            ).read_text(encoding="utf-8")
+            mt_live = (
+                root / "website/docs/docs/dbt-versions/release-notes.md"
+            ).read_text(encoding="utf-8")
+            self.assertIn("## January 6, 2027", st_live)
+            self.assertNotIn("## December 23, 2026", st_live)
+            self.assertIn("## January 2027", mt_live)
+            self.assertNotIn("## December 2026", mt_live)
+            self.assertTrue(
+                (root / "website/docs/docs/dbt-versions/2026-single-tenant-release-notes.md").exists()
+            )
+            self.assertTrue(
+                (root / "website/docs/docs/dbt-versions/2026-release-notes.md").exists()
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
