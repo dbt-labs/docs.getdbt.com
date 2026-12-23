@@ -1505,6 +1505,7 @@ const sidebarSettings = {
           link: { type: "doc", id: "reference/resource-configs/dbt-state-configs" },
           items: [
             "reference/resource-configs/dbt-state-configs",
+            "reference/resource-configs/state-enabled",
             "reference/resource-configs/lag-tolerance",
             "reference/resource-configs/compare-unrendered-code",
             "reference/resource-configs/require-fresh-data-from",
