@@ -73,7 +73,7 @@ You can use hooks to provide database-specific functionality not available out-o
 
 You can also use a [macro](/docs/build/jinja-macros#macros) to bundle up hook logic. Check out some of the examples in the reference sections for [on-run-start and on-run-end hooks](/reference/project-configs/on-run-start-on-run-end) and [pre- and post-hooks](/reference/resource-configs/pre-hook-post-hook).
 
-Keep the macro call inside the quoted string, as in these examples, so it runs when the hook runs and not while dbt parses your project. To learn why this matters, and how to use `ref()`, variables, or `run_query()` in a hook, refer to [How hooks are rendered](/reference/resource-configs/pre-hook-post-hook#how-hooks-are-rendered).
+Keep the macro call inside the quoted string, as in these examples, so it runs when the hook runs and not while dbt parses your project. To learn why this matters, and how to use `ref()`, variables, or macros that call `run_query()` in a hook, refer to [How hooks are rendered](/reference/resource-configs/pre-hook-post-hook#how-hooks-are-rendered).
 
 <File name='models/<model_name>.sql'>
 

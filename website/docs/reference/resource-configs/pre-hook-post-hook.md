@@ -128,7 +128,7 @@ snapshots:
 ## Definition
 A SQL statement (or list of SQL statements) to be run before or after a model, seed, or snapshot is built.
 
-Pre and post-hooks can also call macros that return SQL statements. If your macro depends on values available only at execution time, such as using model configurations or `ref()` calls to other resources as inputs, you will need to [wrap your macro call in an extra set of curly braces](/best-practices/dont-nest-your-curlies#an-exception). For examples, refer to [How hooks are rendered](#how-hooks-are-rendered).
+Pre- and post-hooks can also call macros that return SQL statements. If your macro depends on values available only at execution time, such as using model configurations or `ref()` calls to other resources as inputs, you will need to [wrap your macro call in an extra set of curly braces](/best-practices/dont-nest-your-curlies#an-exception). For examples, refer to [How hooks are rendered](#how-hooks-are-rendered).
 
 ### Why would I use hooks?
 
@@ -197,7 +197,7 @@ dbt reads the Jinja in a hook twice:
 1. **When dbt parses your project.** This happens before dbt builds anything. Think of it as a practice run where dbt works out which models depend on each other, and queries don't return results yet.
 2. **When the hook runs.** For this stage, dbt runs the SQL that the hook produces.
 
-Anything inside the hook's quotes waits for the second read. Anything outside the quotes is worked out during the practice run and doesn't change after that.
+Anything inside the hook's quotes waits for the second read. Anything outside the quotes is worked out during the practice run, and the hook string that comes out of it is fixed from then on.
 
 That gives you two rules:
 
@@ -224,11 +224,11 @@ The following examples show how to apply these rules.
 ) }}
 ```
 
-**Why:** Inside the quotes, dbt looks up `audit_log` when the hook runs. dbt also records `audit_log` as a dependency, so it's built before this model.
+**Why:** dbt records `audit_log` as a dependency either way, so it's built before this model. The difference is which table ends up in the SQL. Inside the quotes, dbt looks up `audit_log` when the hook runs, so the SQL points to the right table.
 
 <VersionBlock lastVersion="1.99">
 
-Outside the quotes, the `ref()` resolves during parsing and points to the current model, not to `audit_log`.
+Outside the quotes, the `ref()` resolves during parsing and points to the current model, not to `audit_log`. The hook runs against the wrong table.
 
 </VersionBlock>
 
@@ -344,7 +344,17 @@ If you leave out `{% if execute %}`, <Constant name="dbtv2" /> doesn't fail, but
 
 **Why:** The hook string can't see variables you set outside it. When the hook runs, `audit_table` is empty, which leaves a gap in your SQL without warning. In this example, the hook then fails with a SQL syntax error.
 
-Joining the variable's value onto the hook string, as in `post_hook="insert into " ~ audit_table ~ " ..."`, doesn't fix this. dbt worked out the value during the practice run, the same as [a `ref()` outside the quotes](#reference-another-model-or-source).
+<VersionBlock lastVersion="1.99">
+
+Joining the variable's value onto the hook string, as in `post_hook="insert into " ~ audit_table ~ " ..."`, doesn't fix this. dbt worked out the value during the practice run, the same as [a `ref()` outside the quotes](#reference-another-model-or-source), so the hook points to the current model instead of `audit_log`.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0">
+
+Joining the variable's value onto the hook string, as in `post_hook="insert into " ~ audit_table ~ " ..."`, works on <Constant name="dbtv2" />, because it resolves the `ref()` to `audit_log`. It fails on <Constant name="dbtv1" />, so keep the variable inside the quotes if the same project needs to run on both.
+
+</VersionBlock>
 
 Once hook logic gets this long, it's usually easier to read as a macro, like the [macro example](#call-a-macro).
 
