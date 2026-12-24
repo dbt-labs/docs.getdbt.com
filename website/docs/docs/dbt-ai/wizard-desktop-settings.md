@@ -108,7 +108,8 @@ Every MCP server <Constant name="wizard" /> can use, with its status. Select **C
 | Jira | Issues, requirements, and project context | Browser sign-in to Atlassian |
 | GitHub | Repositories, issues, and pull requests | Reuses your connection from [Version control](#version-control) |
 | Notion | Notes and team knowledge | Browser sign-in to Notion |
-| Slack, Google Drive | Conversations and documents | Coming later |
+
+Support for additional integrations are coming soon.
 
 </SimpleTable>
 
