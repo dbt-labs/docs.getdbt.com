@@ -13,9 +13,8 @@ dbt Copilot is available for inline assistance in <Constant name="studio_ide" />
 **To configure a provider:**
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Under **Settings**, click **Copilot**.
-3. Under **AI providers**, click **Edit** to configure the AI integration.
-4. Select your **Key management** option from the dropdown, then follow the steps for your provider below.
+2. Click **AI settings**.
+3. Select your **Key management** option from the dropdown, then follow the steps for your provider below.
 
 <Tabs queryString="copilot-ai-integration">
 
