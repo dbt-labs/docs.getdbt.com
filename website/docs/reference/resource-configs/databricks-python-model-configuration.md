@@ -14,8 +14,6 @@ The Databricks adapter supports Python models. Databricks uses PySpark as the pr
 
 ## Python submission methods
 
-<VersionBlock firstVersion="1.9">
-
 In dbt-databricks v1.9 (try it now in [the <Constant name="dbt" /> **v1 Latest** release track](/docs/dbt-versions/dbt-release-tracks)), you can use these four options for `submission_method`: 
 
 * `all_purpose_cluster`: Executes the python model either directly using the [command api](https://docs.databricks.com/api/command-execution/v2/execute) or by uploading a notebook and [creating a one-off job run](https://docs.databricks.com/api/jobs/v2/submit-run)
@@ -120,8 +118,6 @@ models:
 ```
 
 </File>
-
-</VersionBlock>
 
 ## `all_purpose_cluster` (default)
 

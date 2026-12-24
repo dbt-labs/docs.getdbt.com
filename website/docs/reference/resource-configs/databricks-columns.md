@@ -10,8 +10,6 @@ tags: ['Databricks', 'dbt v2', 'dbt v1']
 
 ## Column tags and masks
 
-<VersionBlock firstVersion="1.10">
-
 When materializing models of various types, you may include several optional column-level configs that are specific to the dbt-databricks plugin, in addition to the standard [column configs](/reference/resource-properties/columns). Support for column tags and column masks were added in dbt-databricks v1.10.4.
 
 | Option    | Description   | Required?| Model support | Materialization support | Example  |
@@ -50,8 +48,6 @@ models:
 ```
 
 </File>
-
-</VersionBlock>
 
 <span id="databricks_tags"></span>
 

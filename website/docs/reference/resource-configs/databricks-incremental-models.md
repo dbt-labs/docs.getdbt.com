@@ -6,8 +6,6 @@ sidebar_label: "Incremental models"
 tags: ['Databricks', 'dbt v2', 'dbt v1']
 ---
 
-<VersionBlock firstVersion="1.9">
-
 <span id="incremental-models"></span>
 
 <VersionBlock firstVersion="1.11">
@@ -698,5 +696,3 @@ insert into analytics.replace_where_incremental
 
 </TabItem>
 </Tabs>
-
-</VersionBlock>
