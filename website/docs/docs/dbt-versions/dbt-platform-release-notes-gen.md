@@ -302,7 +302,7 @@ Release notes are grouped by date for single-tenant environments.
 
 - **BigQuery incremental models**: BigQuery [incremental models](/docs/build/incremental-models) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
 
-- **BigQuery cluster_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-configs#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+- **BigQuery cluster_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-partitioning-and-clustering#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 
 - **BigQuery Iceberg tables**: BigQuery Iceberg tables that use a [lakehouse catalog](/docs/build/iceberg/adapters/bigquery-iceberg-support#lakehouse-runtime-catalog-lrc) no longer fail to build.
 
