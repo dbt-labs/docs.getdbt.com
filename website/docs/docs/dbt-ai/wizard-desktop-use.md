@@ -222,9 +222,11 @@ For any other server, such as your orchestrator or BI tool:
 
 Custom connectors get the same row controls as the built-in integrations: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
 
-### Prefer the CLI?
+:::info Connect via the CLI
 
 Connectors share config with the <Constant name="wizard" /> CLI. Servers you add with `wizard mcp add` show up on the Connectors page, and servers you connect in Desktop work in the CLI too. Refer to [Use MCP servers](/docs/dbt-ai/wizard-mcp) for server types, config keys, and the CLI commands.
+
+:::
 
 ## Chats and worktrees
 
