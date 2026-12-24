@@ -198,12 +198,12 @@ MCP servers give <Constant name="wizard" /> tools and context from outside your 
 
 ### Connect Jira, GitHub, or Notion
 
-These integrations come with the server URL filled in, so you only sign in:
-
 1. Open **Settings** (<kbd>⌘</kbd> + <kbd>,</kbd>) and select **Connectors**.
-2. Find the integration and select **Connect**.
-3. For Jira or Notion, select **Sign in**. Finish signing in in your browser and review the permissions on the provider's consent page. <Constant name="wizard" /> adds the connector after you sign in.
-4. For GitHub, select **Connect**. It reuses the GitHub connection from [Version control](/docs/dbt-ai/wizard-desktop-settings#version-control), so there's no separate sign-in.
+2. Find the integration and select **Connect**. A dialog opens with the name and server URL already filled in.
+3. Leave the optional OAuth fields blank unless your admin gave you a client ID or scopes. There's an **Open setup guide** link in the dialog if you need the provider's details.
+4. Select **Sign in**, finish signing in in your browser, and review the permissions on the provider's consent page. <Constant name="wizard" /> adds the connector after you sign in.
+
+GitHub skips the sign-in. It reuses the GitHub connection from [Version control](/docs/dbt-ai/wizard-desktop-settings#version-control).
 
 The row then shows **Enabled in chats** and **Signed in**. Chats reload their MCP servers to pick up the change. Slack and Google Drive are listed as **Coming later**, with more integrations on the way.
 
@@ -216,19 +216,9 @@ Fivetran has its own section on the Connectors page. Turn on **Use Fivetran tool
 For any other server, such as your orchestrator or BI tool:
 
 1. In **Settings** &rarr; **Connectors**, select **Add custom connector**.
-2. Enter a **Name** using letters, numbers, hyphens, or underscores.
-3. Choose a **Server type** and fill in its fields:
-
-    <SimpleTable>
-
-    | Server type | Fields |
-    |---|---|
-    | Remote URL | **Server URL**, plus **Authentication**: **Browser sign-in (OAuth)** or **Bearer token environment variable**. For OAuth, the client ID, scopes, and resource are optional. For a bearer token, enter the name of an environment variable you set before launching <Constant name="wizard" />. Only the variable name is saved |
-    | Local command | **Command**, plus optional **Arguments** and **Environment variables**, one per line. Environment variables are stored in your local <Constant name="wizard" /> config |
-
-    </SimpleTable>
-
-4. Select **Sign in** for an OAuth server, or **Connect** for anything else.
+2. Give it a **Name** and choose a **Server type**: **Remote URL** for a hosted server, or **Local command** for one that runs on your machine.
+3. Fill in the fields for that type. A remote server needs its **Server URL** and how to authenticate, either browser sign-in (OAuth) or a bearer token from an environment variable. A local server needs the **Command** to start it, plus any arguments and environment variables. The dialog explains each field, and the optional OAuth fields can usually stay blank.
+4. Select **Sign in** for an OAuth server and finish in your browser, or **Connect** for anything else.
 
 Custom connectors get the same row controls as the built-in integrations: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
 
