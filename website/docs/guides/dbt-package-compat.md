@@ -181,3 +181,12 @@ Users can identify your package as <Constant name="dbtv2"/>-compatible by checki
 <Constant name="dbtv2"/>-compatible packages also display a badge in the dbt package hub. This is automatically determined based on your package’s metadata and version requirements.
 
 </Expandable>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Upgrading to dbt v2"
+  path="courses/upgrading-to-dbt-v2"
+  body="Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade."
+/>

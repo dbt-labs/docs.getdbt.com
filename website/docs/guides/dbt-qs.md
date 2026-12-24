@@ -238,3 +238,12 @@ import AboutFusion from '/snippets/_about-v2.md';
 <AboutFusion hideQuickstartLink/>
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Learning path"
+  title="dbt Fundamentals"
+  path="learning-paths/dbt-fundamentals"
+  body="Learn how to build, test, document, and deploy a dbt project."
+/>

@@ -399,3 +399,12 @@ Sources make it possible to name and describe the data loaded into your warehous
 
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and BigQuery for Admins"
+  path="courses/dbt-cloud-and-bigquery-for-admins"
+  body="Set up BigQuery, dbt, and GitHub, and add new developers to dbt projects."
+/>

@@ -695,3 +695,12 @@ Congratulations 🎉! You've just deployed your first dbt project!
 
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Learning path"
+  title="dbt Fundamentals"
+  path="learning-paths/dbt-fundamentals"
+  body="Learn how to build, test, document, and deploy a dbt project."
+/>
