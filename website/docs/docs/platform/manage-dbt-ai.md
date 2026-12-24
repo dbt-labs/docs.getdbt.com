@@ -86,7 +86,11 @@ If your dbt account has access to third-party Model Context Protocol (MCP) conne
 3. Under **Third-party MCP connectors**, use **Allow third-party MCP** to control access across the account. When it is on, use the individual switches to choose which connectors to allow.
 4. Select **Save**. To discard your changes, select **Cancel**.
 
-Turning **Allow third-party MCP** off blocks all third-party connectors, including existing connections. Turning it back on restores your saved choices. Users still [authorize their own connections](/docs/dbt-ai/wizard-platform-mcp#connect-a-tool) for the connectors you allow.
+:::caution
+Turning **Allow third-party MCP** off blocks all third-party connectors, including connections users have already set up. Turning it back on restores your saved choices.
+:::
+
+Users still [authorize their own connections](/docs/dbt-ai/wizard-platform-mcp#connect-a-tool) for the connectors you allow.
 
 ## Manage spend
 

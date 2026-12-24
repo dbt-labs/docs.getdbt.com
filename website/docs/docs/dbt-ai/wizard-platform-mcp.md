@@ -13,12 +13,39 @@ availability: platform_usage
 
 <IntroText>Use Model Context Protocol (MCP) connectors to bring context from Notion, Omni, Jira Cloud, and Fivetran into your <Constant name="wizard" /> conversations.</IntroText>
 
+A connector is a ready-made MCP server connection that <Constant name="wizard" /> manages for you. <Constant name="wizard" /> already understands your dbt project, metadata, and documentation without one. Refer to [Available MCP tools](/docs/dbt-ai/mcp-available-tools?version=2.0) for what's built in.
+
 ## Before you connect
 
 - Your dbt account needs access to <Constant name="wizard" /> and the connector you want to use. If a connector is disabled, ask your [dbt account admin](/docs/platform/manage-dbt-ai#manage-third-party-mcp-connectors). If your account doesn't have access to connectors yet, contact your Fivetran account representative.
 - Each user authorizes their own connection by signing in to the third-party service. <Constant name="wizard" /> uses the access you grant within your permissions in that service.
-- If you're connecting Jira Cloud, check whether your Atlassian organization needs to [allow the dbt callback URL](#allow-the-jira-callback-url).
-- If you're connecting Fivetran, a Fivetran account admin must [enable the MCP server](#enable-the-fivetran-mcp-server).
+
+## Connector-specific setup
+
+Notion and Omni need no extra setup. Jira Cloud and Fivetran each need an admin step before you can connect.
+
+### Allow the Jira callback URL
+
+Your Atlassian organization admin may need to allow the dbt callback URL before you can connect Jira Cloud.
+
+To get the URL:
+
+1. Open the **Connect Jira** dialog. If it shows the callback URL, select **Copy**.
+2. If Atlassian blocks authorization instead, copy the URL from the error message.
+3. Send the exact URL to your Atlassian organization admin.
+
+Your Atlassian organization admin then:
+
+1. Opens **Atlassian Administration** and selects the organization.
+2. Goes to **Connectors** > **Atlassian MCP server** > **Add domain** and adds the URL.
+
+Try connecting again after the admin adds the URL. Refer to [Atlassian MCP server settings](https://support.atlassian.com/security-and-access-policies/docs/control-atlassian-mcp-server-settings/) for details.
+
+### Enable the Fivetran MCP server
+
+A Fivetran account admin enables the MCP server in the Fivetran dashboard under **Account Settings** > **General** > **Account Settings** and chooses a scope for the account. The scope and your Fivetran role determine which actions <Constant name="wizard" /> can take. Refer to [Manage the Fivetran MCP server](https://fivetran.com/docs/mcp-server/manage-mcp-server) for details.
+
+Once the admin enables it, you can connect from **AI integrations** in dbt.
 
 ## Connect a tool
 
@@ -27,19 +54,11 @@ availability: platform_usage
 3. Review what <Constant name="wizard" /> can do with the connection, then select **Connect** in the dialog.
 4. Sign in to the service, choose the workspace or site when prompted, and approve access. When you return to dbt, the integration shows the connection status.
 
-### Allow the Jira callback URL
+## Use a connection in <Constant name="wizard" />
 
-Your Atlassian organization admin may need to allow the dbt callback URL before you can connect Jira Cloud. If the **Connect Jira** dialog shows the callback URL, use **Copy** to get it. If Atlassian blocks authorization, you can also get the URL from the error message. Send the exact URL to your Atlassian organization admin.
+The connector dialog describes the actions a service supports, including actions that can change data. When <Constant name="wizard" /> asks for approval, review the proposed action before continuing.
 
-In **Atlassian Administration**, the organization admin selects the organization and adds the URL under **Connectors** > **Atlassian MCP server** > **Add domain**. Try connecting again after the admin adds the URL. [Atlassian MCP server settings](https://support.atlassian.com/security-and-access-policies/docs/control-atlassian-mcp-server-settings/)
-
-### Enable the Fivetran MCP server
-
-A Fivetran account admin enables the MCP server in the Fivetran dashboard under **Account Settings** > **General** > **Account Settings** and chooses a scope for the account. Then you can connect from **AI integrations** in dbt. The scope and your Fivetran role determine which actions <Constant name="wizard" /> can take. [Manage the Fivetran MCP server](https://fivetran.com/docs/mcp-server/manage-mcp-server)
-
-## Use a connection in Wizard
-
-Name the service and the resource you want <Constant name="wizard" /> to use.
+In your prompt, name the service and the resource you want <Constant name="wizard" /> to use:
 
 | Connector | Example prompt |
 | --- | --- |
@@ -48,19 +67,15 @@ Name the service and the resource you want <Constant name="wizard" /> to use.
 | Jira Cloud | Read Jira issue `DATA-123` and explain which dbt models the reported change might affect. |
 | Fivetran | Which Fivetran connections failed their last sync? |
 
-The connector dialog describes the actions a service supports, including actions that can change data. When <Constant name="wizard" /> asks for approval, review the proposed action before continuing.
-
-## Reconnect or disconnect a tool
+## Manage connections
 
 In **Your profile** > **AI integrations**, select **Manage** for a connected service. Select **Reconnect** to sign in again or **Disconnect** to remove the connection from dbt.
 
-To revoke the Omni token after disconnecting, open your Omni profile menu and go to **Manage account** > **MCP tokens**. Revoke the token for dbt Platform. If you can't revoke it, ask your Omni admin.
+To revoke the Omni token after disconnecting, open your Omni profile menu and go to **Manage account** > **MCP tokens**. Revoke the token for <Constant name="dbt_platform" />. If you can't revoke it, ask your Omni admin.
 
-## Built-in tools and custom MCP servers
+## Custom MCP servers
 
-<Constant name="wizard" /> can use dbt project context, metadata, and documentation without a third-party connection. [Available MCP tools](/docs/dbt-ai/mcp-available-tools?version=2.0)
-
-For workflows that need a custom MCP server, use the [<Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-mcp).
+Custom MCP servers aren't supported in <Constant name="dbt_platform" />. For workflows that need one, use the [<Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-mcp).
 
 ## Related docs
 
