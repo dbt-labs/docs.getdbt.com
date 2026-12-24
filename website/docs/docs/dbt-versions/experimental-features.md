@@ -7,9 +7,9 @@ pagination_next: null
 availability: platform_login
 ---
 
-dbt Labs often tests experimental features before deciding to continue on the [Product lifecycle](/docs/dbt-versions/product-lifecycles).
+dbt Labs offers experimental preview features as part of the dbt [Product lifecycle](/docs/dbt-versions/product-lifecycles). 
 
-You can access experimental features to preview beta features that haven’t yet been released to <Constant name="dbt" />. You can toggle on or off all experimental features by clicking your account name in the bottom left, selecting **Your profile**, and finding the toggle under **User profile**. Experimental features:
+To access unreleased experimental features, toggle them on or off by clicking your account name in the bottom left, selecting **Your profile**, and finding the toggle under **User profile**. Experimental features:
 
 - May not be feature-complete or fully stable as we’re actively developing them.
 - Could be discontinued at any time.
@@ -21,9 +21,9 @@ To enable or disable experimental features:
 
 1. Click your account name in the bottom left and select **Your profile**.
 2. Under **User profile**, find **Experimental features**.
-3. Click **Beta** to toggle the features on or off as shown in the following image.
+3. Click **Preview** to toggle the features on or off as shown in the following image.
    <Lightbox src="/img/docs/dbt-versions/experimental-feats.png" title="Experimental features" />
 
-## Beta terms and conditions
+## Terms and conditions {#beta-terms-and-conditions}
 
-By using or enabling features that are not yet in general release ("Beta Features"), you agree to the [Beta Features Terms and Conditions](/assets/beta-tc.pdf).
+By using or enabling features that aren't yet in general release, you agree to the [Terms and Conditions](/assets/beta-tc.pdf).
