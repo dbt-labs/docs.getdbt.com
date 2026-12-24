@@ -140,7 +140,7 @@ Here are some resources for each warehouse:
 
 #### Databricks
 
-- [dbt developer docs: Databricks materialized views and streaming tables](/reference/resource-configs/databricks-configs#materialized-views-and-streaming-tables)
+- [dbt developer docs: Databricks materialized views and streaming tables](/reference/resource-configs/databricks-materialized-views)
 - [Databricks docs: Materialized views](https://docs.databricks.com/en/views/materialized.html)
 
 #### Postgres
