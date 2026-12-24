@@ -302,7 +302,7 @@ Release notes are grouped by date for single-tenant environments.
 
 - **BigQuery incremental models**: BigQuery [incremental models](/docs/build/incremental-models) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
 
-- **BigQuery cluster_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-configs#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+- **BigQuery cluster_by quoting and case**: BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-partitioning-and-clustering#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 
 - **BigQuery Iceberg tables**: BigQuery Iceberg tables that use a [lakehouse catalog](/docs/build/iceberg/adapters/bigquery-iceberg-support#lakehouse-runtime-catalog-lrc) no longer fail to build.
 
@@ -310,11 +310,11 @@ Release notes are grouped by date for single-tenant environments.
 
 - **BigQuery source freshness checks**: BigQuery [source freshness](/docs/deploy/source-freshness) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
 
-- **Databricks column tag updates**: Updating [column tags](/reference/resource-configs/databricks-configs#configuring-columns) on Databricks now changes only the tags you edited.
+- **Databricks column tag updates**: Updating [column tags](/reference/resource-configs/databricks-columns) on Databricks now changes only the tags you edited.
 
 - **Databricks views on an Iceberg catalog**: Databricks views and metric views under an Iceberg catalog no longer fail with a materialization error when catalogs v2 is enabled.
 
-- **Databricks metric view comments**: A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-configs#metric-views) comment no longer cuts off the model.
+- **Databricks metric view comments**: A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-metric-views) comment no longer cuts off the model.
 
 - **Databricks `WITH RECURSIVE` syntax**: Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 

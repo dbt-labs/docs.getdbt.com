@@ -13,9 +13,8 @@ name: string
 </File>
 
 ## Definition
-**Required configuration**
 
-The name of a dbt project. Must be letters, digits and underscores only, and cannot start with a digit.
+`name` is a required configuration, which sets the name of your dbt project. Use only letters, digits, and underscores, and don't start the name with a digit.
 
 ## Recommendation
 Often an organization has one dbt project, so it is sensible to name a project with your organization's name, in `snake_case`. For example:

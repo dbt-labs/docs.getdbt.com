@@ -2,6 +2,7 @@
 datatype: string
 description: "Read this guide to understand the profile configuration in dbt."
 ---
+
 <File name='dbt_project.yml'>
 
 ```yml
@@ -11,7 +12,9 @@ profile: string
 </File>
 
 ## Definition
-The profile your dbt project should use to connect to your <Term id="data-warehouse" />.
+
+`profile` names the profile your dbt project uses to connect to your <Term id="data-warehouse" />. Use this in local development so dbt knows which connection settings to load.
+
 * If you are developing in <Constant name="dbt" />: This configuration is not applicable
 * If you are developing locally: This configuration is required, unless a command-line option like [`--profile`](/docs/local/profiles.yml#overriding-profiles-and-targets) is supplied. The `--profile` flag overrides the profile set in `dbt_project.yml`.
 

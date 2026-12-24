@@ -57,7 +57,7 @@ To measure your improvements, make sure you have control measurements for compar
 
 <TabItem value="self-hosted" label="Self-hosted">
 
-Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](/reference/resource-configs/bigquery-configs#applying-labels-to-jobs), Snowflake's [query_tag](/reference/resource-configs/snowflake-query-tags?version=2), and Databricks' [automatically attached tags](/reference/resource-configs/databricks-configs#default-query-tags).
+Self-hosted users can get cost information from their warehouse by tagging all dbt activity. Each adapter has different ways of tracking use, such as BigQuery's [job labels](/reference/resource-configs/bigquery-labels-and-tags#applying-labels-to-jobs), Snowflake's [query_tag](/reference/resource-configs/snowflake-query-tags?version=2), and Databricks' [automatically attached tags](/reference/resource-configs/databricks-query-tags#default-query-tags).
 
 To precisely track which models were reused or rebuilt, check `run_results.json`.
 

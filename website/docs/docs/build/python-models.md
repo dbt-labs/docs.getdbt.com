@@ -187,8 +187,8 @@ There's a limit to how complex you can get with the `dbt.config()` method. It ac
 
 Platform-specific parameters are documented on each adapter's page:
 
-- [BigQuery](/reference/resource-configs/bigquery-configs#additional-parameters)
-- [Databricks](/reference/resource-configs/databricks-configs#python-submission-methods)
+- [BigQuery](/reference/resource-configs/bigquery-python-model-configuration#additional-parameters)
+- [Databricks](/reference/resource-configs/databricks-python-model-configuration#python-submission-methods)
 - [Snowflake](/reference/resource-configs/snowflake-python-model-configuration#additional-parameters)
 
 #### Accessing project context

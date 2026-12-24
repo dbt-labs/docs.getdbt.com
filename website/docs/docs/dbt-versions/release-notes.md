@@ -131,7 +131,7 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** `models.config` in the [dbt Information Schema](/reference/info-schema) is now correctly encoded, so `json_extract` and `json_extract_string` return the correct values in [checks](/docs/build/checks). Previously, `models.config` was double-encoded, causing these functions to return `NULL` silently and preventing checks from reading config values such as `config.enabled` or `config.meta`.
 
 #### dbt platform {#dbt-platform-december-2026}
-- **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-configs#pseudocolumns) for more information.
+- **New:** You can now include BigQuery pseudocolumns (such as `_FILE_NAME` on external tables) directly in `dict` or `csv` unit test fixture rows without using `format: sql`. Refer to [Pseudocolumns](/reference/resource-configs/bigquery-unit-tests#pseudocolumns) for more information.
 - **Behavior change:** The end-of-support date for multi-tenant legacy region URLs, such as `cloud.getdbt.com`, `emea.dbt.com`, and `au.dbt.com`, moved from February 3, 2027 to April 20, 2027. Update your integrations to use your account-specific access URL before then. Refer to [Migrating to account-specific access URLs](/docs/platform/about-platform/account-url-migration#migration-timeline).
 - **Fix:** The **Models built chart** on **Billing** → **Overview** now includes usage for the current month. It used to show no data for that month.
 - **Fix:** Clicking the description, or a documentation link in it, no longer turns the setting on or off. Previously, that click used to change System Cross-domain Identity Management (SCIM), dbt State card billing, and email notifications for models.
@@ -263,13 +263,13 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** Snowflake private keys saved with Windows line endings now decode correctly.
 - **Fix:** More Snowflake functions now run correctly when dbt runs the SQL on your machine, including `ILIKE`, `LIKE ALL`, `INSERT`, `CORR`, `APPROX_PERCENTILE`, `RATIO_TO_REPORT`, and Base64 functions.
 - **Fix:** BigQuery [incremental models](/docs/build/incremental-models) are updated in place again, instead of being rebuilt when another run drops a table at the same time.
-- **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-configs#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
+- **Fix:** BigQuery tables with backtick-quoted or mixed-case [`cluster_by`](/reference/resource-configs/bigquery-partitioning-and-clustering#clustering-clause) entries are no longer dropped and rebuilt unnecessarily.
 - **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](/docs/build/iceberg/adapters/bigquery-iceberg-support#lakehouse-runtime-catalog-lrc-) no longer fail to build.
 - **Fix:** Incremental and [snapshot](/docs/build/snapshots) builds no longer overwrite an existing BigQuery table when dbt thinks the table is missing.
 - **Fix:** BigQuery [source freshness](/docs/deploy/source-freshness) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
-- **Fix:** Updating [column tags](/reference/resource-configs/databricks-configs#configuring-columns) on Databricks now changes only the tags you edited.
+- **Fix:** Updating [column tags](/reference/resource-configs/databricks-columns) on Databricks now changes only the tags you edited.
 - **Fix:** Databricks views and metric views under an Iceberg catalog no longer fail with a materialization error when catalogs v2 is enabled.
-- **Fix:** A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-configs#metric-views) comment no longer cuts off the model.
+- **Fix:** A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-metric-views) comment no longer cuts off the model.
 - **Fix:** Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 - **Fix:** A missing Databricks `hive_metastore` table no longer causes an error.
 - **Fix:** Databricks [Python models](/docs/build/python-models) wait until the cluster is running before they start, and a cluster failure shows a clearer error.
