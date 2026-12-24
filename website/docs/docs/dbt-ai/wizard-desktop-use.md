@@ -90,6 +90,8 @@ Type your task, hit **Enter**, and you're off. Each chat keeps its own context, 
 
 You don't have to pick a project to get started. Skip it and <Constant name="wizard" /> can work across your projects &mdash; useful when you're asking a question that spans more than one, or you're not sure which project holds the answer yet. Project-less conversations live under **Chats** in the sidebar.
 
+If a folder holds more than one dbt project, add it as one workspace. Lineage and impact analysis then follow references across those projects, so <Constant name="wizard" /> can tell you what a change in one project touches in another.
+
 ### Permission modes
 
 Pick a mode from the selector next to the send button. Switch any time, even mid-run.
@@ -127,6 +129,12 @@ This section goes over what you can do when you're working in a chat session.
 
 <Lightbox src="/img/wizard/desktop/wizard-desktop-model-menu.png" title="Selecting a dbt model name in a Wizard response opens Copy name, Add to chat, Open code, and Open lineage" />
 
+### Search other chats
+
+<Constant name="wizard" /> can look up context from your other open chats in the same project, like a decision you made or a model you already looked into. When it uses something from another chat, it tells you which chat it came from. Chats in other projects are left alone.
+
+To search your chats yourself, press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>.
+
 ### Review and validate changes
 
 When using Wizard, nothing gets committed without you seeing it:
@@ -139,6 +147,14 @@ Once the changes look right, [validation](#validation) helps you preview the out
 
 #### Validation
 Generate a validation plan to see which affected resources and checks <Constant name="wizard" /> proposes to validate. Review the plan, then run the checks you approve. The results show what passed, what failed, and what needs your attention.
+
+After <Constant name="wizard" /> changes dbt files, it prompts you to select **Validate…**, then **Run validation**. Planned checks fly to the **Validation** tab, and its badge counts what's left to run. There are three ways to add checks to the plan:
+
+- Select **Validate…** in the wayfinder bar and pick checks from the plan.
+- Ask in chat, like `make sure order_total is never negative`. <Constant name="wizard" /> adds it to the plan and confirms with an **Added to validation plan** card.
+- Ask <Constant name="wizard" /> to validate your changes, like `validate the changes`.
+
+The change summary shows what each check covers, so you can tell what's planned, what's partly covered, and what isn't planned yet.
 
 Validation is broader than previewing or compiling:
 
@@ -178,9 +194,9 @@ The app uses the same config as the CLI, so the skills, subagents, and MCP serve
 
 ## Connect MCP servers
 
-MCP servers give <Constant name="wizard" /> more tools and context, such as your orchestrator, BI tool, or GitHub. Adding them directly from the **Connectors** page in **Settings** is coming soon. Until then, set them up through the <Constant name="wizard" /> CLI and use them in Desktop right away, because both share the same config.
+MCP servers give <Constant name="wizard" /> more tools and context, such as your orchestrator, BI tool, or GitHub. Connect Fivetran, Jira, GitHub, or Notion from **Settings** &rarr; **Connectors**, or select **Add custom connector** there for any other server. Refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
 
-To add a server:
+You can also set up servers through the <Constant name="wizard" /> CLI and use them in Desktop right away, because both share the same config. To add a server from the CLI:
 
 1. [Install the <Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli?version=2#install-and-set-up-dbt-wizard-cli).
 2. Add a server with `wizard mcp add`. Refer to [Add an MCP server](/docs/dbt-ai/wizard-mcp#add-an-mcp-server).
@@ -200,6 +216,8 @@ For server types, config keys, and examples, refer to [Use MCP servers](/docs/db
 Every chat on a project gets its own <Constant name="git" /> <Term id="git-worktree" />.
 
 A worktree is a second copy of your repo, sitting in its own folder, on its own branch. Same repo and same history &mdash; just a separate place to work. So when a chat edits `stg_orders`, it's editing its own copy, not the files in your other tasks so you can have Wizard work on multiple bugs in the same project at the same time.
+
+A new chat starts from your current state, including uncommitted changes, so <Constant name="wizard" /> sees the edits you were in the middle of. New chats also reuse the project metadata another chat already built, so you can ask dbt questions right away without waiting for an index to build.
 
 That's what lets you run several chats at once. Refactor a model in one, chase a failing test in another, answer a data question in a third. Nothing collides, and you don't have to stash anything.
 

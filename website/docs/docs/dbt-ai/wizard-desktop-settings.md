@@ -100,7 +100,25 @@ If your project is connected to <Constant name="dbt_platform" />, <Constant name
 
 The remote dbt MCP server is available to <Constant name="dbt_platform" /> users only. <Constant name="wizard" /> still uses its local [dbt Information Schema](/docs/build/dbt-information-schema) for project metadata.
 
-Browsing and enabling other connectors on the **Connectors** page is coming soon. Until then, you can add [MCP servers](/docs/dbt-ai/wizard-mcp) through the CLI. Refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers).
+The **Integrations** list shows every connector and whether it's set up. Select **Connect** on a connector, sign in with your own account, and review the permissions on the provider's consent page. Once connected, its tools are available in chats.
+
+<SimpleTable>
+
+| Connector | What it gives <Constant name="wizard" /> |
+|---|---|
+| dbt MCP | Your dbt project: models, lineage, and metrics. Always on |
+| Fivetran | Your Fivetran [Agent Context](https://fivetran.com/docs/context-layer/agent-context-mcp): business definitions, metrics, and connections. Sign in through your browser |
+| Jira | Issues, requirements, and project context |
+| GitHub | Repositories, issues, and pull requests |
+| Notion | Notes and team knowledge |
+
+</SimpleTable>
+
+<Lightbox src="/img/wizard/desktop/wizard-desktop-connectors.png" width="90%" title="The Connectors page in Wizard Desktop, with dbt MCP always on, a connected Fivetran Agent Context server, and Jira, GitHub, and Notion ready to connect" />
+
+To add any other [MCP server](/docs/dbt-ai/wizard-mcp), such as your orchestrator or BI tool, select **Add custom connector** and enter its URL. A connected server shows **Enabled in chats**, and you can **Sign in again**, **Sign out**, **Disable**, or **Remove** it from the same row.
+
+Connectors share config with the <Constant name="wizard" /> CLI, so servers you add with `wizard mcp add` show up here too. Refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers).
 
 ## Appearance
 
