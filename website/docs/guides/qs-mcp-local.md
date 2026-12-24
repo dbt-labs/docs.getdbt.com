@@ -1,6 +1,9 @@
 ---
 title: "Run dbt MCP locally"
 id: "qs-mcp-local"
+guide_group: 'ai'
+guide_topics: ['AI', 'Quickstart']
+guide_order: 2
 level: 'Beginner'
 icon: 'zap'
 hide_table_of_contents: true

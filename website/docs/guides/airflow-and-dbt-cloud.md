@@ -1,6 +1,9 @@
 ---
 title: Airflow and dbt
 id: airflow-and-dbt-cloud
+guide_group: 'deploy'
+guide_topics: ['Orchestration and CI']
+guide_order: 3
 # time_to_complete: '30 minutes' commenting out until we test
 icon: 'guides'
 hide_table_of_contents: true

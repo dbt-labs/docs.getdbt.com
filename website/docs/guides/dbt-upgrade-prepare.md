@@ -1,6 +1,9 @@
 ---
 title: "Upgrade to dbt v2 part 1: Preparing to upgrade"
 id: "prepare-v2-upgrade"
+guide_group: 'migrate'
+guide_topics: ['dbt v2 upgrade']
+guide_order: 4
 level: 'Intermediate'
 icon: 'zap'
 hide_table_of_contents: true

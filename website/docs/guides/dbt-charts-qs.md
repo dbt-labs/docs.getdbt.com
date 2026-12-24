@@ -1,6 +1,9 @@
 ---
 title: "Quickstart for dbt Charts"
 id: "dbt-charts"
+guide_group: 'start'
+guide_topics: ['Quickstart']
+guide_order: 13
 description: "Build a dbt project locally, write your first dbt Charts board by hand, and preview it in the browser."
 hoverSnippet: "Build a dbt project locally, write your first dbt Charts board by hand, and preview it in the browser."
 icon: 'guides'
