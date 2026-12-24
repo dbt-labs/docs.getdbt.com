@@ -169,7 +169,7 @@ Databricks adapter ... using compute resource <name of compute>.
 
 Materializing a python model requires execution of SQL as well as python.
 Specifically, if your python model is incremental, the current execution pattern involves executing python to create a staging table that is then merged into your target table using SQL.
-The python code needs to run on an all purpose cluster (or serverless cluster, refer to [Python submission methods](/reference/resource-configs/databricks-tables#python-submission-methods)), while the SQL code can run on an all purpose cluster or a SQL Warehouse.
+The python code needs to run on an all purpose cluster (or serverless cluster, refer to [Python submission methods](/reference/resource-configs/databricks-python-model-configuration#python-submission-methods)), while the SQL code can run on an all purpose cluster or a SQL Warehouse.
 
 When you specify your `databricks_compute` for a python model, you are currently only specifying which compute to use when running the model-specific SQL.
 If you wish to use a different compute for executing the python itself, you must specify an alternate compute in the config for the model.
