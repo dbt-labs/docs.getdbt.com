@@ -52,7 +52,13 @@ To skip `OPTIMIZE` for every model in a run, set `DATABRICKS_SKIP_OPTIMIZE=true`
 
 ## `databricks_tags`
 
-`databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook. Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](/reference/resource-configs/databricks-columns#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
+`databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook.
+
+<VersionBlock firstVersion="1.12">
+
+Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](/reference/resource-configs/databricks-columns#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
+
+</VersionBlock>
 
 <span id="setting-table-properties"></span>
 

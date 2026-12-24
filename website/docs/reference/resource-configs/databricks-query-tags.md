@@ -6,9 +6,9 @@ sidebar_label: "Query tags"
 tags: ['Databricks', 'dbt v2', 'dbt v1']
 ---
 
-<span id="query-tags"></span>
+<VersionBlock firstVersion="1.11">
 
-_Available in versions 1.11 or higher_
+<span id="query-tags"></span>
 
 [Query tags](https://docs.databricks.com/aws/en/sql/user/queries/query-tags) are a Databricks feature that allows you to attach custom key-value metadata to SQL queries. This metadata appears in system tables and query history, making it useful for tracking query costs, debugging, and auditing.
 
@@ -122,3 +122,5 @@ To work around this limitation, dbt-databricks accepts `query_tags` in your conn
 ## Viewing query tags
 
 Query tags appear in Databricks system tables and query history. For information on how to query and analyze query tags, refer to the [Databricks query tags documentation](https://docs.databricks.com/aws/en/sql/user/queries/query-tags).
+
+</VersionBlock>

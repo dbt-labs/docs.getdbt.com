@@ -8,7 +8,9 @@ tags: ['Databricks', 'dbt v2', 'dbt v1']
 
 <span id="configuring-columns"></span>
 
-_Available in versions 1.10 or higher_
+## Column tags and masks
+
+<VersionBlock firstVersion="1.10">
 
 When materializing models of various types, you may include several optional column-level configs that are specific to the dbt-databricks plugin, in addition to the standard [column configs](/reference/resource-properties/columns). Support for column tags and column masks were added in dbt-databricks v1.10.4.
 
@@ -20,7 +22,13 @@ When materializing models of various types, you may include several optional col
 \* `using_columns` supports all parameter types listed in [Databricks column mask parameters](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask#parameters).
 
 
-† `databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook. Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
+† `databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook.
+
+<VersionBlock firstVersion="1.12">
+
+Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
+
+</VersionBlock>
 
 This example uses the column-level configurations in the previous table:
 
@@ -43,11 +51,13 @@ models:
 
 </File>
 
+</VersionBlock>
+
 <span id="databricks_tags"></span>
 
 ## `databricks_tags`
 
-_Available in versions 1.11 or higher_
+<VersionBlock firstVersion="1.11">
 
 `databricks_tags` applies [Unity Catalog tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to tables, columns, materialized views, and streaming tables for data governance and organization. Tags are key-value pairs that can be used for data classification, access control policies, and metadata management.
 
@@ -58,6 +68,8 @@ _Available in versions 1.11 or higher_
 ) }}
 ```
 
+<VersionBlock firstVersion="1.12">
+
 `dbt-databricks` v1.12+ adds support for key-only tags. To set a tag that has a key but no value, set the tag's value to an empty string `''` or to `None`:
 
 ```sql
@@ -67,9 +79,13 @@ _Available in versions 1.11 or higher_
 ) }}
 ```
 
+</VersionBlock>
+
 This applies to both table-level and column-level `databricks_tags`. Non-string values, such as numbers or booleans, are converted to strings.
 
 Tags are applied via `ALTER` statements after the materialization is created. Once applied, tags cannot be removed through dbt-databricks configuration changes. To remove tags, you must use Databricks directly or a post-hook.
+
+<VersionBlock firstVersion="1.12">
 
 :::caution Behavior change in v1.12
 Starting in `dbt-databricks` v1.12.0, `databricks_tags` configurations are merged additively across config hierarchy levels (for example, project-level and model-level), rather than having lower-level configs completely replace higher-level ones.
@@ -109,11 +125,15 @@ The resulting tags are:
 - `c: model_value` is the model-level value and overrides the project-level `c`
 - `k: v` is added at the model level
 
+</VersionBlock>
+
+</VersionBlock>
+
 <span id="setting-row-filters"></span>
 
 ## Setting row filters
 
-_Available in versions 1.12 or higher_
+<VersionBlock firstVersion="1.12">
 
 You can set `row_filter` to apply a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model, restricting which rows a query returns based on a SQL UDF. dbt applies the filter with a `WITH ROW FILTER` clause when it creates the relation, and emits `ALTER ... SET ROW FILTER` / `ALTER ... DROP ROW FILTER` to add, update, or remove the filter on subsequent runs.
 
@@ -140,3 +160,5 @@ models:
 ```
 
 </File>
+
+</VersionBlock>

@@ -13,7 +13,8 @@ The Databricks adapter supports Python models. Databricks uses PySpark as the pr
 **Submission methods:** Databricks supports a few different mechanisms to submit PySpark code, each with relative advantages. Some are better for supporting iterative development, while others are better for supporting lower-cost production deployments. Refer to [Python submission methods](#python-submission-methods) for all four methods and the configuration matrices.
 
 ## Python submission methods
-_Available in versions 1.9 or higher_
+
+<VersionBlock firstVersion="1.9">
 
 In dbt-databricks v1.9 (try it now in [the <Constant name="dbt" /> **v1 Latest** release track](/docs/dbt-versions/dbt-release-tracks)), you can use these four options for `submission_method`: 
 
@@ -119,6 +120,8 @@ models:
 ```
 
 </File>
+
+</VersionBlock>
 
 ## `all_purpose_cluster` (default)
 

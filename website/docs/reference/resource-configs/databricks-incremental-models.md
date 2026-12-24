@@ -6,9 +6,11 @@ sidebar_label: "Incremental models"
 tags: ['Databricks', 'dbt v2', 'dbt v1']
 ---
 
+<VersionBlock firstVersion="1.9">
+
 <span id="incremental-models"></span>
 
-_Available in versions 1.9 or higher_
+<VersionBlock firstVersion="1.11">
 
 :::caution Breaking change in v1.11.0
 
@@ -29,12 +31,18 @@ For more details on v1.11.0 changes, refer to the [dbt-databricks v1.11.0 change
 
 :::
 
+</VersionBlock>
+
 dbt-databricks plugin leans heavily on the [`incremental_strategy` config](/docs/build/incremental-strategy). This config tells the incremental materialization how to build models in runs beyond their first. It can be set to one of six values:
  - `append`: Insert new records without updating or overwriting any existing data.
  - `insert_overwrite`: If `partition_by` is specified, overwrite partitions in the <Term id="table" /> with new data. If no `partition_by` is specified, overwrite the entire table with new data.
  - `merge`(default; Delta and Hudi file format only): Match records based on a `unique_key`, updating old records, and inserting new ones. (If no `unique_key` is specified, all new data is inserted, similar to `append`.)
  - `replace_where` (Delta file format only): Match records based on `incremental_predicates`, replacing all records that match the predicates from the existing table with records matching the predicates from the new data. (If no `incremental_predicates` are specified, all new data is inserted, similar to `append`.)
+<VersionBlock firstVersion="1.11">
+
  - `delete+insert` (Delta file format only, available in v1.11+): Match records based on a required `unique_key`, delete matching records, and insert new records. Optionally filter using `incremental_predicates`.
+
+</VersionBlock>
  - `microbatch` (Delta file format only): Implements the [microbatch strategy](/docs/build/incremental-microbatch) using `replace_where` with predicates generated based on `event_time`.
  
 Each of these strategies has its pros and cons, which we'll discuss below. As with any model config, `incremental_strategy` may be specified in `dbt_project.yml` or within a model file's `config()` block.
@@ -480,7 +488,7 @@ insert into analytics.replace_where_incremental
 
 ## The `delete+insert` strategy
 
-_Available in versions 1.11 or higher_
+<VersionBlock firstVersion="1.11">
 
 The `delete+insert` incremental strategy requires:
 - `file_format: delta`
@@ -616,10 +624,9 @@ where user_id >= 10000
 </TabItem>
 </Tabs>
 
+</VersionBlock>
 
 ## The `microbatch` strategy
-
-_Available in versions 1.9 or higher_
 
 The Databricks adapter implements the `microbatch` strategy using `replace_where`. Note the requirements and caution statements for `replace_where` above. For more information about this strategy, refer to the [microbatch reference page](/docs/build/incremental-microbatch).
 
@@ -691,3 +698,5 @@ insert into analytics.replace_where_incremental
 
 </TabItem>
 </Tabs>
+
+</VersionBlock>
