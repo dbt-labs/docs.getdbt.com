@@ -69,6 +69,20 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** If you're an admin, the button in the <Constant name="wizard" /> panel now takes you to the <Constant name="wizard" /> usage page in **Account settings** when your trial hasn't started, your trial has expired, or you've reached your spend limit.
 - **Behavior change:** The <Constant name="wizard" /> [home tab](/docs/platform/wizard-home) no longer starts a <Constant name="studio_ide" /> development session for developers. Instead, each chat gets its own copy of your project, and <Constant name="wizard" /> edits files, runs dbt commands, and uses git there.
 
+##### Wizard Desktop
+
+- **New:** Add validation checks from chat in <Constant name="wizard" /> Desktop. Ask in plain language, like "make sure `order_total` is never negative", or ask <Constant name="wizard" /> to validate your changes. Planned checks fly to the **Validation** tab, whose badge counts what's left to run. After <Constant name="wizard" /> changes dbt files, it prompts you to select **Validate…**, then **Run validation**. The change summary now shows what each check covers. Refer to [Validation](/docs/dbt-ai/wizard-desktop-use#validation).
+- **New:** <Constant name="wizard" /> Desktop can search your other open chats in the same project for context, and tells you which chat it came from. Refer to [Search other chats](/docs/dbt-ai/wizard-desktop-use#search-other-chats).
+- **New:** Lineage and impact analysis in <Constant name="wizard" /> Desktop now work across dbt projects in one workspace.
+- **New:** Connect Jira, GitHub, and Notion from **Settings** &rarr; **Connectors** in <Constant name="wizard" /> Desktop, and add any other remote or local MCP server with **Add custom connector**. Fivetran tools are built in: turn them on and sign in through your browser. Slack and Google Drive are coming later. Refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers). Refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
+- **Enhancement:** New chats in <Constant name="wizard" /> Desktop reuse project metadata that another chat already built, so you no longer wait on "index still building". New chats also include your uncommitted changes.
+- **Enhancement:** dbt-managed Claude models in <Constant name="wizard" /> Desktop now use the native Anthropic API, which adds prompt caching and extended thinking.
+- **Fix:** On Windows, pasting several lines into the <Constant name="wizard" /> Desktop terminal now sends them as one message, instead of sending the first line and queueing the rest.
+- **Fix:** Validation now works when <Constant name="wizard" /> runs under deferral.
+- **Fix:** <Constant name="wizard" /> Desktop now works with DuckDB 2.x databases and sources.
+- **Fix:** Search chats now shows real dates instead of January 1970.
+- **Fix:** You can now remove a project whose folder was deleted. Project settings show **Folder not found** instead of crashing.
+
 #### Studio IDE {#studio-ide-december-2026}
 
 - **Fix:** Switching branches in <Constant name="studio_ide" /> no longer shows a file not found error when you have files open. <Constant name="studio_ide" /> now closes those open tabs when you switch branches.

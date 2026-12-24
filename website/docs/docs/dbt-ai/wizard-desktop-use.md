@@ -90,6 +90,8 @@ Type your task, hit **Enter**, and you're off. Each chat keeps its own context, 
 
 You don't have to pick a project to get started. Skip it and <Constant name="wizard" /> can work across your projects &mdash; useful when you're asking a question that spans more than one, or you're not sure which project holds the answer yet. Project-less conversations live under **Chats** in the sidebar.
 
+If a folder holds more than one dbt project, add it as one workspace. Lineage and impact analysis then follow references across those projects, so <Constant name="wizard" /> can tell you what a change in one project touches in another.
+
 ### Permission modes
 
 Pick a mode from the selector next to the send button. Switch any time, even mid-run.
@@ -127,6 +129,12 @@ This section goes over what you can do when you're working in a chat session.
 
 <Lightbox src="/img/wizard/desktop/wizard-desktop-model-menu.png" title="Selecting a dbt model name in a Wizard response opens Copy name, Add to chat, Open code, and Open lineage" />
 
+### Search other chats
+
+<Constant name="wizard" /> can look up context from your other open chats in the same project, like a decision you made or a model you already looked into. When it uses something from another chat, it tells you which chat it came from. Chats in other projects are left alone.
+
+To search your chats yourself, press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>.
+
 ### Review and validate changes
 
 When using Wizard, nothing gets committed without you seeing it:
@@ -139,6 +147,14 @@ Once the changes look right, [validation](#validation) helps you preview the out
 
 #### Validation
 Generate a validation plan to see which affected resources and checks <Constant name="wizard" /> proposes to validate. Review the plan, then run the checks you approve. The results show what passed, what failed, and what needs your attention.
+
+After <Constant name="wizard" /> changes dbt files, it prompts you to select **Validate…**, then **Run validation**. Planned checks fly to the **Validation** tab, and its badge counts what's left to run. There are three ways to add checks to the plan:
+
+- Select **Validate…** in the wayfinder bar and pick checks from the plan.
+- Ask in chat, like `make sure order_total is never negative`. <Constant name="wizard" /> adds it to the plan and confirms with an **Added to validation plan** card.
+- Ask <Constant name="wizard" /> to validate your changes, like `validate the changes`.
+
+The change summary shows what each check covers, so you can tell what's planned, what's partly covered, and what isn't planned yet.
 
 Validation is broader than previewing or compiling:
 
@@ -178,28 +194,48 @@ The app uses the same config as the CLI, so the skills, subagents, and MCP serve
 
 ## Connect MCP servers
 
-MCP servers give <Constant name="wizard" /> more tools and context, such as your orchestrator, BI tool, or GitHub. Adding them directly from the **Connectors** page in **Settings** is coming soon. Until then, set them up through the <Constant name="wizard" /> CLI and use them in Desktop right away, because both share the same config.
+MCP servers give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, your repos, or your team's notes. Set them up in **Settings** &rarr; **Connectors**. The dbt MCP server is always on, so <Constant name="wizard" /> can query your models, lineage, and metrics without any setup. For what each section of the page does, refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
 
-To add a server:
+<Lightbox src="/img/wizard/desktop/wizard-desktop-connectors.png" width="90%" title="The Integrations list, with dbt MCP always on, a custom connector that's signed in, and Jira, GitHub, and Notion ready to connect" />
+### Connect Jira, GitHub, or Notion
 
-1. [Install the <Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli?version=2#install-and-set-up-dbt-wizard-cli).
-2. Add a server with `wizard mcp add`. Refer to [Add an MCP server](/docs/dbt-ai/wizard-mcp#add-an-mcp-server).
-3. If the server uses OAuth, run `wizard mcp login SERVER_NAME`. Refer to [Authenticate a server](/docs/dbt-ai/wizard-mcp#authenticate-a-server).
-4. Open <Constant name="wizard" /> Desktop and start a new chat. <Constant name="wizard" /> loads MCP servers at the start of a session.
+1. Open **Settings** (<kbd>⌘</kbd> + <kbd>,</kbd>) and select **Connectors**.
+2. Find the integration and select **Connect**. A dialog opens with the name and server URL already filled in.
+3. Leave the optional OAuth fields blank unless your admin gave you a client ID or scopes. There's an **Open setup guide** link in the dialog if you need the provider's details.
+4. Select **Sign in**, finish signing in in your browser, and review the permissions on the provider's consent page. <Constant name="wizard" /> adds the connector after you sign in.
 
-You can also run the same commands directly in Desktop's built-in terminal:
+GitHub skips the sign-in. It reuses the GitHub connection from [Version control](/docs/dbt-ai/wizard-desktop-settings#version-control).
 
-1. Start a new project-scoped chat and send your first message to start the terminal.
-2. To add a server, run `wizard mcp add`. Refer to [Add an MCP server](/docs/dbt-ai/wizard-mcp#add-an-mcp-server).
-3. To see servers you already added, run `wizard`, then run `/mcp`.
+The row then shows **Enabled in chats** and **Signed in**. Chats reload their MCP servers to pick up the change. Slack and Google Drive are listed as **Coming later**, with more integrations on the way.
 
-For server types, config keys, and examples, refer to [Use MCP servers](/docs/dbt-ai/wizard-mcp).
+### Turn on Fivetran tools
+
+Fivetran has its own section on the Connectors page. Turn on **Use Fivetran tools in chats**, then select **Sign in to Fivetran** and finish signing in in your browser. <Constant name="wizard" /> can then read connections, sync status, and schemas from your Fivetran account. It asks before any change to Fivetran, such as starting a sync.
+
+### Add a custom MCP server
+
+For any other server, such as your orchestrator or BI tool:
+
+1. In **Settings** &rarr; **Connectors**, select **Add custom connector**.
+2. Give it a **Name** and choose a **Server type**: **Remote URL** for a hosted server, or **Local command** for one that runs on your machine.
+3. Fill in the fields for that type. A remote server needs its **Server URL** and how to authenticate, either browser sign-in (OAuth) or a bearer token from an environment variable. A local server needs the **Command** to start it, plus any arguments and environment variables. The dialog explains each field, and the optional OAuth fields can usually stay blank.
+4. Select **Sign in** for an OAuth server and finish in your browser, or **Connect** for anything else.
+
+Custom connectors get the same row controls as the built-in integrations: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
+
+:::info Connect via the CLI
+
+Connectors share config with the <Constant name="wizard" /> CLI. Servers you add with `wizard mcp add` show up on the Connectors page, and servers you connect in Desktop work in the CLI too. Refer to [Use MCP servers](/docs/dbt-ai/wizard-mcp) for server types, config keys, and the CLI commands.
+
+:::
 
 ## Chats and worktrees
 
 Every chat on a project gets its own <Constant name="git" /> <Term id="git-worktree" />.
 
 A worktree is a second copy of your repo, sitting in its own folder, on its own branch. Same repo and same history &mdash; just a separate place to work. So when a chat edits `stg_orders`, it's editing its own copy, not the files in your other tasks so you can have Wizard work on multiple bugs in the same project at the same time.
+
+A new chat starts from your current state, including uncommitted changes, so <Constant name="wizard" /> sees the edits you were in the middle of. New chats also reuse the project metadata another chat already built, so you can ask dbt questions right away without waiting for an index to build.
 
 That's what lets you run several chats at once. Refactor a model in one, chase a failing test in another, answer a data question in a third. Nothing collides, and you don't have to stash anything.
 
