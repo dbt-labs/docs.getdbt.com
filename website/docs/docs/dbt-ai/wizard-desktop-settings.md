@@ -94,31 +94,43 @@ Each provider lists how many of its models are enabled, such as `6/6 models enab
 
 
 ## Connectors
-MCP connectors give <Constant name="wizard" /> context about your pipelines, BI tools, and orchestration.
+Connectors give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, repos, and pipelines. The page has three parts: **Integrations**, **dbt platform**, and **Fivetran**. For step-by-step setup, refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers).
 
-If your project is connected to <Constant name="dbt_platform" />, <Constant name="wizard" /> connects to the [remote dbt MCP server](/docs/dbt-ai/mcp-quickstart-remote) by default and asks you to sign in with OAuth. This adds platform tools like job management, run status, and run errors. Use the toggle on this pane to turn it on or off for each dbt account.
+### Integrations
 
-The remote dbt MCP server is available to <Constant name="dbt_platform" /> users only. <Constant name="wizard" /> still uses its local [dbt Information Schema](/docs/build/dbt-information-schema) for project metadata.
-
-The **Integrations** list shows every connector and whether it's set up. Select **Connect** on a connector, sign in with your own account, and review the permissions on the provider's consent page. Once connected, its tools are available in chats.
+Every MCP server <Constant name="wizard" /> can use, with its status. Select **Connect** on an integration, sign in with your own account, and review the permissions on the provider's consent page.
 
 <SimpleTable>
 
-| Connector | What it gives <Constant name="wizard" /> |
-|---|---|
-| dbt MCP | Your dbt project: models, lineage, and metrics. Always on |
-| Fivetran | Your Fivetran [Agent Context](https://fivetran.com/docs/context-layer/agent-context-mcp): business definitions, metrics, and connections. Sign in through your browser |
-| Jira | Issues, requirements, and project context |
-| GitHub | Repositories, issues, and pull requests |
-| Notion | Notes and team knowledge |
+| Integration | What it gives <Constant name="wizard" /> | How it signs in |
+|---|---|---|
+| dbt MCP | Your dbt project: models, lineage, and metrics | Always on, nothing to set up |
+| Jira | Issues, requirements, and project context | Browser sign-in to Atlassian |
+| GitHub | Repositories, issues, and pull requests | Reuses your connection from [Version control](#version-control) |
+| Notion | Notes and team knowledge | Browser sign-in to Notion |
+| Slack, Google Drive | Conversations and documents | Coming later |
 
 </SimpleTable>
 
-<Lightbox src="/img/wizard/desktop/wizard-desktop-connectors.png" width="90%" title="The Connectors page in Wizard Desktop, with dbt MCP always on, a connected Fivetran Agent Context server, and Jira, GitHub, and Notion ready to connect" />
+More integrations are on the way. Until then, any other [MCP server](/docs/dbt-ai/wizard-mcp) can be added with **Add custom connector**.
 
-To add any other [MCP server](/docs/dbt-ai/wizard-mcp), such as your orchestrator or BI tool, select **Add custom connector** and enter its URL. A connected server shows **Enabled in chats**, and you can **Sign in again**, **Sign out**, **Disable**, or **Remove** it from the same row.
+<Lightbox src="/img/wizard/desktop/wizard-desktop-connectors.png" width="90%" title="The Integrations list, with dbt MCP always on, a custom connector that's signed in, and Jira, GitHub, and Notion ready to connect" />
 
-Connectors share config with the <Constant name="wizard" /> CLI, so servers you add with `wizard mcp add` show up here too. Refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers).
+A connected row shows **Enabled in chats** or **Disabled**, plus its sign-in state. From the row you can **Sign in** (or **Sign in again**), **Sign out**, **Disable**, or **Remove**. Removing a connector deletes its config and stored credentials. A server that comes from a project-level config file is read-only here, marked **Managed by project configuration**.
+
+### dbt platform
+
+If your project is connected to <Constant name="dbt_platform" />, <Constant name="wizard" /> connects to the [remote dbt MCP server](/docs/dbt-ai/mcp-quickstart-remote) by default. This adds platform tools like jobs, runs, and environments. Use the **Use dbt platform tools in chats** toggle to turn it on or off, then **Sign in** to each dbt account your projects use.
+
+The remote dbt MCP server is available to <Constant name="dbt_platform" /> users only. <Constant name="wizard" /> still uses its local [dbt Information Schema](/docs/build/dbt-information-schema) for project metadata.
+
+### Fivetran
+
+Turn on **Use Fivetran tools in chats**, then select **Sign in to Fivetran** to sign in through your browser. <Constant name="wizard" /> can then read connections, sync status, and schemas from your Fivetran account, and asks before any change to Fivetran, such as starting a sync. A Fivetran account administrator must turn on the Fivetran MCP server first.
+
+To use Fivetran's local MCP server with an API key instead, add it as a custom connector with **Server type** set to **Local command**. The page shows the command, arguments, and environment variables to enter.
+
+Connectors share config with the <Constant name="wizard" /> CLI, so servers you add with `wizard mcp add` show up here too.
 
 ## Appearance
 

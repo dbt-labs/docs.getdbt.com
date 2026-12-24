@@ -194,29 +194,43 @@ The app uses the same config as the CLI, so the skills, subagents, and MCP serve
 
 ## Connect MCP servers
 
-MCP servers give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, your repos, or your team's notes. Set them up in **Settings** &rarr; **Connectors**. The dbt MCP server is always on, so <Constant name="wizard" /> can query your models, lineage, and metrics without any setup.
+MCP servers give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, your repos, or your team's notes. Set them up in **Settings** &rarr; **Connectors**. The dbt MCP server is always on, so <Constant name="wizard" /> can query your models, lineage, and metrics without any setup. For what each section of the page does, refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
 
-### Connect a built-in integration
+### Connect Jira, GitHub, or Notion
 
-Jira, GitHub, Notion, and Fivetran Agent Context are built in:
+These integrations come with the server URL filled in, so you only sign in:
 
 1. Open **Settings** (<kbd>⌘</kbd> + <kbd>,</kbd>) and select **Connectors**.
 2. Find the integration and select **Connect**.
-3. Sign in with your own account in the browser window that opens, and review the permissions on the provider's consent page.
-4. Start a new chat. <Constant name="wizard" /> loads connectors at the start of a session, and a connected integration shows **Enabled in chats**.
+3. For Jira or Notion, select **Sign in**. Finish signing in in your browser and review the permissions on the provider's consent page. <Constant name="wizard" /> adds the connector after you sign in.
+4. For GitHub, select **Connect**. It reuses the GitHub connection from [Version control](/docs/dbt-ai/wizard-desktop-settings#version-control), so there's no separate sign-in.
 
-To pause an integration without removing it, select **Disable** on its row. To swap accounts, select **Sign out** and then **Connect** again.
+The row then shows **Enabled in chats** and **Signed in**. Chats reload their MCP servers to pick up the change. Slack and Google Drive are listed as **Coming later**, with more integrations on the way.
+
+### Turn on Fivetran tools
+
+Fivetran has its own section on the Connectors page. Turn on **Use Fivetran tools in chats**, then select **Sign in to Fivetran** and finish signing in in your browser. <Constant name="wizard" /> can then read connections, sync status, and schemas from your Fivetran account. It asks before any change to Fivetran, such as starting a sync.
 
 ### Add a custom MCP server
 
 For any other server, such as your orchestrator or BI tool:
 
 1. In **Settings** &rarr; **Connectors**, select **Add custom connector**.
-2. Enter the server's URL and save.
-3. If the server uses OAuth, select **Sign in** on its row and finish signing in in your browser.
-4. Start a new chat to use its tools.
+2. Enter a **Name** using letters, numbers, hyphens, or underscores.
+3. Choose a **Server type** and fill in its fields:
 
-A custom server gets the same row controls as a built-in integration: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
+    <SimpleTable>
+
+    | Server type | Fields |
+    |---|---|
+    | Remote URL | **Server URL**, plus **Authentication**: **Browser sign-in (OAuth)** or **Bearer token environment variable**. For OAuth, the client ID, scopes, and resource are optional. For a bearer token, enter the name of an environment variable you set before launching <Constant name="wizard" />. Only the variable name is saved |
+    | Local command | **Command**, plus optional **Arguments** and **Environment variables**, one per line. Environment variables are stored in your local <Constant name="wizard" /> config |
+
+    </SimpleTable>
+
+4. Select **Sign in** for an OAuth server, or **Connect** for anything else.
+
+Custom connectors get the same row controls as the built-in integrations: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
 
 ### Prefer the CLI?
 
