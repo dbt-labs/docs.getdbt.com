@@ -196,6 +196,7 @@ The app uses the same config as the CLI, so the skills, subagents, and MCP serve
 
 MCP servers give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, your repos, or your team's notes. Set them up in **Settings** &rarr; **Connectors**. The dbt MCP server is always on, so <Constant name="wizard" /> can query your models, lineage, and metrics without any setup. For what each section of the page does, refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
 
+<Lightbox src="/img/wizard/desktop/wizard-desktop-connectors.png" width="90%" title="The Integrations list, with dbt MCP always on, a custom connector that's signed in, and Jira, GitHub, and Notion ready to connect" />
 ### Connect Jira, GitHub, or Notion
 
 1. Open **Settings** (<kbd>⌘</kbd> + <kbd>,</kbd>) and select **Connectors**.
