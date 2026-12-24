@@ -13,7 +13,8 @@ docs-paths: [directorypath]
 </File>
 
 ## Definition
-Optionally specify a custom list of directories where [docs blocks](/docs/build/documentation#using-docs-blocks) are located.
+
+Use the optional `docs-paths` config to tell dbt which directories contain your [docs blocks](/docs/build/documentation#using-docs-blocks). This is useful when you want dbt to look for docs blocks only in specific directories. If you omit this config, dbt searches all resource paths.
 
 
 ## Default

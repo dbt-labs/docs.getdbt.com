@@ -4,7 +4,6 @@ description: "Read this guide to understand the require-dbt-version configuratio
 default_value: None
 ---
 
-
 <File name='dbt_project.yml'>
 
 ```yml
@@ -23,7 +22,7 @@ When you set this configuration:
 - It signals [compatibility with <Constant name="dbtv2"/>](#dbt-v2-compatibility) (`2.0.0` and higher).
 - It might also help your whole team remain synchronized on the same version of dbt for local development, to avoid compatibility issues from changed behavior.
 
-You should pin to a major release. See [pin to a range](#pin-to-a-range) for more details. If this configuration isn't specified, no version check will occur.
+You should pin to a major release. Refer to [pin to a range](#pin-to-a-range) for more details. If this configuration isn't specified, no version check will occur.
 
 :::info <Constant name="dbt" /> release tracks 
 
@@ -152,4 +151,4 @@ Running with dbt=1.5.0
 Found 13 models, 2 tests, 1 archives, 0 analyses, 204 macros, 2 operations....
 ```
 
-See [global configs](/reference/global-configs/version-compatibility) for usage details.
+Refer to [global configs](/reference/global-configs/version-compatibility) for usage details.
