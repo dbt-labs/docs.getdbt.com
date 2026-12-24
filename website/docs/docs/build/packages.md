@@ -428,6 +428,8 @@ There are a few specific use cases where we recommend using a "local" package:
 ## What packages are available?
 To see the library of published dbt packages, check out the [dbt package hub](https://hub.getdbt.com)!
 
+To list packages and their versions programmatically, use the [dbt Package Hub API](/docs/dbt-apis/package-hub-api).
+
 ## dbt v2 package compatibility
 
 import FusionSupportedPackages from '/snippets/_v2-supported-packages.md';
