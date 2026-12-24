@@ -172,8 +172,8 @@ You can read more about each of these behavior changes in the following links:
 
 ### Databricks
 
-- You can use the [`row_filter`](/reference/resource-configs/databricks-configs#setting-row-filters) config to apply a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model, restricting which rows a query returns based on a SQL UDF. Row filters are supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. They are not supported on regular views or Hive Metastore relations.
-- [`databricks_tags`](/reference/resource-configs/databricks-configs#databricks_tags) has two updates in v1.12:
+- You can use the [`row_filter`](/reference/resource-configs/databricks-columns#setting-row-filters) config to apply a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model, restricting which rows a query returns based on a SQL UDF. Row filters are supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. They are not supported on regular views or Hive Metastore relations.
+- [`databricks_tags`](/reference/resource-configs/databricks-columns#databricks_tags) has two updates in v1.12:
   - You can now set a tag's value to `''` or `None` to apply a key-only tag with no value.
   - Configs now merge additively across hierarchy levels (for example, project-level and model-level) instead of lower-level configs completely replacing higher-level ones. When the same tag key is defined at multiple levels, the lower-level value takes precedence.
 

@@ -267,9 +267,9 @@ The full list lives in website/release-note-areas.json.
 - **Fix:** BigQuery Iceberg tables that use a [lakehouse catalog](/docs/build/iceberg/adapters/bigquery-iceberg-support#lakehouse-runtime-catalog-lrc-) no longer fail to build.
 - **Fix:** Incremental and [snapshot](/docs/build/snapshots) builds no longer overwrite an existing BigQuery table when dbt thinks the table is missing.
 - **Fix:** BigQuery [source freshness](/docs/deploy/source-freshness) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
-- **Fix:** Updating [column tags](/reference/resource-configs/databricks-configs#configuring-columns) on Databricks now changes only the tags you edited.
+- **Fix:** Updating [column tags](/reference/resource-configs/databricks-columns) on Databricks now changes only the tags you edited.
 - **Fix:** Databricks views and metric views under an Iceberg catalog no longer fail with a materialization error when catalogs v2 is enabled.
-- **Fix:** A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-configs#metric-views) comment no longer cuts off the model.
+- **Fix:** A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-metric-views) comment no longer cuts off the model.
 - **Fix:** Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 - **Fix:** A missing Databricks `hive_metastore` table no longer causes an error.
 - **Fix:** Databricks [Python models](/docs/build/python-models) wait until the cluster is running before they start, and a cluster failure shows a clearer error.
