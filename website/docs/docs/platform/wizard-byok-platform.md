@@ -43,7 +43,7 @@ If you'd rather skip that upkeep, the [dbt <Term id="managed" /> option](/docs/p
 ## Connect your provider {#configure-ai-provider}
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI settings**.
+2. Click **AI settings**, then click **Edit**.
 3. Under **Key management**, select **Your own keys**.
 4. Follow the steps for your provider:
 
