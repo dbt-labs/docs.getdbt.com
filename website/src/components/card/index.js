@@ -4,13 +4,14 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Link from '@docusaurus/Link';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import getIconType from "../../utils/get-icon-type";
+import getSvgIcon from "../../utils/get-svg-icon";
 import BorderBeam from '../borderBeam';
 import Lifecycle from '../lifeCycle';
 import VersionContext from '../../stores/VersionContext';
 import { availableInCurrentVersion } from '../../utils/available-in-current-version';
 import pageVersionCheck from '../../utils/page-version-check';
 
-function Card({ title, body, link, icon, pills, tag, lifecycle, showBorderBeam = false, platformHref, v1Href, v2Href, badgeHref, designation, headingLevel = 4 }) {
+function Card({ title, body, link, icon, pills, tag, lifecycle, showBorderBeam = false, platformHref, v1Href, v2Href, badgeHref, designation, headingLevel = 4, externalIcon = false }) {
   const { version } = useContext(VersionContext);
   const { versionedPages } = usePluginData('docusaurus-build-global-data-plugin');
   const baseLink = useBaseUrl(link || "/");
@@ -109,6 +110,11 @@ function Card({ title, body, link, icon, pills, tag, lifecycle, showBorderBeam =
       <div className={styles.cardHeader}>
         {iconElement}
         {lifecycle && <Lifecycle status={lifecycle} />}
+        {externalIcon && (
+          <span className={styles.externalIcon} role="img" aria-label="Opens an external site">
+            {getSvgIcon("fa-external-link")}
+          </span>
+        )}
       </div>
       {tag && <span className="tag">{tag}</span>}
       {showDesignation && <span className="tag">{designation}</span>}

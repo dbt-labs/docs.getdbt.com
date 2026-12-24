@@ -33,7 +33,8 @@ Starter, Enterprise, and Enterprise+ <Constant name="dbt_platform"/> plans also 
 | Plan | Monthly allowance | Available until | When you reach the limit |
 |------|-------------------|-----------------|--------------------------|
 | Starter | 1,000 DATT | March 31, 2027 | **Card on file:** dbt State keeps running and bills your card for usage past the limit. <br />**No card on file:** dbt State stops reusing nodes until the next reset. |
-| Enterprise, Enterprise+, legacy Enterprise | 2,000 DATT | March 31, 2027 | **Prepaid State contract:** dbt State keeps running and draws from your contract. <br />**No prepaid contract:** dbt State stops reusing nodes until the next reset. |
+| Enterprise, legacy Enterprise | 2,000 DATT (until December 31, 2026) <br /><br />5,000 DATT (effective January 1, 2027) | March 31, 2028 | **Prepaid State contract:** dbt State keeps running and draws from your contract. <br />**No prepaid contract:** dbt State stops reusing nodes until the next reset. |
+| Enterprise+ | 2,000 DATT (until December 31, 2026) <br /><br />10,000 DATT (effective January 1, 2027) | March 31, 2028 | **Prepaid State contract:** dbt State keeps running and draws from your contract. <br />**No prepaid contract:** dbt State stops reusing nodes until the next reset. |
 | Legacy Teams | 1,000 DATT | December 31, 2026 | dbt State stops reusing nodes until the next reset. To continue past the limit, migrate to Starter. |
 
 </SimpleTable>

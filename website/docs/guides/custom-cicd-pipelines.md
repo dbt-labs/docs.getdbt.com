@@ -1045,3 +1045,12 @@ Running <Constant name="dbt" /> jobs through a CI/CD pipeline is a form of job o
 That being said, if **the only reason you want to use pipelines is for adding a lint check or run on merge**, you might decide the pros outweigh the cons, and as such you want to go with a hybrid approach. Just keep in mind that if two processes try and run the same job at the same time, <Constant name="dbt" /> will queue the jobs and run one after the other. It’s a balancing act but can be accomplished with diligence to ensure you’re orchestrating jobs in a manner that does not conflict.
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Advanced Deployment"
+  path="courses/advanced-deployment"
+  body="Learn how to deploy your dbt project with advanced functionality."
+/>

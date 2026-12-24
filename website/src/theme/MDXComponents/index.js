@@ -54,6 +54,7 @@ import Availability from '@site/src/components/availability';
 import AvailabilityContext from '@site/src/components/availabilityContext';
 import AvailabilityMatrix from '@site/src/components/availabilityMatrix';
 import ReleaseNotesFilter from '@site/src/components/releaseNotesFilter';
+import GuideCourse from '@site/src/components/guideCourse';
 
 function H1WithAvailability(props) {
   const { availability, renderAfterH1 } = useContext(AvailabilityContext);
@@ -71,6 +72,7 @@ function H1WithAvailability(props) {
 }
 
 const MDXComponents = {
+  GuideCourse,
   Head,
   code: MDXCode,
   a: MDXA,

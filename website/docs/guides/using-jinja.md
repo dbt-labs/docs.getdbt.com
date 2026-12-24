@@ -348,3 +348,12 @@ group by 1
 You can then remove the macros that we built in previous steps. Whenever you're trying to solve a problem that you think others may have solved previously, it's worth checking the [dbt-utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) package to see if someone has shared their code!
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Jinja, Macros, and Packages"
+  path="courses/jinja-macros-and-packages"
+  body="Extend the functionality of dbt with Jinja, macros, and packages."
+/>
