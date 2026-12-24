@@ -310,11 +310,11 @@ Release notes are grouped by date for single-tenant environments.
 
 - **BigQuery source freshness checks**: BigQuery [source freshness](/docs/deploy/source-freshness) checks are faster. Checks in different schemas run at the same time, and a repeated check in the same schema runs once.
 
-- **Databricks column tag updates**: Updating [column tags](/reference/resource-configs/databricks-configs#configuring-columns) on Databricks now changes only the tags you edited.
+- **Databricks column tag updates**: Updating [column tags](/reference/resource-configs/databricks-columns) on Databricks now changes only the tags you edited.
 
 - **Databricks views on an Iceberg catalog**: Databricks views and metric views under an Iceberg catalog no longer fail with a materialization error when catalogs v2 is enabled.
 
-- **Databricks metric view comments**: A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-configs#metric-views) comment no longer cuts off the model.
+- **Databricks metric view comments**: A semicolon inside a Databricks [metric view](/reference/resource-configs/databricks-metric-views) comment no longer cuts off the model.
 
 - **Databricks `WITH RECURSIVE` syntax**: Databricks now recognizes `WITH RECURSIVE` as valid SQL in `dbt lint` and `dbt compile`.
 
