@@ -46,7 +46,7 @@ Refer to [dbt AI usage](/docs/platform/billing/dbt-ai-usage) for what counts as 
 
 ## Configure AI provider for dbt Copilot
 
-You need <Constant name="dbt" /> admin permissions to change account settings and configure providers. dbt Copilot is configured separately from <Constant name="wizard" /> &mdash; for <Constant name="wizard" /> providers, refer to [Manage AI features](/docs/platform/manage-dbt-ai#configure-ai-provider).
+You need <Constant name="dbt" /> admin permissions to change account settings and configure providers. dbt Copilot and <Constant name="wizard" /> share the same **AI settings** page &mdash; for the full set of <Constant name="wizard" /> options, refer to [Manage AI features](/docs/platform/manage-dbt-ai#configure-ai-provider).
 
 <CopilotConfigureAiProvider />
 

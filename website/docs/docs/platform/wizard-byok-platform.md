@@ -26,7 +26,7 @@ If you'd rather skip that upkeep, the [dbt <Term id="managed" /> option](/docs/p
 ## Prerequisites
 
 - A [<Constant name="dbt_platform" /> account](https://www.getdbt.com/pricing) on a Starter, Enterprise, or Enterprise+ plan
-- Permission to edit the AI providers page (Account Admin on Enterprise, Owner or Member on Starter).
+- Permission to edit the **AI settings** page (Account Admin on Enterprise, Owner or Member on Starter).
 - An API key or credentials for your supported AI provider
 <Expandable alt_header="See the full list of supported AI providers">
 
@@ -43,7 +43,7 @@ If you'd rather skip that upkeep, the [dbt <Term id="managed" /> option](/docs/p
 ## Connect your provider {#configure-ai-provider}
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI providers**.
+2. Click **AI settings**, then click **Edit**.
 3. Under **Key management**, select **Your own keys**.
 4. Follow the steps for your provider:
 
