@@ -19,7 +19,7 @@ dispatch:
 
 ## Definition
 
-Optionally override the [dispatch](/reference/dbt-jinja-functions/dispatch) search locations for macros in certain namespaces. If not specified, `dispatch` will look in your root project _first_, by default, and then look for implementations in the package named by `macro_namespace`.
+Use the optional `dispatch` config to override the [dispatch](/reference/dbt-jinja-functions/dispatch) search order for macros in a given namespace. This is useful when you want a compatibility package, or macros in your root project, to take precedence over another package. If you do not set `dispatch`, dbt looks in your root project first, then in the package named by `macro_namespace`.
 
 ## Examples
 
