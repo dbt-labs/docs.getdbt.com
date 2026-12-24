@@ -15,8 +15,20 @@ config-version: 2
 
 ## Definition
 
-`config-version` tells dbt which `dbt_project.yml` structure your project uses. Use `2` for the current structure, where configuration keys use the `+` prefix. Version 1 doesn't support that prefix.
+`config-version` identifies the `dbt_project.yml` structure. The only supported value is `2`, which is also the default when omitted.
+
+<VersionBlock lastVersion="1.99">
+
+dbt v1 errors on any other value.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0">
+
+dbt v2 accepts the key for compatibility and ignores it.
+
+</VersionBlock>
 
 ## Default
 
-Without this configuration, dbt will assume your `dbt_project.yml` uses the version 2 syntax. Version 1 has been deprecated.
+Without this configuration, dbt uses `2`. Version 1 of the `dbt_project.yml` structure is no longer supported.

@@ -1,6 +1,6 @@
 ---
 datatype: [directorypath]
-default_value: [osi]
+default_value: [osi, OSI]
 ---
 
 <VersionCallout version="1.12" />
@@ -15,11 +15,17 @@ osi-paths: [directorypath]
 
 ## Definition
 
-Use the optional `osi-paths` config to tell dbt which directories contain your [Apache Ossie semantic layer documents](/docs/build/ossie-semantic-models). This is useful when those documents live outside the default `osi` directory, or in more than one directory.
+Use the optional `osi-paths` config to tell dbt which directories contain your [Apache Ossie semantic layer documents](/docs/build/ossie-semantic-models). This is useful when those documents live outside the default `osi` and `OSI` directories, or in more than one directory.
+
+<VersionBlock firstVersion="2.0">
+
+dbt v2 doesn't support `osi-paths`. If you set it, dbt v2 returns an unused config key error (`dbt1060`).
+
+</VersionBlock>
 
 ## Default
 
-By default, dbt will search for Ossie documents in the `osi` directory, for example, `osi-paths: ["osi"]`.
+By default, dbt searches for Ossie documents in the `osi` and `OSI` directories, for example, `osi-paths: ["osi", "OSI"]`.
 
 import RelativePath from '/snippets/_relative-path.md';
 

@@ -21,7 +21,7 @@ quoting:
 
 ## Definition
 
-Use the optional `quoting` config to control whether dbt wraps database, schema, or identifier names in quotes when generating SQL. This is useful when you need quoted identifiers, for example reserved words or special characters. dbt uses this configuration when:
+Use the optional `quoting` config to control whether dbt wraps database, schema, and identifier names in quotes when generating SQL. dbt quotes all three by default on most adapters (refer to [Default](#default)), so you mainly use this config to turn quoting off. dbt uses this configuration when:
 
 * Creating relations (for example, tables or views)
 * Resolving a `ref()` function to a direct relation reference
