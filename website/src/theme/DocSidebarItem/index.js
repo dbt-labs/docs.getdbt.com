@@ -15,17 +15,22 @@ import pageVersionCheck from '../../utils/page-version-check';
 import categoryVersionCheck from '../../utils/category-version-check';
 
 const WEEKLY_SINGLE_TENANT_PATH = '/docs/dbt-versions/dbt-platform-release-notes-gen';
-const SINGLE_TENANT_2025_PATH = '/docs/dbt-versions/2025-single-tenant-release-notes';
 const WEEKLY_SINGLE_TENANT_DOC_ID = 'docs/dbt-versions/dbt-platform-release-notes-gen';
-const SINGLE_TENANT_2025_DOC_ID = 'docs/dbt-versions/2025-single-tenant-release-notes';
+const SINGLE_TENANT_YEAR_PATH_RE =
+  /^\/docs\/dbt-versions\/\d{4}-single-tenant-release-notes$/;
+const SINGLE_TENANT_YEAR_DOC_ID_RE =
+  /^docs\/dbt-versions\/\d{4}-single-tenant-release-notes$/;
 
 function isSingleTenantNotesPath(path) {
-  return path === WEEKLY_SINGLE_TENANT_PATH || path === SINGLE_TENANT_2025_PATH;
+  return (
+    path === WEEKLY_SINGLE_TENANT_PATH || SINGLE_TENANT_YEAR_PATH_RE.test(path)
+  );
 }
 
 function isSingleTenantNotesDocId(docId) {
   return (
-    docId === WEEKLY_SINGLE_TENANT_DOC_ID || docId === SINGLE_TENANT_2025_DOC_ID
+    docId === WEEKLY_SINGLE_TENANT_DOC_ID ||
+    SINGLE_TENANT_YEAR_DOC_ID_RE.test(docId)
   );
 }
 
@@ -39,11 +44,11 @@ function isWeeklySingleTenantCategory(item) {
   );
 }
 
-// Both single-tenant pages are unlisted. Docusaurus hides an unlisted child
-// unless that child is the current page, and it also drops the weekly
-// category href so the folder label is not clickable. When either
-// single-tenant page is open, keep both nest items visible and restore the
-// weekly link so the folder label opens the current weekly notes.
+// The live weekly page and the year pages are unlisted. Docusaurus hides an
+// unlisted child unless that child is the current page, and it also drops the
+// weekly category href so the folder label is not clickable. When any
+// single-tenant notes page is open, keep the nest items visible and restore
+// the weekly link so the folder label opens the current weekly notes.
 function showSingleTenantArchiveOnWeeklyPage(item, activePath) {
   if (!isWeeklySingleTenantCategory(item) || !activePath) {
     return item;
