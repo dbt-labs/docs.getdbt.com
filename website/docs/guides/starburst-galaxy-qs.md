@@ -441,3 +441,12 @@ This quickstart focuses on using <Constant name="dbt" /> to run models against a
 If you want to try this out, you can refer to the [Starburst Galaxy docs](https://docs.starburst.io/starburst-galaxy/catalogs/) to add more data sources and load the Jaffle Shop data into the source you select. Then, extend your models to query the new data source and the data source you created in this quickstart.
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Learning path"
+  title="dbt Fundamentals"
+  path="learning-paths/dbt-fundamentals"
+  body="Learn how to build, test, document, and deploy a dbt project."
+/>

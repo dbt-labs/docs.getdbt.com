@@ -385,3 +385,12 @@ Later, you can connect your business intelligence (BI) tools (like [dbt Charts](
 <Snippet path="quickstarts/schedule-a-job" />
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Learning path"
+  title="dbt Fundamentals"
+  path="learning-paths/dbt-fundamentals"
+  body="Learn how to build, test, document, and deploy a dbt project."
+/>

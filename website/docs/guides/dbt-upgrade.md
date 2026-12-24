@@ -447,3 +447,12 @@ For your next steps:
 We'd love to hear about your <Constant name="dbtv2" /> upgrade experience! Share feedback with your account team or join the [dbt Community Slack](https://www.getdbt.com/community/join-the-community/) to discuss <Constant name="dbtv2" /> with other users.
 
 :::
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Upgrading to dbt v2"
+  path="courses/upgrading-to-dbt-v2"
+  body="Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade."
+/>

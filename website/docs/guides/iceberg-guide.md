@@ -615,3 +615,12 @@ Metadata commands (`show`, `describe`) don't need a warehouse, but queries do. E
 Move the DuckDB-specific overrides (empty `grants`, disabled `persist_docs`) to a **target-aware `marts` config** in `dbt_project.yml` instead of per-model, standardize identifier casing project-wide, and add `catalog_name`/`alias` to each model you want materialized as Iceberg. Everything Snowflake writes, DuckDB can read, and vice-versa.
 
 </Expandable>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Apache Iceberg"
+  path="courses/dbt-and-apache-iceberg"
+  body="Learn about open table formats, catalogs, and using them with dbt."
+/>
