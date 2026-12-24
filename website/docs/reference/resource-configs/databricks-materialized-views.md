@@ -103,65 +103,7 @@ _Available in versions 1.11 or higher_
 ### databricks_tags
 _Available in versions 1.11 or higher_
 
-`databricks_tags` allows you to apply [Unity Catalog tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to your materialized views and streaming tables for data governance and organization. Tags are key-value pairs that can be used for data classification, access control policies, and metadata management.
-
-```sql
-{{ config(
-    materialized='streaming_table',
-    databricks_tags={'pii': 'contains_email', 'team': 'analytics'}
-) }}
-```
-
-`dbt-databricks` v1.12+ adds support for key-only tags. To set a tag that has a key but no value, set the tag's value to an empty string `''` or to `None`:
-
-```sql
-{{ config(
-    materialized='streaming_table',
-    databricks_tags={'sensitive': '', 'reviewed': None}
-) }}
-```
-
-This applies to both table-level and column-level `databricks_tags`. Non-string values, such as numbers or booleans, are converted to strings.
-
-Tags are applied via `ALTER` statements after the materialization is created. Once applied, tags cannot be removed through dbt-databricks configuration changes. To remove tags, you must use Databricks directly or a post-hook.
-
-:::caution Behavior change in v1.12
-Starting in `dbt-databricks` v1.12.0, `databricks_tags` configurations are merged additively across config hierarchy levels (for example, project-level and model-level), rather than having lower-level configs completely replace higher-level ones.
-
-When the same tag key is defined at multiple levels, the lower-level value takes precedence. Tag keys defined only at higher levels are retained.
-
-This behavior applies anywhere `databricks_tags` can be configured, including tables, columns, materialized views, and streaming tables.
-:::
-
-For example, with the following project-level and model-level configs:
-
-<File name='dbt_project.yml'>
-
-```yaml
-models:
-  my_project:
-    +databricks_tags:
-      a: "b"
-      c: "project_value"
-```
-
-</File>
-
-<File name='models/my_model.sql'>
-
-```sql
-{{ config(
-    databricks_tags={'c': 'model_value', 'k': 'v'}
-) }}
-```
-
-</File>
-
-The resulting tags are:
-
-- `a: b` — retained from the project level
-- `c: model_value` — the model-level value overrides the project-level `c`
-- `k: v` — added at the model level
+`databricks_tags` adds [Unity Catalog tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to a materialized view or streaming table. Refer to [`databricks_tags`](/reference/resource-configs/databricks-columns#databricks_tags) for key-only tags, removal, and how tags merge across config levels.
 
 ### description
 As with views and tables, adding a `description` to your configuration will lead to a table-level comment getting added to your materialization.
@@ -189,7 +131,7 @@ For materialized views, if the compiled query differs from what's in the databas
 ### row_filter
 _Available in versions 1.12 or higher_
 
-`row_filter` applies a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model. It is supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. Refer to [Setting row filters](/reference/resource-configs/databricks-row-filters) for the full config reference and examples.
+`row_filter` applies a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model. It is supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. Refer to [Setting row filters](/reference/resource-configs/databricks-columns#setting-row-filters) for the full config reference and examples.
 
 ## on_configuration_change
 

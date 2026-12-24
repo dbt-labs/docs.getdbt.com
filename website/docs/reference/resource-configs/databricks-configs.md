@@ -10,7 +10,7 @@ import DocCardList from '@theme/DocCardList';
 import PlatformConfigIntro from '/snippets/_platform-config-intro.md';
 
 :::tip This page has a new layout
-Each Databricks setting now has its own page. This page lists the settings as cards. Select a card to open the full page.
+This page lists the Databricks settings as cards. Select a card to open the full page.
 
 Share any feedback by [opening a GitHub issue](https://github.com/dbt-labs/docs.getdbt.com/issues/new/choose), or answer **Was this page helpful?** at the bottom of the page.
 :::

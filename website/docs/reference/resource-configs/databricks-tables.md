@@ -25,7 +25,7 @@ dbt-databricks v1.9 adds support for the `table_format: iceberg` config. Try it 
 | `auto_liquid_cluster` | The created table is [automatically clustered by Databricks](https://docs.databricks.com/aws/en/delta/clustering#automatic-liquid-clustering). Do not use `liquid_clustered_by` and `auto_liquid_cluster` on the same model. Available since dbt-databricks 1.10.0 | Optional | SQL, Python | `auto_liquid_cluster: true` |
 | `clustered_by`        | Each partition in the created table will be split into a fixed number of buckets by the specified columns.                                                                                                                                                                                                                               | Optional     | SQL, Python     | `country_code`           |
 | `buckets`    | The number of buckets to create while clustering                                                                                                                                                                                                                                                                                         | Required if `clustered_by` is specified   | SQL, Python     | `8`        |
-| `tblproperties`   | [Tblproperties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) to be set on the created table. There is no PySpark API yet to set `tblproperties` at table creation, so this config is mainly for annotating tables created from Python. | Optional     | SQL, Python    | `{'this.is.my.key': 12}` |
+| [`tblproperties`](#setting-table-properties)   | [Tblproperties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) to be set on the created table. There is no PySpark API yet to set `tblproperties` at table creation, so this config is mainly for annotating tables created from Python. | Optional     | SQL, Python    | `{'this.is.my.key': 12}` |
 | [`databricks_tags`](#databricks-tags)     | [Tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to be set on the created table                                                                                                                                                                                                                            | Optional    | SQL, Python | `{'my_tag': 'my_value'}` |
 | `compression`   | Set the compression algorithm.                                                                                                                                                                                                                                                                                                           | Optional    | SQL, Python     | `zstd`    |
 | [`skip_optimize`](#skipping-optimize)   | Skip the post-materialization `OPTIMIZE` operation for this model while keeping `zorder` / `liquid_clustered_by` / `auto_liquid_cluster` in the table definition. Available since dbt-databricks 1.12.2.                                                                                                                                 | Optional    | SQL, Python     | `skip_optimize: true`    |
@@ -52,8 +52,55 @@ To skip `OPTIMIZE` for every model in a run, set `DATABRICKS_SKIP_OPTIMIZE=true`
 
 ## `databricks_tags`
 
-`databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook. Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](/reference/resource-configs/databricks-materialized-views#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
+`databricks_tags` are applied via `ALTER` statements. Tags cannot be removed via dbt-databricks once applied. To remove tags, use Databricks directly or a post-hook. Starting in `dbt-databricks` v1.12, `databricks_tags` set at multiple config hierarchy levels [merge additively](/reference/resource-configs/databricks-columns#databricks_tags) instead of the lower (more specific) level fully replacing the higher one.
 
+<span id="setting-table-properties"></span>
+
+## Setting table properties
+
+[Table properties](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties.html) can be set with your configuration for tables or views using `tblproperties`:
+
+<File name='with_table_properties.sql'>
+
+```sql
+{{ config(
+    tblproperties={
+      'delta.autoOptimize.optimizeWrite' : 'true',
+      'delta.autoOptimize.autoCompact' : 'true'
+    }
+ ) }}
+```
+
+</File>
+
+:::caution
+
+These properties are sent directly to Databricks without validation in dbt. You'll need to do a full refresh of incremental materializations if you change their `tblproperties`.
+
+:::
+
+One use case is making `delta` tables compatible with `iceberg` readers using the [Universal Format](https://docs.databricks.com/en/delta/uniform.html):
+
+```sql
+{{ config(
+    tblproperties={
+      'delta.enableIcebergCompatV2' : 'true',
+      'delta.universalFormat.enabledFormats' : 'iceberg'
+    }
+ ) }}
+```
+
+`tblproperties` can be specified for Python models, but they're applied via an `ALTER` statement after table creation due to a PySpark limitation.
+
+<span id="persisting-model-descriptions"></span>
+
+## Persisting model descriptions
+
+dbt writes the model's description from your project onto the Databricks table as a comment. The description stays in your project, so it is version controlled, and a later run can write it again after the table is dropped.
+
+You turn this on with `persist_docs`. Refer to [`persist_docs`](/reference/resource-configs/persist_docs) for the configuration, including the file format limit for column comments.
+
+After a run, `describe TABLE_NAME extended` shows the description in the `Comment` field. This works for a Unity Catalog table and a Hive metastore table. When the table is in Unity Catalog, [Catalog Explorer](https://docs.databricks.com/aws/en/comments/) shows that same comment.
 
 In dbt-databricks v1.10, there are several new model configurations options gated behind the `use_materialization_v2` flag.
 For details, refer to the [documentation of Databricks behavior flags](/reference/global-configs/databricks-changes).
