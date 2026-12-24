@@ -17,7 +17,7 @@ The `incremental_strategy` config can be set to one of the following values:
 
 <VersionBlock lastVersion="1.99">
 
-### Change history
+## Change history
 
 The `enable_change_history` parameter enables [BigQuery's change history feature](https://cloud.google.com/bigquery/docs/change-history) which tracks changes made to a BigQuery table. When enabled, you can use the change history to audit and debug the behavior of your incremental models. 
 
@@ -25,7 +25,7 @@ The `enable_change_history` parameter enables [BigQuery's change history feature
 
 </VersionBlock>
 
-### Performance and cost
+## Performance and cost
 
 The operations performed by dbt while building a BigQuery incremental model can
 be made cheaper and faster by using a [clustering clause](/reference/resource-configs/bigquery-partitioning-and-clustering#clustering-clause) in your
@@ -34,7 +34,7 @@ model configuration. Refer to [Benchmarking incremental strategies on BigQuery](
 **Note:** These performance and cost benefits are applicable to incremental models
 built with either the `merge` or the `insert_overwrite` incremental strategy.
 
-### The `merge` strategy
+## The `merge` strategy
  The `merge` incremental strategy will generate a `merge` statement that looks
  something like:
 
@@ -52,7 +52,7 @@ The 'merge' approach automatically updates new data in the destination increment
 **Note:** The `unique_key` configuration is required when the `merge` incremental
 strategy is selected.
 
-### The `insert_overwrite` strategy
+## The `insert_overwrite` strategy
 
 The `insert_overwrite` strategy generates a merge statement that replaces entire partitions
 in the destination table. **Note:** this configuration requires that the model is configured
@@ -96,7 +96,7 @@ when not matched then insert ...
 For a complete writeup on the mechanics of this approach, see
 [this explainer post](https://discourse.getdbt.com/t/bigquery-dbt-incremental-changes/982).
 
-#### Determining partitions to overwrite
+### Determining partitions to overwrite
 
 dbt is able to determine the partitions to overwrite dynamically from the values
 present in the temporary table, or statically using a user-supplied configuration.
@@ -104,7 +104,7 @@ present in the temporary table, or statically using a user-supplied configuratio
 The "dynamic" approach is simplest (and the default), but the "static" approach
 will reduce costs by eliminating multiple queries in the model build script.
 
-#### Static partitions
+### Static partitions
 
 To supply a static list of partitions to overwrite, use the `partitions` configuration.
 
@@ -148,7 +148,7 @@ let’s say, always for the past 3 days—we could leverage dbt’s baked-in [da
 
 Think of this as "full control" mode. You must ensure that expressions or literal values in the `partitions` config have proper quoting when templated, and that they match the `partition_by.data_type` (`timestamp`, `datetime`, `date`, or `int64`). Otherwise, the filter in the incremental `merge` statement will raise an error.
 
-#### Dynamic partitions
+### Dynamic partitions
 
 If no `partitions` configuration is provided, dbt will instead:
 
@@ -190,7 +190,7 @@ with events as (
 ... rest of model ...
 ```
 
-#### Copying partitions
+### Copying partitions
 
 If you are replacing entire partitions in your incremental runs, you can opt to do so with the [copy table API](https://cloud.google.com/bigquery/docs/managing-tables#copy-table) and partition decorators rather than a `merge` statement. While this mechanism doesn't offer the same visibility and ease of debugging as the SQL `merge` statement, it can yield significant savings in time and cost for large datasets because the copy table API does not incur any costs for inserting the data - it's equivalent to the `bq cp` gcloud command line interface (CLI) command.
 

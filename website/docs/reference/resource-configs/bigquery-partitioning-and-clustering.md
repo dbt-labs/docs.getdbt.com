@@ -12,7 +12,7 @@ Partitioning divides a BigQuery table by a column or expression with a [partitio
 
 Clustering stores related rows together in the table. Set `cluster_by` in the same `config()` block so those related rows are [colocated](https://cloud.google.com/bigquery/docs/clustered-tables). The examples below use a table or incremental model.
 
-### Partition clause
+## Partition clause
 
 Partition pruning [only works](https://cloud.google.com/bigquery/docs/querying-partitioned-tables#use_a_constant_filter_expression) when partitions are filtered using literal values (so selecting partitions using a <Term id="subquery" /> won't improve performance).
 
@@ -33,7 +33,7 @@ The `partition_by` config can be supplied as a dictionary with the following for
 }
 ```
 
-#### Partitioning by a date or timestamp
+### Partitioning by a date or timestamp
 
 When using a `datetime` or `timestamp` column to partition data, you can create partitions with a granularity of hour, day, month, or year. A `date` column supports granularity of day, month and year. Daily partitioning is the default for all column types.
 
@@ -96,7 +96,7 @@ as (
 </TabItem>
 </Tabs>
 
-#### Partitioning by an "ingestion" date or timestamp
+### Partitioning by an "ingestion" date or timestamp
 
 BigQuery supports an [older mechanism of partitioning](https://cloud.google.com/bigquery/docs/partitioned-tables#ingestion_time) based on the time when each row was ingested. While we recommend using the newer and more ergonomic approach to partitioning whenever possible, for very large datasets, there can be some performance improvements to using this older, more mechanistic approach. [Read more about the `insert_overwrite` incremental strategy](/reference/resource-configs/bigquery-merge-behavior#copying-partitions).
 
@@ -163,7 +163,7 @@ select created_date as _partitiontime, * EXCEPT(created_date) from (
 </TabItem>
 </Tabs>
 
-#### Partitioning with integer buckets
+### Partitioning with integer buckets
 
 If the `data_type` is specified as `int64`, then a `range` key must also
 be provided in the `partition_by` dict. dbt will use the values provided in
@@ -232,7 +232,7 @@ as (
 </TabItem>
 </Tabs>
 
-#### Additional partition configs
+### Additional partition configs
 
 If your model has `partition_by` configured, you may optionally specify two additional configurations:
 
@@ -258,7 +258,7 @@ If your model has `partition_by` configured, you may optionally specify two addi
 
 </File>
 
-### Clustering clause
+## Clustering clause
 
 Clustering on a single column:
 

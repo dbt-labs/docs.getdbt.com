@@ -12,7 +12,7 @@ Labels and tags add metadata to BigQuery objects that dbt creates.
 
 Set `labels` on the tables and views dbt creates, in the model config or in `dbt_project.yml`. Apply labels to the jobs dbt runs when you want to track query cost, monitor job performance, or organize job history. Set `resource_tags` in the model config or in `dbt_project.yml` when access should depend on a conditional IAM policy. Set `policy_tags` on columns in a property file when a column needs column-level security.
 
-### Specifying labels
+## Specifying labels
 
 A model with no `labels` config inherits the labels from `dbt_project.yml`. Labels set in a model config take precedence over labels set in the `dbt_project.yml`. <Constant name="dbt" /> doesn't combine the two sets.
 
@@ -59,13 +59,13 @@ In `dbt_project.yml`, quote label values that YAML might interpret as booleans o
 
 <Lightbox src="/img/docs/building-a-dbt-project/building-models/73eaa8a-Screen_Shot_2020-01-20_at_12.12.54_PM.png" title="Viewing labels in the BigQuery console"/>
 
-### Applying labels to jobs
+## Applying labels to jobs
 
 While the `labels` configuration applies labels to the tables and views created by dbt, you can also apply labels to the BigQuery _jobs_ that dbt runs. Job labels are useful for tracking query costs, monitoring job performance, and organizing your BigQuery job history by dbt metadata.
 
 By default, labels are not applied to jobs directly. However, you can enable job labeling through query comments by following these steps:
 
-#### Step 1
+### Step 1
 Define the `query_comment` macro to add labels to your queries via the query comment:
 
   ```sql
@@ -89,7 +89,7 @@ Define the `query_comment` macro to add labels to your queries via the query com
 
   This macro creates a JSON comment containing dbt metadata (app, version, profile, target) and merges in any model-specific labels you've configured.
 
-#### Step 2
+### Step 2
 Enable job labeling in your `dbt_project.yml` by setting `comment: "{{ query_comment(node) }}"` and `job-label: true` in the `query-comment` configuration:
 
   ```yaml
@@ -110,7 +110,7 @@ Enable job labeling in your `dbt_project.yml` by setting `comment: "{{ query_com
   When enabled, BigQuery will parse the JSON comment and apply the key-value pairs as labels to each job. You can then filter and analyze jobs in the BigQuery console or via the INFORMATION_SCHEMA.JOBS view using
   these labels.
 
-### Specifying tags
+## Specifying tags
 BigQuery table and view *tags* can be created by supplying an empty string for the label value.
 
 <File name='model.sql'>
@@ -132,7 +132,7 @@ You can create a new label with no value or remove a value from an existing labe
 
 A label with a key that has an empty value can also be referred to as a [tag](https://cloud.google.com/bigquery/docs/adding-labels#adding_a_label_without_a_value) in BigQuery. However, this is different from a [BigQuery tag](https://cloud.google.com/bigquery/docs/tags), which conditionally applies IAM policies to BigQuery tables and datasets. For more information, refer to the [Tags documentation](https://cloud.google.com/resource-manager/docs/tags/tags-overview).
 
-### Resource tags
+## Resource tags
 
 [BigQuery tags](https://cloud.google.com/bigquery/docs/tags) enable conditional IAM access control for BigQuery tables and views. You can apply these BigQuery tags using the `resource_tags` configuration. This section contains guidelines for using the `resource_tags` configuration parameter. 
 
@@ -142,11 +142,11 @@ Resource tags are key-value pairs that must follow BigQuery's tag format: `{goog
 - **Enforce data governance**: Use BigQuery tags with IAM policies to protect sensitive data.
 - **Control access at scale**: Manage access patterns consistently across different projects and environments.
 
-#### Prerequisites
+### Prerequisites
 - [Create tag keys and values](https://cloud.google.com/bigquery/docs/tags#create_tag_keys_and_values) in advance before using them in dbt.
 - Grant the [required IAM permissions](https://cloud.google.com/bigquery/docs/tags#required_permissions) to apply tags to resources.
 
-#### Configuring tags in a model file
+### Configuring tags in a model file
 To configure tags in a model file, refer to the following example:
 <File name='model.sql'>
 
@@ -167,7 +167,7 @@ select * from {{ ref('another_model') }}
 
 </File>
 
-#### Configuring tags in `dbt_project.yml`
+### Configuring tags in `dbt_project.yml`
 To configure tags in a `dbt_project.yml` file, refer to the following example:
 <File name='dbt_project.yml'>
 
@@ -186,7 +186,7 @@ models:
 
 </File>
 
-#### Using both dbt tags and BigQuery tags
+### Using both dbt tags and BigQuery tags
 
 You can use dbt's existing `tags` configuration alongside BigQuery's `resource_tags`:
 
@@ -211,7 +211,7 @@ select * from {{ ref('my_table') }}
 
 For more information on setting up IAM conditional policies with BigQuery tags, see BigQuery's documentation on [tags](https://cloud.google.com/bigquery/docs/tags).
 
-### Policy tags
+## Policy tags
 BigQuery enables [column-level security](https://cloud.google.com/bigquery/docs/column-level-security-intro) by setting [policy tags](https://cloud.google.com/bigquery/docs/best-practices-policy-tags) on specific columns.
 
 dbt enables this feature as a column resource property, `policy_tags` (_not_ a node config).

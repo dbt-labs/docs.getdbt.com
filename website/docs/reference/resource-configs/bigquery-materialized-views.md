@@ -162,7 +162,7 @@ Learn more about these parameters in BigQuery's docs:
 - [CREATE MATERIALIZED VIEW statement](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement)
 - [materialized_view_option_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
 
-### Auto-refresh
+## Auto-refresh
 
 | Parameter                    | Type         | Required | Default | Change Monitoring Support |
 |------------------------------|--------------|----------|---------|---------------------------|
@@ -180,7 +180,7 @@ Learn more about these parameters in BigQuery's docs:
 - [materialized_view_option_list](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#materialized_view_option_list)
 - [max_staleness](https://cloud.google.com/bigquery/docs/materialized-views-create#max_staleness)
 
-### Limitations
+## Limitations
 
 As with most data platforms, there are limitations associated with materialized views. Some worth noting include:
 

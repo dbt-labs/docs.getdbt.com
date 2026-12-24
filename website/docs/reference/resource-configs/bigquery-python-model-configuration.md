@@ -165,7 +165,7 @@ Installation of third-party packages on Dataproc varies depending on whether it'
 </TabItem>
 </Tabs>
 
-### Additional parameters
+## Additional parameters
 
 The BigQuery Python models also have the following additional configuration parameters:
 
