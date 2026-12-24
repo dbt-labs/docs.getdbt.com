@@ -431,3 +431,12 @@ Later, you can connect your business intelligence (BI) tools (like [dbt Charts](
 <Snippet path="quickstarts/schedule-a-job" />
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Redshift for Admins"
+  path="courses/dbt-cloud-and-redshift-for-admins"
+  body="Set up Redshift, dbt, and GitHub, and add new developers to dbt projects."
+/>

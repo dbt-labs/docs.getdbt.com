@@ -160,3 +160,12 @@ Moving from a pinned legacy version to a release track can surface behavior chan
 ## Get help
 
 If you hit a blocker you can't resolve, [contact Support](mailto:support@getdbt.com) with your project ID, environment ID, affected job run IDs and logs, your current version, and the target release track.
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Upgrading to dbt v2"
+  path="courses/upgrading-to-dbt-v2"
+  body="Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade."
+/>

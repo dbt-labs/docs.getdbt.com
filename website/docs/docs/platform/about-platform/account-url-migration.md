@@ -44,7 +44,7 @@ Accounts across all regions and service providers are being assigned new access 
 |---|---|---|
 | Multi-tenant account-specific access URL assignment | ✅ Completed | January 2026 |
 | Single tenant account-specific access URL assignment | In Progress | April 2026 - March 2027 |
-| Legacy region URL end of support (multi-tenant) | Scheduled | February 3, 2027 |
+| Legacy region URL end of support (multi-tenant) | Scheduled | April 20, 2027 |
 | Legacy region URL end of support (single tenant) | Scheduled | Provided in your assignment notification |
 
 ## Integration checklist
