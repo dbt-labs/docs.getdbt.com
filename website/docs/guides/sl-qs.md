@@ -1656,3 +1656,12 @@ Here are some additional resources to help you continue your journey:
 - [Join our live demos](https://www.getdbt.com/resources/webinars/dbt-cloud-demos-with-experts)
 
 </ConfettiTrigger>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Semantic Layer"
+  path="courses/semantic-layer"
+  body="Learn how to define and query metrics with the dbt Semantic Layer."
+/>

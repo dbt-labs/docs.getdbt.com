@@ -514,3 +514,12 @@ With limitations identified and addressed, you've completed all the preparation 
 Check out [Part 2: Making the move](/guides/upgrade-to-v2)
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Upgrading to dbt v2"
+  path="courses/upgrading-to-dbt-v2"
+  body="Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade."
+/>

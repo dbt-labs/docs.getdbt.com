@@ -373,3 +373,12 @@ When the Release Manager is ready to cut a new release, they will manually open 
 To test your new flow, create a new branch in the <Constant name="studio_ide" /> then add a new file or modify an existing one. Commit it, then create a new Pull Request (not a draft) against your `qa` branch. You'll see the integration tests begin to run. Once they complete, manually create a PR against `main`, and within a few seconds you’ll see the tests run again but this time incorporating all changes from all code that hasn't been merged to main yet.
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Advanced Deployment"
+  path="courses/advanced-deployment"
+  body="Learn how to deploy your dbt project with advanced functionality."
+/>

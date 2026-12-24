@@ -649,3 +649,12 @@ Here are some additional resources to help you continue your journey:
 </ConfettiTrigger>
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt Mesh"
+  path="courses/dbt-mesh"
+  body="Learn how to use dbt Mesh to boost data product reliability."
+/>
