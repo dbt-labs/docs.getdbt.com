@@ -8,7 +8,7 @@ dbt Copilot supports fewer providers than <Constant name="wizard" />, including 
 
 Snowflake Cortex, AWS Bedrock, Azure AI Foundry, and Anthropic aren't supported for dbt Copilot.
 
-dbt Copilot is available for inline assistance in <Constant name="studio_ide" />. Configure it separately from <Constant name="wizard" /> if your team uses this inline AI experience.
+dbt Copilot is available for inline assistance in <Constant name="studio_ide" />. It uses the provider you set on the **AI settings** page, the same page that controls <Constant name="wizard" />.
 
 **To configure a provider:**
 
