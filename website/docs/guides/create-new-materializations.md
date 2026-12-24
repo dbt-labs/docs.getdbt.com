@@ -204,3 +204,12 @@ Specific materializations can be selected by using the dot-notation when selecti
 We recommend _not_ overriding materialization names directly, and instead using a prefix or suffix to denote that the materialization changes the behavior of the default implementation (eg. my_project_incremental).
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Materialization Fundamentals"
+  path="courses/materializations-fundamentals"
+  body="Learn about the main materializations built into dbt."
+/>
