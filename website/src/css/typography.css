@@ -124,3 +124,9 @@ html[data-theme="dark"] {
     color: var(--text-inverse-accent-primary);
   }
 }
+
+/* The accent tokens have no dark values, so the light tag background glares on dark cards */
+html[data-theme="dark"] .tag {
+  color: #ded9ff;
+  background-color: rgba(124, 92, 255, 0.22);
+}

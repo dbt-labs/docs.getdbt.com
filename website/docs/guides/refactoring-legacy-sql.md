@@ -260,3 +260,12 @@ Head to the free on-demand course, [Refactoring from Procedural SQL to dbt](http
 Questions on this guide or the course? Drop a note in #learn-on-demand in [dbt Community Slack](https://getdbt.com/community).
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Refactoring SQL for Modularity"
+  path="courses/refactoring-sql-for-modularity"
+  body="Migrate legacy code into modular dbt data models."
+/>

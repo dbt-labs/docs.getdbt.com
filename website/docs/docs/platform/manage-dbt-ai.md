@@ -40,23 +40,23 @@ Turning AI features off applies to the whole account, including <Constant name="
 
 ## Manage AI providers and access {#configure-ai-provider}
 
-Choose which AI providers and model families your account can use on the **AI providers** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
+Choose which AI providers and model families your account can use on the **AI settings** page in **Account settings**. Account admins on Enterprise and Enterprise+ plans, and Owners and Members on Starter, can change these settings. Users with an IT license can view the page but can't change it.
 
 The **AI model families** section has three settings:
 
-- **Key management**: Choose **Managed by dbt** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
+- **Key management**: Choose **Managed by dbt Labs** (no setup required) or **Your own keys** (requires your own OpenAI or Anthropic API key).
 - **New model family availability**: Choose what happens when dbt adds a new model family: **Enable new model families automatically** or **Enable new model families manually**.
 - **Enabled model families**: Choose which models users can see and use in <Constant name="wizard" />. You turn models on or off by model family. Your choices also apply in <Constant name="wizard" /> Desktop when users sign in with their <Constant name="dbt_platform" /> account. This setting is available only with dbt-managed keys.
 
-<Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI providers page" />
+<Lightbox src="/img/docs/dbt-ai/wizard-ai-model-families.png" width="90%" title="The AI model families section on the AI settings page" />
 
 ### Turn model families on or off {#manage-dbt-managed-providers}
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI providers** and under **Key management**, choose how keys are managed:
-   - **Managed by dbt**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
+2. Click **AI settings**, then click **Edit**. Under **Key management**, choose how keys are managed:
+   - **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
    - **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
-   <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt and Your own keys" />
+   <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt Labs and Your own keys" />
 3. Under **New model family availability**, choose what happens when dbt adds a new model family:
    - **Enable new model families automatically**: New model families are available to users as soon as dbt adds them.
    - **Enable new model families manually**: New model families remain unavailable until an admin enables them.
@@ -67,7 +67,7 @@ The **AI model families** section has three settings:
 A few things to know:
 
 - Your changes apply to the whole account. Users only see models from the model families you turned on in the [model picker](/docs/dbt-ai/pricing-billing/overview#choose-a-model).
-- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt**. <Constant name="dbt_platform" /> keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
+- If you switch to **Your own keys**, <Constant name="wizard" /> uses your keys and the **Enabled model families** toggles are hidden because they only apply to **Managed by dbt Labs**. <Constant name="dbt_platform" /> keeps your toggle settings if you switch back. To switch back, keep at least one model family on.
 - These settings apply to <Constant name="wizard" /> and dbt Copilot.
 - For the current list of providers and models, refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model).
 

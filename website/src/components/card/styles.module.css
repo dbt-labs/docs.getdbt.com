@@ -37,6 +37,20 @@
   margin-bottom: 1rem;
 }
 
+.externalIcon {
+  margin-left: auto;
+  color: var(--text-neutral-secondary);
+}
+.externalIcon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+html[data-theme="dark"] .externalIcon {
+  color: var(--text-inverse-secondary);
+}
+
 .icon {
   max-width: 30px;
   font-size: 25px;

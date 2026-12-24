@@ -182,7 +182,7 @@ var siteSettings = {
               to: "/docs/dbt-licensing",
             },
             {
-              label: "Courses",
+              label: "Learn",
               href: "https://learn.getdbt.com",
             },
           ],

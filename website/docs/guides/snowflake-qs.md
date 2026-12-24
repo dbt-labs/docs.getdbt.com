@@ -458,3 +458,12 @@ Sources make it possible to name and describe the data loaded into your warehous
 
 
 <Snippet path="quickstarts/connect-your-ai" />
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt and Snowflake for Admins"
+  path="courses/dbt-cloud-and-snowflake-for-admins"
+  body="Set up Snowflake, dbt, and GitHub, and add new developers to dbt projects."
+/>

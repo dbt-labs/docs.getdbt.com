@@ -187,6 +187,75 @@ function Home() {
           <section className="section--compact">
             <div className="container">
               <div>
+                <span className="eyebrow">dbt Learn</span>
+                <h2 className="heading-2">Get hands on with our learning courses</h2>
+                <p>
+                  Start with one of these courses or learning paths, or{' '}
+                  <Link to="https://learn.getdbt.com/catalog">browse the full catalog ↗</Link>.
+                </p>
+              </div>
+              <div className="home-card-grid">
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="Analytics Engineering and dbt"
+                  tag="Course"
+                  body="Explore analytics engineering and dbt’s role in the analytics development lifecycle."
+                  link="https://learn.getdbt.com/courses/analytics-engineering-and-dbt"
+                  icon="pencil-paper"
+                />
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="Setup a dbt Project"
+                  tag="Course"
+                  body="Prepare your dbt account, data platform connection, and starter project."
+                  link="https://learn.getdbt.com/courses/setup-a-dbt-project"
+                  icon="settings"
+                />
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="dbt Fundamentals"
+                  tag="Learning path"
+                  body="Learn how to build, test, document, and deploy a dbt project with hands-on practice."
+                  link="https://learn.getdbt.com/learning-paths/dbt-fundamentals"
+                  icon="zap"
+                />
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="dbt Certified Developer Path"
+                  tag="Learning path"
+                  body="Prove your skills and stand out by becoming a dbt Certified Developer."
+                  link="https://learn.getdbt.com/learning-paths/dbt-certified-developer"
+                  icon="star"
+                />
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="AI Basics"
+                  tag="MicroCourse"
+                  body="Get a short introduction to the basics of AI."
+                  link="https://learn.getdbt.com/courses/ai-basics"
+                  icon="dbt-copilot"
+                />
+                <Card
+                  headingLevel={3}
+                  externalIcon
+                  title="Upgrading to dbt v2"
+                  tag="Course"
+                  body="Learn what dbt v2 is, why it’s worth upgrading, and how to upgrade."
+                  link="https://learn.getdbt.com/courses/upgrading-to-dbt-v2"
+                  icon="forward"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section className="section--compact">
+            <div className="container">
+              <div>
                 <span className="eyebrow">Docs highlights</span>
                 <h2 className="heading-2">Dive deeper into dbt</h2>
                 <p>Learn best practices, explore detailed configuration references, or review our APIs.</p>
@@ -276,14 +345,6 @@ function Home() {
                   body="Meetups, conferences, and community gatherings."
                   link="https://www.getdbt.com/events"
                   icon="globe"
-                  target="_blank"
-                />
-                <Card
-                  headingLevel={3}
-                  title="Courses & Tutorials"
-                  body="Learn dbt with hands-on guidance."
-                  link="https://learn.getdbt.com/catalog"
-                  icon="forward"
                   target="_blank"
                 />
               </div>
