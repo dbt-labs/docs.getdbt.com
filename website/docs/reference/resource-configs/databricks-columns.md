@@ -8,6 +8,8 @@ tags: ['Databricks', 'dbt v2', 'dbt v1']
 
 <span id="configuring-columns"></span>
 
+Add tags or masks to individual columns when you need column-level labels or data masking. Apply a row filter when a query should return only some rows.
+
 ## Column tags and masks
 
 When materializing models of various types, you may include several optional column-level configs that are specific to the dbt-databricks plugin, in addition to the standard [column configs](/reference/resource-properties/columns). Support for column tags and column masks were added in dbt-databricks v1.10.4.
@@ -49,11 +51,11 @@ models:
 
 </File>
 
+<VersionBlock firstVersion="1.11">
+
 <span id="databricks_tags"></span>
 
 ## `databricks_tags`
-
-<VersionBlock firstVersion="1.11">
 
 `databricks_tags` applies [Unity Catalog tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to tables, columns, materialized views, and streaming tables for data governance and organization. Tags are key-value pairs that can be used for data classification, access control policies, and metadata management.
 
@@ -125,11 +127,11 @@ The resulting tags are:
 
 </VersionBlock>
 
+<VersionBlock firstVersion="1.12">
+
 <span id="setting-row-filters"></span>
 
 ## Setting row filters
-
-<VersionBlock firstVersion="1.12">
 
 You can set `row_filter` to apply a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model, restricting which rows a query returns based on a SQL UDF. dbt applies the filter with a `WITH ROW FILTER` clause when it creates the relation, and emits `ALTER ... SET ROW FILTER` / `ALTER ... DROP ROW FILTER` to add, update, or remove the filter on subsequent runs.
 

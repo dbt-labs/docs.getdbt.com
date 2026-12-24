@@ -123,9 +123,9 @@ dbt also compares these settings with the materialization already in Databricks 
 ### partition_by
 `partition_by` works the same as for views and tables. It can be a single column, or an array of columns to partition by.
 
-### liquid_clustered_by
-
 <VersionBlock firstVersion="1.11">
+
+### liquid_clustered_by
 
 `liquid_clustered_by` enables [liquid clustering](https://docs.databricks.com/en/delta/clustering.html) for materialized views and streaming tables. Liquid clustering optimizes query performance by co-locating similar data within the same files, particularly beneficial for queries with selective filters on the clustered columns.
 
@@ -133,9 +133,9 @@ dbt also compares these settings with the materialization already in Databricks 
 
 </VersionBlock>
 
-### databricks_tags
-
 <VersionBlock firstVersion="1.11">
+
+### databricks_tags
 
 `databricks_tags` adds [Unity Catalog tags](https://docs.databricks.com/en/data-governance/unity-catalog/tags.html) to a materialized view or streaming table. Refer to [`databricks_tags`](/reference/resource-configs/databricks-columns#databricks_tags) for key-only tags, removal, and how tags merge across config levels.
 
@@ -177,9 +177,9 @@ If a schedule exists in Databricks but your dbt project doesn't specify one, the
 ### query
 For materialized views, if the compiled query differs from what's in the database, dbt takes the configured `on_configuration_change` action. Query changes aren't currently detectable for streaming tables. Refer to [on_configuration_change](#on_configuration_change) for details.
 
-### row_filter
-
 <VersionBlock firstVersion="1.12">
+
+### row_filter
 
 `row_filter` applies a [Unity Catalog row filter](https://docs.databricks.com/aws/en/tables/row-and-column-filters) to a model. It is supported on `table`, `incremental`, `materialized_view`, and `streaming_table` materializations. Refer to [Setting row filters](/reference/resource-configs/databricks-columns#setting-row-filters) for the full config reference and examples.
 

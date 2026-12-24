@@ -484,9 +484,9 @@ insert into analytics.replace_where_incremental
 </TabItem>
 </Tabs>
 
-## The `delete+insert` strategy
-
 <VersionBlock firstVersion="1.11">
+
+## The `delete+insert` strategy
 
 The `delete+insert` incremental strategy requires:
 - `file_format: delta`
