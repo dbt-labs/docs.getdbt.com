@@ -194,22 +194,33 @@ The app uses the same config as the CLI, so the skills, subagents, and MCP serve
 
 ## Connect MCP servers
 
-MCP servers give <Constant name="wizard" /> more tools and context, such as your orchestrator, BI tool, or GitHub. Connect Fivetran, Jira, GitHub, or Notion from **Settings** &rarr; **Connectors**, or select **Add custom connector** there for any other server. Refer to [Connectors](/docs/dbt-ai/wizard-desktop-settings#connectors).
+MCP servers give <Constant name="wizard" /> tools and context from outside your dbt project, like your tickets, your repos, or your team's notes. Set them up in **Settings** &rarr; **Connectors**. The dbt MCP server is always on, so <Constant name="wizard" /> can query your models, lineage, and metrics without any setup.
 
-You can also set up servers through the <Constant name="wizard" /> CLI and use them in Desktop right away, because both share the same config. To add a server from the CLI:
+### Connect a built-in integration
 
-1. [Install the <Constant name="wizard" /> CLI](/docs/dbt-ai/wizard-cli?version=2#install-and-set-up-dbt-wizard-cli).
-2. Add a server with `wizard mcp add`. Refer to [Add an MCP server](/docs/dbt-ai/wizard-mcp#add-an-mcp-server).
-3. If the server uses OAuth, run `wizard mcp login SERVER_NAME`. Refer to [Authenticate a server](/docs/dbt-ai/wizard-mcp#authenticate-a-server).
-4. Open <Constant name="wizard" /> Desktop and start a new chat. <Constant name="wizard" /> loads MCP servers at the start of a session.
+Jira, GitHub, Notion, and Fivetran Agent Context are built in:
 
-You can also run the same commands directly in Desktop's built-in terminal:
+1. Open **Settings** (<kbd>⌘</kbd> + <kbd>,</kbd>) and select **Connectors**.
+2. Find the integration and select **Connect**.
+3. Sign in with your own account in the browser window that opens, and review the permissions on the provider's consent page.
+4. Start a new chat. <Constant name="wizard" /> loads connectors at the start of a session, and a connected integration shows **Enabled in chats**.
 
-1. Start a new project-scoped chat and send your first message to start the terminal.
-2. To add a server, run `wizard mcp add`. Refer to [Add an MCP server](/docs/dbt-ai/wizard-mcp#add-an-mcp-server).
-3. To see servers you already added, run `wizard`, then run `/mcp`.
+To pause an integration without removing it, select **Disable** on its row. To swap accounts, select **Sign out** and then **Connect** again.
 
-For server types, config keys, and examples, refer to [Use MCP servers](/docs/dbt-ai/wizard-mcp).
+### Add a custom MCP server
+
+For any other server, such as your orchestrator or BI tool:
+
+1. In **Settings** &rarr; **Connectors**, select **Add custom connector**.
+2. Enter the server's URL and save.
+3. If the server uses OAuth, select **Sign in** on its row and finish signing in in your browser.
+4. Start a new chat to use its tools.
+
+A custom server gets the same row controls as a built-in integration: **Sign in again**, **Sign out**, **Disable**, and **Remove**.
+
+### Prefer the CLI?
+
+Connectors share config with the <Constant name="wizard" /> CLI. Servers you add with `wizard mcp add` show up on the Connectors page, and servers you connect in Desktop work in the CLI too. Refer to [Use MCP servers](/docs/dbt-ai/wizard-mcp) for server types, config keys, and the CLI commands.
 
 ## Chats and worktrees
 

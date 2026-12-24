@@ -51,8 +51,8 @@ Avoid defining the same MCP server name in more than one location unless you int
 
 The <Constant name="wizard"/> CLI lets you add, remove, authenticate, and customize MCP servers, including per-tool approvals, through the `config.toml` file.
 
-:::info Add MCP servers from the CLI
-You add MCP servers through the <Constant name="wizard" /> CLI, which <Constant name="wizard" /> Desktop shares. Adding servers from the **Connectors** page in Desktop **Settings** is coming soon. Until then, refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers) for the Desktop steps.
+:::info Using Wizard Desktop?
+This page covers the CLI. In <Constant name="wizard" /> Desktop, connect Jira, GitHub, Notion, and Fivetran, or add a custom server, from **Settings** &rarr; **Connectors**. Both share the same config, so servers you add either way work in both. Refer to [Connect MCP servers](/docs/dbt-ai/wizard-desktop-use#connect-mcp-servers) for the Desktop steps.
 
 You can't add your own MCP servers in <Constant name="dbt_platform" /> (<Constant name="studio_ide" /> and the home app), but <Constant name="wizard" /> includes built-in dbt tools, such as [dbt Agent skills](https://github.com/dbt-labs/dbt-agent-skills) and product documentation fetching through the dbt MCP server.
 :::
