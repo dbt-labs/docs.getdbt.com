@@ -154,7 +154,7 @@ Installation of third-party packages on Dataproc varies depending on whether it'
                 submission_method: serverless
                 dataproc_batch:
                     runtime_config:
-                        container_image: {HOSTNAME}/{PROJECT_ID}/{IMAGE}:{TAG}
+                        container_image: HOSTNAME/PROJECT_ID/IMAGE:TAG
     ```
 
 
