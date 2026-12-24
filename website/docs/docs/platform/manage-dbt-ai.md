@@ -53,7 +53,7 @@ The **AI model families** section has three settings:
 ### Turn model families on or off {#manage-dbt-managed-providers}
 
 1. Click your account name and select **Account settings** in the side menu.
-2. Click **AI settings** and under **Key management**, choose how keys are managed:
+2. Click **AI settings**, then click **Edit**. Under **Key management**, choose how keys are managed:
    - **Managed by dbt Labs**: No setup required. Usage draws from your [usage credits](/docs/dbt-ai/pricing-billing/trial-and-billing#what-you-get-by-plan). Any keys you saved earlier are kept but not used while dbt manages keys.
    - **Your own keys**: Use bring-your-own-key (BYOK), and your provider bills you directly. To add your keys, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
    <Lightbox src="/img/docs/dbt-ai/wizard-ai-key-management.png" width="75%" title="The Key management dropdown with Managed by dbt Labs and Your own keys" />
