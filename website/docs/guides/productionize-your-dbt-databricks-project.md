@@ -197,3 +197,12 @@ To get the most out of both tools, you can use the [persist docs config](/refere
 - Reach out to your Databricks account team to get access to preview features on Databricks.
 
 </div>
+
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="Deploy your dbt Project"
+  path="courses/deploy-your-dbt-project"
+  body="Configure deployment, schedule a job, and review results."
+/>

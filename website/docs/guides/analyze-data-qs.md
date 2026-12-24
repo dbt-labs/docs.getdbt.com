@@ -79,3 +79,11 @@ Going forward, Kimiko is able to return to her project in <Constant name="catalo
 * Trigger a scheduled job to run the dbt model, like every Monday for her stakeholder report
 * Set up a Slack notification in case the job fails so she can rectify any problems
 
+## Learn more {#learn-more-courses}
+
+<GuideCourse
+  type="Course"
+  title="dbt Insights Fundamentals"
+  path="courses/dbt-insights-fundamentals"
+  body="Bring your exploratory analysis into one governed workspace."
+/>
