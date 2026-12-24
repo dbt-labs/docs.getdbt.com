@@ -5,6 +5,7 @@ datatype: boolean # -ish, it's actually a dictionary of bools
 description: "Read this guide to understand the quoting configuration in dbt."
 default: true
 ---
+
 <File name='dbt_project.yml'>
 
 ```yml
@@ -20,9 +21,9 @@ quoting:
 
 ## Definition
 
-You can optionally enable quoting in a dbt project to control whether dbt wraps database, schema, or identifier names in quotes when generating SQL. dbt uses this configuration when:
+Use the optional `quoting` config to control whether dbt wraps database, schema, and identifier names in quotes when generating SQL. dbt quotes all three by default on most adapters (refer to [Default](#default)), so you mainly use this config to turn quoting off. dbt uses this configuration when:
 
-* Creating relations (For example, tables or views)
+* Creating relations (for example, tables or views)
 * Resolving a `ref()` function to a direct relation reference
 
 :::info BigQuery terminology
@@ -83,7 +84,7 @@ quoting:
 
 </Tabs>
 
-## Examples
+## Example
 
 Set quoting to `false` for a project:
 <File name='dbt_project.yml'>
