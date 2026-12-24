@@ -134,7 +134,7 @@ Here are some resources for each warehouse:
 
 #### BigQuery
 
-- [dbt developer docs: BigQuery materialized views](/reference/resource-configs/bigquery-configs#materialized-views)
+- [dbt developer docs: BigQuery materialized views](/reference/resource-configs/bigquery-materialized-views#materialized-views)
 - [BigQuery docs: Materialized views intro](https://cloud.google.com/bigquery/docs/materialized-views-intro)
 - [BigQuery docs: Streaming API](https://docs.cloud.google.com/bigquery/docs/write-api)
 
