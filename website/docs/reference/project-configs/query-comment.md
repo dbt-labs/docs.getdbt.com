@@ -55,7 +55,7 @@ By default, dbt automatically inserts a <Term id="json" /> comment in each query
 ## Using the dictionary syntax
 The dictionary syntax includes two keys:
   * `comment` (optional, for more information, refer to the [default](#default) section): The string to be injected into a query as a comment.
-  * `append` (optional, default=`false`): Whether a comment should be appended (added to the bottom of a query) or not (that is, added to the top of a query). By default, comments are added to the top of queries (that is, `append: false`).
+  * `append` (optional, default=`false`): Whether a comment should be added to the bottom of a query or not (for example, added to the top of a query). By default, comments are added to the top of queries (for example, `append: false`).
 
 This syntax is useful on databases like Snowflake which [remove leading SQL comments](https://docs.snowflake.com/en/release-notes/2017-04.html#queries-leading-comments-removed-during-execution).
 
