@@ -22,7 +22,7 @@ Account-specific access URLs are being assigned to <Constant name="dbt" /> accou
 
 If your account has been assigned a new access URL, please review the [migration timeline](#migration-timeline) and update your account's external integrations using the [integration checklist](#integration-checklist).
 
-If your account has not been assigned a new access URL, you will receive an email and in-app notification with a scheduled enablement date. When the change takes effect, you'll be automatically redirected to your account-specific access URL. After migration, [update your bookmarks](#network-and-api).
+If your account hasn't been assigned a new access URL, you'll receive an email and in-app notification with a scheduled enablement date. When the change takes effect, you'll be automatically redirected to your account-specific access URL. After migration, [update your bookmarks](#network-and-api).
 
 Both your new access URL and your legacy region URL will support integrations according to the dates on the [migration timeline](#migration-timeline). You can update most integrations any time before the end-of-support date, but network rules must be ready before your assignment date. For a summary, refer to [the update checklist by date](#what-do-i-need-to-update-before-and-after-my-assignment-date).
 
