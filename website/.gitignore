@@ -30,3 +30,6 @@ yarn-error.log*
 
 # Local Vercel folder
 .vercel
+
+# Preview review layer build data (see plugins/reviewLayer)
+/.review-layer

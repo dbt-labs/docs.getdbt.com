@@ -46,6 +46,32 @@ function repoPath(fp) {
 	return REPO_PREFIX + path.relative(DOCS_DIR, fp).split(path.sep).join("/");
 }
 
+// The preview review layer maps rendered text back to source lines. Rewriting
+// front matter can move the body up or down, so on preview builds record how
+// many lines each file's body shifted (see plugins/reviewLayer).
+const lineOffsets = {};
+const REVIEW_LAYER_ON =
+	process.env.VERCEL_ENV === "preview" || process.env.REVIEW_LAYER_LOCAL === "1";
+
+function bodyStartLine(text, body) {
+	const at = body ? text.lastIndexOf(body) : -1;
+	return at === -1 ? null : text.slice(0, at).split("\n").length;
+}
+
+function recordLineOffset(fp, before, after, body) {
+	if (!REVIEW_LAYER_ON) return;
+	const was = bodyStartLine(before, body);
+	const now = bodyStartLine(after, body);
+	if (was !== null && now !== null && now !== was) lineOffsets[repoPath(fp)] = now - was;
+}
+
+function writeLineOffsets() {
+	if (!REVIEW_LAYER_ON) return;
+	const dir = path.join(__dirname, "..", ".review-layer");
+	fs.mkdirSync(dir, { recursive: true });
+	fs.writeFileSync(path.join(dir, "line-offsets.json"), JSON.stringify(lineOffsets));
+}
+
 async function graphql(query) {
 	const res = await fetch("https://api.github.com/graphql", {
 		method: "POST",
@@ -131,9 +157,12 @@ async function fetchDates(files) {
 			}
 			if (parsed.data.last_update) continue; // respect manual overrides
 			parsed.data.last_update = { date };
-			fs.writeFileSync(fp, matter.stringify(parsed.content, parsed.data));
+			const updated = matter.stringify(parsed.content, parsed.data);
+			fs.writeFileSync(fp, updated);
+			recordLineOffset(fp, raw, updated, parsed.content);
 			stamped++;
 		}
+		writeLineOffsets();
 		console.log(`[last-updated] stamped ${stamped}/${files.length} docs from ${REF}`);
 	} catch (err) {
 		console.warn(`[last-updated] skipped: ${err.message}`);
