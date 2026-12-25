@@ -6,6 +6,8 @@ sidebar_label: "Dynamic tables"
 tags: ['Snowflake', 'dbt v2', 'dbt v1']
 ---
 
+import UpdatingDynamicTableSql from '/snippets/_snowflake-updating-dynamic-table-sql.md';
+
 <span id="dynamic-tables"></span>
 
 The Snowflake adapter supports [dynamic tables](https://docs.snowflake.com/en/user-guide/dynamic-tables-about).
@@ -568,14 +570,57 @@ Learn more about `INITIALIZATION_WAREHOUSE` in [Snowflake's docs](https://docs.s
 
 </VersionBlock>
 
+<VersionBlock firstVersion="1.13" lastVersion="1.99">
+
+<UpdatingDynamicTableSql />
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+<UpdatingDynamicTableSql />
+
+</VersionBlock>
+
 ## Limitations
 
 As with materialized views on most data platforms, there are limitations associated with dynamic tables. Some worth noting include:
 
-- Dynamic table SQL has a [limited feature set](https://docs.snowflake.com/en/user-guide/dynamic-tables-tasks-create#query-constructs-not-currently-supported-in-dynamic-tables).
+<VersionBlock firstVersion="1.13" lastVersion="1.99">
+
+- Dynamic table SQL has a [limited feature set](https://docs.snowflake.com/en/user-guide/dynamic-tables/supported-queries).
+- Unless you enable the [`snowflake_dynamic_table_create_or_alter`](/reference/global-configs/snowflake-changes#the-snowflake_dynamic_table_create_or_alter-flag) flag, dynamic table SQL changes require `dbt run --full-refresh` (`CREATE OR REPLACE`). Even with the flag enabled, dynamic Iceberg tables in externally managed catalogs and schema changes that `CREATE OR ALTER` does not support still require `--full-refresh`.
+- Dynamic tables cannot be downstream from: materialized views, external tables, streams.
+- Dynamic tables cannot reference a view that is downstream from another dynamic table.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.1">
+
+- Dynamic table SQL has a [limited feature set](https://docs.snowflake.com/en/user-guide/dynamic-tables/supported-queries).
+- Unless you enable the [`snowflake_dynamic_table_create_or_alter`](/reference/global-configs/snowflake-changes#the-snowflake_dynamic_table_create_or_alter-flag) flag, dynamic table SQL changes require `dbt run --full-refresh` (`CREATE OR REPLACE`). Even with the flag enabled, dynamic Iceberg tables in externally managed catalogs and schema changes that `CREATE OR ALTER` does not support still require `--full-refresh`.
+- Dynamic tables cannot be downstream from: materialized views, external tables, streams.
+- Dynamic tables cannot reference a view that is downstream from another dynamic table.
+
+</VersionBlock>
+
+<VersionBlock lastVersion="1.12">
+
+- Dynamic table SQL has a [limited feature set](https://docs.snowflake.com/en/user-guide/dynamic-tables/supported-queries).
 - Dynamic table SQL cannot be updated; the dynamic table must go through a `--full-refresh` (DROP/CREATE).
 - Dynamic tables cannot be downstream from: materialized views, external tables, streams.
 - Dynamic tables cannot reference a view that is downstream from another dynamic table.
+
+</VersionBlock>
+
+<VersionBlock firstVersion="2.0" lastVersion="2.0">
+
+- Dynamic table SQL has a [limited feature set](https://docs.snowflake.com/en/user-guide/dynamic-tables/supported-queries).
+- Dynamic table SQL cannot be updated; the dynamic table must go through a `--full-refresh` (DROP/CREATE).
+- Dynamic tables cannot be downstream from: materialized views, external tables, streams.
+- Dynamic tables cannot reference a view that is downstream from another dynamic table.
+
+</VersionBlock>
 
 Find more information about dynamic table limitations in Snowflake's [docs](https://docs.snowflake.com/en/user-guide/dynamic-tables-tasks-create#dynamic-table-limitations-and-supported-functions).
 
