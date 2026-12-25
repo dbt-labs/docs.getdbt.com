@@ -1,20 +1,20 @@
 ---
-title: "Connect iomete to dbt v1"
-sidebar_label: "iomete"
-description: "Read this guide to learn about the iomete warehouse setup in dbt."
+title: "Connect IOMETE to dbt v1"
+sidebar_label: "IOMETE"
+description: "Read this guide to learn how to connect dbt to an IOMETE compute cluster."
 id: "iomete-setup"
 meta:
-  maintained_by: iomete
+  maintained_by: IOMETE
   authors: 'Namig Aliyev'
-  github_repo: 'iomete/dbt-iomete'
+  github_repo: 'iomete/iomete-integrations'
   pypi_package: 'dbt-iomete'
-  min_core_version: 'v0.18.0'
+  min_core_version: 'v1.12.0'
   cloud_support: Not Supported
   min_supported_version: 'n/a'
   slack_channel_name: '##db-iomete'
   slack_channel_link: 'https://getdbt.slack.com/archives/C03JFG22EP9'
-  platform_name: 'iomete'
-  config_page: '/reference/resource-configs/no-configs'
+  platform_name: 'IOMETE'
+  config_page: 'https://iomete.com/resources/integrations/dbt/dbt-configuration-reference'
 availability: local_free
 ---
 
@@ -23,13 +23,15 @@ import SetUpPages from '/snippets/_setup-pages-intro.md';
 
 <SetUpPages meta={frontMatter.meta} />
 
+The latest version of `dbt-iomete` works with dbt v1.12 and Python 3.10 to 3.14.
 
+## Connecting to IOMETE with `dbt-iomete`
 
-Set up a iomete Target
+Before you start, make sure you have a running IOMETE compute cluster and a [personal access token](https://iomete.com/resources/user-guide/access-tokens/personal). To find the connection values, open your compute cluster in the IOMETE console, go to the **Connect** tab, and select **dbt**.
 
-iomete targets should be set up using the following configuration in your profiles.yml file.
+Add the following configuration to your `profiles.yml` file. Replace the values in capital letters with your own, and set your username and token as environment variables:
 
-<File name='profiles.yml'>
+<File name='~/.dbt/profiles.yml'>
 
 ```yaml
 iomete:
@@ -37,34 +39,51 @@ iomete:
   outputs:
     dev:
       type: iomete
-      cluster: cluster_name
-      host: <region_name>.iomete.com
+      host: IOMETE_HOST
       port: 443
-      schema: database_name
-      account_number: iomete_account_number
-      user: iomete_user_name
-      password: iomete_user_password
+      https: true
+      dataplane: DATAPLANE_NAME
+      domain: DOMAIN_NAME
+      lakehouse: COMPUTE_CLUSTER_NAME
+      catalog: CATALOG_NAME
+      schema: SCHEMA_NAME
+      user: "{{ env_var('DBT_IOMETE_USER_NAME') }}"
+      token: "{{ env_var('DBT_IOMETE_TOKEN') }}"
+      threads: 1
 ```
 
 </File>
 
-##### Description of Profile Fields
+### Description of profile fields
 
-| Field    | Description                                                                                                                             | Required | Example                |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------|----------|------------------------|
-| type     | The specific adapter to use                                                                                                             | Required | `iomete`               |
-| cluster  | The cluster to connect                                                                                                                  | Required | `reporting`            |
-| host     | The host name of the connection. It is a combination of <br/>`account_number` with the prefix `dwh-` <br/>and the suffix `.iomete.com`. | Required | `dwh-12345.iomete.com` |
-| port     | The port to use.                                                                                                                        | Required | `443`                  |
-| schema   | Specify the schema (database) to build models into.                                                                                     | Required | `dbt_finance`          |
-| account_number | The iomete account number with single quotes.                                                                                           | Required | `'1234566789123'`        |
-| username | The iomete username to use to connect to the server.                                                                                    | Required | `dbt_user`             |
-| password | The iomete user password to use to connect to the server.                                                                               | Required | `strong_password`      |
+The most common profile fields are:
 
-## Supported Functionality
+| Field | Description | Required? | Default |
+| ----- | ----------- | --------- | ------- |
+| `type` | Must be `iomete`. | Required | - |
+| `host` | IOMETE hostname without the protocol, for example `example.iomete.com`. | Required | - |
+| `port` | IOMETE port. | Optional | `443` |
+| `https` | Uses HTTPS when `true` and HTTP when `false`. | Optional | `true` |
+| `dataplane` | Name of the namespace (data plane) where the compute cluster runs. | Required | - |
+| `domain` | Name of the IOMETE domain that the compute cluster belongs to. | Required | - |
+| `lakehouse` | Name of the compute cluster. | Required | - |
+| `catalog` | Catalog where dbt builds objects. | Optional | `spark_catalog` |
+| `schema` | Schema (database) where dbt builds objects. It can't contain a period. | Required | - |
+| `user` | IOMETE username. | Required | - |
+| `token` | IOMETE personal access token. | Required | - |
+| `threads` | Number of threads for dbt to use. | Optional | `1` |
 
-Most <Constant name="dbtv1" /> functionality is supported. 
+For all fields, including connection retries, timeouts, and Spark session settings, refer to the [`dbt-iomete` configuration reference](https://iomete.com/resources/integrations/dbt/dbt-configuration-reference).
 
-Iceberg specific improvements.
-1. Joining the results of `show tables` and `show views`.
+To test the connection, run `dbt debug`.
 
+## Supported functionality
+
+`dbt-iomete` creates [Apache Iceberg](https://iceberg.apache.org/) tables by default and supports:
+
+- **Materializations**: `view`, `table`, and `incremental`
+- **Incremental strategies**: `merge` (default), `append`, `delete+insert`, and `insert_overwrite`
+- **Snapshots**: `timestamp` and `check` strategies, including the `hard_deletes` config
+- **Python models**: `table` and `incremental`, using an existing IOMETE Spark job
+
+For a complete walkthrough, refer to [Getting started with dbt on IOMETE](https://iomete.com/resources/integrations/dbt/getting-started-with-iomete-dbt).
