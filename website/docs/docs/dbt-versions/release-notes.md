@@ -49,6 +49,12 @@ The full list lives in website/release-note-areas.json.
 
 <ReleaseNotesFilter />
 
+## January 2027
+
+#### dbt State {#dbt-state-january-2027}
+
+- **New:** Use the [`enabled`](/reference/resource-configs/state-enabled) dbt State config to opt a node out of dbt State optimization. Set `state: {enabled: false}` on a model, snapshot, seed, or data test to run it as a normal build.
+
 ## December 2026
 
 #### dbt AI and agents {#dbt-ai-and-agents-december-2026}
