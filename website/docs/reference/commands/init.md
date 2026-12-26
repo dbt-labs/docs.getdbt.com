@@ -26,6 +26,20 @@ If the profile does not exist in `profiles.yml` or the command is run inside an 
 
 `dbt init --help` includes both global flags (which apply to all dbt commands) and a small number of `init`-specific options. The most commonly used `init` options are:
 
+<VersionBlock firstVersion="2.0">
+
+- `--project-name PROJECT_NAME`: Name of the project folder to create. Defaults to `jaffle_shop`.
+- `--profile PROFILE_NAME`: Use an existing profile name from your `profiles.yml` instead of prompting to create or configure one.
+- `--skip-profile-setup`: Skip interactive profile setup.
+
+```bash
+dbt init [--project-name PROJECT_NAME] [--profile PROFILE_NAME] [--skip-profile-setup]
+```
+
+</VersionBlock>
+
+<VersionBlock lastVersion="1.99">
+
 - `PROJECT_NAME` (optional positional argument): Name of the project folder to create. If omitted, `dbt init` prompts you for a project name.
 - `--profile PROFILE_NAME`: Use an existing profile name from your `profiles.yml` instead of prompting to create or configure one.
 - `-s`, `--skip-profile-setup`: Skip interactive profile setup.
@@ -33,6 +47,8 @@ If the profile does not exist in `profiles.yml` or the command is run inside an 
 ```bash
 dbt init [PROJECT_NAME] [--profile PROFILE_NAME] [--skip-profile-setup]
 ```
+
+</VersionBlock>
 
 For global command options that also apply to `dbt init`, refer to [Command line options](/reference/global-configs/command-line-options).
 

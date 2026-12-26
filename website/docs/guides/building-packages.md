@@ -38,9 +38,23 @@ We tend to use the command line interface for package development. The developme
 :::
 
 1. Use the [dbt init](/reference/commands/init) command to create a new dbt project, which will be your package:
+
+<VersionBlock firstVersion="2.0">
+
+```shell
+$ dbt init --project-name [package_name]
+```
+
+</VersionBlock>
+
+<VersionBlock lastVersion="1.99">
+
 ```shell
 $ dbt init [package_name]
 ```
+
+</VersionBlock>
+
 2. Create a public GitHub¹ repo, named `dbt-<package-name>`, e.g. `dbt-mailchimp`. Follow the GitHub instructions to link this to the dbt project you just created.
 3. Update the `name:` of the project in `dbt_project.yml` to your package name, e.g. `mailchimp`.
 4. Define the allowed dbt versions by using the [`require-dbt-version` config](/reference/project-configs/require-dbt-version).

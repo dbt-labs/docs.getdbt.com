@@ -55,9 +55,21 @@ dbt --version
 
 2. Initiate the `jaffle_shop` project using the `init` command:
 
+<VersionBlock firstVersion="2.0">
+
+```shell
+dbt init --project-name jaffle_shop
+```
+
+</VersionBlock>
+
+<VersionBlock lastVersion="1.99">
+
 ```shell
 dbt init jaffle_shop
 ```
+
+</VersionBlock>
 
 3. Navigate into your project's directory:
 
