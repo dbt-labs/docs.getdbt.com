@@ -65,6 +65,7 @@ const sidebarSettings = {
                 "docs/platform/connect-data-platform/connect-clickhouse",
                 "docs/platform/connect-data-platform/connect-databricks",
                 "docs/platform/connect-data-platform/connect-microsoft-fabric",
+                "docs/platform/connect-data-platform/connect-motherduck",
                 "docs/platform/connect-data-platform/connect-onehouse",
                 "docs/platform/connect-data-platform/connect-postgresql-alloydb",
                 "docs/platform/connect-data-platform/connect-redshift",
