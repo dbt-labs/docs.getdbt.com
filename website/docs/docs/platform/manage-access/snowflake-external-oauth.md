@@ -55,7 +55,7 @@ external_oauth_snowflake_user_mapping_attribute = 'email_address'
 external_oauth_any_role_mode = 'ENABLE'
 ```
 
-The `external_oauth_token_user_mapping_claim` and `external_oauth_snowflake_user_mapping_attribute` can be modified based on the your organizations needs. These values point to the claim in the users’ token. In the example, Snowflake will look up the Snowflake user whose `email` matches the value in the `sub` claim. 
+The `external_oauth_token_user_mapping_claim` and `external_oauth_snowflake_user_mapping_attribute` can be modified based on your organization's needs. These values point to the claim in the users’ token. In the example, Snowflake will look up the Snowflake user whose `email` matches the value in the `sub` claim.
 
 **Notes:** 
 - The Snowflake default roles ACCOUNTADMIN, ORGADMIN, or SECURITYADMIN, are blocked from external OAuth by default and they will likely fail to authenticate. See the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sql/create-security-integration-oauth-external) for more information. 
@@ -216,7 +216,7 @@ Ensure that the username (for example, email address) entered in the IdP matches
 1. From the app registrations screen, click **New registration**.
    1. Give the app a name.
    2. Ensure **Supported account types** are set to “Accounts in this organizational directory only (`Org name` - Single Tenant).”
-   3. Click **Register**to see the application’s overview.
+   3. Click **Register** to see the application’s overview.
 2. From the app overview page, click **Expose an API** from the left menu.
 3. Click **Add** next to **Application ID URI**. The field will automatically populate. Click **Save**.
 4. Record the `value` field for use in a future step. _This is only displayed once. Be sure to record it immediately. Microsoft hides the field when you leave the page and come back._
@@ -281,7 +281,7 @@ app in Entra ID, click **Endpoints** and open the **Federation metadata document
 1. Navigate back to the <Constant name="dbt" /> **Account settings** —> **Integrations** page you were on at the beginning. It’s time to start filling out all of the fields. There will be some back-and-forth between the Entra ID account and <Constant name="dbt" />.
 2. `Integration name`: Give the integration a descriptive name that includes identifying information about the Entra ID environment so future users won’t have to guess where it belongs.
 3. `Client secrets`: Found in the Client ID from the **Certificates and secrets** page. `Value` is the `Client secret`. Note that it only appears when created; _Microsoft hides the secret if you return later, and you must recreate it._
-4. `Client ID`: Copy the’ Application (client) ID’ on the overview page for the client ID app.
+4. `Client ID`: Copy the ‘Application (client) ID’ on the overview page for the client ID app.
 5. `Authorization URL` and `Token URL`: From the client ID app, open the `Endpoints` tab. These URLs map to the `OAuth 2.0 authorization endpoint (v2)` and `OAuth 2.0 token endpoint (v2)` fields. *You must use v2 of the `OAuth 2.0 authorization endpoint`. Do not use V1.* You can use either version of the `OAuth 2.0 token endpoint`.
 6. `Application ID URI`: Copy the `Application ID URI` field from the resource server’s Overview screen.
 

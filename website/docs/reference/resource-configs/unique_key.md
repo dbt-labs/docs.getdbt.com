@@ -57,7 +57,7 @@ models:
 
 <TabItem value="snapshots" label="Snapshots">
 
-For [snapshots](/docs/build/snapshots), configure the `unique_key` in the your `snapshot/filename.yml` file or in your `dbt_project.yml` file.
+For [snapshots](/docs/build/snapshots), configure the `unique_key` in your `snapshot/filename.yml` file or in your `dbt_project.yml` file.
 
 <File name='snapshots/<filename>.yml'>
 

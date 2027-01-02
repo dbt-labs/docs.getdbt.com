@@ -24,7 +24,7 @@ The <Constant name="semantic_layer" /> is powered by MetricFlow, which is a sour
 
 The primary value of the dbt Semantic Layer is to centralize and bring consistency to your metrics across your organization. Additionally, it allows you to:
 
-- **Meet your users where they are** by being agnostic to where your end users consume data through the supporting of different APIs for integrations.
+- **Meet your users where they are** by being agnostic to where your end users consume data through the support of different APIs for integrations.
 - **Optimize costs** by spending less time preparing data for consumption.
 - **Simplify your code** by not duplicating metric logic and allowing MetricFlow to perform complex calculations for you.
 - **Empower stakeholders** with rich context and flexible, yet governed experiences.
@@ -103,7 +103,7 @@ The dbt Semantic Layer is proprietary to <Constant name="dbt" />, however some c
 
 <Expandable alt_header="Is there a solution or licensing path for an organization that doesn't use dbt for pipelining, but might like to implement the dbt Semantic Layer?">
 
-If you're interested in the this type of implementation, please reach out to us [here](https://www.getdbt.com/contact).
+If you're interested in this type of implementation, please reach out to us [here](https://www.getdbt.com/contact).
 </Expandable>
 
 ## How does the dbt Semantic Layer work?
@@ -138,9 +138,9 @@ The dbt Semantic Layer is part of the <Constant name="dbt_platform" />. It allow
 
 Fivetran handles this in a secure way using encryption and authentication from the client’s data warehouse. In certain cases, such data may be cached on Fivetran system ephemerally (data is not persistently stored).
 
-Fivetran employees cannot access cached data during normal business operations and must have a business need and/or direct manager approval for access to the underlying infrastructure. Access would only be when necessary for providing a client services and never with the purpose of enriching Fivetran.
+Fivetran employees cannot access cached data during normal business operations and must have a business need and/or direct manager approval for access to the underlying infrastructure. Access would only be when necessary for providing client services and never with the purpose of enriching Fivetran.
 
-No client warehouse data is retained on dbt's systems. We offer a caching solution to optimize query performance. The caching feature uses client data warehouse storage rather than being stored on dbt’s systems. In addition, this feature is activated only through a client opt-in. Therefore, caching is always in client hands and at client discretion
+No client warehouse data is retained on dbt's systems. We offer a caching solution to optimize query performance. The caching feature uses client data warehouse storage rather than being stored on dbt’s systems. In addition, this feature is activated only through a client opt-in. Therefore, caching is always in client hands and at client discretion.
 
 </Expandable>
 
@@ -238,7 +238,7 @@ Yes, while [entities](/docs/build/entities) must be defined under “entities,�
 
 Yes! You can validate your semantic nodes (semantic models, metrics, saved queries) in a few ways:
 
-- [Query and validate you metrics](/docs/build/metricflow-commands) in your development tool before submitting your code changes.
+- [Query and validate your metrics](/docs/build/metricflow-commands) in your development tool before submitting your code changes.
 - [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci-) to ensure code changes made to dbt models don't break these metrics.
 
 </Expandable>

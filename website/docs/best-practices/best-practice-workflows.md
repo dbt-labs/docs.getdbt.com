@@ -65,7 +65,7 @@ You can instead find our opinions on [how we structure our dbt projects](/best-p
 ### Break complex models up into smaller pieces
 Complex models often include multiple Common Table Expressions (<Term id="cte">CTEs</Term>). In dbt, you can instead separate these CTEs into separate models that build on top of each other. It is often a good idea to break up complex models when:
 * A CTE is duplicated across two models. Breaking the CTE into a separate model allows you to reference the model from any number of downstream models, reducing duplicated code.
-* A CTE changes the <Term id="grain" /> of a the data it selects from. It's often useful to test any transformations that change the grain (as in, what one record represents) of your data. Breaking a CTE into a separate model allows you to test this transformation independently of a larger model.
+* A CTE changes the <Term id="grain" /> of the data it selects from. It's often useful to test any transformations that change the grain (as in, what one record represents) of your data. Breaking a CTE into a separate model allows you to test this transformation independently of a larger model.
 * The SQL in a query contains many lines. Breaking CTEs into separate models can reduce the cognitive load when another dbt user (or your future self) is looking at the code.
 
 ### Group your models in directories
@@ -109,7 +109,7 @@ We often:
 When developing, it often makes sense to only run the model you are actively working on and any downstream models. You can choose which models to run by using the [model selection syntax](/reference/node-selection/syntax).
 
 ### Run only modified models to test changes ("slim CI")
-To merge code changes with confidence, you want to know that those changes will not cause breakages elsewhere in your project. For that reason, we recommend running models and tests in a sandboxed environment, separated from your production data, as an automatic check in your git workflow. (If you use GitHub and <Constant name="dbt" />, read about [how to set up CI jobs](/docs/deploy/ci-jobs).
+To merge code changes with confidence, you want to know that those changes will not cause breakages elsewhere in your project. For that reason, we recommend running models and tests in a sandboxed environment, separated from your production data, as an automatic check in your git workflow. (If you use GitHub and <Constant name="dbt" />, read about [how to set up CI jobs](/docs/deploy/ci-jobs).)
 
 At the same time, it costs time (and money) to run and test all the models in your project. This inefficiency feels especially painful if your PR only proposes changes to a handful of models.
 
@@ -145,7 +145,7 @@ dbt build --select state:modified+ result:error+ result:fail+ --defer --state pa
 ```
   - Rerun all my erroneous models AND all my failed tests
   - Rerun all my erroneous models AND run changes I made concurrently that may relate to the erroneous models for downstream use
-  - There's a failed test that's unrelated to modified or error nodes(think: source test that needs to refresh a data load in order to pass)
+  - There's a failed test that's unrelated to modified or error nodes (think: source test that needs to refresh a data load in order to pass)
 
 ```bash
 dbt test --select result:fail --exclude <example test> --defer --state path/to/prod/artifacts
@@ -153,12 +153,12 @@ dbt test --select result:fail --exclude <example test> --defer --state path/to/p
   - Rerun all my failed tests and exclude tests that I know will still fail
   - This can apply to updates in source data during the "EL" process that need to be rerun after they are refreshed
 
-> Note: If you're using the `--state target/` flag, `result:error` and `result:fail` flags can only be selected concurrently(in the same command) if using the `dbt build` command. `dbt test` will overwrite the `run_results.json` from `dbt run` in a previous command invocation.
+> Note: If you're using the `--state target/` flag, `result:error` and `result:fail` flags can only be selected concurrently (in the same command) if using the `dbt build` command. `dbt test` will overwrite the `run_results.json` from `dbt run` in a previous command invocation.
 
 
 Only supported by v1.1 or newer.
 
-By comparing to a `sources.json` artifact from a previous production run to a current `sources.json` artifact, dbt can determine which sources are fresher and run downstream models based on them.
+By comparing a `sources.json` artifact from a previous production run to a current `sources.json` artifact, dbt can determine which sources are fresher and run downstream models based on them.
 
 ```bash
 # job 1
