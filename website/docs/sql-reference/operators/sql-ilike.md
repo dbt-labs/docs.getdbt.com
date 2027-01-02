@@ -21,7 +21,7 @@ Some notes on this operator’s syntax and functionality:
 - The `<pattern>` can use two SQL wildcards (`%` and ` _`); the underscore will match any single character and the % matches zero or more characters
     - Ex. '%j' = any string that ends with the letter j
     - Ex. 'j%' = any string that starts with a letter j
-    - Ex. 'j%l' = any string that starts with a the letter j and ends with a letter l
+    - Ex. 'j%l' = any string that starts with the letter j and ends with a letter l
     - Ex. '_j%' = any string that has a letter j in the second position
 - Majority of use cases for the ILIKE operator will likely involve the `%` wildcard
 - The ILIKE operator is case-insensitive, meaning that the casing in the `<pattern>` you want to filter does not need to match the same-case in your column values

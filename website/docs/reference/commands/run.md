@@ -60,7 +60,7 @@ select * from all_events
 
 ## Running specific models
 
-dbt will also allow you select which specific models you'd like to materialize. This can be useful during special scenarios where you may prefer running a different set of models at various intervals. This can also be helpful when you may want to limit the tables materialized while you develop and test new models.
+dbt will also allow you to select which specific models you'd like to materialize. This can be useful during special scenarios where you may prefer running a different set of models at various intervals. This can also be helpful when you may want to limit the tables materialized while you develop and test new models.
 
 For more information, see the [Model Selection Syntax Documentation](/reference/node-selection/syntax).
 

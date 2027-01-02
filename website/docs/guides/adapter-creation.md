@@ -1,7 +1,7 @@
 ---
 title: Build, test, document, and promote adapters
 id: adapter-creation
-description: "Create an adapter that connects dbt to you platform, and learn how to maintain and version that adapter."
+description: "Create an adapter that connects dbt to your platform, and learn how to maintain and version that adapter."
 hoverSnippet: "Learn how to build, test, document, and promote adapters as well as maintaining and versioning an adapter."
 # time_to_complete: '30 minutes' commenting out until we test
 icon: 'guides'
@@ -22,7 +22,7 @@ This guide is for creating adapters for the Python-based <Constant name="dbtv1" 
 
 Adapters are an essential component of dbt. At their most basic level, they are how dbt connects with the various supported data platforms. At a higher-level, <Constant name="dbtv1" /> adapters strive to give analytics engineers more transferable skills as well as standardize how analytics projects are structured. Gone are the days where you have to learn a new language or flavor of SQL when you move to a new job that has a different data platform. That is the power of adapters in <Constant name="dbtv1" />.
  
- Navigating and developing around the nuances of different databases can be daunting, but you are not alone. Visit [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM) Slack channel for additional help beyond the documentation.
+ Navigating and developing around the nuances of different databases can be daunting, but you are not alone. Visit the [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM) Slack channel for additional help beyond the documentation.
 
 ### All databases are not the same
 
@@ -141,7 +141,7 @@ The more you can answer Yes to the below questions, the easier your adapter deve
 
 - Does your organization have an established process for publishing open source software?
 
-It is easiest to build an adapter for dbt when the following the <Term id="data-warehouse" />/platform in question has:
+It is easiest to build an adapter for dbt when the <Term id="data-warehouse" />/platform in question has:
 
 - a conventional ANSI-SQL interface (or as close to it as possible),
 - a mature connection library/SDK that uses ODBC or Python DB 2 API, and
@@ -177,9 +177,9 @@ Prior to <Constant name="dbt" /> version 1.8, we recommended that the minor vers
 
 ## Build a new adapter
 
-This step will walk you through the first creating the necessary adapter classes and macros, and provide some resources to help you validate that your new adapter is working correctly. Make sure you've familiarized yourself with the previous steps in this guide.
+This step will walk you through first creating the necessary adapter classes and macros, and provide some resources to help you validate that your new adapter is working correctly. Make sure you've familiarized yourself with the previous steps in this guide.
 
-Once the adapter is passing most of the functional tests in the previous "Testing a new adapter" step, please let the community know that is available to use by adding the adapter to the ["Supported Data Platforms"](/docs/supported-data-platforms) page by following the steps given in "Documenting your adapter.
+Once the adapter is passing most of the functional tests in the previous "Testing a new adapter" step, please let the community know that it is available to use by adding the adapter to the ["Supported Data Platforms"](/docs/supported-data-platforms) page by following the steps given in "Documenting your adapter."
 
 For any questions you may have, don't hesitate to ask in the [#adapter-ecosystem](https://getdbt.slack.com/archives/C030A0UF5LM) Slack channel. The community is very helpful and likely has experienced a similar issue as you.
 
@@ -214,7 +214,7 @@ Regardless if you decide to use the cookiecutter template or manually create the
 | `myadapter/dbt/include/bigquery/` | a dbt project of macro "overrides" in the format of "myadapter__" | any differences in SQL syntax for regular db operations will be modified here from the global_project (for example, "Create Table As Select" and "Get all relations in the current schema") |
 | `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterConfig` | database- and relation-level configs and   |
 | `myadapter/dbt/adapters/myadapter/impl.py`        | `MyAdapterAdapter`            | for changing _how_ dbt performs operations like macros and other needed Python functionality    |
-| `myadapter/dbt/adapters/myadapter/column.py`   | `MyAdapterColumn`  | for defining database-specific column such as datatype mappings  |
+| `myadapter/dbt/adapters/myadapter/column.py`   | `MyAdapterColumn`  | for defining database-specific columns such as datatype mappings  |
 
 
 ### Editing `setup.py`
@@ -423,9 +423,9 @@ If you use the (highly recommended) `@contextmanager` decorator, you only have t
 
 ##### `standardize_grants_dict(self, grants_table: agate.Table) -> dict`
 
-`standardize_grants_dict` is an method that returns the dbt-standardized grants dictionary that matches how users configure grants now in dbt. The input is the result of `SHOW GRANTS ON {{model}}` call loaded into an agate table.
+`standardize_grants_dict` is a method that returns the dbt-standardized grants dictionary that matches how users configure grants now in dbt. The input is the result of `SHOW GRANTS ON {{model}}` call loaded into an agate table.
 
-If there's any massaging of agate table containing the results, of `SHOW GRANTS ON {{model}}`, that can't easily be accomplished in SQL, it can be done here. For example, the SQL to show grants _should_ filter OUT any grants TO the current user/role (for example, OWNERSHIP). If that's not possible in SQL, it can be done in this method instead.
+If there's any massaging of the agate table containing the results of `SHOW GRANTS ON {{model}}` that can't easily be accomplished in SQL, it can be done here. For example, the SQL to show grants _should_ filter OUT any grants TO the current user/role (for example, OWNERSHIP). If that's not possible in SQL, it can be done in this method instead.
 
 <File name='impl.py'>
 
@@ -459,7 +459,7 @@ Very little is required to implement the adapter itself. On some adapters, you w
 
 #### `datenow()`
 
-This classmethod provides the adapter's canonical date function. This is not used but is required– anyway on all adapters.
+This classmethod provides the adapter's canonical date function. This is not used but is required anyway on all adapters.
 
 <File name='impl.py'>
 
@@ -473,7 +473,7 @@ This classmethod provides the adapter's canonical date function. This is not use
 
 ### Editing SQL logic
 
-dbt implements specific SQL operations using Jinja macros. While reasonable defaults are provided for many such operations (like `create_schema`, `drop_schema`, `create_table`, and more), you may need to override one or more of macros when building a new adapter.
+dbt implements specific SQL operations using Jinja macros. While reasonable defaults are provided for many such operations (like `create_schema`, `drop_schema`, `create_table`, and more), you may need to override one or more macros when building a new adapter.
 
 #### Required macros
 
@@ -679,7 +679,7 @@ See examples:
 
 #### `__version__.py`
 
-To assure that `dbt --version` provides the latest v1 version the adapter supports, be sure include a `__version__.py` file. The filepath will be `dbt/adapters/<adapter_name>/__version__.py`. We recommend using the latest v1 version and as the adapter is made compatible with later versions, this file will need to be updated. For a sample file, check out this [example](https://github.com/dbt-labs/dbt-snowflake/blob/main/dbt/adapters/snowflake/__version__.py).
+To assure that `dbt --version` provides the latest v1 version the adapter supports, be sure to include a `__version__.py` file. The filepath will be `dbt/adapters/<adapter_name>/__version__.py`. We recommend using the latest v1 version and as the adapter is made compatible with later versions, this file will need to be updated. For a sample file, check out this [example](https://github.com/dbt-labs/dbt-snowflake/blob/main/dbt/adapters/snowflake/__version__.py).
 
 It should be noted that both of these files are included in the bootstrapped output of the `dbt-database-adapter-scaffold` so when using the scaffolding, these files will be included.
 
@@ -1091,7 +1091,7 @@ class TestSimpleMaterializationsBigQuery(BaseSimpleMaterializations):
 
 It's always worth asking whether the required modifications represent gaps in perceived or expected dbt functionality. Are these simple implementation details, which any user of this database would understand? Are they limitations worth documenting?
 
-If, on the other hand, they represent poor assumptions in the "basic" test cases, which fail to account for a common pattern in other types of databases-—please open an issue or PR in the `dbt-labs/dbt` repository on GitHub.
+If, on the other hand, they represent poor assumptions in the "basic" test cases, which fail to account for a common pattern in other types of databases—please open an issue or PR in the `dbt-labs/dbt` repository on GitHub.
 
 ### Running with multiple profiles
 
@@ -1180,7 +1180,7 @@ python3 -m pytest tests/functional --profile databricks_sql_endpoint
 
 ## Document a new adapter
 
-If you've already built, and tested your adapter, it's time to document it so the dbt community will know that it exists and how to use it.
+If you've already built and tested your adapter, it's time to document it so the dbt community will know that it exists and how to use it.
 
 ### Making your adapter available
 
@@ -1192,7 +1192,7 @@ Many community members maintain their adapter plugins under open source licenses
 
 ### General Guidelines
 
-To best inform the dbt community of the new adapter, you should contribute to the dbt's open-source documentation site, which uses the [Docusaurus project](https://docusaurus.io/). This is the site you're currently on!
+To best inform the dbt community of the new adapter, you should contribute to dbt's open-source documentation site, which uses the [Docusaurus project](https://docusaurus.io/). This is the site you're currently on!
 
 ### Conventions
 
@@ -1211,13 +1211,13 @@ We ask our adapter maintainers to use the [docs.getdbt.com repo](https://github.
 
 ### Assumed Knowledge
 
-To simplify things, assume the reader of this documentation already knows how both dbt and your data platform works. There's already great material for how to learn dbt and the data platform out there. The documentation we're asking you to add should be what a user who is already proficient in both dbt and your data platform would need to know in order to use both. Effectively that boils down to two things: how to connect, and how to configure.
+To simplify things, assume the reader of this documentation already knows how both dbt and your data platform work. There's already great material for how to learn dbt and the data platform out there. The documentation we're asking you to add should be what a user who is already proficient in both dbt and your data platform would need to know in order to use both. Effectively that boils down to two things: how to connect, and how to configure.
 
 ### Topics and Pages to Cover
 
 The following subjects need to be addressed across three pages of this docs site to have your data platform be listed on our documentation. After the corresponding pull request is merged, we ask that you link to these pages from your adapter repo's `README` as well as from your product documentation.
 
-To contribute, all you will have to do make the changes listed in the table below.
+To contribute, all you will have to do is make the changes listed in the table below.
 
 | How To...    | File to change within `/website/docs/`     | Action | <div style={{width:'200px'}}>Information to include</div>         |
 |--------------|--------------------------------------------|--------|-------------------------|
@@ -1292,7 +1292,7 @@ What does authentic engagement look like? It’s challenging to define explicit 
 
 Contributors to the community should think of contribution _as the end itself,_ not a means toward other business KPIs (leads, community members, and more). [We are a mission-driven company.](https://www.getdbt.com/dbt-labs/values/) Some ways to know if you’re authentically engaging:
 
-- Is an engagement’s _primary_ purpose of sharing knowledge and resources or building brand engagement?
+- Is an engagement’s _primary_ purpose sharing knowledge and resources or building brand engagement?
 - Imagine you didn’t work at the org you do &mdash; can you imagine yourself still writing this?
 - Is it written in formal / marketing language, or does it sound like you, the human?
 
@@ -1302,13 +1302,13 @@ Contributors to the community should think of contribution _as the end itself,_ 
   The dbt Community Slack workspace is fundamentally a place for analytics practitioners to interact with each other &mdash; the closer the users are in the community to actual data/analytics engineering work, the more natural their engagement will be (leading to better outcomes for partners and the community).
 
 - DevRel practitioners with strong focus
-  DevRel practitioners often have a strong analytics background and a good understanding of the community. It’s essential to be sure they are focused on _contributing,_ not on driving community metrics for partner org (such as signing people up for their slack or events). The metrics will rise naturally through authentic engagement.
+  DevRel practitioners often have a strong analytics background and a good understanding of the community. It’s essential to be sure they are focused on _contributing,_ not on driving community metrics for the partner org (such as signing people up for their slack or events). The metrics will rise naturally through authentic engagement.
 
-- Founder and executives who are interested in directly engaging with the community
-  This is either incredibly successful or not at all depending on the profile of the founder. Typically, this works best when the founder has a practitioner-level of technical understanding and is interested in joining not to promote, but to learn and hear from users.
+- Founders and executives who are interested in directly engaging with the community
+  This is either incredibly successful or not at all depending on the profile of the founder. Typically, this works best when the founder has a practitioner level of technical understanding and is interested in joining not to promote, but to learn and hear from users.
 
 - Software Engineers at partner products that are building and supporting integrations with either <Constant name="dbtv1" /> or the <Constant name="dbt_platform" />
-  This is successful when the engineers are familiar with dbt as a product or at least have taken our training course. The Slack is often a place where end-user questions and feedback is initially shared, so it is recommended that someone technical from the team be present. There are also a handful of channels aimed at those building integrations, which tend to be a font of knowledge.
+  This is successful when the engineers are familiar with dbt as a product or at least have taken our training course. The Slack is often a place where end-user questions and feedback are initially shared, so it is recommended that someone technical from the team be present. There are also a handful of channels aimed at those building integrations, which tend to be a font of knowledge.
 
 ### Who might struggle in the dbt community
 
@@ -1338,7 +1338,7 @@ Tell a story that engages dbt users and the community. Highlight new use cases a
   - Give examples of a rollout that speaks to the overall value of dbt and your product.
 
 - Users who are already familiar with dbt and the community
-  - Consider unique use cases or advantages your adapter provide over existing adapters. Who will be excited for this?
+  - Consider unique use cases or advantages your adapter provides over existing adapters. Who will be excited for this?
   - Contribute to the dbt Community and ensure that dbt users on your adapter are well supported (tutorial content, packages, documentation, and more).
   - Example of a rollout that is compelling for those familiar with dbt: [Firebolt](https://www.linkedin.com/feed/update/urn:li:activity:6879090752459182080/)
 
@@ -1348,7 +1348,7 @@ There are tactical pieces on how and where to share that help ensure success.
 
 - On slack:
   - #i-made-this channel &mdash; this channel has a policy against “marketing” and “content marketing” posts, but it should be successful if you write your content with the above guidelines in mind. Even with that, it’s important to post here sparingly.
-  - Your own database / tool channel &mdash; this is where the people who have opted in to receive communications from you and always a great place to share things that are relevant to them.
+  - Your own database / tool channel &mdash; this is where the people who have opted in to receive communications from you, and it's always a great place to share things that are relevant to them.
 
 - On social media:
   - Twitter
@@ -1360,7 +1360,7 @@ There are tactical pieces on how and where to share that help ensure success.
 
 #### Measuring engagement
 
-You don’t need 1000 people in a channel to succeed, but you need at least a few active participants who can make it feel lived in. If you’re comfortable working in public, this could be members of your team, or it can be a few people who you know that are highly engaged and would be interested in participating. Having even 2 or 3 regulars hanging out in a channel is all that’s needed for a successful start and is, in fact, much more impactful than 250 people that never post.
+You don’t need 1000 people in a channel to succeed, but you need at least a few active participants who can make it feel lived in. If you’re comfortable working in public, this could be members of your team, or it can be a few people who you know are highly engaged and would be interested in participating. Having even 2 or 3 regulars hanging out in a channel is all that’s needed for a successful start and is, in fact, much more impactful than 250 people that never post.
 
 ### How to announce a new adapter
 

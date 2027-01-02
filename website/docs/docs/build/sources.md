@@ -275,7 +275,7 @@ You can also use [dbt State](/docs/deploy/dbt-state-about) for this use case. Se
 
 ### Filter
 
-Some databases can have tables where a filter over certain columns are required, in order prevent a full scan of the table, which could be costly. In order to do a freshness check on such tables a `filter` argument can be added to the configuration, for example, `filter: _etl_loaded_at >= date_sub(current_date(), interval 1 day)`. For the example above, the resulting query would look like
+Some databases can have tables where a filter over certain columns is required, in order to prevent a full scan of the table, which could be costly. In order to do a freshness check on such tables a `filter` argument can be added to the configuration, for example, `filter: _etl_loaded_at >= date_sub(current_date(), interval 1 day)`. For the example above, the resulting query would look like
 
 ```sql
 select

@@ -195,7 +195,7 @@ In your Entra ID account:
 1. Navigate back to the <Constant name="dbt" /> **Account settings** —> **Integrations** page you were on at the beginning. It’s time to start filling out all of the fields. There will be some back-and-forth between the Entra ID account and <Constant name="dbt" />.
 2. `Integration name`: Give the integration a descriptive name that includes identifying information about the Entra ID environment so future users won’t have to guess where it belongs.
 3. `Client secrets`: Found in the Client ID from the **Certificates and secrets** page. `Value` is the `Client secret`. Note that it only appears when created; _Microsoft hides the secret if you return later, and you must recreate it._
-4. `Client ID`: Copy the’ Application (client) ID’ on the overview page for the client ID app.
+4. `Client ID`: Copy the ‘Application (client) ID’ on the overview page for the client ID app.
 5. `Authorization URL` and `Token URL`: From the client ID app, open the `Endpoints` tab. These URLs map to the `OAuth 2.0 authorization endpoint (v2)` and `OAuth 2.0 token endpoint (v2)` fields. *You must use v2 of the `OAuth 2.0 authorization endpoint`. Do not use V1.* You can use either version of the `OAuth 2.0 token endpoint`.
 6. `Application ID URI`: Copy the `Application ID URI` field from the resource server’s Overview screen.
 
@@ -220,7 +220,7 @@ The following steps are outlined per [this blog post](https://aws.amazon.com/blo
          - Email 
          - Object Identifier
          - Subject
-         - Other &mdash; When using this options with UPN, it's been our experience that `upn` matched up with `Email`.
+         - Other &mdash; When using this option with UPN, it's been our experience that `upn` matched up with `Email`.
 
 ## Configure Redshift IdC application to utilize TTI
 

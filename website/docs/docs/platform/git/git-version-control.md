@@ -17,7 +17,7 @@ In a distributed version control system, every developer has a full copy of the 
 <Lightbox src="/img/docs/dbt-platform/platform-ide/git-overview.png" title="Git overview" />
 
 
-<Constant name="git" /> allows developers see the entire timeline of their changes, decisions, and progression of any project in one place. From the moment they access the history of a project, the developer has all the context they need to understand it and start contributing.
+<Constant name="git" /> allows developers to see the entire timeline of their changes, decisions, and progression of any project in one place. From the moment they access the history of a project, the developer has all the context they need to understand it and start contributing.
 
 When you develop in the command line interface (CLI) or Cloud  integrated development environment (<Constant name="studio_ide" />), you can leverage <Constant name="git" /> directly to version control your code. To use version control, make sure you are connected to a <Constant name="git" /> repository in the CLI or Cloud <Constant name="studio_ide" />. 
 

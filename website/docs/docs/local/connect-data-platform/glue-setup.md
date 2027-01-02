@@ -46,7 +46,7 @@ Read [this documentation](https://docs.aws.amazon.com/glue/latest/dg/glue-is-sec
 
 You will find below a least privileged policy to enjoy all features of **`dbt-glue`** adapter.
 
-Please to update variables between **`<>`**, here are explanations of these arguments:
+Please update variables between **`<>`**, here are explanations of these arguments:
 
 |Args	|Description	|
 |---|---|
@@ -242,7 +242,7 @@ The table below describes all the options.
 | region	                                 | The AWS Region where you run the data pipeline.	                                                                                                                                                                                                                                                   | yes       |
 | workers	                                | The number of workers of a defined workerType that are allocated when a job runs.	                                                                                                                                                                                                                | yes       |
 | worker_type	                            | The type of predefined worker that is allocated when a job runs. Accepts a value of Standard, G.1X, or G.2X.	                                                                                                                                                                                     | yes       |
-| schema	                                 | The schema used to organize data stored in Amazon S3.Additionally, is the database in AWS Lake Formation that stores metadata tables in the Data Catalog.	                                                                                                                                        | yes       |
+| schema	                                 | The schema used to organize data stored in Amazon S3. Additionally, it is the database in AWS Lake Formation that stores metadata tables in the Data Catalog.	                                                                                                                                        | yes       |
 | session_provisioning_timeout_in_seconds | The timeout in seconds for AWS Glue interactive session provisioning.	                                                                                                                                                                                                                            | yes       |
 | location	                               | The Amazon S3 location of your target data.	                                                                                                                                                                                                                                                      | yes       |
 | query_timeout_in_minutes	               | The timeout in minutes for a single query. Default is 300                                                                                                                                                                                                                                         | no        |
@@ -259,7 +259,7 @@ The table below describes all the options.
 | default_arguments	                      | The map of key-value pairs parameters belonging to the session. More information on [Job parameters used by AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html). Ex: `--enable-continuous-cloudwatch-log=true,--enable-continuous-log-filter=true` | no        |
 | glue_session_id                         | re-use the glue-session to run multiple dbt run commands: set a glue session id you need to use                                                                                                                                                                                                   | no        | 
 | glue_session_reuse                      | Reuse the glue-session to run multiple dbt run commands: If set to true, the glue session will not be closed for re-use. If set to false, the session will be closed                                                                                                                             | no        | 
-| datalake_formats	                      | The ACID data lake format that you want to use if you are doing merge, can be `hudi`, `ìceberg` or `delta`                                                                                                                                                                                          |no|
+| datalake_formats	                      | The ACID data lake format that you want to use if you are doing merge, can be `hudi`, `iceberg` or `delta`                                                                                                                                                                                          |no|
 
 ## Configs
 
@@ -399,7 +399,7 @@ Specifying `insert_overwrite` as the incremental strategy is optional since it's
 
 NB: 
 
-- For Glue 3: you have to set up a [Glue connectors](https://docs.aws.amazon.com/glue/latest/ug/connectors-chapter.html).
+- For Glue 3: you have to set up a [Glue connector](https://docs.aws.amazon.com/glue/latest/ug/connectors-chapter.html).
 
 - For Glue 4: use the `datalake_formats` option in your profiles.yml
 
@@ -422,7 +422,7 @@ and that the managed policy `AmazonEC2ContainerRegistryReadOnly` is attached.
 Be sure that you follow the getting started instructions [here](https://docs.aws.amazon.com/glue/latest/ug/setting-up.html#getting-started-min-privs-connectors).
 
 
-This [blog post](https://aws.amazon.com/blogs/big-data/part-1-integrate-apache-hudi-delta-lake-apache-iceberg-datasets-at-scale-aws-glue-studio-notebook/) also explains how to set up and works with Glue Connectors
+This [blog post](https://aws.amazon.com/blogs/big-data/part-1-integrate-apache-hudi-delta-lake-apache-iceberg-datasets-at-scale-aws-glue-studio-notebook/) also explains how to set up and work with Glue Connectors
 
 #### Hudi
 
@@ -498,7 +498,7 @@ You can also use Delta Lake to be able to use merge feature on tables.
 - For Delta Lake 2.1.0 supported natively in Glue 4.0: `extra_py_files: "/opt/aws_glue_connectors/selected/datalake/delta-core_2.12-2.1.0.jar"`
 - For Delta Lake 1.0.0 supported natively in Glue 3.0: `extra_py_files: "/opt/aws_glue_connectors/selected/datalake/delta-core_2.12-1.0.0.jar"`
 - `delta_athena_prefix: "the_prefix_of_your_choice"`
-- If your table is partitioned, then the addition of new partition is not automatic, you need to perform an `MSCK REPAIR TABLE your_delta_table` after each new partition adding
+- If your table is partitioned, then the addition of new partition is not automatic, you need to perform an `MSCK REPAIR TABLE your_delta_table` after adding each new partition
 
 #### Profile config example
 ```yaml
@@ -561,7 +561,7 @@ iceberg_glue_commit_lock_table: "MyDynamoDbTable"
 ```
 - the latest connector for iceberg in AWS marketplace uses Ver 0.14.0 for Glue 3.0, and Ver 1.2.1 for Glue 4.0 where Kryo serialization fails when writing iceberg, use "org.apache.spark.serializer.JavaSerializer" for spark.serializer instead, more info [here](https://github.com/apache/iceberg/pull/546)
 
-Make sure you update your conf with `--conf spark.sql.catalog.glue_catalog.lock.table=<YourDynamoDBLockTableName>` and, you change the below iam permission with your correct table name.
+Make sure you update your conf with `--conf spark.sql.catalog.glue_catalog.lock.table=<YourDynamoDBLockTableName>` and that you change the below iam permission with your correct table name.
 ```
 {
     "Version": "2012-10-17",
@@ -607,14 +607,14 @@ Make sure you update your conf with `--conf spark.sql.catalog.glue_catalog.lock.
 ```
   - For Glue 3.0, set `spark.sql.catalog.glue_catalog.lock-impl` to `org.apache.iceberg.aws.glue.DynamoLockManager` instead
 
-dbt will run an [atomic `merge` statement](https://iceberg.apache.org/docs/latest/spark-writes/) which looks nearly identical to the default merge behavior on Snowflake and BigQuery. You need to provide a `unique_key` to perform merge operation otherwise it will fail. This key is to provide in a Python list format and can contains multiple column name to create a composite unique_key. 
+dbt will run an [atomic `merge` statement](https://iceberg.apache.org/docs/latest/spark-writes/) which looks nearly identical to the default merge behavior on Snowflake and BigQuery. You need to provide a `unique_key` to perform merge operation otherwise it will fail. This key must be provided in a Python list format and can contain multiple column names to create a composite unique_key.
 
 ##### Notes
-- When using a custom_location in Iceberg, avoid to use final trailing slash. Adding a final trailing slash lead to an un-proper handling of the location, and issues when reading the data from query engines like Trino. The issue should be fixed for Iceberg version > 0.13. Related Github issue can be find [here](https://github.com/apache/iceberg/issues/4582).
+- When using a custom_location in Iceberg, avoid using a final trailing slash. Adding a final trailing slash leads to improper handling of the location, and issues when reading the data from query engines like Trino. The issue should be fixed for Iceberg version > 0.13. The related GitHub issue can be found [here](https://github.com/apache/iceberg/issues/4582).
 - Iceberg also supports `insert_overwrite` and `append` strategies. 
 - The `warehouse` conf must be provided, but it's overwritten by the adapter `location` in your profile or `custom_location` in model configuration.
 - By default, this materialization has `iceberg_expire_snapshots` set to 'True', if you need to have historical auditable changes, set: `iceberg_expire_snapshots='False'`.
-- Currently, due to some dbt internal, the iceberg catalog used internally when running glue interactive sessions with dbt-glue has a hardcoded name `glue_catalog`. This name is an alias pointing to the AWS Glue Catalog but is specific to each session. If you want to interact with your data in another session without using dbt-glue (from a Glue Studio notebook, for example), you can configure another alias (ie. another name for the Iceberg Catalog). To illustrate this concept, you can set in your configuration file : 
+- Currently, due to some dbt internals, the iceberg catalog used internally when running glue interactive sessions with dbt-glue has a hardcoded name `glue_catalog`. This name is an alias pointing to the AWS Glue Catalog but is specific to each session. If you want to interact with your data in another session without using dbt-glue (from a Glue Studio notebook, for example), you can configure another alias (ie. another name for the Iceberg Catalog). To illustrate this concept, you can set in your configuration file :
 ```
 --conf spark.sql.catalog.RandomCatalogName=org.apache.iceberg.spark.SparkCatalog
 ```
@@ -706,7 +706,7 @@ select * from {{ ref('customers') }}
 
 Monitoring is an important part of maintaining the reliability, availability,
 and performance of AWS Glue and your other AWS solutions. AWS provides monitoring
-tools that you can use to watch AWS Glue, identify the required number of workers
+tools that you can use to watch AWS Glue, identify the number of workers
 required for your Glue Interactive Session, report when something is wrong and
 take action automatically when appropriate. AWS Glue provides Spark UI,
 and CloudWatch logs and metrics for monitoring your AWS Glue jobs.
@@ -774,7 +774,7 @@ AWS CloudFormation template that hosts the server on an EC2 instance,
 or launch locally using Docker. More information on [Launching the Spark history server](https://docs.aws.amazon.com/glue/latest/dg/monitor-spark-ui-history.html#monitor-spark-ui-history-local)
 
 ## Enabling AWS Glue Auto Scaling
-Auto Scaling is available since AWS Glue version 3.0 or later. More information
+Auto Scaling is available in AWS Glue version 3.0 or later. More information
 on the following AWS blog post: ["Introducing AWS Glue Auto Scaling: Automatically resize serverless computing resources for lower cost with optimized Apache Spark"](https://aws.amazon.com/blogs/big-data/introducing-aws-glue-auto-scaling-automatically-resize-serverless-computing-resources-for-lower-cost-with-optimized-apache-spark/)
 
 With Auto Scaling enabled, you will get the following benefits:
@@ -815,13 +815,13 @@ test_project:
 ```
 
 ## Access Glue catalog in another AWS account
-In many cases, you may need to run you dbt jobs to read from another AWS account.
+In many cases, you may need to run your dbt jobs to read from another AWS account.
 
 Review the following link https://repost.aws/knowledge-center/glue-tables-cross-accounts to set up access policies in source and target accounts
 
 Add the following `"spark.hadoop.hive.metastore.glue.catalogid=<AWS-ACCOUNT-ID>"` to your conf in the dbt profile, as such, you can have multiple outputs for each of the accounts that you have access to.
 
-Note: The access cross-accounts need to be within the same AWS Region
+Note: Cross-account access needs to be within the same AWS Region
 #### Profile config example
 ```yaml
 test_project:
@@ -874,9 +874,9 @@ The adapter also supports AWS Lakeformation data cell filtering.
 - If enabled, data_cell_filters will be updated on every dbt run.
 - You can specify that you want to drop existing table data-cell filters by setting the drop_existing config field to True (False by default, meaning existing filters are kept)
 - You can leverage excluded_columns_names **OR** columns config fields to perform Column level security as well. **Please note that you can use one or the other but not both**.
-- By default, if you don't specify any column or excluded_columns, dbt-glue does not perform Column level filtering and let the principal access all the columns.
+- By default, if you don't specify any column or excluded_columns, dbt-glue does not perform Column level filtering and lets the principal access all the columns.
 
-The below configuration let the specified principal (lf-data-scientist IAM user) access rows that have a customer_lifetime_value > 15 and all the columns specified ('customer_id', 'first_order', 'most_recent_order', 'number_of_orders')
+The below configuration lets the specified principal (lf-data-scientist IAM user) access rows that have a customer_lifetime_value > 15 and all the columns specified ('customer_id', 'first_order', 'most_recent_order', 'number_of_orders')
 
 ```sql
 lf_grants={
@@ -893,7 +893,7 @@ lf_grants={
         }
     }
 ```
-The below configuration let the specified principal (lf-data-scientist IAM user) access rows that have a customer_lifetime_value > 15 and all the columns *except* the one specified ('first_name')
+The below configuration lets the specified principal (lf-data-scientist IAM user) access rows that have a customer_lifetime_value > 15 and all the columns *except* the one specified ('first_name')
 
 ```sql
 lf_grants={
@@ -911,7 +911,7 @@ lf_grants={
     }
 ```
 
-See below some examples of how you can integrate LF Tags management and data cell filtering to your configurations : 
+See below some examples of how you can integrate LF Tags management and data cell filtering into your configurations :
 
 #### At model level
 This way of defining your Lakeformation rules is appropriate if you want to handle the tagging and filtering policy at object level. Remember that it overrides any configuration defined at dbt-project level. 

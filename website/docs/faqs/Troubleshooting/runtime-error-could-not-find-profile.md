@@ -1,7 +1,7 @@
 ---
 title: I'm receiving a Runtime Error Could not find profile named 'user' error?
 description: "Re-authorize your credentials in Your profile"
-sidebar_label: 'Could not find profile named user"error in the IDE'
+sidebar_label: 'Could not find profile named "user" error in the IDE'
 id: runtime-error-could-not-find-profile
 
 ---
@@ -17,7 +17,7 @@ Runtime Error
   Could not run dbt'
 ```
 
-Usually this errors indicates that there is an issue with missing/stale credentials/authentication. No worries, we have a few workarounds for you to try:
+Usually this error indicates that there is an issue with missing/stale credentials/authentication. No worries, we have a few workarounds for you to try:
 
 **In the <Constant name="studio_ide" />:**
 Click your account name in the bottom left, select **Your profile**, then go to **Credentials**. Re-enter or re-authorize your credentials to resolve the error.
